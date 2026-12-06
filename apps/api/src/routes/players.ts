@@ -1,5 +1,5 @@
 import type { PlayerDetail, PlayerSummary } from "@kaizo/shared";
-import { and, asc, eq, like, or } from "drizzle-orm";
+import { and, asc, eq, isNull, like, or } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import { playerAliases, players, records, stars } from "../db/schema";
@@ -24,18 +24,22 @@ export const playersRoute = new Hono<AppEnv>()
   const [player] = await db.select().from(players).where(eq(players.slug, c.req.param("slug"))).limit(1);
   if (!player) return c.json({ error: "Player not found" }, 404);
 
-  const recs = await db
-    .select({ record: records, star: stars })
-    .from(records)
-    .innerJoin(stars, eq(records.starId, stars.id))
-    .where(and(eq(records.playerId, player.id), eq(records.status, "approved")))
-    .orderBy(asc(stars.position));
+  const [recs, aliases] = await Promise.all([
+    db
+      .select({ record: records, star: stars })
+      .from(records)
+      .innerJoin(stars, eq(records.starId, stars.id))
+      .where(and(eq(records.playerId, player.id), eq(records.status, "approved"), isNull(stars.archivedAt)))
+      .orderBy(asc(stars.position)),
+    db.select({ alias: playerAliases.alias }).from(playerAliases).where(eq(playerAliases.playerId, player.id)),
+  ]);
 
   const body: PlayerDetail = {
     id: player.id,
     slug: player.slug,
     displayName: player.displayName,
     country: player.country,
+    aliases: aliases.map((a) => a.alias).sort(),
     records: recs.map(({ record, star }) => ({
       id: record.id,
       videoUrl: record.videoUrl,

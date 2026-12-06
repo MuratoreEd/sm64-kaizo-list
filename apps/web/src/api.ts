@@ -1,5 +1,9 @@
 import type {
+  ArchivedStar,
+  AuditPage,
   ClaimForReview,
+  HackDetail,
+  StarInput,
   ClaimStatus,
   IdentityProvider,
   Me,
@@ -63,6 +67,35 @@ export const api = {
   rejectClaim: (id: number, reason: string) => request<{ ok: true }>("POST", `/claims/${id}/reject`, { reason }),
 
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),
+
+  hacks: () => request<HackDetail[]>("GET", "/hacks"),
+  mod: {
+    createStar: (input: StarInput) => request<{ id: number; slug: string }>("POST", "/mod/stars", input),
+    updateStar: (id: number, patch: Partial<StarInput>) => request<{ ok: true }>("PATCH", `/mod/stars/${id}`, patch),
+    moveStar: (id: number, direction: "up" | "down") => request<{ ok: true }>("POST", `/mod/stars/${id}/move`, { direction }),
+    archiveStar: (id: number) => request<{ ok: true }>("POST", `/mod/stars/${id}/archive`),
+    restoreStar: (id: number) => request<{ ok: true }>("POST", `/mod/stars/${id}/restore`),
+    archivedStars: () => request<ArchivedStar[]>("GET", "/mod/stars/archived"),
+
+    addRecord: (starId: number, input: { playerId?: number; newPlayerName?: string; videoUrl?: string; achievedAt?: string }) =>
+      request<unknown>("POST", `/mod/stars/${starId}/records`, input),
+    updateRecord: (id: number, patch: { videoUrl?: string | null; achievedAt?: string | null; playerId?: number }) =>
+      request<unknown>("PATCH", `/mod/records/${id}`, patch),
+    deleteRecord: (id: number) => request<void>("DELETE", `/mod/records/${id}`),
+    reorderRecords: (starId: number, recordIds: number[]) => request<unknown>("PUT", `/mod/stars/${starId}/records/order`, { recordIds }),
+
+    updatePlayer: (id: number, patch: { displayName?: string; country?: string | null }) => request<unknown>("PATCH", `/mod/players/${id}`, patch),
+    addAlias: (id: number, alias: string) => request<unknown>("POST", `/mod/players/${id}/aliases`, { alias }),
+    removeAlias: (id: number, alias: string) => request<unknown>("POST", `/mod/players/${id}/aliases/remove`, { alias }),
+    mergePlayer: (id: number, intoPlayerId: number) => request<{ ok: true; slug: string }>("POST", `/mod/players/${id}/merge`, { intoPlayerId }),
+
+    createHack: (input: { abbreviation: string; name?: string; creators?: string; url?: string }) => request<unknown>("POST", "/mod/hacks", input),
+    updateHack: (id: number, patch: { abbreviation?: string; name?: string | null; creators?: string | null; url?: string | null }) =>
+      request<unknown>("PATCH", `/mod/hacks/${id}`, patch),
+
+    audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
+    revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),
+  },
   updateUser: (id: number, patch: { role?: Role; playerId?: number | null }) => request<UserSummary>("PATCH", `/users/${id}`, patch),
 };
 

@@ -94,3 +94,23 @@ button.link-button { background: none; border: none; padding: 0; color: var(--ac
 .picker input { width: 100%; }
 .picker-results { list-style: none; margin: 0.25rem 0 0; padding: 0.3rem 0; border: 1px solid var(--line); border-radius: 6px; max-height: 260px; overflow: auto; }
 .picker-results li { padding: 0.2rem 0.7rem; }
+
+/* ---------- mod editing ---------- */
+.mod-bar { margin: 0.75rem 0; padding: 0.5rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
+.mod-bar .badge { margin-left: 0; }
+.banner { border: 1px solid #c58a00; color: #c58a00; border-radius: 6px; padding: 0.5rem 0.8rem; }
+.edit-form label { display: flex; flex-direction: column; gap: 0.25rem; }
+.edit-form input:not([type="date"]) { width: 100%; }
+.edit-form .row input { width: auto; flex: 1 1 12rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
+button.tiny { padding: 0 0.35rem; font-size: 0.7rem; line-height: 1.4; }
+button.small { padding: 0.15rem 0.6rem; font-size: 0.8rem; margin-top: 0; }
+button.danger { background: #b3261e; border-color: #b3261e; }
+.move-buttons { display: inline-flex; gap: 0.15rem; }
+.records.editing { padding-left: 1.5rem; }
+.records.editing li { padding: 0.35rem 0; }
+.inline-form { margin-top: 0.35rem; }
+.history li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+.history li.reverted > .row > span { text-decoration: line-through; color: var(--muted); }
+.stack > .card { margin-bottom: 0; }
+li.card.row { padding: 0.5rem 0.9rem; }

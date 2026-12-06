@@ -1,5 +1,5 @@
 import type { HackSummary, StarDetail, StarSummary } from "@kaizo/shared";
-import { and, asc, count, eq, inArray } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
@@ -46,7 +46,7 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
 export const starsRoute = new Hono<AppEnv>()
   .get("/", async (c) => {
     const db = c.var.db;
-    const rows = await db.select().from(stars).orderBy(asc(stars.position));
+    const rows = await db.select().from(stars).where(isNull(stars.archivedAt)).orderBy(asc(stars.position));
     return c.json(await summarize(db, rows));
   })
   .get("/:slug", async (c) => {
@@ -66,6 +66,7 @@ export const starsRoute = new Hono<AppEnv>()
 
     const body: StarDetail = {
       ...summary!,
+      archived: star.archivedAt !== null,
       description: star.description,
       videoUrl: star.videoUrl,
       sourceUrl: star.sourceUrl,

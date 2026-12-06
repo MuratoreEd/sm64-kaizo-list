@@ -1,14 +1,32 @@
+import type { StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
 import { api } from "../api";
+import { useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatHacks, formatTier } from "../format";
+import { StarEditForm } from "../mod/StarEditForm";
+import { useEdit } from "../mod/useEdit";
 
 export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
+  const isMod = useIsMod();
+  const [adding, setAdding] = useState(false);
   return (
     <>
-      <h1>The List</h1>
+      <div className="row spread">
+        <h1>The List</h1>
+        {isMod && !adding && (
+          <span className="row">
+            <Link to="/mod/archived" className="muted">
+              Archived stars
+            </Link>
+            <button onClick={() => setAdding(true)}>+ Add star</button>
+          </span>
+        )}
+      </div>
+      {adding && <AddStar onDone={() => setAdding(false)} />}
       <QueryView query={query}>
         {(stars) =>
           stars.length === 0 ? (
@@ -17,6 +35,7 @@ export function ListPage() {
             <table className="list">
               <thead>
                 <tr>
+                  {isMod && <th className="num" title="Reorder stars with the same tier" />}
                   <th className="num">#</th>
                   <th>Star</th>
                   <th>Hack</th>
@@ -25,8 +44,13 @@ export function ListPage() {
                 </tr>
               </thead>
               <tbody>
-                {stars.map((s) => (
+                {stars.map((s, i) => (
                   <tr key={s.id}>
+                    {isMod && (
+                      <td className="num">
+                        <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />
+                      </td>
+                    )}
                     <td className="num">{s.position}</td>
                     <td>
                       <Link to={`/stars/${s.slug}`}>
@@ -44,5 +68,40 @@ export function ListPage() {
         }
       </QueryView>
     </>
+  );
+}
+
+/** ▲▼ only where a neighbour has exactly the same tier; otherwise the tier decides the order. */
+function TieButtons({ star, prev, next }: { star: StarSummary; prev?: StarSummary; next?: StarSummary }) {
+  const move = useEdit((direction: "up" | "down") => api.mod.moveStar(star.id, direction));
+  const tiedUp = prev !== undefined && prev.tier === star.tier;
+  const tiedDown = next !== undefined && next.tier === star.tier;
+  if (!tiedUp && !tiedDown) return null;
+  return (
+    <span className="move-buttons" title={move.error?.message}>
+      <button className="secondary tiny" disabled={!tiedUp || move.isPending} onClick={() => move.mutate("up")} aria-label="Move up">
+        ▲
+      </button>
+      <button className="secondary tiny" disabled={!tiedDown || move.isPending} onClick={() => move.mutate("down")} aria-label="Move down">
+        ▼
+      </button>
+    </span>
+  );
+}
+
+function AddStar({ onDone }: { onDone: () => void }) {
+  const navigate = useNavigate();
+  const create = useEdit(api.mod.createStar, (r) => {
+    onDone();
+    navigate(`/stars/${r.slug}`);
+  });
+  return (
+    <StarEditForm
+      submitLabel="Add star"
+      pending={create.isPending}
+      error={create.error}
+      onSubmit={(input) => create.mutate(input)}
+      onCancel={onDone}
+    />
   );
 }

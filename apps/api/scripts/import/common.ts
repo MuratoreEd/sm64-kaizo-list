@@ -1,5 +1,8 @@
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { clean, slugify } from "../../src/slug";
+
+export { clean, slugify };
 
 /** Repo-level data folder: list file, overrides, cache, import output. */
 export const DATA_DIR = fileURLToPath(new URL("../../../../data/", import.meta.url));
@@ -50,14 +53,6 @@ export function ensureDir(dir: string) {
   mkdirSync(dir, { recursive: true });
 }
 
-/** Strips zero-width characters, odd whitespace and stray replacement chars the site sprinkles in. */
-export function clean(s: string): string {
-  return s
-    .replace(/[​-‍⁠﻿�]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
 /** Loose comparison key: lowercase letters and digits only, accents removed, British spellings folded. */
 export function looseKey(s: string): string {
   return clean(s)
@@ -67,16 +62,6 @@ export function looseKey(s: string): string {
     .replace(/colour/g, "color")
     .replace(/towards/g, "toward")
     .replace(/[^\p{L}\p{N}]/gu, "");
-}
-
-/** URL-safe slug that keeps non-Latin letters (e.g. Japanese names). */
-export function slugify(s: string): string {
-  return clean(s)
-    .normalize("NFKC")
-    .toLowerCase()
-    .replace(/['’]/g, "")
-    .replace(/[^\p{L}\p{N}]+/gu, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 /** Levenshtein-based similarity in [0, 1]. */

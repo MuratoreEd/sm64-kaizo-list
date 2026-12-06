@@ -7,6 +7,8 @@ import type { Env } from "./env";
 import { isAllowedOrigin } from "./origins";
 import { authRoute } from "./routes/auth";
 import { claimsRoute } from "./routes/claims";
+import { hacksRoute } from "./routes/hacks";
+import { modRoute } from "./routes/mod";
 import { health } from "./routes/health";
 import { playersRoute } from "./routes/players";
 import { starsRoute } from "./routes/stars";
@@ -22,7 +24,7 @@ export function createApp(getDb: (env: Env) => Db) {
     cors({
       origin: (origin) => (isAllowedOrigin(c.env, origin) ? origin : null),
       allowHeaders: ["Authorization", "Content-Type"],
-      allowMethods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+      allowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       maxAge: 600,
     })(c, next),
   );
@@ -39,6 +41,8 @@ export function createApp(getDb: (env: Env) => Db) {
   app.route("/players", playersRoute);
   app.route("/claims", claimsRoute);
   app.route("/users", usersRoute);
+  app.route("/hacks", hacksRoute);
+  app.route("/mod", modRoute);
 
   app.notFound((c) => c.json({ error: "Not found" }, 404));
   app.onError((err, c) => {

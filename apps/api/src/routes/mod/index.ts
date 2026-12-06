@@ -1,0 +1,17 @@
+import { Hono } from "hono";
+import type { AppEnv } from "../../app";
+import { requireRole } from "../../auth/session";
+import { modAuditRoute } from "./audit";
+import { modHacksRoute } from "./hacks";
+import { modPlayersRoute } from "./players";
+import { modRecordsRoute } from "./records";
+import { modStarsRoute } from "./stars";
+
+/** Everything under /mod requires the mod role. */
+export const modRoute = new Hono<AppEnv>()
+  .use("*", requireRole("mod"))
+  .route("/stars", modStarsRoute)
+  .route("/", modRecordsRoute) // /mod/stars/:id/records…, /mod/records/:id
+  .route("/players", modPlayersRoute)
+  .route("/hacks", modHacksRoute)
+  .route("/audit", modAuditRoute);

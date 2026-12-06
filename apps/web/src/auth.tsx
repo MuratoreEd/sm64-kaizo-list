@@ -50,6 +50,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export const useAuth = () => useContext(AuthContext);
 
+/** True when the logged-in user can use mod tools. */
+export const useIsMod = () => hasRole(useAuth().me?.role, "mod");
+
 /** Shows children only to users with at least `role`. */
 export function RequireRole({ role, children }: { role: Role; children: ReactNode }) {
   const { me, loading } = useAuth();

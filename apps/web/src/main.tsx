@@ -7,7 +7,10 @@ import { Layout } from "./Layout";
 import { AccountPage } from "./pages/AccountPage";
 import { AuthCallbackPage } from "./pages/AuthCallbackPage";
 import { LoginPage } from "./pages/LoginPage";
+import { ArchivedStarsPage } from "./pages/mod/ArchivedStarsPage";
 import { ClaimsPage } from "./pages/mod/ClaimsPage";
+import { HacksPage } from "./pages/mod/HacksPage";
+import { HistoryPage } from "./pages/mod/HistoryPage";
 import { ModHomePage } from "./pages/mod/ModHomePage";
 import { UsersPage } from "./pages/mod/UsersPage";
 import { LeaderboardsPage } from "./pages/LeaderboardsPage";
@@ -40,6 +43,9 @@ createRoot(document.getElementById("root")!).render(
             <Route path="mod" element={<ModHomePage />} />
             <Route path="mod/claims" element={<ClaimsPage />} />
             <Route path="mod/users" element={<UsersPage />} />
+            <Route path="mod/history" element={<HistoryPage />} />
+            <Route path="mod/hacks" element={<HacksPage />} />
+            <Route path="mod/archived" element={<ArchivedStarsPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

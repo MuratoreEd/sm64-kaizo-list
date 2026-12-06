@@ -26,7 +26,22 @@ function ModHome() {
           <Link to="/mod/users">Accounts</Link>
           <p className="muted">Everyone who has logged in: link them to players, and (admins) set roles.</p>
         </li>
+        <li className="card">
+          <Link to="/mod/history">History</Link>
+          <p className="muted">Every change made on the site, with Revert buttons.</p>
+        </li>
+        <li className="card">
+          <Link to="/mod/hacks">Hacks</Link>
+          <p className="muted">Full names, creators and links for each hack.</p>
+        </li>
+        <li className="card">
+          <Link to="/mod/archived">Archived stars</Link>
+          <p className="muted">Stars removed from the list, which can be restored.</p>
+        </li>
       </ul>
+      <p className="muted">
+        Stars, clears and players are edited right on their own pages: when you’re logged in as a mod you’ll see edit buttons there.
+      </p>
     </>
   );
 }

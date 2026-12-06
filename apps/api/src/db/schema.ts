@@ -31,6 +31,10 @@ export const stars = sqliteTable(
     videoUrl: text("video_url"),
     /** Page this star was imported from (the old Google Site). */
     sourceUrl: text("source_url"),
+    /** Tie-breaker among stars with the same tier (lower = higher on the list). */
+    sortKey: integer("sort_key").notNull().default(0),
+    /** Set when removed from the list; archived stars keep their clears and can be restored. */
+    archivedAt: text("archived_at"),
     createdAt: createdAt(),
     updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
   },
@@ -182,6 +186,8 @@ export const auditLog = sqliteTable(
     before: text("before"),
     after: text("after"),
     createdAt: createdAt(),
+    revertedAt: text("reverted_at"),
+    revertedBy: integer("reverted_by").references(() => users.id, { onDelete: "set null" }),
   },
   (t) => [index("audit_entity_idx").on(t.entityType, t.entityId), index("audit_created_idx").on(t.createdAt)],
 );

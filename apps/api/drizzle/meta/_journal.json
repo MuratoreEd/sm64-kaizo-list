@@ -29,6 +29,13 @@
       "when": 1796583030458,
       "tag": "0003_accounts",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796584845968,
+      "tag": "0004_mod_editing",
+      "breakpoints": true
     }
   ]
 }

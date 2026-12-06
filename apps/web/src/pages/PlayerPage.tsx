@@ -1,42 +1,71 @@
+import type { PlayerDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api";
+import { useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatTier, starTitle } from "../format";
+import { HistoryList } from "../mod/HistoryList";
+import { PlayerEditPanel } from "../mod/PlayerEditPanel";
 
 export function PlayerPage() {
   const { slug = "" } = useParams();
   const query = useQuery({ queryKey: ["player", slug], queryFn: () => api.player(slug) });
+  return <QueryView query={query}>{(player) => <Player key={player.id} player={player} />}</QueryView>;
+}
+
+function Player({ player }: { player: PlayerDetail }) {
+  const isMod = useIsMod();
+  const [editing, setEditing] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   return (
-    <QueryView query={query}>
-      {(player) => (
-        <>
-          <h1>
-            {player.displayName}
-            {player.country && <span className="muted"> ({player.country})</span>}
-          </h1>
-          <h2>Completions ({player.records.length})</h2>
-          <table className="list">
-            <tbody>
-              {player.records.map((r) => (
-                <tr key={r.id}>
-                  <td className="num">#{r.star.position}</td>
-                  <td>
-                    <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
-                    {r.videoUrl && (
-                      <>
-                        {" "}
-                        · <a href={r.videoUrl}>video</a>
-                      </>
-                    )}
-                  </td>
-                  <td className="num">{formatTier(r.star.tier)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </>
+    <>
+      <h1>
+        {player.displayName}
+        {player.country && <span className="muted"> ({player.country})</span>}
+      </h1>
+      {player.aliases.length > 0 && <p className="muted">Also known as {player.aliases.join(", ")}</p>}
+
+      {isMod && (
+        <div className="row mod-bar">
+          <span className="badge">mod</span>
+          <button className="secondary" onClick={() => setEditing((v) => !v)}>
+            {editing ? "Done editing" : "Edit player"}
+          </button>
+          <button className="secondary" onClick={() => setShowHistory((v) => !v)}>
+            {showHistory ? "Hide history" : "History"}
+          </button>
+        </div>
       )}
-    </QueryView>
+      {isMod && editing && <PlayerEditPanel key={`${player.displayName}|${player.country}`} player={player} />}
+      {isMod && showHistory && (
+        <section className="card">
+          <h2>History</h2>
+          <HistoryList filter={{ player: String(player.id) }} />
+        </section>
+      )}
+
+      <h2>Completions ({player.records.length})</h2>
+      <table className="list">
+        <tbody>
+          {player.records.map((r) => (
+            <tr key={r.id}>
+              <td className="num">#{r.star.position}</td>
+              <td>
+                <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
+                {r.videoUrl && (
+                  <>
+                    {" "}
+                    · <a href={r.videoUrl}>video</a>
+                  </>
+                )}
+              </td>
+              <td className="num">{formatTier(r.star.tier)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }

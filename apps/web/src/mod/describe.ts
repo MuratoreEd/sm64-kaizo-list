@@ -1,0 +1,77 @@
+import type { AuditEntry } from "@kaizo/shared";
+
+const FIELD: Record<string, string> = {
+  stage: "stage",
+  name: "name",
+  tier: "tier",
+  description: "description",
+  videoUrl: "video",
+  hacks: "hacks",
+  achievedAt: "date",
+  playerId: "player",
+  displayName: "name",
+  country: "country",
+  abbreviation: "abbreviation",
+  creators: "creators",
+  url: "link",
+  role: "role",
+};
+
+function show(v: unknown): string {
+  if (v === null || v === undefined || v === "") return "—";
+  if (Array.isArray(v)) return v.join(" / ");
+  const s = String(v);
+  return s.length > 40 ? `${s.slice(0, 37)}…` : s;
+}
+
+function fieldChanges(e: AuditEntry): string {
+  const after = e.after ?? {};
+  const before = e.before ?? {};
+  return Object.keys(after)
+    .filter((k) => k in FIELD && k !== "starId")
+    .map((k) => (k === "description" || k === "playerId" ? `changed ${FIELD[k]}` : `${FIELD[k]} ${show(before[k])} → ${show(after[k])}`))
+    .join(", ");
+}
+
+const SIMPLE: Record<string, string> = {
+  "star.create": "Added star",
+  "star.archive": "Removed from the list (archived)",
+  "star.restore": "Restored to the list",
+  "record.create": "Added clear",
+  "record.delete": "Removed clear",
+  "records.reorder": "Reordered clears",
+  "player.create": "Added player",
+  "hack.create": "Added hack",
+  "claim.create": "Requested player claim",
+  "claim.approve": "Approved player claim",
+  "claim.reject": "Rejected player claim",
+  "user.link_player": "Linked account to player",
+  "user.unlink_player": "Unlinked account from player",
+};
+
+/** One-line summary of a history entry. */
+export function describe(e: AuditEntry): string {
+  if (e.action in SIMPLE) return SIMPLE[e.action]!;
+  switch (e.action) {
+    case "star.update":
+    case "record.update":
+    case "player.update":
+    case "hack.update":
+    case "role.set":
+      return `Edited: ${fieldChanges(e) || "no visible change"}`;
+    case "star.move":
+      return `Moved ${String(e.after?.direction ?? "")} among stars with the same tier`;
+    case "player.alias_add":
+      return `Added old name “${show(e.after?.alias)}”`;
+    case "player.alias_remove":
+      return `Removed old name “${show(e.before?.alias)}”`;
+    case "player.merge": {
+      const source = (e.before?.source as { displayName?: string } | undefined)?.displayName;
+      return `Merged “${source ?? "?"}” into this player`;
+    }
+    case "revert":
+      return `Reverted an earlier change (${String(e.after?.action ?? "")})`;
+    default:
+      return e.action;
+  }
+}
