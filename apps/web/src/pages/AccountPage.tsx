@@ -1,0 +1,169 @@
+import type { IdentityProvider, Me, PlayerSummary } from "@kaizo/shared";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
+import { api, authUrls, getToken } from "../api";
+import { RequireRole, useAuth } from "../auth";
+import { Avatar, PlayerPicker, PROVIDER_LABEL } from "../components";
+
+const ALL_PROVIDERS: IdentityProvider[] = ["discord", "google"];
+
+export function AccountPage() {
+  return (
+    <RequireRole role="user">
+      <Account />
+    </RequireRole>
+  );
+}
+
+function Account() {
+  const { me, logout } = useAuth();
+  const queryClient = useQueryClient();
+  const location = useLocation();
+  const flash = (location.state as { flash?: string } | null)?.flash;
+  const setMe = (m: Me) => queryClient.setQueryData(["me", getToken()], m);
+
+  const [name, setName] = useState(me!.displayName);
+  const rename = useMutation({ mutationFn: () => api.updateMe(name), onSuccess: setMe });
+  const unlink = useMutation({ mutationFn: api.unlinkIdentity, onSuccess: setMe });
+  const link = useMutation({
+    mutationFn: async (p: IdentityProvider) => {
+      const { ticket } = await api.linkTicket();
+      window.location.href = authUrls.link(p, ticket);
+    },
+  });
+
+  const user = me!;
+  const linked = new Set(user.identities.map((i) => i.provider));
+
+  return (
+    <div className="narrow">
+      {flash && <p className="flash">{flash}</p>}
+      <h1 className="with-avatar">
+        <Avatar url={user.avatarUrl} name={user.displayName} size={40} /> {user.displayName}
+        {user.role !== "user" && <span className="badge">{user.role}</span>}
+      </h1>
+
+      <section className="card">
+        <h2>Display name</h2>
+        <form
+          className="row"
+          onSubmit={(e) => {
+            e.preventDefault();
+            rename.mutate();
+          }}
+        >
+          <input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} />
+          <button type="submit" disabled={rename.isPending || name.trim() === user.displayName}>
+            Save
+          </button>
+        </form>
+        {rename.isError && <p className="error">{rename.error.message}</p>}
+      </section>
+
+      <section className="card">
+        <h2>Player</h2>
+        <PlayerSection me={user} onChange={setMe} />
+      </section>
+
+      <section className="card">
+        <h2>Logins</h2>
+        <ul className="plain">
+          {ALL_PROVIDERS.map((p) => {
+            const identity = user.identities.find((i) => i.provider === p);
+            return (
+              <li key={p} className="row spread">
+                <span>
+                  <strong>{PROVIDER_LABEL[p]}</strong>
+                  {identity ? <span className="muted"> · {identity.username}</span> : <span className="muted"> · not linked</span>}
+                </span>
+                {identity ? (
+                  <button className="secondary" disabled={linked.size <= 1 || unlink.isPending} onClick={() => unlink.mutate(p)}>
+                    Unlink
+                  </button>
+                ) : (
+                  <button className="secondary" disabled={link.isPending} onClick={() => link.mutate(p)}>
+                    Link
+                  </button>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+        {(unlink.isError || link.isError) && <p className="error">{(unlink.error ?? link.error)?.message}</p>}
+      </section>
+
+      <p>
+        <button className="secondary" onClick={logout}>
+          Log out
+        </button>
+      </p>
+    </div>
+  );
+}
+
+function PlayerSection({ me, onChange }: { me: Me; onChange: (m: Me) => void }) {
+  const [picked, setPicked] = useState<PlayerSummary | null>(null);
+  const [note, setNote] = useState("");
+  const claim = useMutation({ mutationFn: () => api.createClaim(picked!.id, note), onSuccess: onChange });
+  const cancel = useMutation({ mutationFn: () => api.cancelClaim(me.pendingClaim!.id), onSuccess: onChange });
+
+  if (me.player)
+    return (
+      <p>
+        You are <Link to={`/players/${me.player.slug}`}>{me.player.displayName}</Link> on the list. Ask a mod if that’s wrong.
+      </p>
+    );
+
+  if (me.pendingClaim)
+    return (
+      <>
+        <p>
+          You asked to be linked to <Link to={`/players/${me.pendingClaim.player.slug}`}>{me.pendingClaim.player.displayName}</Link>.
+          A mod will review it.
+        </p>
+        <button className="secondary" onClick={() => cancel.mutate()} disabled={cancel.isPending}>
+          Cancel request
+        </button>
+      </>
+    );
+
+  return (
+    <>
+      <p className="muted">
+        Already on the list? Claim your player so your clears are tied to this account. A mod approves each claim.
+      </p>
+      {picked ? (
+        <form
+          className="stack"
+          onSubmit={(e) => {
+            e.preventDefault();
+            claim.mutate();
+          }}
+        >
+          <p>
+            I am <strong>{picked.displayName}</strong>{" "}
+            <button type="button" className="link-button" onClick={() => setPicked(null)}>
+              (change)
+            </button>
+          </p>
+          <textarea
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+            maxLength={500}
+            rows={2}
+            placeholder="Optional: anything that helps a mod verify it (e.g. your YouTube channel)"
+          />
+          <div>
+            <button type="submit" disabled={claim.isPending}>
+              Request claim
+            </button>
+          </div>
+          {claim.isError && <p className="error">{claim.error.message}</p>}
+        </form>
+      ) : (
+        <PlayerPicker onPick={setPicked} placeholder="Search for your name…" />
+      )}
+    </>
+  );
+}

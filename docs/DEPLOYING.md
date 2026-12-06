@@ -188,6 +188,73 @@ workflow also applies any new database migrations before deploying.
 | `npm ci` fails in Actions complaining about the lockfile | Run `npm install` locally, commit `package-lock.json`, push. |
 | Pages custom domain stuck on "DNS check in progress" | Wait. Check the record with `nslookup kaizo.charafest.com` (should say `muratoreed.github.io`). |
 
+## Setting up login (Discord + Google)
+
+Login needs an "app" registered with Discord and with Google, so they know where to send people back to.
+Each takes about 5 minutes. Both are free. You can do one now and the other later: the login page only shows
+buttons that are configured.
+
+Callback addresses you'll paste in below (the second is for local testing):
+
+```
+https://sm64-kaizo-api.muratoreed.workers.dev/auth/discord/callback
+http://localhost:8787/auth/discord/callback
+https://sm64-kaizo-api.muratoreed.workers.dev/auth/google/callback
+http://localhost:8787/auth/google/callback
+```
+
+### Discord
+
+1. Go to <https://discord.com/developers/applications> → **New Application**. Name it e.g. "SM64 Kaizo List".
+2. **OAuth2** in the left menu:
+   - Copy the **Client ID**.
+   - **Reset Secret** → copy the **Client Secret** (shown once).
+   - **Redirects → Add Redirect**: add the two `/auth/discord/callback` addresses above. **Save Changes**.
+
+### Google (also covers YouTube accounts)
+
+1. Go to <https://console.cloud.google.com/> → project picker (top left) → **New Project**, name it, create, and select it.
+2. **APIs & Services → OAuth consent screen** (may be called **Google Auth Platform**) → **Get started**:
+   app name, your support email, Audience **External**, contact email, agree, **Create**.
+3. **Audience** → **Publish app** → confirm. (Until it's published, only test users you list can log in.
+   We only ask for name and profile picture, so Google doesn't need to review it.)
+4. **Clients** (or **Credentials → Create credentials → OAuth client ID**) → type **Web application**:
+   - **Authorized redirect URIs**: add the two `/auth/google/callback` addresses above.
+   - **Create**, then copy the **Client ID** and **Client secret**.
+
+### Make yourself admin
+
+Discord → User Settings → Advanced → turn on **Developer Mode**. Then right-click your own name anywhere →
+**Copy User ID**. Your admin entry is `discord:<that number>`.
+
+### Give the values to the API
+
+For the live API (each prompts you to paste the value):
+
+```powershell
+npx -w apps/api wrangler secret put DISCORD_CLIENT_ID
+```
+
+```powershell
+npx -w apps/api wrangler secret put DISCORD_CLIENT_SECRET
+```
+
+```powershell
+npx -w apps/api wrangler secret put GOOGLE_CLIENT_ID
+```
+
+```powershell
+npx -w apps/api wrangler secret put GOOGLE_CLIENT_SECRET
+```
+
+```powershell
+npx -w apps/api wrangler secret put ADMINS
+```
+
+For local testing, add the same lines to `apps/api/.env` (see `apps/api/.env.example`).
+
+Then log in on the site with Discord. You'll be admin straight away. Promote mods from **Mod → Accounts**.
+
 ## Later: moving to the real domain
 
 Once you buy the real domain (say `kaizolist.com`):
@@ -203,5 +270,6 @@ Once you buy the real domain (say `kaizolist.com`):
 4. `gh variable set VITE_API_URL --body "https://api.kaizolist.com"`, then re-run `web.yml`.
 5. Repo → Settings → Pages → custom domain `kaizolist.com`.
 6. Remove the `kaizo` CNAME from charafest.com at Porkbun.
-7. Before importing real data: re-run `npm run db:migrate` on a **fresh** Turso database (or clear the
+7. In the Discord and Google apps, add redirect addresses for `https://api.kaizolist.com/auth/…/callback`.
+8. Before importing real data: re-run `npm run db:migrate` on a **fresh** Turso database (or clear the
    seed data) so the fake placeholder rows don't end up on the real list.

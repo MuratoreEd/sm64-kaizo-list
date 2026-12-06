@@ -15,6 +15,20 @@
       "when": 1796579767960,
       "tag": "0001_reshape_for_import",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796583013134,
+      "tag": "0002_drop_player_identities",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796583030458,
+      "tag": "0003_accounts",
+      "breakpoints": true
     }
   ]
 }

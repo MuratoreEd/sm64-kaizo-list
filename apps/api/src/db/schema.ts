@@ -59,23 +59,6 @@ export const players = sqliteTable("players", {
   createdAt: createdAt(),
 });
 
-/** External logins (Discord, Google/YouTube, …) linked to a player. */
-export const playerIdentities = sqliteTable(
-  "player_identities",
-  {
-    id: integer("id").primaryKey({ autoIncrement: true }),
-    playerId: integer("player_id").notNull().references(() => players.id, { onDelete: "cascade" }),
-    provider: text("provider", { enum: ["discord", "google"] }).notNull(),
-    providerUserId: text("provider_user_id").notNull(),
-    providerUsername: text("provider_username"),
-    linkedAt: createdAt(),
-  },
-  (t) => [
-    uniqueIndex("identity_provider_user_uq").on(t.provider, t.providerUserId),
-    index("identity_player_idx").on(t.playerId),
-  ],
-);
-
 /** Other names a player has gone by (e.g. from the old site), for matching and merging. */
 export const playerAliases = sqliteTable(
   "player_aliases",
@@ -98,11 +81,107 @@ export const records = sqliteTable(
     completionOrder: integer("completion_order"),
     achievedAt: text("achieved_at"),
     status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
-    verifiedBy: integer("verified_by").references(() => players.id),
+    /** The mod (user account) who approved it. */
+    verifiedBy: integer("verified_by").references(() => users.id, { onDelete: "set null" }),
     createdAt: createdAt(),
   },
   (t) => [
     index("records_star_idx").on(t.starId, t.status),
     index("records_player_idx").on(t.playerId, t.status),
   ],
+);
+
+// ---------- accounts & moderation ----------
+
+export const ROLES = ["user", "mod", "admin"] as const;
+export const PROVIDERS = ["discord", "google"] as const;
+
+/**
+ * A login account. Separate from `players`: mods may have no clears, and a player
+ * from the old site may never sign up. `playerId` is set once a claim is approved.
+ */
+export const users = sqliteTable("users", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  displayName: text("display_name").notNull(),
+  avatarUrl: text("avatar_url"),
+  role: text("role", { enum: ROLES }).notNull().default("user"),
+  playerId: integer("player_id")
+    .unique()
+    .references(() => players.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});
+
+/** External logins (Discord, Google/YouTube) attached to an account. */
+export const userIdentities = sqliteTable(
+  "user_identities",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    provider: text("provider", { enum: PROVIDERS }).notNull(),
+    providerUserId: text("provider_user_id").notNull(),
+    providerUsername: text("provider_username"),
+    linkedAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("user_identity_provider_uq").on(t.provider, t.providerUserId),
+    index("user_identity_user_idx").on(t.userId),
+  ],
+);
+
+/** Login sessions. Only a SHA-256 hash of the bearer token is stored. */
+export const sessions = sqliteTable(
+  "sessions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    tokenHash: text("token_hash").notNull().unique(),
+    createdAt: createdAt(),
+    expiresAt: text("expires_at").notNull(),
+    lastUsedAt: text("last_used_at"),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** Short-lived OAuth `state` values (and link tickets), so callbacks can be verified. */
+export const authStates = sqliteTable("auth_states", {
+  state: text("state").primaryKey(),
+  /** "login" state for an OAuth round trip, or "link-ticket" handed to the site. */
+  kind: text("kind", { enum: ["login", "link-ticket"] }).notNull(),
+  provider: text("provider", { enum: PROVIDERS }),
+  redirect: text("redirect"),
+  /** Set when linking another login to an existing account. */
+  linkUserId: integer("link_user_id").references(() => users.id, { onDelete: "cascade" }),
+  expiresAt: text("expires_at").notNull(),
+});
+
+/** "I am this player" requests, approved or rejected by a mod. */
+export const claimRequests = sqliteTable(
+  "claim_requests",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    playerId: integer("player_id").notNull().references(() => players.id, { onDelete: "cascade" }),
+    status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
+    note: text("note"),
+    decidedBy: integer("decided_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+    decidedAt: text("decided_at"),
+  },
+  (t) => [index("claims_status_idx").on(t.status), index("claims_user_idx").on(t.userId)],
+);
+
+/** Every moderation action: who did what, to what, and the before/after values (JSON). */
+export const auditLog = sqliteTable(
+  "audit_log",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").references(() => users.id, { onDelete: "set null" }),
+    action: text("action").notNull(),
+    entityType: text("entity_type").notNull(),
+    entityId: integer("entity_id"),
+    before: text("before"),
+    after: text("after"),
+    createdAt: createdAt(),
+  },
+  (t) => [index("audit_entity_idx").on(t.entityType, t.entityId), index("audit_created_idx").on(t.createdAt)],
 );

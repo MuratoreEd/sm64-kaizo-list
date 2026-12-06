@@ -2,7 +2,14 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
+import { AuthProvider } from "./auth";
 import { Layout } from "./Layout";
+import { AccountPage } from "./pages/AccountPage";
+import { AuthCallbackPage } from "./pages/AuthCallbackPage";
+import { LoginPage } from "./pages/LoginPage";
+import { ClaimsPage } from "./pages/mod/ClaimsPage";
+import { ModHomePage } from "./pages/mod/ModHomePage";
+import { UsersPage } from "./pages/mod/UsersPage";
 import { LeaderboardsPage } from "./pages/LeaderboardsPage";
 import { ListPage } from "./pages/ListPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -18,6 +25,7 @@ const queryClient = new QueryClient({
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
+      <AuthProvider>
       <BrowserRouter>
         <Routes>
           <Route element={<Layout />}>
@@ -26,10 +34,17 @@ createRoot(document.getElementById("root")!).render(
             <Route path="players/:slug" element={<PlayerPage />} />
             <Route path="leaderboards" element={<LeaderboardsPage />} />
             <Route path="resources" element={<ResourcesPage />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="auth/callback" element={<AuthCallbackPage />} />
+            <Route path="account" element={<AccountPage />} />
+            <Route path="mod" element={<ModHomePage />} />
+            <Route path="mod/claims" element={<ClaimsPage />} />
+            <Route path="mod/users" element={<UsersPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>
       </BrowserRouter>
+      </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 );

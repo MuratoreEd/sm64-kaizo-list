@@ -1,0 +1,32 @@
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router";
+import { api } from "../../api";
+import { RequireRole } from "../../auth";
+
+export function ModHomePage() {
+  return (
+    <RequireRole role="mod">
+      <ModHome />
+    </RequireRole>
+  );
+}
+
+function ModHome() {
+  const pending = useQuery({ queryKey: ["claims", "pending"], queryFn: () => api.claims("pending") });
+  return (
+    <>
+      <h1>Mod tools</h1>
+      <ul className="plain stack">
+        <li className="card">
+          <Link to="/mod/claims">Player claims</Link>
+          {pending.data && pending.data.length > 0 && <span className="badge">{pending.data.length} pending</span>}
+          <p className="muted">People asking to be linked to a player on the list.</p>
+        </li>
+        <li className="card">
+          <Link to="/mod/users">Accounts</Link>
+          <p className="muted">Everyone who has logged in: link them to players, and (admins) set roles.</p>
+        </li>
+      </ul>
+    </>
+  );
+}

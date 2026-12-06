@@ -6,7 +6,8 @@
 import { createClient } from "@libsql/client";
 import { readFileSync } from "node:fs";
 import { createDb } from "../../src/db/client";
-import { hacks, playerAliases, playerIdentities, players, records, starHacks, stars } from "../../src/db/schema";
+import { isNotNull } from "drizzle-orm";
+import { claimRequests, hacks, playerAliases, players, records, starHacks, stars, users } from "../../src/db/schema";
 import { loadEnv } from "../../src/load-env";
 import { requireConfirmationForRemote } from "../guard";
 import { IMPORT_FILE, slugify, type ImportFile } from "./common";
@@ -36,15 +37,20 @@ async function insertChunked<T>(rows: T[], insert: (chunk: T[]) => Promise<unkno
 }
 
 try {
-  const identities = await db.$count(playerIdentities);
-  if (identities > 0 && !process.argv.includes("--force")) {
+  // Players are recreated with new ids, which would silently unlink claimed accounts and drop claims.
+  const [linked, claims] = await Promise.all([
+    db.$count(users, isNotNull(users.playerId)),
+    db.$count(claimRequests),
+  ]);
+  if ((linked > 0 || claims > 0) && !process.argv.includes("--force")) {
     throw new Error(
-      `${identities} player(s) have linked logins. Re-importing would delete them. Pass --force to do it anyway.`,
+      `${linked} account(s) are linked to players and ${claims} claim request(s) exist. ` +
+        `Re-importing would unlink them all. Edit the list on the site instead, or pass --force to wipe anyway.`,
     );
   }
 
   await db.transaction(async (tx) => {
-    for (const t of [records, playerAliases, playerIdentities, starHacks, stars, players, hacks]) await tx.delete(t);
+    for (const t of [records, playerAliases, starHacks, stars, players, hacks]) await tx.delete(t);
 
     const hackRows = await tx.insert(hacks).values(data.hacks).returning();
     const hackId = new Map(hackRows.map((h) => [h.abbreviation, h.id]));

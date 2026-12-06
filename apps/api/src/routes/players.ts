@@ -1,10 +1,25 @@
-import type { PlayerDetail } from "@kaizo/shared";
-import { and, asc, eq } from "drizzle-orm";
+import type { PlayerDetail, PlayerSummary } from "@kaizo/shared";
+import { and, asc, eq, like, or } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
-import { players, records, stars } from "../db/schema";
+import { playerAliases, players, records, stars } from "../db/schema";
 
-export const playersRoute = new Hono<AppEnv>().get("/:slug", async (c) => {
+export const playersRoute = new Hono<AppEnv>()
+  /** Search by name or old alias, for pickers. */
+  .get("/", async (c) => {
+    const q = (c.req.query("search") ?? "").trim();
+    if (!q) return c.json([] as PlayerSummary[]);
+    const pattern = `%${q}%`;
+    const rows = await c.var.db
+      .selectDistinct({ id: players.id, slug: players.slug, displayName: players.displayName, country: players.country })
+      .from(players)
+      .leftJoin(playerAliases, eq(playerAliases.playerId, players.id))
+      .where(or(like(players.displayName, pattern), like(playerAliases.alias, pattern)))
+      .orderBy(asc(players.displayName))
+      .limit(20);
+    return c.json(rows satisfies PlayerSummary[]);
+  })
+  .get("/:slug", async (c) => {
   const db = c.var.db;
   const [player] = await db.select().from(players).where(eq(players.slug, c.req.param("slug"))).limit(1);
   if (!player) return c.json({ error: "Player not found" }, 404);

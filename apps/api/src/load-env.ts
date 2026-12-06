@@ -1,5 +1,17 @@
 import type { Env } from "./env";
 
+const KEYS = [
+  "TURSO_AUTH_TOKEN",
+  "CORS_ORIGINS",
+  "DISCORD_CLIENT_ID",
+  "DISCORD_CLIENT_SECRET",
+  "GOOGLE_CLIENT_ID",
+  "GOOGLE_CLIENT_SECRET",
+  "ADMINS",
+  "ALLOW_DEV_LOGIN",
+  "API_ORIGIN",
+] as const;
+
 /** Reads `.env` if present (Node only); defaults to a local SQLite file. */
 export function loadEnv(): Env {
   try {
@@ -7,9 +19,7 @@ export function loadEnv(): Env {
   } catch {
     // no .env file — fine
   }
-  return {
-    TURSO_DATABASE_URL: process.env.TURSO_DATABASE_URL || "file:local.db",
-    TURSO_AUTH_TOKEN: process.env.TURSO_AUTH_TOKEN || undefined,
-    CORS_ORIGINS: process.env.CORS_ORIGINS,
-  };
+  const env: Env = { TURSO_DATABASE_URL: process.env.TURSO_DATABASE_URL || "file:local.db" };
+  for (const key of KEYS) env[key] = process.env[key] || undefined;
+  return env;
 }
