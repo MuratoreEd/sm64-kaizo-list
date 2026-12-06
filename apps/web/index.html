@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SM64 Kaizo List</title>
+    <script>
+      // GitHub Pages SPA deep-link trick, part 2: 404.html sent us here as /?p=/real/path
+      (function () {
+        var params = new URLSearchParams(location.search);
+        var p = params.get("p");
+        if (p) {
+          params.delete("p");
+          var rest = params.toString();
+          history.replaceState(null, "", p + (rest ? "?" + rest : "") + location.hash);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

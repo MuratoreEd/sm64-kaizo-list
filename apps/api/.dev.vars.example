@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `npm run dev:worker` (wrangler dev). Needs a real Turso URL.
+TURSO_DATABASE_URL=libsql://your-db-your-org.turso.io
+TURSO_AUTH_TOKEN=

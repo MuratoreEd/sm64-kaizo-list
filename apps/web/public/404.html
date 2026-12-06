@@ -1,0 +1,14 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages SPA deep-link trick, part 1: send unknown paths to index.html as ?p=
+      var l = window.location;
+      var q = l.search ? "&" + l.search.slice(1) : "";
+      l.replace(l.origin + "/?p=" + encodeURIComponent(l.pathname) + q + l.hash);
+    </script>
+  </head>
+  <body></body>
+</html>
