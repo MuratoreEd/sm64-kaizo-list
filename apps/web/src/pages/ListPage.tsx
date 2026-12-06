@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api } from "../api";
 import { QueryView } from "../components";
+import { formatHacks, formatTier } from "../format";
 
 export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
@@ -19,7 +20,7 @@ export function ListPage() {
                   <th className="num">#</th>
                   <th>Star</th>
                   <th>Hack</th>
-                  <th className="num">Points</th>
+                  <th className="num">Tier</th>
                   <th className="num">Clears</th>
                 </tr>
               </thead>
@@ -28,10 +29,12 @@ export function ListPage() {
                   <tr key={s.id}>
                     <td className="num">{s.position}</td>
                     <td>
-                      <Link to={`/stars/${s.slug}`}>{s.name}</Link>
+                      <Link to={`/stars/${s.slug}`}>
+                        <span className="stage">{s.stage}</span> – {s.name}
+                      </Link>
                     </td>
-                    <td>{s.hack.name}</td>
-                    <td className="num">{s.points ?? "—"}</td>
+                    <td className="hack">{formatHacks(s.hacks)}</td>
+                    <td className="num">{formatTier(s.tier)}</td>
                     <td className="num">{s.clearCount}</td>
                   </tr>
                 ))}

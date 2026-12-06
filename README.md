@@ -12,7 +12,7 @@
 ```sh
 npm install
 npm run db:migrate   # creates apps/api/local.db (plain SQLite file)
-npm run db:seed      # fills it with FAKE placeholder data
+npm run import:load  # loads the real list from data/import.json (see data/README.md)
 npm run dev          # API on :8787 (Node entry), web on :5173
 ```
 

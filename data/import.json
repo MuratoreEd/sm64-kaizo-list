@@ -1,0 +1,4655 @@
+{
+  "generatedAt": "2026-12-06T18:23:37.001Z",
+  "hacks": [
+    {
+      "abbreviation": "BSvol1",
+      "name": null
+    },
+    {
+      "abbreviation": "CNH",
+      "name": null
+    },
+    {
+      "abbreviation": "CotE",
+      "name": null
+    },
+    {
+      "abbreviation": "CW",
+      "name": null
+    },
+    {
+      "abbreviation": "DJ",
+      "name": null
+    },
+    {
+      "abbreviation": "DQT",
+      "name": null
+    },
+    {
+      "abbreviation": "EESL",
+      "name": null
+    },
+    {
+      "abbreviation": "FM",
+      "name": null
+    },
+    {
+      "abbreviation": "GSoM",
+      "name": null
+    },
+    {
+      "abbreviation": "IoC",
+      "name": null
+    },
+    {
+      "abbreviation": "IoF",
+      "name": null
+    },
+    {
+      "abbreviation": "IoFA",
+      "name": null
+    },
+    {
+      "abbreviation": "LLT",
+      "name": null
+    },
+    {
+      "abbreviation": "LU1.5",
+      "name": null
+    },
+    {
+      "abbreviation": "LU2",
+      "name": null
+    },
+    {
+      "abbreviation": "MoH",
+      "name": null
+    },
+    {
+      "abbreviation": "NodTPR",
+      "name": null
+    },
+    {
+      "abbreviation": "PR",
+      "name": null
+    },
+    {
+      "abbreviation": "RBP",
+      "name": null
+    },
+    {
+      "abbreviation": "RoW",
+      "name": null
+    },
+    {
+      "abbreviation": "SecS",
+      "name": null
+    },
+    {
+      "abbreviation": "SM74E4",
+      "name": null
+    },
+    {
+      "abbreviation": "SM76NE",
+      "name": null
+    },
+    {
+      "abbreviation": "SMEJ",
+      "name": null
+    },
+    {
+      "abbreviation": "SMTC",
+      "name": null
+    },
+    {
+      "abbreviation": "SNR",
+      "name": null
+    },
+    {
+      "abbreviation": "SotB2",
+      "name": null
+    },
+    {
+      "abbreviation": "TAIC TR",
+      "name": null
+    },
+    {
+      "abbreviation": "TBV",
+      "name": null
+    },
+    {
+      "abbreviation": "TED",
+      "name": null
+    },
+    {
+      "abbreviation": "TtR",
+      "name": null
+    },
+    {
+      "abbreviation": "TW1.5",
+      "name": null
+    },
+    {
+      "abbreviation": "TWDE",
+      "name": "Treasure World Dream Edition"
+    },
+    {
+      "abbreviation": "UT",
+      "name": null
+    },
+    {
+      "abbreviation": "VM",
+      "name": null
+    },
+    {
+      "abbreviation": "WC2",
+      "name": null
+    }
+  ],
+  "players": [
+    {
+      "name": "A_Random_Player",
+      "aliases": []
+    },
+    {
+      "name": "Alemonster",
+      "aliases": []
+    },
+    {
+      "name": "amsix",
+      "aliases": [
+        "Amsixx",
+        "amsixx"
+      ]
+    },
+    {
+      "name": "AndrewSM64",
+      "aliases": []
+    },
+    {
+      "name": "AuthenticBrine",
+      "aliases": []
+    },
+    {
+      "name": "BadBoyBB",
+      "aliases": []
+    },
+    {
+      "name": "Bellring",
+      "aliases": []
+    },
+    {
+      "name": "BombasticDaniel",
+      "aliases": []
+    },
+    {
+      "name": "Bubby64",
+      "aliases": []
+    },
+    {
+      "name": "CaptainBowser",
+      "aliases": []
+    },
+    {
+      "name": "CartoonBuffoon",
+      "aliases": []
+    },
+    {
+      "name": "Coni-Chan",
+      "aliases": []
+    },
+    {
+      "name": "darkdog",
+      "aliases": []
+    },
+    {
+      "name": "Dolphino",
+      "aliases": []
+    },
+    {
+      "name": "drunkrazy",
+      "aliases": [
+        "Drunkrazy"
+      ]
+    },
+    {
+      "name": "Gabriel Games SM64",
+      "aliases": []
+    },
+    {
+      "name": "Gian_97",
+      "aliases": []
+    },
+    {
+      "name": "hellrage1341",
+      "aliases": []
+    },
+    {
+      "name": "HIbaNYA",
+      "aliases": []
+    },
+    {
+      "name": "Isometer",
+      "aliases": []
+    },
+    {
+      "name": "katze789",
+      "aliases": [
+        "Katze789"
+      ]
+    },
+    {
+      "name": "Ketchupyoshi",
+      "aliases": []
+    },
+    {
+      "name": "KingToad64",
+      "aliases": []
+    },
+    {
+      "name": "LocaMash",
+      "aliases": []
+    },
+    {
+      "name": "miam",
+      "aliases": []
+    },
+    {
+      "name": "mopplopmopplop",
+      "aliases": []
+    },
+    {
+      "name": "MorningStormSM64",
+      "aliases": [
+        "MorningStorm",
+        "MorningStorm SM64",
+        "MorningStorm64"
+      ]
+    },
+    {
+      "name": "Mr.zebra",
+      "aliases": []
+    },
+    {
+      "name": "MrSqurly",
+      "aliases": []
+    },
+    {
+      "name": "Muimania",
+      "aliases": []
+    },
+    {
+      "name": "mule",
+      "aliases": []
+    },
+    {
+      "name": "Nils_SM64",
+      "aliases": [
+        "Nils__SM64"
+      ]
+    },
+    {
+      "name": "NunChuckya",
+      "aliases": []
+    },
+    {
+      "name": "Nuwitch",
+      "aliases": []
+    },
+    {
+      "name": "Oxzone",
+      "aliases": []
+    },
+    {
+      "name": "ozark",
+      "aliases": []
+    },
+    {
+      "name": "Patinho",
+      "aliases": []
+    },
+    {
+      "name": "Phanton",
+      "aliases": []
+    },
+    {
+      "name": "Pluto",
+      "aliases": []
+    },
+    {
+      "name": "R",
+      "aliases": []
+    },
+    {
+      "name": "RedSlim777",
+      "aliases": []
+    },
+    {
+      "name": "RobtopX",
+      "aliases": [
+        "RobTopX"
+      ]
+    },
+    {
+      "name": "Samp",
+      "aliases": []
+    },
+    {
+      "name": "Serium",
+      "aliases": []
+    },
+    {
+      "name": "ShiKiT",
+      "aliases": []
+    },
+    {
+      "name": "Shinji",
+      "aliases": [
+        "shinji"
+      ]
+    },
+    {
+      "name": "shisyow",
+      "aliases": []
+    },
+    {
+      "name": "sill",
+      "aliases": []
+    },
+    {
+      "name": "SirNoCancel",
+      "aliases": []
+    },
+    {
+      "name": "slint687",
+      "aliases": []
+    },
+    {
+      "name": "SoLegga",
+      "aliases": []
+    },
+    {
+      "name": "SomeBro",
+      "aliases": [
+        "SomeBroYouDontKnow"
+      ]
+    },
+    {
+      "name": "ssbm_astaroth",
+      "aliases": []
+    },
+    {
+      "name": "Standback",
+      "aliases": []
+    },
+    {
+      "name": "takomusi11",
+      "aliases": []
+    },
+    {
+      "name": "Unendlich",
+      "aliases": []
+    },
+    {
+      "name": "WBM",
+      "aliases": []
+    },
+    {
+      "name": "WouterBM",
+      "aliases": []
+    },
+    {
+      "name": "youz512",
+      "aliases": []
+    },
+    {
+      "name": "Yuya",
+      "aliases": []
+    },
+    {
+      "name": "アクロさん(Akuro)",
+      "aliases": [
+        "Akuro",
+        "アクロ(Akuro)",
+        "アクロさん (Akuro)"
+      ]
+    },
+    {
+      "name": "あやだか(Ayadaka)",
+      "aliases": [
+        "Ayadaka",
+        "ayadaka",
+        "あやだか (ayadaka)",
+        "あやだか (ayadaka）"
+      ]
+    },
+    {
+      "name": "うえまる(Uemaru)",
+      "aliases": [
+        "Uemaru",
+        "うえまる (uemaru)",
+        "うえまるちゃん(uemaru)"
+      ]
+    },
+    {
+      "name": "コウガ兵(Kougahei)",
+      "aliases": [
+        "コウガ兵 (Kougahei)"
+      ]
+    },
+    {
+      "name": "ごま団子",
+      "aliases": []
+    },
+    {
+      "name": "ザマス(Zamasu)",
+      "aliases": [
+        "Zamasu",
+        "ザマス (Zamasu)"
+      ]
+    },
+    {
+      "name": "ザマスSM64",
+      "aliases": []
+    },
+    {
+      "name": "しんじ",
+      "aliases": []
+    },
+    {
+      "name": "ストレンジャー(Stranger)",
+      "aliases": [
+        "Stranger",
+        "ストレンジャー (Stranger)"
+      ]
+    },
+    {
+      "name": "たこむし",
+      "aliases": []
+    },
+    {
+      "name": "てぃらん(thiran_29)",
+      "aliases": [
+        "thiran29",
+        "てぃらん (thiran_29)",
+        "てぃらん(thiran)"
+      ]
+    },
+    {
+      "name": "てのり(Tenori)",
+      "aliases": [
+        "てのり (Tenori)",
+        "てのり(tenori_pit)"
+      ]
+    },
+    {
+      "name": "ヘルラージュ",
+      "aliases": []
+    },
+    {
+      "name": "もろこし(Morokoshi)",
+      "aliases": [
+        "Morokoshi"
+      ]
+    },
+    {
+      "name": "ゆっち(Yutti)",
+      "aliases": [
+        "ゆっち (Yutti)",
+        "ゆっちゃん (Yutti)"
+      ]
+    },
+    {
+      "name": "りみゅー(Rhymew555)",
+      "aliases": [
+        "Rhymew555",
+        "りみゅー (Rhymew555)",
+        "りみゅー (rhymew555)"
+      ]
+    },
+    {
+      "name": "わかじょん(Wakajohn)",
+      "aliases": [
+        "Wakajohn"
+      ]
+    },
+    {
+      "name": "烏合(Ugoh)",
+      "aliases": [
+        "烏合 (Ugoh)"
+      ]
+    },
+    {
+      "name": "華扇(kasen)",
+      "aliases": [
+        "華扇 (kasen)"
+      ]
+    },
+    {
+      "name": "鳥氏(Torishi)",
+      "aliases": [
+        "鳥氏 (Torishi)"
+      ]
+    }
+  ],
+  "stars": [
+    {
+      "position": 1,
+      "stage": "Final Tragedy",
+      "name": "Climax of the Crappy Dream",
+      "tier": 11.5,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/final-tragedy-climax-of-the-crappy-dream",
+      "description": "\"The final star of Treasure World Dream Edition has been obtained, and with that, after 6 years, Treasure World Dream Edition has been finally completed obtaining all the stars without savestates.\n\nI'm incredibly happy about this, not only for me as a player, but also for the entire kaizo community, as this game has been for a long time the most iconic kaizo hack when it comes to how difficult it is.\n\nI've had the feeling of wanting to see this hack beaten for some years now, but I'd have never thought that it would have been me the one finishing it.\n\nI'm gonna mention now some of the players that have pushed 2nd run in some way or another, and motivated me or others to try and play this game. If I leave out anyone that should be here please let me know and I'll update the list:\n\nGian_97, Pluto, MorningStorm64, Muimania, Akuro, HIbaNYA, Yutti, Rhymew555, Uemaru, SirNoCancel, Morokoshi, Ozark, Redslim777, Stranger, Somebro, WouterBM, RobtopX, Ayadaka, Oxzone, miam, Yuya, thiran, ugoh, drunkrazy, R, bubby64, katze789, tottori, kougahei, takomushi, samperson, wakajohn, Tenori, Nils, Unendlich, Torishi, dolphino, cubix, conichan, mokkyun, nekosuke, BombasticDaniel, ducksm64\n\nAlso some people that have contributed for strats finding:\n\nIwer, Shin3, Jarp\"\n\n~ amsix",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=Xj8C6GSw6rY"
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "stage": "TsucnenT's Dawn",
+      "name": "Red Coins",
+      "tier": 11,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/tsucnents-dawn-red-coins",
+      "description": "Super proud of conquering this stage. I could have never expected to ever get this so it amazes me a lot.\n\nFor awhile I thought this star was basically impossible or it would require thousands of hours but I actually did it.\n\nI was thinking about naming the star \"Good Morning, See you Again\" as a reference to the sign at the end of the star as suggested by some people in the community, but I decided to just name it red coins in my video because people rarely name side courses red coin stars unless the creator specifically name them.\n\nI will tackle Final Tragedy in the future but for now I will enjoy the victory and a break.\n\nSorry if the commentary is a bit convoluted or way too technical, english is not my main language and it's my first time doing something like this, so if I missed something or the explanations are not fully clear, ask me in the comments if you are curious about anything and I will answer there.\n\nThank you for watching and enjoy!!\n\n-amsix",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=EY6ROwgB-6o"
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "stage": "A New Love",
+      "name": "Red Coins",
+      "tier": 10.2,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 4,
+      "stage": "Everlasting Encore",
+      "name": "Red Coins",
+      "tier": 9.93,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-red-coins",
+      "description": "I really can't describe how big this is for me and soooo many other people. This level was a literal joke since the game came out, and the fact I even went for this, nonetheless actually got it, is still a surreal moment I truly do not comprehend. Nothing can explain how impossibly hard this is, it's monstrous length and nerve control unlike any other accomplishment. Thank you to everyone who watched the streams where I grinded this, made this so fun! ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=JMEOesG9a_I"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=jATOwvPgGGU"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=X5-eg7lwHvM"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=LnruOAvWESU"
+        }
+      ]
+    },
+    {
+      "position": 5,
+      "stage": "Strange Sands",
+      "name": "100 Coins",
+      "tier": 9.7,
+      "hacks": [
+        "DJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/a/dj/strange-sands-100-coins",
+      "description": "\"This level is infamous because reds is nearly impossible, but Somebro made a route for 100s which avoids what make reds so insanely hard. That being said, it still requires an extreme amount of consistency, as it's essentially a gauntlet of nothing but hard jumps with zero breaks essentially. In my honest opinion, this is the 2nd hardest star I've ever done, as it's just so unfathomably difficult. To get an attempt going, nearly the entirety of star 4 needs to be done, then throw on the brutal slippery slopes, the crystals, all the pyramids, the tight wallkicks, the ending wallkicks, and the ending hole, not to mention countless other places to slip up, and we get a brutal star. This took around 24 hours, which for scale is longer than the two hardest stars in SNR took combined. Out of those 24 hours, about 9 or so were attempts :)\" ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/xcDtSDuzORA"
+        }
+      ]
+    },
+    {
+      "position": 6,
+      "stage": "Holy Escape",
+      "name": "Grand Icosalemma",
+      "tier": 9.55,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/holy-escape-grand-icosalemma",
+      "description": null,
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=gIBMFlpumfg"
+        }
+      ]
+    },
+    {
+      "position": 7,
+      "stage": "Bonds Towards the Future",
+      "name": "Discolored Sky Castles",
+      "tier": 9.44,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/bonds-toward-the-future-discolored-sky-castles",
+      "description": "The greatest accomplishment I have ever done in this game. 67.5 hours of practice and attempts culminate in an accomplishment that I didn't think would ever happen even as early as the beginning of this year. I hope you all enjoy this one, since I know a lot of people have been excited for it. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/xamxnQFfd3E"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/8VUiYpZjE0k"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=0Y-meGJ9yrU"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=f9Lf4aZsWZI"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=cbiANS8ShLM"
+        }
+      ]
+    },
+    {
+      "position": 8,
+      "stage": "Sandronic Bureau",
+      "name": "Red Coins",
+      "tier": 9.3,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 9,
+      "stage": "Final Tragedy",
+      "name": "120 Coins",
+      "tier": 9.19,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/final-tragedy-120-coins",
+      "description": "This accomplishment means a lot to me, combining getting 180 stars in TWDE, the final 10 star barrier, with beating the game from the 2nd run ending for the first time ever is just such a monumental combination for me. I'm extremely proud of this and I wish I could word my happiness. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/AvarzmiU62M"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/_-KuCMwyw5s?si=WRQJo2dMxmKjzODK"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=0WAG-1OtJck"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=5bfM2SW3Kbk"
+        }
+      ]
+    },
+    {
+      "position": 10,
+      "stage": "My First Determination",
+      "name": "Permanent Sky Battle",
+      "tier": 9.16,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/my-first-determination-permanent-sky-battle",
+      "description": "I practiced this stage a ton, several hours whenever I felt like it since I got C15 Star 4, and because of that I got incredibly consistent which led to me getting the star on only my second attempt to get past the invisible wallkicks. Truly amazing accomplishment, very proud of this one :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/-gTkcRAvXqY"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=_0i5MVq9ATA"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=1yB-dBOEFHo"
+        }
+      ]
+    },
+    {
+      "position": 11,
+      "stage": "Dimension of Realms",
+      "name": "Red Coins",
+      "tier": 9.1,
+      "hacks": [
+        "FM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/fm/dimension-of-realms-red-coins",
+      "description": "\"One of my hardest stars even considering how short it is.\n\nIt's just filled with nonstop precision jumps even the last jumps close to the the star.\n\nWith this I finish Fractured Multiverse 100% so that's pretty huge.\"\n\n~Amsix",
+      "completions": [
+        {
+          "player": "Oxzone",
+          "videoUrl": "https://www.youtube.com/watch?v=T7UXVvrvt34"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=-ZwROjsqLm0"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=8N6EUAeXLbE"
+        }
+      ]
+    },
+    {
+      "position": 12,
+      "stage": "Rambi's Reverie",
+      "name": "Red Coins",
+      "tier": 9.08,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c6-rr/rambis-reverie-red-coins",
+      "description": "Insane. Just, wow. I must be daydreaming.\n\nThis star took over 100 hours of combined practice and attempts.\n\nLet's address the biggest concern. The splice in this video. During the successful attempt I had to BRB for nearly 4 hours due to a fire that started in an apartment very close to mine. Because of this I was forced to stop playing, but ended up continuing and clutching it out, the full unedited completion can be found here, albeit it's nearly 5 hours long. https://www.twitch.tv/videos/1009247888\n\nNow I need to give a shoutout to Muimania, you can find him on https://www.twitch.tv/Muimania .\n\nHe grinded this star for around 250 hours and laid the groundwork that made this possible.Thank you so much everybody. See you next week.\n\nGeorge (Love you dolph :3) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=w5TzQriUcYY"
+        },
+        {
+          "player": "うえまる(Uemaru)",
+          "videoUrl": "https://www.youtube.com/watch?v=U85JT6VyTOI"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": null
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=qJAYmTU52-E"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=lo7K-4Frl6c"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=W1LWv7fc9lg"
+        }
+      ]
+    },
+    {
+      "position": 13,
+      "stage": "Final Tragedy",
+      "name": "TsucFace's Haven",
+      "tier": 9.03,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/final-tragedy-tsucfaces-haven",
+      "description": "I had a lot of fun with this grind. Since I've got the last star uploaded, I've pretty much been putting like 1-2 hours almost every single day into doing this star. And I'm gonna be honest, I had a blast. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/-ivYRbQ73GU"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/Ib3O79oQ0Ig"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/BGZqm__XKb0?si=jYJl1c9iNv2fObxw"
+        },
+        {
+          "player": "Phanton",
+          "videoUrl": "https://www.youtube.com/watch?v=sDZmLovEtEM"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=B1XOkprl5fg"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://youtu.be/pNZOyBUmB6E?si=aBeqaM9ydfHQI7rV"
+        }
+      ]
+    },
+    {
+      "position": 14,
+      "stage": "Divine Sentence",
+      "name": "Red Coins",
+      "tier": 8.92,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/divine-sentence-red-coins",
+      "description": "\"Here it is! The hardest level in this entire hack! I managed to complete it after a pretty painless grind, only taking 8-9 hours of combined practice and attempts, with a 12/15 and two 13/15 chokes. That's pretty amazing for a star this hard in my opinion, but what really stands out for me with this level is how much I enjoyed it! It was certainly my favorite level in the hack with some pretty interesting and unique jumps, especially in the harder stars. Reds is pretty linear, but you are given some minor routing options, mostly when you choose to do the stars 4/3 or stars 5/6 paths! I opted to do the former first, as it was harder, although the star 5 path killed the most attempts. Very happy this is done and at the time of writing this, I've already beaten the hack as C12 100s went down with just one (long and painful) attempt session! That video will be coming next but unfortunately it will be much more negative. \" ~ Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/k3O89EcFa0A"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/zh8zuH_CPfI"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/mW6tuvkb7T0"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/_0fOvvgPnDk?t=1"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=IsSd_GQLJBo"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=m_HVV3-5SeI"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=eKzq3ZraqeA"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=bYe8IsaeRjM"
+        }
+      ]
+    },
+    {
+      "position": 15,
+      "stage": "Frozen Faithless Moon",
+      "name": "Faithless Coins of Iniquity",
+      "tier": 8.8,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/frozen-faithless-moon-faithless-coins-of-iniquity",
+      "description": "~THE END OF FAITH~\n\nEven after some time, it's honestly still pretty hard to say all the words I want to say about this. Really just in many ways an achievement I'm proud of and considering that when SotB2 first released I saw myself as someone who would never be able to get HoF reds in the first place, having this accomplishment feels wild. I'd say this is my most satisfying moment for all things SM64.\n\n~ Isometer",
+      "completions": [
+        {
+          "player": "Isometer",
+          "videoUrl": "https://www.youtube.com/watch?v=QJQJQs8ZN3s"
+        }
+      ]
+    },
+    {
+      "position": 16,
+      "stage": "Rainbow Drugs",
+      "name": "The Perfect Run",
+      "tier": 8.8,
+      "hacks": [
+        "NodTPR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/classic-kaizo-edits/nodtpr/rainbow-drugs-the-perfect-run",
+      "description": "\"10 Night of Doom levels back to back. One HP. Zero Deaths. Savestateless. The hack that began it all for me is back in a big way with this intense challenge hack made by the NoD GOAT himself, Stan. This took less than 20 hours, 16 of which were practice, due to a huuuge fluke. I am extremely proud of this accomplishment, and sits firmly as my 5th hardest star ever, and absolutely hardest non-DE star, longest as well if you exclude DE OW3 reds. I hope those who aren't the biggest fans of TWDE will like this :)\" ~ Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/amLK--Kwl9Y"
+        },
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://www.twitch.tv/videos/2058437687"
+        }
+      ]
+    },
+    {
+      "position": 17,
+      "stage": "Wuthering Heights",
+      "name": "The Ruby Shards",
+      "tier": 8.8,
+      "hacks": [
+        "PR"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 18,
+      "stage": "Mario of Heaven",
+      "name": "Red Coins",
+      "tier": 8.63,
+      "hacks": [
+        "MoH"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/a/moh/mario-of-heaven-red-coins",
+      "description": "One of my favorite accomplishments, extremely difficult being one of my hardest stars, harder than DE B2 reds imo, and took less than 20 hours. Very unique and visually impressive star as well, and it was extremely enjoyable. There were a few kinda brutal deaths like a 45/50 choke and two deaths at 33/50 to invis walls, but I was able to overcome it all and still stay motivated!\n\nYatta!! ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/Hwww9OefrQI"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://www.youtube.com/watch?v=it0Uzl7pNiM"
+        }
+      ]
+    },
+    {
+      "position": 19,
+      "stage": "Vengeance of a Darker Paradox",
+      "name": "Divine-Demonic Paradoxical Amulets of Hellfire",
+      "tier": 8.63,
+      "hacks": [
+        "BSvol1",
+        "RBP"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/vengeance-of-a-darker-paradox-divine-demonic-paradoxical-amulets-of-hellf",
+      "description": "A cool buff of an iconic modern kaizo stage, that of course being Refined Glimpse Paradox from KBR2! This edit features many changed jumps and makes the level play quite differently. The grind for this went well, taking about 11 hours from when I started practice. I'm excited to play more buffs morning plans to make because he makes some really cool stuff :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=jtixQZtBlJI"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/Ko1nbuTkdRY"
+        }
+      ]
+    },
+    {
+      "position": 20,
+      "stage": "Create New Hack",
+      "name": "Course 4 Star",
+      "tier": 8.5,
+      "hacks": [
+        "CNH"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/d/cnh/create-new-hack-course-4-star",
+      "description": "慣性がスランプになったときは絶望でした\n\n最後の壁キックは久しぶりに手が震えました\n\nみんなもやってみてね！\n\nWhen inertia slumped, I was in despair.\n\nThe last wall kick made my hands shake for the first time in a long time.\n\nYou should all try it!\n\n~thiran29",
+      "completions": [
+        {
+          "player": "てぃらん(thiran_29)",
+          "videoUrl": "https://www.youtube.com/watch?v=b8E9JgL2Hr8"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://www.youtube.com/watch?v=visJ9JDSBX4"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=OfFvCVq3i2s"
+        }
+      ]
+    },
+    {
+      "position": 21,
+      "stage": "Luminity",
+      "name": "Red Coins",
+      "tier": 8.5,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 22,
+      "stage": "Vanished Wastelanders",
+      "name": "The End of the War",
+      "tier": 8.46,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/vanished-wastelanders-the-end-of-the-war",
+      "description": "\"This star was rough for me, ended up struggling a lot on this one because of a lot of silly chokes. While I was very consistent at the most difficult parts, I kept having silly deaths, with a ton of 16/25 deaths to the same section and 2 unfortunate 24/25s. I never even had deaths between those two lol, but there were a lot of deaths from 11-13 reds or so that were super tilting as well. In the end, very happy this one is over and now that the grind is done, I can say I'm a lot happier with this accomplishment in retrospect. Took about 10 and a half hours of practice and attempts combined :)\n\nAlso, the star 2 path I think is literally luck, I talk about it in my video but that made grinding this SO much worse haha.\" ~ Pluto",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/94oPXPsBmyM"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/3mjNlGd7ol4"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/UFrsZUHMw5U"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/q44gZPuhakY?t=1"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/lWbqJJlcBHA?si=qpFiSimKGFKLCtSc"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=Pl-q2PiuV6k"
+        },
+        {
+          "player": "ごま団子",
+          "videoUrl": "https://www.youtube.com/watch?v=teSnseLj17I"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=QSkSe2kl0DY"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=HnFxOmaPCzY"
+        }
+      ]
+    },
+    {
+      "position": 23,
+      "stage": "Oblivion Ashes",
+      "name": "Memory Successors",
+      "tier": 8.33,
+      "hacks": [
+        "SMEJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/smej/oblivion-ashes-memory-successors",
+      "description": "Last course in the demo and one of the most clutch grinds ever, getting the star in 3 hours and 28 minutes of attempts which is fucking absurd for a star of this difficulty.\n\nThis is a bit harder than C12 in this hack. ~ amsixx",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/qpJZ1toyKWk?si=A3hOuGlgbOnDyFCp"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=Z95TH9AXGJE"
+        }
+      ]
+    },
+    {
+      "position": 24,
+      "stage": "Lost Shrine",
+      "name": "Sum of a Lost Sacrifice",
+      "tier": 8.29,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/lost-shrine-sum-of-a-lost-sacrifice",
+      "description": "It was really painful because I died 4 times with 28 red coins. All sections at 28 reds were traumatic for me. It was a really slow attempt because I fell off to the spawn once and I went really slowly from 28 reds. But I'm still so glad to be able to beat this star. I sincerely want to say thank you to Bubby64, the creator of this amazing hack. ~Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=PIj_rBjFEqo"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=A6qjOh_3YxM"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=FZ6ddhMYdMc"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://www.youtube.com/watch?v=2pl13ksHe-s"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/Z7PyUXoaMtA?si=xptzQQfwTZPv1fX5&t=2768"
+        }
+      ]
+    },
+    {
+      "position": 25,
+      "stage": "Unprecedented Aerial Fortress",
+      "name": "Carve Victory On The Dawn Horizon",
+      "tier": 8.26,
+      "hacks": [
+        "SMEJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/smej/unprecedented-aerial-fortress-carve-victory-of-the-dawn-horizon",
+      "description": "\"Well this star was certainly something. Took about 7-8 hours and my worst death was only 9/17 so I got pretty lucky, even though I practiced the ending lots. This level was pretty scary to tackle and it's one of my hardest, I think it's even harder than Wall Wall Melancholy reds lol. Very proud of this and excited to get to the rest of the hack, already at 79/81 stars so the beta is almost complete. Great level btw, good sense of flow and consistent fun jumps.\" ~ Pluto",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/cIW1PomZN4Y"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/h59wz8SccAM"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/WwJl72Q0lvc?si=wJtPAPrFCFkLwFd_"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=9BS0RuJOjsY"
+        }
+      ]
+    },
+    {
+      "position": 26,
+      "stage": "Bowser's Lost Ruin",
+      "name": "Red Coins",
+      "tier": 8.26,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/bowsers-lost-ruin-red-coins",
+      "description": "It is genuinely hard to put into words just how difficult this stage is and what makes it difficult. The stretch from the 5th red to the 9th is filled with so many hard, bs jumps that kill you constantly. The fact I only died ONCE with all 24 reds is astounding, and I nailed the 8 firsties in a row first try this attempt. It's genuinely unbelievable. I know I sound like a broken record, but this is the new hardest thing I've ever done. Enjoy! ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=GBRmL7daZf0"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/LWaoZVtnBzg"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/Ixv60I5f6b4"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/Ixv60I5f6b4https://www.youtube.com/watch?v=2d4033Ty8ZI"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/3N3tJ1kIOGE"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/LOZhFx_tyaE?si=F32HZWSYN_SfG3ek"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=Hef2q2Q0WA8"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=IEzLn9O2tKE"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=_bIsifeSOwY"
+        }
+      ]
+    },
+    {
+      "position": 27,
+      "stage": "Holy Escape",
+      "name": "120 Coins",
+      "tier": 8.1,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/holy-escape-120-coins",
+      "description": null,
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=6Cg0q_Dh9v8"
+        }
+      ]
+    },
+    {
+      "position": 28,
+      "stage": "The Ascended Symphony",
+      "name": "100 Coins",
+      "tier": 8.08,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/the-ascended-symphony-100-coins",
+      "description": "\"Somewhat anticlimactic, this is the 3rd hardest star in the game, but it's quite a bit easier than C15 reds and especially DS reds. It's just long, the longest star in the game, but most of that time is emptiness. I can't commentate this for 50 minutes so while it's a sour ending, I do want to upload this. Very unfortunate but what can you do.\" ~ Pluto",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/fHewyc2oVzY"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/Gv-WkHPinjw"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/NiW6FEoHrAU"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/2y_ypLz5f4A?si=TZA6BC0iA6sa0-tN"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://youtu.be/G9FEf7rDkfg?si=uIg8EAqIuoRdohTY"
+        }
+      ]
+    },
+    {
+      "position": 29,
+      "stage": "Final Destination",
+      "name": "Deeper Fascination",
+      "tier": 8.05,
+      "hacks": [
+        "LLT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/llt/final-destination-deeper-fascination",
+      "description": "I've gotten through the first three minutes section with the Reds star, and then I thought I might as well try for this star.\n\nHowever, it was more challenging after the branching point from the Reds.\n\nI was really down when I made mistakes twice at the end of the Amps section just before the star, but I managed to hang on and clear it!\n\nI've noted down the weird movements at the end.\n\nDifficult points:\n\n3:56 (The wall used for Kuromame QSLG is far), 4:07 (non-neutral QSLG), 6:42 (Avoiding the pendulum while dodging Chuckya's interference during QSLG), 8:57 (Simply difficult wallkicks), 9:32 (Landing on a lift half buried in quicksand + immediate jump) ~ Morokoshi",
+      "completions": [
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://youtu.be/p7ItKVA4Vds?si=eJAiDFuwL84bOtWC"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/eFb5zKv5f1I?si=LcgRn10C645M8CJC"
+        }
+      ]
+    },
+    {
+      "position": 30,
+      "stage": "Wall Wall Melancholy",
+      "name": "Encouragement from My Best Friend",
+      "tier": 8.02,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/wall-wall-melancholy-encouragement-from-my-best-friend",
+      "description": "The hardest star I have ever done and maybe the hardest one I will ever do. This just blows everything else away that I've done to this point. So many jumps have to be grinded for consistency and the star is longer than any other I've done either. This star just pushed me to completely new limits, I've been playing this level for a year, meaning it took me as long or longer to beat this one level as some of the hardest hacks that I've been able to 100%. ~MorningStorm SM64",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/hfY1Tosm4vo"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=mZ1pbyPUtek"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=ggA7q_DGdbo"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=ACon96WxwGU"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://www.youtube.com/watch?v=9aMbqBB9_B4"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=l2XKgTYS-UY&feature=youtu.be"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/QP32UoiPlrs"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://www.youtube.com/watch?v=lA2FO584U9U"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/Sgn9L72QiVI?si=a6p95jR2On1G7Osa"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=6Axrw5WKmFw"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=BRmHvAJ1QaA"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=_TjWST0qnqk"
+        },
+        {
+          "player": "うえまる(Uemaru)",
+          "videoUrl": "https://www.youtube.com/watch?v=4SdtOcmZnmM"
+        }
+      ]
+    },
+    {
+      "position": 31,
+      "stage": "TsucnenT's Dawn",
+      "name": "Waking Tragedy",
+      "tier": 8.01,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/tsucnents-dawn-waking-tragedy",
+      "description": "This one means a lot to me. A star that took nearly 48 hours of combined practice and attempts that took a lot out of me. Possibly the worst grind I've ever done, which is more a testament to how much I've improved mentally and emotionally that this went so horribly and I managed to stay calm most of the time. Two chokes after the double invis section. I could go on for paragraphs about why I think this is so hard but all that's important is I think it's my current 2nd hardest star,. In my honest opinion, this is way harder than RR Reds or FT Star 5. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=DCYbate8bW4"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=WGsd0SdKjEs"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://www.youtube.com/watch?v=KjORmbk9Zxw"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=VqG_c4Sz478"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/Thrn5ePFo84"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=SGBgdMDg_UU"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://www.youtube.com/watch?v=G4Ye6jOmHcA"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=laDN_5_9oiw"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=SMEqDJkfSKM"
+        }
+      ]
+    },
+    {
+      "position": 32,
+      "stage": "Wuthering Heights",
+      "name": "The Ruby Star",
+      "tier": 8,
+      "hacks": [
+        "PR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/d/pr/wuthering-heights-the-ruby-star",
+      "description": "Very nice and really hard kaizo stage that differs a lot from most kaizo gameplay these days.\n\nThere are some qslg cheeses in this stage that I opted not to do because I wanted to do most of it intended.\n\nYou can do this star while getting the caps if you want a harder challenge, but I decided to just get the caps once and not get them for every attempt.\n\nThere's a second star that is a red coin star that it's harder but won't go for it since it doesn't really add interesting gameplay in general.\n\n~amsix",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=SkH2ew2UXu4"
+        }
+      ]
+    },
+    {
+      "position": 33,
+      "stage": "Hu Tao Funeral Realm",
+      "name": "Enhancement Material for Staff of Homa",
+      "tier": 8,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 34,
+      "stage": "Invasion of Chaos",
+      "name": "Red Coins",
+      "tier": 7.99,
+      "hacks": [
+        "IoC"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ioc/invasion-of-chaos-red-coins",
+      "description": "\"This grind was really painful and I felt a lot of pressure going for this star for multiple reasons. At first, I thought it would be a new hardest and estimated the difficulty at 8.5 but after practice, this felt quite a bit easier and my final rating ended up being a 7.75. However, that still makes this my 3rd hardest by a pretty solid margin. I also thought for sure I'd FINALLY get my 2nd star after WWMel reds to be a 30+ min completion, but I grabbed the star just 10 seconds shy of that. So still only one 30+ minute star for me.\n\nThis star would be fine if it wasn't completely linear. Kougahei and any other extreme hack creators if you are reading this, I don't have a problem with 30 minute red coin stars, I just want to have routing options (the more the better). This star would've been a lot more enjoyable if yellow/green/red/blue towers could be done in any order, I don't even care if the ending stays as is, I just don't like linearity throughout the whole star.\n\nI'm so happy I got this star and finished this hack, overall I'd give this hack an 8/10 in enjoyability. It's quite a bit better than IoF and even EJ imo. Not even gonna bother talking about how vastly superior it is to SNR, which is the least fun of the bunch by far. The VC level was my favorite in this hack and actually probably my favorite japanese kaizo level outside of Treasure World (TW C5 is virtually untouchable tbh).\" ~ MorningStormSM64",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/Sl6S0_du0HI?t=1"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=l2wlFmXapfc"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=J7JGjgj2nRs"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://youtu.be/fE4P7tjRwOg?si=6Su1mTau6Y1G55Wl"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=nvBi9nKgmEM"
+        },
+        {
+          "player": "hellrage1341",
+          "videoUrl": "https://www.youtube.com/watch?v=JlGcp3fpbPM"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=U9TmVQoLO5U"
+        },
+        {
+          "player": "youz512",
+          "videoUrl": "https://www.youtube.com/watch?v=P7-P-o90IBo"
+        }
+      ]
+    },
+    {
+      "position": 35,
+      "stage": "Violet Apexi",
+      "name": "Red Coins",
+      "tier": 7.9,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/violet-apexi-red-coins",
+      "description": null,
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=0zpJBo9HW2A"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=6_qon2KjJ1A"
+        }
+      ]
+    },
+    {
+      "position": 36,
+      "stage": "Infinite Spite",
+      "name": "Blessed Position",
+      "tier": 7.78,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/infinite-spite-blessed-position",
+      "description": null,
+      "completions": [
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=LoGRvuQRQcM"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=yA9n9JC_wF0"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=I9GD4SxwWaY"
+        }
+      ]
+    },
+    {
+      "position": 37,
+      "stage": "Columbina's Lunar Hideout",
+      "name": "Red Coins",
+      "tier": 7.78,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 38,
+      "stage": "Holy Escape",
+      "name": "Ballad of Many Gorgeous People",
+      "tier": 7.75,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/holy-escape-ballad-of-many-gorgeous-people",
+      "description": null,
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=jvDOxMkL-5g"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=UU8g4DLEcV8"
+        }
+      ]
+    },
+    {
+      "position": 39,
+      "stage": "Final Destination",
+      "name": "I Want It To Be Done",
+      "tier": 7.7,
+      "hacks": [
+        "LLT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/llt/final-destination-i-want-it-to-be-done",
+      "description": "I'm so happy to have gotten the star that I thought was impossible!!!\n\nI'm the first person to clear this star!!!\n\nAlthough this star isn't very long, each gimmick is extremely difficult, especially the first 1-minute part, which seemed impossible at first glance.\n\nThe final part is also very difficult, so I think it was very lucky that I didn't choke in the final part when I was attempting savestateless challenge.\n\nAt 13:02, when Mario hit his head on the ceiling, I thought it was over, but miraculously, I managed to survive. (During practice, I had never survived from this situation.) ~ Morokoshi",
+      "completions": [
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://youtu.be/UY51tXYorxo?si=9ONa0sG8_Zz2oaI4"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/nRtDymt1O2I?si=bvpeZXf3YsG_vGou"
+        }
+      ]
+    },
+    {
+      "position": 40,
+      "stage": "TsucnenT's Dawn",
+      "name": "Unseen Future",
+      "tier": 7.69,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/tsucnents-dawn-unseen-future",
+      "description": "This star is without a doubt the hardest thing I've ever done in any video game ever, the amount of sheer difficulty packed into this star is absurd and I can't believe I got it. I was really scared at the end of the attempt but somehow, I got all the ending jumps and didn't choke. Thanks for helping me push this game to 170, lets get to 182 now :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=gVNgLNspolY"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://youtu.be/gVNgLNspolY"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/QCbg6tYgTuI"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/VqG_c4Sz478?t=612"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/WXdjDmuyz5E"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/Ja6Qgo99CDU"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=Q7ZiH7Iu3Cg"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://youtu.be/RrU-tLGChVg?si=XCg3dOU5dLfn00Ci"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/OwHffFdT2Sw?si=36NrixsqgSQXT68f"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=NE4dYsvhoZU"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=-7SD5fE37rg"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=VASlVDvYBhA"
+        }
+      ]
+    },
+    {
+      "position": 41,
+      "stage": "Fort Maladie",
+      "name": "Bubby Don't Hurt Me, No More",
+      "tier": 7.67,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/fort-maladie-bubby-dont-hurt-me-no-more",
+      "description": "Lost Universe 2 is beaten!\n\nThis was a really hard star I left for last, altough definitely easier then C12 reds. Still this is definitely the 2nd hardest star of the game and I'd say it's harder then Invasion of Chaos reds which makes it my 3rd hardest star.\n\nThis star was really fun, I didn't think I would enjoy it at first cause it looked too precise and it has a very chokeable end path. However it was a blast to play. I do think the fact that you gotta do so many sections twice is a bit silly but luckily those sections themselves are fun.\n\nI had 2 chokes at 13/14 both cause of missing a wk, I got first one 2 days ago and the 2nd yesterday so it really shows how consistent I have become at this star.\n\nAs for the hack itself it's definitely a new hardest by quite an amount, and it's also up there with my favorites, I do like IoC a bit more overall as it feels much more complete and I admire a lot more things about that other then gameplay, however LU2 takes the cake gameplay wise. C12/VC/C9 are some of the best levels I have played and I'd say those 3 are my favorites and C3 as well.\n\nThis hack and me go quite a while back, when it stlll only had a few levels me and a few other people basically where kinda beta testing? the hack and it was one of the most enjoyable moments of my SM64 career. Espescially the VC star grind that took me 50 hours at the time I look back quite fondly at. It's really nice to see how far I have come.\n\nAlso I love how fitting the star name is for the last star I have done, wasn't my intention but it fits so well lol.\n\n~WBM",
+      "completions": [
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=ToMSSdMvkgw"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/dD0IQOdZGp8?si=pz8WfnPWqCOJcFJb&t=1220"
+        }
+      ]
+    },
+    {
+      "position": 42,
+      "stage": "Final Tragedy",
+      "name": "Wallkick Exhibition",
+      "tier": 7.46,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/final-tragedy-wallkick-exhibition",
+      "description": "I'm so glad to get this star :D This may be 2nd hardest star I've ever gotten. I practiced this star more than 10 hours because doing Star 4 path after doing the switch section seemed mentally impossible. It was my biggest fluke that I could get the star in one go after reaching the path for star 4, 5. ~Rhymew555",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=CFOLxl5F4yQ"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/v3wm9giBnb0"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/KneegzOVd1c"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/live/DVPRBKN905s?si=X3_jojSeSaqRtTC4&t=7035"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=JWsm_aWRjBA"
+        },
+        {
+          "player": "Phanton",
+          "videoUrl": "https://youtu.be/8OxIV2QS_jU"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/4y1GyrBBU1w?si=la31KoSaD5fIdWRk&t=1860"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=MCYwLJIVSVw"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=NCvApK_sYHQ"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=ed-ikDP0rtQ"
+        }
+      ]
+    },
+    {
+      "position": 43,
+      "stage": "Dream on Fire",
+      "name": "Red Coins",
+      "tier": 7.45,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/dream-on-fire-red-coins",
+      "description": null,
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=dI5ghePSYk8"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=i7R6T6dyuDU"
+        }
+      ]
+    },
+    {
+      "position": 44,
+      "stage": "Empyrean Redoubt",
+      "name": "Reconsideration of Life Decisions",
+      "tier": 7.42,
+      "hacks": [
+        "FM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/fm/empyrean-redoubt-reconsideration-of-life-decisions",
+      "description": "\"This is a big one for me, no doubt. At the time of upload, this is my new 4th hardest star I've beaten and it's been a year and a half since I beat a new star in my top 5. Sometimes this grind felt really frustrating and beat me down but it in the end, I found it very satisfying. Landing on the metal cap box after the 19th red under so much pressure is brutal and I died there a good many times (not always with that many reds, did it early a few times) but after brute forcing some practice on it, it became consistent towards the end which allowed me to get the star. I also had a 19/20 choke right next to the last red just several attempts before this one but I was able to pull through and not let it get inside my head right away.\n\nThe hardest individual parts of this stage probably don't compare to the other stars in my top 5 and despite being my #4 hardest, it's still a good ways off from #3. However, this stage is very consistently punishing, everything is hard and chokable and you need to stay focused for the full length of this very long star. That said, star 4 path (the one that ends with landing on the metal cap box) was probably the hardest part for me and gave me quite a few brutal chokes. I'm proud of pulling through this grind and adding this insane star to my list of accomplishments.\n\nAlso, I got this on the 4th anniversary of getting Wall Wall Melancholy reds.\"\n\n~MorningStorm",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/hNt-Eqigg5M?si=ND2slWSTD5jWteZS&t=2303"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=_KrWsH_YQQQ"
+        }
+      ]
+    },
+    {
+      "position": 45,
+      "stage": "TsucnenT's Dawn",
+      "name": "Legacy of Sorrow",
+      "tier": 7.33,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/tsucnents-dawn-legacy-of-sorrow",
+      "description": "I practiced this star a lot, around 13.5 hours, and I did around 5.5 hours of attempts. This star just has a lot of hard parts, and many things, especially section based on C9 in this game (Subterranean City Flame) are a lot harder than they look. Definitely one of the hardest things I've ever done, it's also pretty cool. I'm done with this level for what will likely be a very long time, next star is RR Reds. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=RxwgNXDGd3I"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://www.youtube.com/watch?v=KjORmbk9Zxw&t=760s"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=WGsd0SdKjEs&t=542s"
+        },
+        {
+          "player": "てぃらん(thiran_29)",
+          "videoUrl": "https://www.youtube.com/watch?v=fgadT637EtY"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=VqG_c4Sz478&t=1200s"
+        },
+        {
+          "player": "烏合(Ugoh)",
+          "videoUrl": "https://youtu.be/AVJEM3dhVq4"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/EI_KRJxbReI"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=MBJkO9oMbgk"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=S2vT0xSGAew"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://youtu.be/lw_w-gqkN5w?si=-ck_ZgIyNR_wNO6x"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=GW6V0AbCWTM"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=G6Al3xlLZ20"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=8kCoo_du3Oo"
+        }
+      ]
+    },
+    {
+      "position": 46,
+      "stage": "Strange Sands",
+      "name": "Torture Test",
+      "tier": 7.31,
+      "hacks": [
+        "DJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/a/dj/strange-sands-torture-test",
+      "description": "This is star 3 in Strange Sands from Djonk's Junk. Absolutely the hardest star I've gotten from this level now, despite the huge cheese. Near the top of the star 5 path, at 3:18 there is a huge skip I do where you jump down all the way to the top of the blue tower, and this is where the real star path starts. And my god is this path brutal.\n\nTo my surprise, after finding many setups and understanding the intricacies of the section, the spinning platforms were actually consistent, albeit very hard. From there, you have to do the crystal tower which I did in a very strange way as it was most consistent for me. The problem with this method is that your slope kicks can be eaten and you may have too little speed in order to run up, leading you to fall down. I did have a fair amount of deaths here. Then we have the ending pyramids, which are absolute brutality. The issue here is that for the black pyramids near the start, it is very hard to see and you can easily mistake your positioning. And then at the white pyramids, they're so incredibly tiny that I have to do weird slope kicks while directing my speed backwards in order to have more time on the platforms. To top it all off, at the very last jump dive, there is an astronomically low chance that your jump can be eaten. And of course, I had an attempt where it got eaten and I died. Right there at the end. Beautiful game.\n\nIt does feel a little unfortunate that I needed such a drastic cheese to get the star, but trust me, the intended path is just too much lol\n\nRegardless of its insane difficulty, this might honestly be my favorite star in the level (along with this level being one of my favorite in general), due to how insanely unique these jumps are. These jumps are simply just too ambitious to be found in any other kaizo hack, and I honestly respect it quite a bit. ~SomeBro",
+      "completions": [
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=h3accr9spDM"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=S4vBLBEZYRQ"
+        },
+        {
+          "player": "takomusi11",
+          "videoUrl": "https://youtu.be/CBD-Q1pZrKw?si=8hsurLC83-Q3zX0u"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=NrdNOdfXKHk"
+        }
+      ]
+    },
+    {
+      "position": 47,
+      "stage": "Dimension 789",
+      "name": "Katzuh Favorites",
+      "tier": 7.3,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/dimension-789-katzuh-favorites",
+      "description": "Me: WAITER! More Red Coins Please!!!!\n\nWaiter: I am the starfish. starfish noises\n\n~ Dolphino",
+      "completions": [
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=AL8ZC0N8Igs"
+        },
+        {
+          "player": "AuthenticBrine",
+          "videoUrl": "https://www.youtube.com/watch?v=7xNRJ_qfawk"
+        }
+      ]
+    },
+    {
+      "position": 48,
+      "stage": "Anguished Sky",
+      "name": "Bleeding Sky Chambers",
+      "tier": 7.27,
+      "hacks": [
+        "GSoM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/one-stage-buffs/gsom/anguished-sky-bleeding-sky-chambers",
+      "description": "\"My new 2nd hardest star and it's a star of my own creation. This still had some really frustrating moments but was by far the best star I played in this difficulty range. I specifically allowed this star to have a ton of routing options and switched my routes frequently. At first I only focused on two or three of the five paths in the level until I developed some degree of consistency, then I grinded to put them all together. I got this star sooner than I thought I would, but I spent 3 sessions totaling 7-8 hours playing it today.\" ~ MorningStorm SM64",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/hzDoTtSO8q8"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/JT-GGlEgpsk"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=T3-17kkyaCQ"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=xSSaYLB52aM"
+        }
+      ]
+    },
+    {
+      "position": 49,
+      "stage": "Ambience of Madness",
+      "name": "The Ambience's Horrors",
+      "tier": 7.25,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/ambience-of-madness-the-ambience-horrors",
+      "description": "Bombastic Side Eye on a Chalkboard eh?\n\n~ Dolphino",
+      "completions": [
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=Uh-6AtHpiZk"
+        }
+      ]
+    },
+    {
+      "position": 50,
+      "stage": "The Gate of the Evil",
+      "name": "Red Coins",
+      "tier": 7.25,
+      "hacks": [
+        "IoF"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/iof/the-gate-of-the-evil-red-coins",
+      "description": "Integration of Fragments is completed! All 182 stars in the main game and 14 in the append file are finally complete after starting this in early June! This particular star was by far the hardest to get out of them all, and was one of the most fun and creative! Hope you all enjoy :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/kNqhpwf0_B4"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/kNqhpwf0_B4"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/ha-KYKA2y14"
+        },
+        {
+          "player": "CaptainBowser",
+          "videoUrl": "https://youtu.be/0NXhw-af_Y0"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/fdMinJSZ0M8"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=F5Gxz8vi4U0"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=R8RFwmLCGw8"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/0CuWo3Eugms"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=l_yQUspWsSU"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/SfUgDYqzD5s?si=_AWdd4F0dgcWCqUf"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/XHgCPCkx89Q?si=zpiDyhlvQKr4Qx_F"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=bxRW7fozmDs"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=I0kFLGL5Cyw"
+        },
+        {
+          "player": "slint687",
+          "videoUrl": "https://www.youtube.com/watch?v=-LLN7Rz6pQU"
+        }
+      ]
+    },
+    {
+      "position": 51,
+      "stage": "Mualani Cauldron",
+      "name": "Red Coins",
+      "tier": 7.25,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 52,
+      "stage": "Medieval Maroon Complex",
+      "name": "Red Coins",
+      "tier": 7.2,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/medieval-maroon-complex-red-coins",
+      "description": "Really really hard star that I unfortunately not only underestimated but also did not enjoy.\n\nInitially when I went into this and practiced through it, it felt like it was like HFM reds difficulty, cause the climb before switch box really isn't that bad. However that makes it hard as well the beginning is much easier then the middle and end sections making it a drag to go through everytime, especially with reclimb coin as well which I left for after lavabounces later into the grind. Speaking off the switch until end of lavabounces is by far the hardest part of the star, it's so chokeable screw the chuckya at tunnel btw, and lavabounces despite looking quite easy are the hardest lavabounces I have done by far, like spamming buffers there looks silly but like it's more necessary then anything in C12 lmfao.\n\nAfter lavabounces it's still very tough especially the switch section mainly the chain from the 2nd box which you have to do 2 times and it's so bs either get a very precise chain or you need a 2nd frame. The first lj isn't easy either which you do 3 times, including for the reclimb coin. Everything after 14/20 and switch section is just very chokeable, altough the 20/20 and 18/20 were so unnecessary and they hurted a lot especially how I wasted the 20/20.\n\nAnyway didn't really enjoy this but looking forward to C10 coins despite them being harder then this. (I hope I won't be dissapointed)\n\nOh and as for difficulty I'd say this is like 7.3/7.4 it's not a tier 8 imo but as hard as a T7 could get I'd say ~WBM",
+      "completions": [
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=z6z1Tir8x1E"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/Omkv5cUAUgY?si=rQvPbn_c4fzNWlHF&t=1546"
+        }
+      ]
+    },
+    {
+      "position": 53,
+      "stage": "Bleak and Blank",
+      "name": "Red Coins",
+      "tier": 7.2,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/bleak-and-blank-red-coins",
+      "description": null,
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=8MxXlAugSfw"
+        },
+        {
+          "player": "RedSlim777",
+          "videoUrl": "https://www.youtube.com/watch?v=JEMpuwSB6zw"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=_fufsFuE9-Q"
+        }
+      ]
+    },
+    {
+      "position": 54,
+      "stage": "Trials of Faith",
+      "name": "Red Coins",
+      "tier": 7.18,
+      "hacks": [
+        "LU1.5"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu1-5-b2-s3/trials-of-faith-red-coins",
+      "description": "This star was pretty hard. Before I start attempts I thought this is around TD reds difficulty but it was harder. There are 3 pretty hard sections. First one is at 3:40, you have to get only 2 or 3 coins by lavabounce or you cannot reclimb. Actually I don't have to reclimb but since I extremely didn't want to do door slope section of object shenanigans star, I chose to fall to secrets section and reclimb. 2nd hard thing is getting 10th red which is at 10:40. Everything here is so tight. 3rd hard thing is getting 11th red. You will need firsty to go back after getting 11th red. Those 3 are especially hard but of course everything else is basically hard. ~Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/4qa7he70TpE"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/4qa7he70TpE"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://youtu.be/dhiFAJjkReY"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/6j1oTwn0GZk"
+        },
+        {
+          "player": "MrSqurly",
+          "videoUrl": "https://youtu.be/eT79gSq3ats?t=1714"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=SVli2Qw7iWE"
+        }
+      ]
+    },
+    {
+      "position": 55,
+      "stage": "Cosmic Square Garden",
+      "name": "Red Color Program",
+      "tier": 7.18,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/cosmic-square-garden-red-color-program",
+      "description": "\"Another OW3 stage down and pretty quickly too! Enjoyable stage with fun wallkick sections that flow pretty nicely, and a consistent hard difficulty. I got a little frustrated because of a bad choke and getting stuck at the beginning, but on reflection I can say this was an enjoyable experience and I liked it quite a bit. C15 is next which is significantly harder!\" ~ Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/bOLSykiKRbs"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/MVguVL6yJKc?t=1521"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/sohRrJQ74WY"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=yGI65Bw9o0M&ab_channel=amsix"
+        },
+        {
+          "player": "ごま団子",
+          "videoUrl": "https://www.youtube.com/watch?v=ELik4XLGut0"
+        },
+        {
+          "player": "しんじ",
+          "videoUrl": "https://youtu.be/BTLpJi1jW3s?si=Cvhsbpn717QlTPMP&t=74"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/hP1PVXT1HjM?si=ALiV89LsUVLPdmra"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://youtu.be/gBdBmpfj-rE?si=U6D3rYywJi335hDz"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/yetp6l_avvU?si=QSrEneZHTE6xz06m"
+        },
+        {
+          "player": "Serium",
+          "videoUrl": "https://www.youtube.com/watch?v=5-eGuHFwh8o"
+        }
+      ]
+    },
+    {
+      "position": 56,
+      "stage": "Lost Segments of a Distant Creation",
+      "name": "Handdrawn Collectibles -MC-VC-",
+      "tier": 7.13,
+      "hacks": [
+        "FM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/fm/lost-segments-of-a-distant-creation-handdrawn-collectibles-mc-vc",
+      "description": "\"Really hard but well made star, probably the only tier 7 that can rival GSoM C2 in terms of good design. Star 2 path is absolutely brutal, you have four very hard sections all back to back basically, those being the timed boxes, the slopes, the wallkick tunnel, and the momentum jump into angled wallkicks to get back to spawn. Star 3/4 path is the second hardest and the other half of the level is more consistent but every jump carries a risk of death and a decent amount of difficulty. Despite being under 20 minutes and not having a super fucked up ending, I'd still put this star as harder than the likes of Joy or Sorrow reds. Though it is easier than SNR C14 reds which is the star it is closest in style to.\n\nFor the first several days of attempts, I got almost nowhere save for a fluke PB 30 minutes into attempts (which was arguably still my best attempt prior to getting the star). But then after putting in a few more hours of practice, my consistency started improving rapidly and I went from no confidence to feeling like I could get the star soon and then I did end up getting it soon!\"\n\n~MorningStorm",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=s4RdfdYj17A"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=x8yWLx8Rg4s"
+        }
+      ]
+    },
+    {
+      "position": 57,
+      "stage": "Divine Sentence",
+      "name": "Excellent Escalation",
+      "tier": 7.1,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/divine-sentence-excellent-escalation",
+      "description": "\"This is probably my 3rd hardest star, beating out even C14 reds from this hack. It's difficult to put into words just how BRUTAL this grind was. Though it lasted less than a week, I spent over 30 hours on this star, including spending 7 hours yesterday and 8 hours today attempting it (I really, really wanted it done). To put into perspective how brutal these jumps are, the only two harder stars I've done are 30+ minutes long and this is under 12 minutes. There is no 12 minute chunk of gameplay I've ever done that rivals the difficulty of this. I had TEN chokes past the holes, four to the flame thrower crossovers, four to the insane angled wallkicks, and most devastating of all, two to the final narrow crossovers. This grind would've been a lot shorter if I hadn't choked the first one of those, as that was only my 2nd attempt past holes.\"\n\n~ MorningStormSM64",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=j1IdLloDdRQ&list=PLbiUJG-R_bGFc6q097Apj17fKfFe4jPen&index=29"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/olmmpDG3iP4?t=2136"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=zp7YJRFxTrI"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=bAYXJFrpBdc"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/vu3KAaTijyU?si=tmPOLcHlwjB3Rvt-"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/Vy4ByPCJKF0?si=C9EpnI39p8g06_Sp"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=wzgkpjNffbU"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=IEaonOTVI98"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=Sex15pSLZ4c"
+        }
+      ]
+    },
+    {
+      "position": 58,
+      "stage": "Quotidian Quadrivium",
+      "name": "Red Coins",
+      "tier": 7.08,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/quotidian-quadrivium-red-coins",
+      "description": "\"Difficulty wise, this one wasn't too bad, the third easiest stage in OW3 in my opinion, harder than C13 and B2, but easier than C14 and especially C15. This one was super fun though, I enjoyed it a lot and it made for a really fun experience regardless of some flaws such as the reclimbs and one kinda annoying arch section. Would love to see more from this creator, as this style is lots of fun!\" ~Pluto",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/x-3FVI-2rqQ?t=1584"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/kiwr2zCqwhY"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/-IRgMXQOQPg"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/zZm3JVAoLTs"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=-ihAcFOS838&ab_channel=amsix"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/m_J2C0mqG7c"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=N84ftZmjDaQ"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=_wbdyfZLrNQ"
+        },
+        {
+          "player": "RedSlim777",
+          "videoUrl": "https://www.youtube.com/watch?v=HVBr4LQvQ8M"
+        }
+      ]
+    },
+    {
+      "position": 59,
+      "stage": "Aberrant Abrasive Ability",
+      "name": "Red Coins",
+      "tier": 7.07,
+      "hacks": [
+        "SMEJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/smej/aberrant-abrasive-ability-red-coins",
+      "description": "\"Since I found some good strats/skips, this became easier than I thought.\n\nOne of the notable skip is at 1:00. You can skip star 1 path with this and omit 3 minutes. The use of shell at 10:05 was good too since it skips the scary death floor section. And firsty skip of star 5 path was good, it skips the precise wallkick section. PB was 14/16 which I died to the cone jump from star 2 path. Glad I didn't have any more painful choke\" ~ Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/MD_8rrgWHv8"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/DX7eo1H_iJo"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/-fp0V6rmiD0?si=UOE-qDbblGaEGY5w"
+        }
+      ]
+    },
+    {
+      "position": 60,
+      "stage": "Bonds Toward the Future",
+      "name": "120 Coins",
+      "tier": 7.03,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/bonds-toward-the-future-120-coins",
+      "description": "This was absolutely insane. This is the hardest star I have ever gotten in any rom hack, surpassing TD reds. The hardest part of this star is probably the tiny platform jumps up to the chuckya on the path up to blue castle. This section is super reset heavy, and it also takes up a lot of time in attempts. You also have to get a firsty in that section, but you can retry it. Speaking of firsties, there is also a firsty in red castle, and one at the very end in yellow castle. I never actually failed these firsties, so I consider myself lucky for that. Also another very difficult part is the tiny slopes. I died to these SO many times in attempts, as well as to the big slopes after the wallkicks there. Another very difficult section, is just the entirety of spawn. The farthest I died is with 85 coins, twice. I also died with 59 coins twice, and I died with 45 coins probably 30+ times. Despite it's difficulty, this star was still extremely fun to play through.\n\nI am actually super happy and amazed to get this star. This is harder than TD reds with no doubt. When people first saw this course, I doubt anyone thought 6/7 would be possible, but here we are now :) ~SomeBro",
+      "completions": [
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=uIEw7-wcEck"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=eZZnSRD6m00"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://youtu.be/ho7ldB-nxm0"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/ND7DDNryyJ0?list=PLbiUJG-R_bGFN7sTaFKOoJ4IYyolE2sy4"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/17dY2UJlSYk"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/7kd5ii49Vtk"
+        },
+        {
+          "player": "ザマス(Zamasu)",
+          "videoUrl": "https://youtu.be/v2Ysr_4kL4E"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=cMwpnpbu6fQ"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://youtu.be/jRP7mhndndU"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://youtu.be/jUjFBjby7cU?t=43"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=qYKybkdPrys&ab_channel=Roserade64"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=YQ3qpvrEmGI"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/PS5r1X5l3vM?si=1tgepoUbAhi5Qe8x&t=1944"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=lChplxlgMUM"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://youtu.be/9_6wxPxGOJs?si=NO1sP_YmMOHTqEOz"
+        },
+        {
+          "player": "わかじょん(Wakajohn)",
+          "videoUrl": "https://www.youtube.com/watch?v=stoLtEwdzP8"
+        }
+      ]
+    },
+    {
+      "position": 61,
+      "stage": "Joy or Sorrow",
+      "name": "Red Amulets in Legacy Island",
+      "tier": 6.99,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/joy-or-sorrow-red-amulets-in-legacy-island",
+      "description": "Harder than TD Reds. I really have nothing to say. Thanks to everyone who made streaming this an amazing time. :D ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=GwHevzB6cXY"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/GwHevzB6cXY"
+        },
+        {
+          "player": "Gian_97",
+          "videoUrl": "https://www.youtube.com/watch?v=QL0rL6xgtr4"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=QL0rL6xgtr4"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=gYhSFvL4obo"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=ODX8QFYZLMc"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=sDWovfbsnaQ"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://www.youtube.com/watch?v=xK905NZamh8"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/xWTYcLc99yk"
+        },
+        {
+          "player": "わかじょん(Wakajohn)",
+          "videoUrl": "https://www.youtube.com/watch?v=zv7NX35JpI0"
+        },
+        {
+          "player": "Samp",
+          "videoUrl": "https://youtu.be/S-o2kZh2Ves"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://youtu.be/Rsk-34WA2dI?si=gVKUqv-Pgy5cu3mv"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=blD5IlopjVc"
+        },
+        {
+          "player": "drunkrazy",
+          "videoUrl": "https://www.youtube.com/watch?v=xzN_EjmuHbE"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/3boaixUJWds?si=yyCX0wKLToH6QZ9a&t=39"
+        },
+        {
+          "player": "Nils_SM64",
+          "videoUrl": "https://www.twitch.tv/videos/2158331789"
+        },
+        {
+          "player": "たこむし",
+          "videoUrl": "https://youtu.be/bwol3dfNSLQ"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=Grv5hQMWOP0"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=0lj93JBOgwQ"
+        }
+      ]
+    },
+    {
+      "position": 62,
+      "stage": "Acidic Arsenic Swamp",
+      "name": "Red Coins, Demo Version",
+      "tier": 6.95,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/acidic-arsenic-swamp-red-coins-demo-version",
+      "description": "It's finally over. Except WWM Reds, this took longest in my life. I think this will be the hardest VC level for a long time with a large margin. From 12th red, this star goes really challenging. And the real brutal challenge begins when you get 15th red. I think I was lucky since I got saved by a lot of firsties after having 15th red, still I'm really happy to get this now! ~Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=mKEiw-lWglU"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/WAXqlX1z9q0"
+        }
+      ]
+    },
+    {
+      "position": 63,
+      "stage": "Ayaka's Domination",
+      "name": "The True Coni Destroyer",
+      "tier": 6.95,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 64,
+      "stage": "Lost Hopes",
+      "name": "Thousand Mile Pain Campaign",
+      "tier": 6.87,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/lost-hopes-thousand-mile-pain-campaign",
+      "description": null,
+      "completions": [
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=3Q0Mp193aDM"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=GvmNRLH3Jfs"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=pBcOCRCh4Eo"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=mP_VkCTSjwQ"
+        }
+      ]
+    },
+    {
+      "position": 65,
+      "stage": "Wario's Mud Coast",
+      "name": "Tediousness Intensifies",
+      "tier": 6.85,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/warios-mud-coast-tediousness-intensifies",
+      "description": "This star was pretty miserable, very choke point heavy with roughly half the difficulty coming from 3 or so jumps. Despite this I had roughly 10 really deep chokes of which none were to the choke points. Regardless, this star was interesting with seemingly a lot of routing options but really it comes down to whether you want to do any given jump on the reclimb or first climb. Consequently, this star was very demotivating because the attempt basically didn't matter until the coin at the end of the cotton cape path was gotten. Very happy I beat this, this is my first time being 1st clear/verifier on a super kaizo star.\n\n~ Dolphino",
+      "completions": [
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=Iqewcrl6vYg"
+        },
+        {
+          "player": "Alemonster",
+          "videoUrl": "https://www.youtube.com/watch?v=5SB5pxBeZcw"
+        }
+      ]
+    },
+    {
+      "position": 66,
+      "stage": "Strange Sands",
+      "name": "Glory Hole",
+      "tier": 6.83,
+      "hacks": [
+        "DJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/a/dj/strange-sands-glory-hole",
+      "description": "Actually insane dude, easily one of my hardest stars. ~AndrewSM64",
+      "completions": [
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://youtu.be/LxAPqFn5hlk"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/jZ7TjHkVfik"
+        },
+        {
+          "player": "Ketchupyoshi",
+          "videoUrl": "https://youtu.be/jZ7TjHkVfik"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.twitch.tv/videos/1233250977"
+        },
+        {
+          "player": "ザマス(Zamasu)",
+          "videoUrl": "https://www.youtube.com/watch?v=KRELoeXAJRs"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://youtu.be/c8je6gMwWJA"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://youtu.be/VfH3kQY1dEg"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/zmF_z-wvcsI"
+        },
+        {
+          "player": "takomusi11",
+          "videoUrl": "https://youtu.be/jTGB8iGIb9c?si=lqnTnKOMX5unUmVj"
+        }
+      ]
+    },
+    {
+      "position": 67,
+      "stage": "TsucnenTree's Dream",
+      "name": "Red Coins",
+      "tier": 6.8,
+      "hacks": [
+        "DQT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/dqt/tsucnentrees-dream-red-coins",
+      "description": "My new hardest star I've ever done!I did this star with states and finished a 30 segment completion 1 year ago. However the star seemed way out of reach for me, since a ton of jumps were way too inconsistent to get in an actual attempt.Recently I was streaming a bunch of casual hacks, but was looking for something to practice on the side. I tried a few different stars, but ended up with this one, since noone had beaten it, it was the last star of this hack and lowkey I wanted to get it one day. ~katze789",
+      "completions": [
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=mzDT03-scsQ"
+        }
+      ]
+    },
+    {
+      "position": 68,
+      "stage": "TsucnenT's Despair",
+      "name": "Red Coins",
+      "tier": 6.8,
+      "hacks": [
+        "TW1.5"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/series-edits/tw1-5/tsucnents-despair-red-coins",
+      "description": "This is a buffed version of TsucnenT's Dream reds, although only the objects (and textures) are changed, the geometry is the exact same. This took 8 hours if we combine learning and practice with the attempts, and it was a lot of fun! It also has modern aglab cam which makes certain parts of TD a bit less annoying. Overall, cool stuff, and saying I beat this hack is pretty nice. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/_c4VVqxtjsc"
+        },
+        {
+          "player": "ShiKiT",
+          "videoUrl": "https://youtu.be/KJGJR7VKgH0"
+        },
+        {
+          "player": "LocaMash",
+          "videoUrl": "https://youtu.be/OQx0aiUS7Og"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/gQk-ryHegoM"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/--9ls0pq_9Y?si=Q_hyIJj1RqianVyR&t=2"
+        },
+        {
+          "player": "A_Random_Player",
+          "videoUrl": "https://www.youtube.com/watch?v=_NHdoik917o"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=G-hok11jLNI"
+        }
+      ]
+    },
+    {
+      "position": 69,
+      "stage": "HIbaNYAN's Final Memory",
+      "name": "Red Coins",
+      "tier": 6.79,
+      "hacks": [
+        "IoF"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/iof/hibanyans-final-memory-red-coins",
+      "description": "Tough Stage, the normal 6 stars took 4-5 hours and this took 3-4, plus probably another hour of practice/learning. Fun stage albeit very flawed. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/thBAOb7jQ60"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/VDIL4K1SrN4"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/2RqeSHrs3BA"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/WGAEgKKjQPQ"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/qGeuq_tLtR4"
+        },
+        {
+          "player": "CaptainBowser",
+          "videoUrl": "https://youtu.be/_ejnvGejIIw"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/xVvpDIUHkxU"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://youtu.be/pb6wkKYHVAc?t=1"
+        },
+        {
+          "player": "Mr.zebra",
+          "videoUrl": "https://youtu.be/Qu2X0KyVvYY"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/kDBtR8n-Uhc?si=Py92vYi04zHy3_B3"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=3T9TV_U8FpQ&list=PLaxXX3PmCJiFEt-0kr7CgTHiICJ-B0K4R&index=2"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=1lw6scncRQY"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=7sOMCqD6tWw"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=JqhOQrNZSxo"
+        },
+        {
+          "player": "miam",
+          "videoUrl": "https://www.youtube.com/watch?v=sfJoC-69LiM"
+        },
+        {
+          "player": "slint687",
+          "videoUrl": "https://www.youtube.com/watch?v=k7J0MglV5-g"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=KSpPXjirRZk"
+        }
+      ]
+    },
+    {
+      "position": 70,
+      "stage": "Ascended Cosmic Eternity",
+      "name": "Conquer the Event Horizon",
+      "tier": 6.78,
+      "hacks": [
+        "FM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/fm/ascended-cosmic-eternity-conquer-the-event-horizon",
+      "description": "\"This star is harder than it looks. Getting past both S1 and the shell star path can take quite a while and the spawn reds (which I opted to do late with this route) are quite tedious. I suffered some really dumb chokes on this star but this one by far takes the cake: https://www.twitch.tv/morningstorm64/clip/NaiveAmorphousDuckAllenHuhu-K1bDIaK_7xpQ5tnN\n\nOriginally this level was harder and also much, much worse but ShiN3 worked with me to clean up the most egregious design choices and make the level playable. Were it not for the choke above, it would've been a good grind throughout but the 3 and a half hours of attempts between that choke and getting the star kind of sucked. I pulled through though.\"\n\n~MorningStorm",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=sc728_2LtCc"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/qSvh5IXJE5g?si=ae1JJ-TuZSbTUuPo&t=1150"
+        }
+      ]
+    },
+    {
+      "position": 71,
+      "stage": "Everlasting Encore",
+      "name": "The Deadly Red Building",
+      "tier": 6.76,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-the-deadly-red-building",
+      "description": "I got all 3 of these stars today in a 6.5 hours stream. It was really fun! I really enjoyed these even if the beginning made me quite angry (some stupid deaths I whine about at the beginning of the video) After 70 hours spent in this stage, I finally have 6/7 stars!! Reds one day :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/2GimoDR6-zU"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/-C5kmNcZASI"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/_ypYqxZu3oI"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/ftpFv_buN9c"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://youtu.be/qwLyCnVCSrw?si=G3SeySbJ6HvO8TQl&t=3903"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/5h8qYGReNlM?si=ix1ecYgRNHr8Vquf&t=1691"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/TxFhOyT-AC8?si=Z5yAe6wW7FKR94Dq"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=-G2yJPdN_Ns"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=iKZJeeOOjsg"
+        }
+      ]
+    },
+    {
+      "position": 72,
+      "stage": "Everlasting Encore",
+      "name": "Thin Wallkicks",
+      "tier": 6.74,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-thin-wallkicks",
+      "description": "I got all 3 of these stars today in a 6.5 hours stream. It was really fun! I really enjoyed these even if the beginning made me quite angry (some stupid deaths I whine about at the beginning of the video) After 70 hours spent in this stage, I finally have 6/7 stars!! Reds one day :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/2GimoDR6-zU?t=1566"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/-5br2D1tIwU?t=4445"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/ccHzUjWJTtM"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/ftpFv_buN9c"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/1J94K-3JMi8"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://youtu.be/qwLyCnVCSrw?si=n_TnoTtewTo2NVZ1&t=61"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/5h8qYGReNlM?si=I_25HdL0phttbUAd&t=3559"
+        },
+        {
+          "player": "ザマスSM64",
+          "videoUrl": "https://youtu.be/5BO9g0nmE_U?si=3WWTh038CMiDlnWb"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=-G2yJPdN_Ns"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=iKZJeeOOjsg"
+        }
+      ]
+    },
+    {
+      "position": 73,
+      "stage": "Everlasting Encore",
+      "name": "Quicksand Ledgegrabs",
+      "tier": 6.74,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-quicksand-ledgegrabs",
+      "description": "I got all 3 of these stars today in a 6.5 hours stream. It was really fun! I really enjoyed these even if the beginning made me quite angry (some stupid deaths I whine about at the beginning of the video) After 70 hours spent in this stage, I finally have 6/7 stars!! Reds one day :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/2GimoDR6-zU?t=2858"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=cRaDna3xKfk"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/-5br2D1tIwU"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/ftpFv_buN9c"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://youtu.be/qwLyCnVCSrw?si=DZhO34YRR4YWSQka&t=2077"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/5h8qYGReNlM?si=3IwDJqy75q8mUyHX&t=5481"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/mIcRIHImF40?si=iyHoOHpvhalseNHN"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=-G2yJPdN_Ns"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=iKZJeeOOjsg"
+        }
+      ]
+    },
+    {
+      "position": 74,
+      "stage": "Cubic Phobic",
+      "name": "Parallel Tragedy",
+      "tier": 6.73,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/cubic-phobic-parallel-tragedy",
+      "description": "This star is an absolute nightmare in terms of endurance. The beginning is filled with tons of hard jumps, including a double firsty (that you can retry), tricky slope jumps, and some very precise wallkicks on the way to the star 1 path, and a BRUTAL jump coming back from the star 1 path. Even after that, you have like 30 minutes of gameplay left, my worst choked was a 21/24 which happened because my controller is really bad. I enjoyed some of this, but this was one of the most painful grinds I've ever done in my life. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=qqGN3xLmrdg"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/fAeaKu-cQtI"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/K5aXpK-_cBU"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://youtu.be/OtRNmdX5_Cc"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/xYtCvPRJVJ4"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=wLF7zKT4aDc"
+        },
+        {
+          "player": "てのり(Tenori)",
+          "videoUrl": "https://www.youtube.com/watch?v=_j0MWF2Rqvo"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://youtu.be/EiFFjrRm7QY"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/WX-Ez6BEShU"
+        },
+        {
+          "player": "RedSlim777",
+          "videoUrl": "https://youtu.be/GfNi8-aieXk"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=kk-aLv0dybg"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://youtu.be/o9dNIzk-oFc?si=ylii81Fst6KQpNIq"
+        },
+        {
+          "player": "わかじょん(Wakajohn)",
+          "videoUrl": "https://youtu.be/KdIATMq2I6k?si=uIkYAkt8pm5AYwZ-"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=PBjnXbFg4OI"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/LVgs9mwDgsE?si=gXFIbHR_XyurVb14"
+        },
+        {
+          "player": "Nils_SM64",
+          "videoUrl": "https://youtu.be/jxulOZmKs1w?si=eCRjCPrBUtx8wz9-&t=38640"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=P-O_Ndmarsc"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=feI5ipLo_S8"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=e9ODDRPCC50"
+        }
+      ]
+    },
+    {
+      "position": 75,
+      "stage": "Everlasting Encore",
+      "name": "The Lonely Blue Building",
+      "tier": 6.72,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-the-lonely-blue-building",
+      "description": "Welp, I did it again!\n\n12 hours for this one, 6 practice 6 attempts, + the like 40 hours the other stars took.\n\nStars 4+5+6 will all be one video because how similar they are. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=7U8Jc3lU3VE"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/xIvsusLOLJk"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/-5br2D1tIwU?t=2916"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/ftpFv_buN9c"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/5h8qYGReNlM?si=_C5MCba-2o241D_f&t=1"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=q7PsyUYSjQc&ab_channel=Roserade64"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/mMH-fIAz1y4?si=dRA6ZIWgC6LhAyqq"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=14i5qLRBsZU"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=iKZJeeOOjsg"
+        }
+      ]
+    },
+    {
+      "position": 76,
+      "stage": "Jungle of the Profaned Flame",
+      "name": "Tower of Gold",
+      "tier": 6.62,
+      "hacks": [
+        "SecS"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 77,
+      "stage": "Fort Maladie",
+      "name": "100 Coins",
+      "tier": 6.6,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 78,
+      "stage": "Surreal Ascended Devotion",
+      "name": "Red Coins",
+      "tier": 6.6,
+      "hacks": [
+        "CotE"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 79,
+      "stage": "Acidic Arsenic Swamp",
+      "name": "Red Coins, Updated Version",
+      "tier": 6.59,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/acidic-arsenic-swamp-red-coins-updated-version",
+      "description": "quite an enjoyable experience with the new pathing options included in the nerf (?)\n\nhonestly I'm not sure this is a lot easier now, definitely feels similar to C9 reds in difficulty\n\nthis also only took a little under 10 hours, but it didn't really feel like a fluke, mostly because the first two paths are a lot harder than the last one\n\nAlso, hitting the wallkicks at 7:50 is super satisfying, for that alone this grind was fun ~ Unendlich",
+      "completions": [
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=5KXbgwo_yhA"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/QdHwEiX45js?si=i5E9DOQrrn7YfLhx"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://youtu.be/u3e1W-39Vqc?si=zrWK6P1UneqTKLt6&t=1140"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/UC7HN40eknk?si=UhhG5vCm50JTnctp&t=1335"
+        }
+      ]
+    },
+    {
+      "position": 80,
+      "stage": "Deteriorated Astral Plane",
+      "name": "Dispersed Astral Projections",
+      "tier": 6.58,
+      "hacks": [
+        "CotE"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 81,
+      "stage": "Beginning the Tragedy",
+      "name": "First Meeting of the 2nd Round",
+      "tier": 6.57,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/beginning-the-tragedy-first-meeting-of-the-2nd-round",
+      "description": "It wasn't as annoying as I thought it would be. Not much to say. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/z_vJstqlC6E"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/z_vJstqlC6E"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/YalhhtZ7luQ"
+        },
+        {
+          "player": "鳥氏(Torishi)",
+          "videoUrl": "https://youtu.be/pnu3S5_T_ns"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=WnvL4FN0Fx4"
+        },
+        {
+          "player": "てのり(Tenori)",
+          "videoUrl": "https://www.youtube.com/watch?v=BDt6PyRKHVM"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://www.youtube.com/watch?v=qKxM32Utosc"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://www.youtube.com/watch?v=cet8xF16A4Y"
+        },
+        {
+          "player": "drunkrazy",
+          "videoUrl": "https://youtu.be/eDZLHzPyH5M"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://youtu.be/Dgjo6vrO7Tc"
+        },
+        {
+          "player": "Samp",
+          "videoUrl": "https://youtu.be/XVPvWXzMs3c"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://youtu.be/CYOkCpBads8?si=vInVtI9UB6FAnPYt"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=tGPRMeQlqyE"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=OgXrZZc4sZU"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/9PDWfxf3Lv8?si=UqIpW9gfUqyl78es"
+        },
+        {
+          "player": "Nils_SM64",
+          "videoUrl": "https://youtu.be/jxulOZmKs1w?si=38R6n7IcYJZEn53S&t=19295"
+        },
+        {
+          "player": "miam",
+          "videoUrl": "https://www.youtube.com/watch?v=tCJt1jgQrpA"
+        }
+      ]
+    },
+    {
+      "position": 82,
+      "stage": "The Darkness Nova",
+      "name": "Tear Stone",
+      "tier": 6.56,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/the-darkness-nova-tear-stone",
+      "description": "Another stage in OW3 Done! This one doesn't have too much to say about it, it's just a simple fun stage that's really hard, but again only took one attempt session. There's a few sections like the cliffs with the slopes and the precision jumps and tricky wallkicks that are a bit harder than the rest, but no MASSIVE difficulty spikes here. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/ZgVPUWaRIrA"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/wxnWD6M-TnY?t=1574"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/Hd4fT8VDumE"
+        },
+        {
+          "player": "darkdog",
+          "videoUrl": "https://youtu.be/4KoC23YmYns"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/QKGOCsu4mnA?t=1"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/VESgkfXqOYY?t=45"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=qppQyhTBIWk"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=XKisTNxCyd8"
+        },
+        {
+          "player": "Samp",
+          "videoUrl": "https://youtu.be/-lf_OgJb1WY?feature=shared"
+        },
+        {
+          "player": "Serium",
+          "videoUrl": "https://www.youtube.com/watch?v=9Y9uT98_1pk"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=La3cVvxEuIc"
+        }
+      ]
+    },
+    {
+      "position": 83,
+      "stage": "Infinite Exosphere",
+      "name": "Exojourney Through the Lost Mini-Universe",
+      "tier": 6.53,
+      "hacks": [
+        "LU2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/lu-series/lu2/infinite-exosphere-exojourney-through-the-lost-mini-universe",
+      "description": "Recently this course got nerfed. Some hardest sections got nerfed and it made this course much more doable. And a lot of QSLG sections got removed. With these changes, I really like this course now, this is one of my favorite. ~Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://www.youtube.com/watch?v=uBwqv6Yb7UI"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=t7ckJjprgpw"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/uAl0OXLXrcY?si=t5FO7uKT9oPLCyNZ"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/3xNMOoFfrJE?si=le08TxqYORjedtc8&t=2767"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://youtu.be/sbMXC9YCeHg?si=NgIxgGDQaYS8FIbT&t=3550"
+        }
+      ]
+    },
+    {
+      "position": 84,
+      "stage": "Holy Escape",
+      "name": "Hope Found in Goliath",
+      "tier": 6.53,
+      "hacks": [
+        "UT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ut/holy-escape-hope-found-in-goliath",
+      "description": null,
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=jvDOxMkL-5g"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=zN0jb4mHBSQ"
+        }
+      ]
+    },
+    {
+      "position": 85,
+      "stage": "Forgotten Mausoleum",
+      "name": "Visiting the Grave of Amnesia",
+      "tier": 6.5,
+      "hacks": [
+        "TED"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/b/ted/forgotten-mausoleum-visiting-the-grave-of-amnesia",
+      "description": "One of the most painful grinds I've done and perhaps THE most painful grind not done for a new hardest. Over the course of a month, I choked with all reds in this star a staggering TWENTY times. The ending is absolutely brutal and very long. Just so ridiculous overall. I choked the final pyramid slopes section 3 times, which was really devastating. I had a few chokes to the slopes right before them as well (namely the jump dive onto the part right before pyramids) and numerous chokes to the angled wallkicks right before that because they have weird collision at some points. Honestly, just really glad this is done.\n\n~MorningStorm",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=TlY_OqLJMp0"
+        }
+      ]
+    },
+    {
+      "position": 86,
+      "stage": "Furina Cauldron",
+      "name": "Nation of Justice and Tragic Brats",
+      "tier": 6.5,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 87,
+      "stage": "Plate Panic",
+      "name": "Red Coins",
+      "tier": 6.5,
+      "hacks": [
+        "CW"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 88,
+      "stage": "Wall Wall Melancholy",
+      "name": "120 Coins",
+      "tier": 6.48,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/wall-wall-melancholy-120-coins",
+      "description": "I really cannot describe just how insanely brutal the grind to get this star was. I'm really, truly proud of the persistence and resilience I demonstrated in completing this monster of a star. ~MorningStorm64",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=BvXzOqog_yo"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/9k8Vq2gT3js"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://www.youtube.com/watch?v=EjN-w2ewayI"
+        },
+        {
+          "player": "てぃらん(thiran_29)",
+          "videoUrl": "https://www.youtube.com/watch?v=6o5Rpyf3YEs"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://www.youtube.com/watch?v=H_4T7ZN7xCw"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/9HMyWOzGkUk"
+        },
+        {
+          "player": "Gabriel Games SM64",
+          "videoUrl": "https://www.youtube.com/watch?v=tqiWMLBf4Kw"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=gEmS9ZhR1XY"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/qMlNiiG48Bk"
+        },
+        {
+          "player": "Bubby64",
+          "videoUrl": "https://www.youtube.com/watch?v=0wKUg2PqVP0"
+        },
+        {
+          "player": "うえまる(Uemaru)",
+          "videoUrl": "https://youtu.be/poa_gLtMVqU"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/_mOl3113Qgs"
+        },
+        {
+          "player": "Samp",
+          "videoUrl": "https://youtu.be/9cAr9-Cc6Uk"
+        },
+        {
+          "player": "ゆっち(Yutti)",
+          "videoUrl": "https://www.youtube.com/watch?v=lA2FO584U9U"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/Sgn9L72QiVI?si=a6p95jR2On1G7Osa"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=BRmHvAJ1QaA"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/FUmntHbIua8?si=7RFBVzPunqSo6S81"
+        }
+      ]
+    },
+    {
+      "position": 89,
+      "stage": "Everlasting Encore",
+      "name": "Seen from Far Away",
+      "tier": 6.43,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-seen-from-far-away",
+      "description": "My new hardest star. To say this is difficult is a massive understatement. It's star 1 with added jumps at the end, so now instead of getting to be confident you'll probably get it after getting to the end, you have to deal with some really tough jumps, it's very long, very hard, took lots of practice but we finally got it. I'm incredibly proud of this. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=CDxoP5TKrYI"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/MrsGLrJcro8"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/owrAv1ieppw?list=PLbiUJG-R_bGFN7sTaFKOoJ4IYyolE2sy4"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://www.youtube.com/watch?v=KXNqUghRjVs"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://youtu.be/E4F40WxCz-s"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/8m1QEBgUVKs"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=0RilikEI2uQ&t=14s&ab_channel=Roserade64"
+        },
+        {
+          "player": "ザマス(Zamasu)",
+          "videoUrl": "https://www.youtube.com/watch?v=Df1xO671htc"
+        },
+        {
+          "player": "Phanton",
+          "videoUrl": "https://www.youtube.com/watch?v=KBWfzr9vb80"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=CtfNCAdVO_M"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=01DFsnE7rfs"
+        }
+      ]
+    },
+    {
+      "position": 90,
+      "stage": "Rhythmic Ominous Dream",
+      "name": "Shining Ungrateful Fates",
+      "tier": 6.43,
+      "hacks": [
+        "VM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/victory-series/vm/rhythmic-ominous-dream-shining-ungrateful-fates",
+      "description": "\"I watched the theory tas many times the past years, but this star seemed so out of reach. Now after I beat GotE, I tried this star once again and also played through it with states. There were a bunch of really hard jumps, but especially one red gave me a lot of trouble. I tried to find strats and build up consistency for over 6h, but I just couldn't. I told shin3 about it and she nerfed that red twice and lets just say it was still the by far worst red in the stage.\n\n...\n\nIt's hard to judge the actual difficulty of this star, since I feel like most parts are decently consistent, but those 2 luck parts make it so much worse and due to the length of this star, dying to the most random stuff can easily happen. After thinking about it for a while, I consider this being my 4th hardest star I ever got.\"s~ katze789",
+      "completions": [
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=_IdPF6Ve3tA"
+        }
+      ]
+    },
+    {
+      "position": 91,
+      "stage": "Serium's Delirium",
+      "name": "The Ultimate Experience",
+      "tier": 6.42,
+      "hacks": [
+        "TtR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ttr/seriums-delirium-the-ultimate-experience",
+      "description": null,
+      "completions": [
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://youtu.be/ObmDh22A6Bk?si=3Pt0gwb86swnZ-uz&t=1210"
+        },
+        {
+          "player": "RedSlim777",
+          "videoUrl": "https://www.youtube.com/watch?v=T1pkftJx1XE"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/kIQOzO8jSWo?si=340Ktd4-wvRpObAg&t=1219"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=EyWy3YbzGeU"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/_x7DassD6cI?si=MiKNQ7XOrPEVcWE7&t=1344"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=NnYHRuiXCcc"
+        },
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://youtu.be/HiOxNXY4iHU?si=ULrV73v57rfZedMl&t=27727"
+        },
+        {
+          "player": "youz512",
+          "videoUrl": "https://www.youtube.com/watch?v=MzLfCwTgxv4"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=5-wCxm9zEKo"
+        },
+        {
+          "player": "Isometer",
+          "videoUrl": "https://www.youtube.com/watch?v=K2QiWKLxKYw"
+        },
+        {
+          "player": "Coni-Chan",
+          "videoUrl": "https://www.youtube.com/watch?v=NIZIQF0J-RA"
+        },
+        {
+          "player": "SoLegga",
+          "videoUrl": "https://www.youtube.com/watch?v=7ZdRB58NT1k"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://www.youtube.com/watch?v=h13SZbvu7i8"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=SFvk1pfPfiY"
+        }
+      ]
+    },
+    {
+      "position": 92,
+      "stage": "Bowser's Vast Desert Base",
+      "name": "A Dozen Squared Across the Massive Structure",
+      "tier": 6.4,
+      "hacks": [
+        "EESL"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/minihacks/d/eesl/bowsers-vast-desert-base-a-dozen-squared-across-the-massive-structure",
+      "description": "Had to redo this star since I lost the video when I deleted my previous YT channel making this BY FAR the hardest star I've done more than once at the time of upload. It felt harder and took longer but my worst choke this time around was 84/144 compared to 132/144 the first time. I'm also pretty happy I managed to shave more than 10 minutes off the previous completion I did of this star.\n\ns~ MorningStorm",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=JT1tnv-R6ms"
+        }
+      ]
+    },
+    {
+      "position": 93,
+      "stage": "Eclipse of the Shit",
+      "name": "Big Dick John's Grocery Store Heist",
+      "tier": 6.4,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/eclipse-of-the-shit-big-dicks-johns-grocery-store-heist",
+      "description": "My name is D'Bank. Robin D'Bank\n\n~ Dolphino",
+      "completions": [
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=3GAdigxhkRM"
+        }
+      ]
+    },
+    {
+      "position": 94,
+      "stage": "Integration of Fragments",
+      "name": "Red Coins",
+      "tier": 6.37,
+      "hacks": [
+        "IoFA"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/iofa/integration-of-fragments-red-coins",
+      "description": "IoF Append is done, and relatively painlessly too. This star was about 2 hours of practice and 2 hours of attempts, the normal stars weren't too bad either. Fun Stage, and with this there is officially only one star before I can say I beat the entirety of IoF! I've already practiced it a bit but now it's time to take it serious :). ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/_FKCB41yXwI"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/_FKCB41yXwI"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/Fj2vNn6JezQ"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/G6jhVfMWfs8"
+        },
+        {
+          "player": "CaptainBowser",
+          "videoUrl": "https://youtu.be/oh5SyEqeC7Q"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/wjCmRZf2O68"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://youtu.be/xwKjc9bNvYQ?si=MfznQ1OxLcsj1q9X"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/F-Lr6IbHXSo?si=cmRIQAZTNmobvYMr"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/0LSReHM04w4?si=D4ulSqqk9jWLMJdf"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=FtkajYdTIPE"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/pqf6F5dTipM?si=mLBES7SrAFhioiIF"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=STNS0noWtZk"
+        },
+        {
+          "player": "slint687",
+          "videoUrl": "https://www.youtube.com/watch?v=xoSvMWiMCq0"
+        }
+      ]
+    },
+    {
+      "position": 95,
+      "stage": "Final Tragedy",
+      "name": "Purple Needles of Painful Reproach",
+      "tier": 6.35,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-c8-15/final-tragedy-purple-needles-of-painful-reproach",
+      "description": "I practiced this star for a good couple of hours, probably like around 3 or 4 hours? I never kept track. I didn't expect to get it today but somehow after less than an hour and a half of attempts, I just got it. I died twice to the final wallkicks which is way less than I expected. I think this star is super cool, enjoy! ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=yUDgAmOtlTU"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/h0tCSiQMM4Y"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "http://youtu.be/LMzKcu8y1LQ"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/SUZgbhgFnFU"
+        },
+        {
+          "player": "Phanton",
+          "videoUrl": "https://youtu.be/2nYTMShasOQ"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/4y1GyrBBU1w?si=a_FwyuoOMlVk4jxh&t=1215"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://www.youtube.com/watch?v=sUCjIF8lDX4"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/ChcLDgHstrQ?si=Tm4sxw8197ULPCkG"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/7Yh617YU7AI?si=c_xBZXT_ErxToGGu&t=1720"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=VAcTijZWHV8"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=glVFOH8WeH4"
+        }
+      ]
+    },
+    {
+      "position": 96,
+      "stage": "Aftershock Nightmare",
+      "name": "Red Coins",
+      "tier": 6.35,
+      "hacks": [
+        "RoW"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 97,
+      "stage": "Divine Sentence",
+      "name": "Celestial Climb",
+      "tier": 6.33,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/divine-sentence-celestial-climb",
+      "description": "\"This star was absolutely punishing. It's hands down the hardest non-coin star I've ever collected. I had chokes to the final QSLGs, the long jump after slopes, and the slopes themselves as well as numerous chokes to the precise wallkicks after the momentum lavabounces. I would put this as the 5th hardest star I've collected in this game so far, below C13 reds and above B2 reds. It sits close to the border between tiers 6 and 7 in terms of difficulty.\" ~ MorningStormSM64",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/SFUX1NJMj00?t=840"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/olmmpDG3iP4?t=815"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/EHKzDxi55bA"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/3sXjml08o8A?t=2"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/HV1mFxcq5G4?si=ePAo6eHYM42HvFvS&t=753"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/UR-y_5icQXA?si=jWYTHQtDlf8nr45i"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=jgUUCocanwg"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=9TnBrjfP9p4"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=57gX5fqFY5M"
+        },
+        {
+          "player": "youz512",
+          "videoUrl": "https://www.youtube.com/watch?v=dcpHzd1zqyA"
+        }
+      ]
+    },
+    {
+      "position": 98,
+      "stage": "Venina",
+      "name": "100 Coins",
+      "tier": 6.33,
+      "hacks": [
+        "SM74E4"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/classic-kaizo-edits/74eeee/venina-100-coins",
+      "description": "This star was brutal, I couldn't get past the the first half for the longest time, and then my first attempt that got to 16/33 red coins got it, probably thanks to the fact that I practiced the second half a lot last night. The speedkick at the start is really hard, and took forever to get good at, and those boxes are rough. Cool star though. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=H8s78Olxnco"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://www.youtube.com/watch?v=hp7PrPFBaHE"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/jiLgMI04jVQ?t=1"
+        },
+        {
+          "player": "CartoonBuffoon",
+          "videoUrl": "https://youtu.be/5w2gDlBtSVw?t=1601"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/hJGswH346OM?si=i8w9KSytP-ELjKGQ"
+        }
+      ]
+    },
+    {
+      "position": 99,
+      "stage": "Wings of Icarus",
+      "name": "Red Coins",
+      "tier": 6.32,
+      "hacks": [
+        "SMEJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/smej/wings-of-icarus-red-coins-area-1",
+      "description": "It was one of the most fun star I've ever gotten. ~Yuya",
+      "completions": [
+        {
+          "player": "Yuya",
+          "videoUrl": "https://youtu.be/rsMXgtu-U1Q"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/EkoK8eCs_bA?t=1666"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/IPgsXjnrnEw?si=1gvV4vDxqtQrZkc2"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=rTmorwDONQ4"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/TI5ra1LT8Cs?si=V_y1VEsOpW-jInxi&t=1724"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=_5B_EfbNtqM"
+        },
+        {
+          "player": "Serium",
+          "videoUrl": "https://www.youtube.com/watch?v=5YPuaMW8p1o"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=NUEho3ldAek"
+        }
+      ]
+    },
+    {
+      "position": 100,
+      "stage": "Bowser's Babylon",
+      "name": "Red Coins",
+      "tier": 6.31,
+      "hacks": [
+        "SNR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/snr/bowsers-babylon-red-coins",
+      "description": "This stage and star is awesome! Not much to say about the grind really, just a consistently hard star with some tricky precise jumps, and honestly I just liked it and wanted to show it off, especially since it's pretty hard! Enjoy :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=HZdMw-O0Gi0"
+        },
+        {
+          "player": "Gian_97",
+          "videoUrl": "https://www.twitch.tv/videos/1504632402"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/2h-XwTd_T8g?t=1881"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/_bsdy88DxPE"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/ZlYPsP2iOlk"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/6X7TK_Vd8tI"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=1iGQmIDLLFI"
+        },
+        {
+          "player": "Serium",
+          "videoUrl": "https://youtu.be/hkBySRQaOMs?si=C_7QKu_MWf7KNUEg"
+        },
+        {
+          "player": "mule",
+          "videoUrl": "https://www.youtube.com/watch?v=Rr_I1MBBhdo"
+        },
+        {
+          "player": "Shinji",
+          "videoUrl": "https://www.youtube.com/watch?v=_dx7ebCLgbY"
+        },
+        {
+          "player": "AuthenticBrine",
+          "videoUrl": "https://www.youtube.com/watch?v=qTjfzNxJVUs"
+        }
+      ]
+    },
+    {
+      "position": 101,
+      "stage": "Heaven of Faith",
+      "name": "Cherry Coins of Faith",
+      "tier": 6.29,
+      "hacks": [
+        "SotB2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/sotb-series/sotb2/heaven-of-faith-cherry-coins-of-faith",
+      "description": "This level was brutal. The first four stars weren't terrible, but secrets and reds were insanely difficult. Reds was without a doubt the hardest star I've ever collected before. There are a ton of jumps that can easily kill you all throughout the star. The longjump onto the snifit is very difficult to get consistent, the crossovers give you bad collision all the time, there are numerous triple jumps which often need to be frame perfect. I did the path with the snifit jump first in secrets because I found it to be the harder one, but by the time I got to reds, I honestly found the path with the crossovers harder so I changed up my route. I decided to combine reds and 100s here because throughout getting reds, you almost get 100 coins anyway. The only thing that you need to do differently that you wouldn't have to do if you were doing reds separately is get the one blue coin switch on the side of the house, but I found those blue coins very easy honestly so I didn't see a purpose in separating the two stars. Similar to course 4, I wish that the reds were a little shorter. I didnt have very many deaths far in but I had one to 16 reds which was like 21 minutes in the star at the time and losing a 21 minute long attempt is an easy way to lose motivation for attempting the star. ~mopplopmopplop",
+      "completions": [
+        {
+          "player": "mopplopmopplop",
+          "videoUrl": "https://youtu.be/Zgzg61W-eGI?t=1813"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=F33vgPLTHEw"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=RXaZOUGmBFU"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=u6-2lz4gWmQ"
+        },
+        {
+          "player": "HIbaNYA",
+          "videoUrl": "https://youtu.be/jJqMI4LQcGA"
+        },
+        {
+          "player": "LocaMash",
+          "videoUrl": "https://youtu.be/jJqMI4LQcGA"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/PRWSRDLxDg0"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/q9zhRu8J1Jk"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/u6vXLUBkuGQ?t=16901"
+        },
+        {
+          "player": "BombasticDaniel",
+          "videoUrl": "https://youtu.be/_CeAp7ex4eQ"
+        },
+        {
+          "player": "MrSqurly",
+          "videoUrl": "https://youtu.be/NaC2_lyZ-yM?t=1725"
+        },
+        {
+          "player": "烏合(Ugoh)",
+          "videoUrl": "https://youtu.be/LDcfUDqZA18"
+        },
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://youtu.be/Z70vIlCYvgo"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/Rm0D8RFWe0Q"
+        },
+        {
+          "player": "BadBoyBB",
+          "videoUrl": "https://youtu.be/K4z3Lf38kbc?si=DXn4hy1LNJWFxQnN&t=20405"
+        },
+        {
+          "player": "華扇(kasen)",
+          "videoUrl": "https://youtu.be/nfvZiWt50hw"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://youtu.be/EyGrvzXmrQA"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://youtu.be/XG_sPcbSxkM"
+        },
+        {
+          "player": "Isometer",
+          "videoUrl": "https://youtu.be/OdiJyXzDrG8?si=glvGZWOzdkxEx65i"
+        },
+        {
+          "player": "Bellring",
+          "videoUrl": "https://youtu.be/peyurbr0XmA"
+        },
+        {
+          "player": "sill",
+          "videoUrl": "https://youtu.be/_rJjv7xy6GA"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=wcBOfHpiZ9k"
+        },
+        {
+          "player": "もろこし(Morokoshi)",
+          "videoUrl": "https://www.youtube.com/watch?v=idmmT9olLkY"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/goMLO4KqKxw?si=t0U8xkDDG-Y3CMVJ&t=8549"
+        }
+      ]
+    },
+    {
+      "position": 102,
+      "stage": "Ven Ven Nenocholy",
+      "name": "Blood-Red Encouragement From My Ruined Friend",
+      "tier": 6.28,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/ven-ven-nenocholy-red-coins",
+      "description": "YEP I redid this star, so it's 100% legit and holy fuck I got unlucky.\n\nYou can't realisticly die after getting to the 31st red, so both 30s I had pretty much died to the last jump of the star and even that jump isn't really hard, it's just a basic switch jump. All 6 ending chokes never happened once in practice. One 28 died to the game eating one buffer input, next one to collision, other one to bad box rng, which can be seen in the video from yesterday. I never got bad box rng in practice with my setup, that's why I got so mad that my hand started to bleed, which probably will become my second scar I get from sm64.\n\nMy 29 died to somehow undershooting after the jump dive, my first 30 to somehow undershooting the last switch and the second to hitting the edge, so I couldnt longjump.\n\nBesides those chokes I felt super miserable during this grind, that's why I consider this one of my worst grinds of all time. Genuinely didn't feel that depressed since 2022.\n\nI thought about going back to my old route and doing top first, but I felt like I couldn't do the entire rest of the star under so much pressure. The choke counter would've been inaccurate and doing the ending countless of times would've been pointless as well. Seems like sticking to this route was a good idea in the end. Besides thinking about it a lot, I am really happy I didn't quit and ended up getting the star. So surely now I can take a break from kaizo stars around this difficulty Clueless\n\n~ katze789",
+      "completions": [
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=PvZyR035Wiw"
+        },
+        {
+          "player": "NunChuckya",
+          "videoUrl": "https://www.youtube.com/watch?v=weS547TYiSU"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=r7Y8R8mtGjU"
+        }
+      ]
+    },
+    {
+      "position": 103,
+      "stage": "Final Destination",
+      "name": "Tick and Tocking Mode",
+      "tier": 6.26,
+      "hacks": [
+        "LLT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/llt/final-destination-tick-and-tocking-mode",
+      "description": "It might be too early to call but honestly, this is probably my favourite kaizo star.\n\nSpawn aside, every jump feels super fun to learn and satisfying to pull off. Nothing feels better than taking minutes just to get a certain jump once with savestates into being 95% consistent at them with a little practice and adjustments.\n\n~ Isometer",
+      "completions": [
+        {
+          "player": "Isometer",
+          "videoUrl": "https://www.youtube.com/watch?v=xPaRvT_Rkvs"
+        }
+      ]
+    },
+    {
+      "position": 104,
+      "stage": "Dimension of Realms",
+      "name": "Rainbow Secrets",
+      "tier": 6.25,
+      "hacks": [
+        "FM"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/fm/dimension-of-realms-rainbow-secrets",
+      "description": "\"Super fun and creative level with a lot of cool gimmicks and tech movement. But very very hard.\n\nSecrets is the hardest star by far I'd say. I won't be doing reds for now, as I think it might be harder than my hardest star.\"\n\n~amsix",
+      "completions": [
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=jP9cT29W0tw"
+        }
+      ]
+    },
+    {
+      "position": 105,
+      "stage": "Everlasting Encore",
+      "name": "Break Into the Cage",
+      "tier": 6.25,
+      "hacks": [
+        "TWDE"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/series/tw-series/twde-b2-tdawn/everlasting-encore-break-into-the-cage",
+      "description": "This is in my opinion the hardest star I've ever gotten in my life. It's really brutal and quite long and basically every jump can end your attempt. In fact, I died to the very last jump in this star about 40 minutes before getting it. It's insanely difficult and I'm very happy I got it, as well as excited since the other stars in this level are going to be even harder :) ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=aQPivts9IoA"
+        },
+        {
+          "player": "アクロさん(Akuro)",
+          "videoUrl": "https://youtu.be/90tDqL8sAxs"
+        },
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/NOQcTXFwg38"
+        },
+        {
+          "player": "烏合(Ugoh)",
+          "videoUrl": "https://youtu.be/7uuaB8m59kg"
+        },
+        {
+          "player": "SomeBro",
+          "videoUrl": "https://youtu.be/5xfhXcssKHE"
+        },
+        {
+          "player": "てのり(Tenori)",
+          "videoUrl": "https://www.youtube.com/watch?v=HTj7h7CQTCc"
+        },
+        {
+          "player": "コウガ兵(Kougahei)",
+          "videoUrl": "https://www.youtube.com/watch?v=KqJNaPr-4ZQ"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://youtu.be/xiANS2EQnso"
+        },
+        {
+          "player": "ストレンジャー(Stranger)",
+          "videoUrl": "https://youtu.be/HVvIFs25z2Y"
+        },
+        {
+          "player": "RobtopX",
+          "videoUrl": "https://www.youtube.com/watch?v=t0LTv2OH1Wc&ab_channel=Roserade64"
+        },
+        {
+          "player": "ザマス(Zamasu)",
+          "videoUrl": "https://youtu.be/zGnKYlWK8RA?si=2sVRBlLQURYPCJCV"
+        },
+        {
+          "player": "Phanton",
+          "videoUrl": "https://www.youtube.com/watch?v=rstmMiRQRfc"
+        },
+        {
+          "player": "R",
+          "videoUrl": "https://youtu.be/3GsefAQtPv0?si=WCdAiya9X6Ezu_4H"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=XmjPiPFpxrw"
+        }
+      ]
+    },
+    {
+      "position": 106,
+      "stage": "Mare Tranquillitatis",
+      "name": "Purely Red Hell",
+      "tier": 6.21,
+      "hacks": [
+        "SMEJ"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/smej/mare-tranquillitatis-purely-red-hell",
+      "description": "\"My first upload in a while! This is a tough star to kick off the first level in the super kaizo part of this game. It's not super interesting or anything but it's a pretty fun level with a few interesting parts and a high difficulty throughout. I don't have much to say, just enjoy!\" ~ Pluto",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/901YFRnu-mk?t=2237"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/OhVhAc0XyMw"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://www.youtube.com/watch?v=914QrDpkfT4"
+        },
+        {
+          "player": "Serium",
+          "videoUrl": "https://www.youtube.com/watch?v=gCh3KXQ4dG8"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=CBVVjDAHlpM"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=7mFQZQ_703s"
+        },
+        {
+          "player": "あやだか(Ayadaka)",
+          "videoUrl": "https://www.youtube.com/watch?v=wjtQYHeQYgw"
+        }
+      ]
+    },
+    {
+      "position": 107,
+      "stage": "Tsucnent's Dream But Green",
+      "name": "Red Coins But Green",
+      "tier": 6.2,
+      "hacks": [
+        "SMTC"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 108,
+      "stage": "Transparent Obscure Ruins",
+      "name": "75 Red Coins Impossible",
+      "tier": 6.2,
+      "hacks": [
+        "SM76NE"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 109,
+      "stage": "Bovine Sentence",
+      "name": "Competitive Red Coin Eating",
+      "tier": 6.2,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/wc2/bovine-sentence-competitive-red-coin-eating",
+      "description": null,
+      "completions": [
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=pm8ms818d3k"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": null
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=yE_bZ5O_eMM"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=4mdoaE1B9r8"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=C8j8iqQYx7c"
+        }
+      ]
+    },
+    {
+      "position": 110,
+      "stage": "Fragments of Treasure",
+      "name": "Red Coins",
+      "tier": 6.18,
+      "hacks": [
+        "IoF"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/iof/fragments-of-treasure-red-coins",
+      "description": "Now talking about reds. For me, reds was the hardest star in this hack so far. First 13 reds are not too hard. However, the path to 14th red is hard. Then, 17th red is scary. I used firsty strat but you can die easily by not getting firsty in a row. The intended way for 17th red seemed so difficult so I didn't even try. So idk which strat is better. Last 3 reds are so scary. It's hard to dodge the fire for 20th red. The chuckya near 21th red is so annoying. And wallkick section is hard too. You have to do BLJ 2 times to get last 2 reds, I once failed 2nd BLJ and it made me so sad. The final box section is so scary. Glad I didn't choke there. ~Rhymew555",
+      "completions": [
+        {
+          "player": "りみゅー(Rhymew555)",
+          "videoUrl": "https://youtu.be/USFCHVbffuc?t=1590"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/GzKaeNzsO7Q"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/PdZ2HjDVtLs"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/YreHvqg1iT4"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/YvubNImOwV0"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/OQZbK8trHHs?t=1328"
+        },
+        {
+          "player": "CaptainBowser",
+          "videoUrl": "https://youtu.be/HaJ1YwhEAfc"
+        },
+        {
+          "player": "Standback",
+          "videoUrl": "https://youtu.be/7Zfdm9gh4Zk?si=cFRxgbu__Yms4Bf-"
+        },
+        {
+          "player": "darkdog",
+          "videoUrl": "https://youtu.be/WOJQjTr-0yY"
+        },
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=3c9aH44Y3Wg"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=m0qZoMuVObs"
+        },
+        {
+          "player": "Nuwitch",
+          "videoUrl": "https://www.youtube.com/watch?v=UaPSoLGLeyQ"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=3RLkJr_vYzE"
+        },
+        {
+          "player": "Muimania",
+          "videoUrl": "https://www.youtube.com/watch?v=rWFiuD7BOyE"
+        },
+        {
+          "player": "hellrage1341",
+          "videoUrl": "https://www.youtube.com/watch?v=pFpt--NFKag"
+        },
+        {
+          "player": "slint687",
+          "videoUrl": "https://www.youtube.com/watch?v=BaMcQm0T8Ps"
+        },
+        {
+          "player": "Patinho",
+          "videoUrl": "https://www.youtube.com/watch?v=ESgKNa0cRCg"
+        },
+        {
+          "player": "miam",
+          "videoUrl": "https://www.youtube.com/watch?v=c6j2ACp9SA4"
+        }
+      ]
+    },
+    {
+      "position": 111,
+      "stage": "Komachi's Junk Castle",
+      "name": "Red Coins",
+      "tier": 6.17,
+      "hacks": [
+        "LLT"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/llt/komachis-junk-castle-red-coins",
+      "description": "This star is an \"overworld\" star in Shin3's new romhack, Lost Lunatic Trials. It's not really an overworld star though, as if you die, your collectibles are lost, meaning all 9 reds must be collected in one go. Each red requires a mini challenge, albeit only 6 are really challenging. That being said, 2 of these reds are very hard, requiring lots of practice with navigating the DJ objects, namely the icosahedrons and the pinwheels. In total this took about 4.5 hours of combined practice and attempts to do, and honestly I think this might rival star 3 from Dj0nk's Junk in difficulty, but who knows! At the very least I think it's a super cool star :) ~ Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/mh3Lk-Drfwc?si=--ZEWP3k9NZqIdbb"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/8Nf6BtAh4Hk?si=BfSMcUq8EWn-Ttcz"
+        },
+        {
+          "player": "ozark",
+          "videoUrl": "https://youtu.be/y6i_06W3j_Q?si=Ca66DoUSum4WKBkb"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/zMPXiCkPocY?si=_KYLc9oZvOAUNRB9"
+        },
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://youtu.be/RK5kt7b4Aow?si=dd6WT8XiczIHZvDx"
+        },
+        {
+          "player": "Patinho",
+          "videoUrl": "https://www.youtube.com/watch?v=5XUBcCQGgH0"
+        }
+      ]
+    },
+    {
+      "position": 112,
+      "stage": "Venina",
+      "name": "33 33 33 33 33 33 3 3 33 3 3 3 3 333 3 3 3 3 3 3 3 3 3 3 3 3",
+      "tier": 6.15,
+      "hacks": [
+        "SM74E4"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/classic-kaizo-edits/74eeee/venina-33-33-33-33-33-33-3-3-33-3-3-3-3-333-3-3-3-3-3-3-3-3-3-3-3-3",
+      "description": "This star was brutal, I couldn't get past the the first half for the longest time, and then my first attempt that got to 16/33 red coins got it, probably thanks to the fact that I practiced the second half a lot last night. The speedkick at the start is really hard, and took forever to get good at, and those boxes are rough. Cool star though. ~Pluto",
+      "completions": [
+        {
+          "player": "Pluto",
+          "videoUrl": "https://www.youtube.com/watch?v=H8s78Olxnco"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://www.youtube.com/watch?v=hp7PrPFBaHE"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/jiLgMI04jVQ?t=1"
+        },
+        {
+          "player": "CartoonBuffoon",
+          "videoUrl": "https://youtu.be/5w2gDlBtSVw?t=1"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/hJGswH346OM"
+        }
+      ]
+    },
+    {
+      "position": 113,
+      "stage": "Submerged Suffocation",
+      "name": "A Faint Glimpse of the Light",
+      "tier": 6.13,
+      "hacks": [
+        "TtR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ttr/submerged-suffocation-a-faint-glimpse-of-the-light",
+      "description": null,
+      "completions": [
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://youtu.be/lQMKVnlLB0Q?si=ijoose3spx5ZQ93Y&t=1191"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/6bP7kSJjyrQ?si=xE5Iw029zy_Ff8yd&t=1252"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/Udj5o9XIuis?si=8KkTWJtO3OP17J-d&t=1157"
+        },
+        {
+          "player": "RedSlim777",
+          "videoUrl": "https://www.youtube.com/watch?v=Wet8-LEhRjw"
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://youtu.be/DG3Xu9t_9Oo?si=c_HqlBhpuDzKbUsJ&t=1298"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=7bLn1Rvuru"
+        },
+        {
+          "player": "AndrewSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=HiOxNXY4iHU"
+        },
+        {
+          "player": "youz512",
+          "videoUrl": "https://www.youtube.com/watch?v=6fjpJd1TQcE"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=3lKuqV8I20k"
+        },
+        {
+          "player": "Coni-Chan",
+          "videoUrl": "https://www.youtube.com/watch?v=u-wqvcM3MKE"
+        },
+        {
+          "player": "Isometer",
+          "videoUrl": "https://www.youtube.com/watch?v=ryCkM4hyLGQ"
+        },
+        {
+          "player": "SoLegga",
+          "videoUrl": "https://www.youtube.com/watch?v=yQ8B7z-UyRk"
+        },
+        {
+          "player": "slint687",
+          "videoUrl": "https://www.youtube.com/watch?v=AF2xAw2w1UQ"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://www.youtube.com/watch?v=3GCdMeoFmDU"
+        },
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=EyiGRq4ETFg"
+        }
+      ]
+    },
+    {
+      "position": 114,
+      "stage": "Sudden Death Cave",
+      "name": "Intensely Challenging Red Coins",
+      "tier": 6.12,
+      "hacks": [
+        "TAIC TR"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/classic-hacks/taictr/sudden-death-cave-intensely-challenging-red-coins",
+      "description": "Not sure if those reds are the hardest or the second hardest star I've ever gotten, because TD reds are quite different, so it's hard for me to compare. I'd say c15 reds are a bit easier, because in theory there are only like 3 difficult sections, but I just choked WAY more than I did for TD reds - we will see what other people say about the difficulty when they do this star. ~katze789",
+      "completions": [
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/YDxMMjIADpM?t=2365"
+        },
+        {
+          "player": "LocaMash",
+          "videoUrl": "https://www.youtube.com/watch?v=XifVwun6wP0"
+        },
+        {
+          "player": "KingToad64",
+          "videoUrl": "https://www.youtube.com/watch?v=hOlF3zFpseg"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=3qRnFX2hfs4"
+        },
+        {
+          "player": "ssbm_astaroth",
+          "videoUrl": "https://www.youtube.com/watch?v=ONx9IyW51GY"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/1tf8d5wuv8s"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=GMtcKhMRYIA"
+        },
+        {
+          "player": "MrSqurly",
+          "videoUrl": "https://youtu.be/ovaBld4i1rY?t=1446"
+        }
+      ]
+    },
+    {
+      "position": 115,
+      "stage": "Ganyu Cauldron",
+      "name": "Overworking My 3000 Year Old Wife",
+      "tier": 6.11,
+      "hacks": [
+        "WC2"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/wc2/ganyu-cauldron-overworking-my-3000-year-old-wife",
+      "description": null,
+      "completions": [
+        {
+          "player": "shisyow",
+          "videoUrl": "https://www.youtube.com/watch?v=QPhvNhK18iQ"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": null
+        },
+        {
+          "player": "WouterBM",
+          "videoUrl": "https://www.youtube.com/watch?v=0gdaN9z8db0"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=6fT0ee0NKCo"
+        },
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://www.youtube.com/watch?v=Ybu-uY_DChM"
+        }
+      ]
+    },
+    {
+      "position": 116,
+      "stage": "Tampering Distortion",
+      "name": "Red Coins",
+      "tier": 6.11,
+      "hacks": [
+        "IoC"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-a/ioc/tampering-distortion-red-coins",
+      "description": "\"With this, I become the very first person to complete TD reds (Tampering Distortion reds) lol. Anyway, this is the 2nd hardest level in the game and reds here are quite a bit harder than anything in the main game, with only the other post game level Invasion of Chaos being harder. This star can be separated into the top half and bottom half of coins in my opinion, with the top half being where the majority of the hardest parts are. The bottom half still does its part to contribute to the difficulty though with lots of reclimbs padding the length of the star. There are some place where you can fall down and still save the attempt (like what happened at 4:08, leading me to have a weird route in this attempt) but this level is by no means merciful. I had some pretty painful chokes at 32/33, 27/33, and 26/33, all on different routes.\n\nThere were some really frustrating and disheartening moments in the 10-11 hours of attempts I took to get this (plus idk 3-5 more in practice?) but it was a lot better than something like SNR C13 reds due to the routing options and not having a long, drawn-out forced ending. I'm rating this one a 6.5 for now, it's very on the border of low tier 7/high tier 6.\" ~ MorningStormSM64",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/sR-X5At3IqE"
+        },
+        {
+          "player": "Pluto",
+          "videoUrl": "https://youtu.be/vX4Zg5QIOr4"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://youtu.be/-R2Kskxvr1I?si=HEb-rZkTJaiSmv-1"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://youtu.be/qhPgEelf9Dk?si=xePmoJd-JAxAEZpL"
+        },
+        {
+          "player": "WBM",
+          "videoUrl": "https://www.youtube.com/watch?v=vrMQPZqpL6A"
+        },
+        {
+          "player": "ヘルラージュ",
+          "videoUrl": "https://www.youtube.com/watch?v=qbAGMPeJvfU"
+        },
+        {
+          "player": "Unendlich",
+          "videoUrl": "https://www.youtube.com/watch?v=ykm9joWiBaM"
+        },
+        {
+          "player": "CaptainBowser",
+          "videoUrl": "https://youtu.be/_YQWk9-lZ3k?si=DA_fNaPndrSW-URb&t=1249"
+        },
+        {
+          "player": "amsix",
+          "videoUrl": "https://youtu.be/vdfGaZ82P7U?si=vkstzPN1l088EPxw&t=1969"
+        },
+        {
+          "player": "youz512",
+          "videoUrl": "https://www.youtube.com/watch?v=MNit2mQ9MGc"
+        }
+      ]
+    },
+    {
+      "position": 117,
+      "stage": "Bowser's Land of Tragedy",
+      "name": "Curse of Nightmares and Reality",
+      "tier": 6.1,
+      "hacks": [
+        "TW1.5"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/hack-spinoffs/series-edits/tw1-5/bowsers-land-of-tragedy-curse-of-nightmares-and-reality",
+      "description": "The hardest star I've gotten yet in this game and the 2nd hardest star in the current version of the game behind TDespair reds. I can't believe how fast I got this star, only in 3 sessions of attempts totaling 5.5-6 hours and maybe 4-ish hours of practice. So many jumps seemed like they'd take quite some time to build consistency on, but I got consistent so much faster than expected. I'd like to attribute this to me being a really good player more so than the star being easier but it's hard to say which is the case. ~MorningStorm SM64",
+      "completions": [
+        {
+          "player": "MorningStormSM64",
+          "videoUrl": "https://youtu.be/vnMXtP4DXpM"
+        },
+        {
+          "player": "katze789",
+          "videoUrl": "https://www.youtube.com/watch?v=ySPyEn0V9aQ"
+        },
+        {
+          "player": "SirNoCancel",
+          "videoUrl": "https://www.youtube.com/watch?v=qCSTn-loHYk"
+        }
+      ]
+    },
+    {
+      "position": 118,
+      "stage": "Floating Retro Desert",
+      "name": "Serve Us More Reds",
+      "tier": 6.1,
+      "hacks": [
+        "BSvol1"
+      ],
+      "sourceUrl": "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/other/large-hacks-b/bsv1/floating-retro-desert-serve-us-more-reds",
+      "description": "Me: WAITER! More Red Coins Please!!!!\n\nWaiter: I am the starfish. starfish noises\n\n~ Dolphino",
+      "completions": [
+        {
+          "player": "Dolphino",
+          "videoUrl": "https://www.youtube.com/watch?v=opnW9HSFhsY"
+        }
+      ]
+    },
+    {
+      "position": 119,
+      "stage": "Apocalyptic Terrace",
+      "name": "Coins of Pains",
+      "tier": 6.1,
+      "hacks": [
+        "TBV"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    },
+    {
+      "position": 120,
+      "stage": "Spectral Shadows",
+      "name": "First 17 Reds of Nightmare",
+      "tier": 6.1,
+      "hacks": [
+        "RoW"
+      ],
+      "sourceUrl": null,
+      "description": null,
+      "completions": []
+    }
+  ]
+}

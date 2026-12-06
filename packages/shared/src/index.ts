@@ -5,18 +5,18 @@ export type IdentityProvider = "discord" | "google";
 
 export interface HackSummary {
   id: number;
-  name: string;
-  creators: string | null;
-  url: string | null;
+  abbreviation: string;
+  name: string | null;
 }
 
 export interface StarSummary {
   id: number;
   slug: string;
+  stage: string;
   name: string;
   position: number;
-  points: number | null;
-  hack: HackSummary;
+  tier: number | null;
+  hacks: HackSummary[];
   clearCount: number;
 }
 
@@ -30,7 +30,7 @@ export interface PlayerSummary {
 export interface RecordEntry {
   id: number;
   videoUrl: string | null;
-  timeMs: number | null;
+  completionOrder: number | null;
   achievedAt: string | null;
   status: RecordStatus;
 }
@@ -38,11 +38,12 @@ export interface RecordEntry {
 export interface StarDetail extends StarSummary {
   description: string | null;
   videoUrl: string | null;
+  sourceUrl: string | null;
   records: (RecordEntry & { player: PlayerSummary })[];
 }
 
 export interface PlayerDetail extends PlayerSummary {
-  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "name" | "position"> })[];
+  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier"> })[];
 }
 
 export interface ApiError {

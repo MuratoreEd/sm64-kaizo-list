@@ -43,3 +43,8 @@ table.list tbody tr:hover { background: var(--row); }
 .num { text-align: right !important; font-variant-numeric: tabular-nums; width: 1%; white-space: nowrap; }
 .records { padding-left: 1.5rem; }
 .records li { padding: 0.2rem 0; }
+.stage { color: var(--muted); }
+table.list a:hover .stage { color: inherit; }
+.hack { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.description { white-space: pre-line; border-left: 3px solid var(--line); padding-left: 0.9rem; }
+.small { font-size: 0.85rem; margin-top: 2rem; }

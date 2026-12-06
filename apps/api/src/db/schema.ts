@@ -1,34 +1,50 @@
 import { sql } from "drizzle-orm";
-import { index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
 
-/** A ROM hack. Stars belong to a hack. */
+/** A ROM hack, identified by the abbreviation the list uses (e.g. "TWDE"). */
 export const hacks = sqliteTable("hacks", {
   id: integer("id").primaryKey({ autoIncrement: true }),
-  name: text("name").notNull(),
+  abbreviation: text("abbreviation").notNull().unique(),
+  name: text("name"),
   creators: text("creators"),
   url: text("url"),
   createdAt: createdAt(),
 });
 
-/** One entry on the list. `position` is its rank (1 = hardest). */
+/**
+ * One entry on the list. `position` is its rank (1 = hardest); the main list is
+ * positions 1–120, and a legacy extension can use 121+ later.
+ */
 export const stars = sqliteTable(
   "stars",
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
-    hackId: integer("hack_id").notNull().references(() => hacks.id),
     slug: text("slug").notNull().unique(),
+    stage: text("stage").notNull(),
     name: text("name").notNull(),
     position: integer("position").notNull(),
-    points: integer("points"),
+    tier: real("tier"),
     description: text("description"),
     videoUrl: text("video_url"),
+    /** Page this star was imported from (the old Google Site). */
+    sourceUrl: text("source_url"),
     createdAt: createdAt(),
     updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
   },
   (t) => [index("stars_position_idx").on(t.position)],
+);
+
+/** Stars can belong to more than one hack (e.g. "BSvol1/RBP"). */
+export const starHacks = sqliteTable(
+  "star_hacks",
+  {
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    hackId: integer("hack_id").notNull().references(() => hacks.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.starId, t.hackId] })],
 );
 
 /**
@@ -78,7 +94,8 @@ export const records = sqliteTable(
     starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
     playerId: integer("player_id").notNull().references(() => players.id, { onDelete: "cascade" }),
     videoUrl: text("video_url"),
-    timeMs: integer("time_ms"),
+    /** 1 = first person to clear this star. The old site has order but no dates. */
+    completionOrder: integer("completion_order"),
     achievedAt: text("achieved_at"),
     status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
     verifiedBy: integer("verified_by").references(() => players.id),

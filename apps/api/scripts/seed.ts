@@ -1,57 +1,53 @@
-// Fills the database with a small FAKE dataset for local development.
-// The real data will come from a scraper of the current list site.
+// Fills a LOCAL database with a small FAKE dataset for development without network access.
+// Real data comes from `npm run import:scrape` + `npm run import:load`.
 import { createClient } from "@libsql/client";
 import { createDb } from "../src/db/client";
-import { hacks, playerAliases, players, records, stars } from "../src/db/schema";
+import { hacks, playerAliases, players, records, starHacks, stars } from "../src/db/schema";
 import { loadEnv } from "../src/load-env";
+import { requireConfirmationForRemote } from "./guard";
 
 const env = loadEnv();
-const db = createDb(createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN }));
+requireConfirmationForRemote(env.TURSO_DATABASE_URL, "seed (and wipe)");
+const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
+const db = createDb(client);
 
-await db.delete(records);
-await db.delete(playerAliases);
-await db.delete(players);
-await db.delete(stars);
-await db.delete(hacks);
+try {
+  for (const t of [records, playerAliases, starHacks, players, stars, hacks]) await db.delete(t);
 
-const [hackA, hackB] = await db
-  .insert(hacks)
-  .values([
-    { name: "Example Hack One", creators: "Creator A" },
-    { name: "Example Hack Two", creators: "Creator B, Creator C" },
-  ])
-  .returning();
+  const [hackA, hackB] = await db
+    .insert(hacks)
+    .values([
+      { abbreviation: "EX1", name: "Example Hack One" },
+      { abbreviation: "EX2", name: "Example Hack Two" },
+    ])
+    .returning();
 
-const starRows = await db
-  .insert(stars)
-  .values([
-    { hackId: hackA!.id, slug: "placeholder-star-1", name: "Placeholder Star 1", position: 1, points: 300, description: "Hardest fake star." },
-    { hackId: hackB!.id, slug: "placeholder-star-2", name: "Placeholder Star 2", position: 2, points: 250 },
-    { hackId: hackA!.id, slug: "placeholder-star-3", name: "Placeholder Star 3", position: 3, points: 200 },
-    { hackId: hackB!.id, slug: "placeholder-star-4", name: "Placeholder Star 4", position: 4, points: 150 },
-  ])
-  .returning();
+  const starRows = await db
+    .insert(stars)
+    .values([1, 2, 3, 4].map((n) => ({ slug: `placeholder-star-${n}`, stage: `Placeholder Stage ${n}`, name: "Red Coins", position: n, tier: 10 - n * 1.25 })))
+    .returning();
+  await db.insert(starHacks).values(starRows.map((s, i) => ({ starId: s.id, hackId: (i % 2 ? hackB : hackA)!.id })));
 
-const playerRows = await db
-  .insert(players)
-  .values([
-    { slug: "player-one", displayName: "PlayerOne", country: "US" },
-    { slug: "player-two", displayName: "PlayerTwo", country: "JP" },
-    { slug: "player-three", displayName: "PlayerThree", country: "DE" },
-  ])
-  .returning();
+  const playerRows = await db
+    .insert(players)
+    .values([
+      { slug: "player-one", displayName: "PlayerOne" },
+      { slug: "player-two", displayName: "PlayerTwo" },
+    ])
+    .returning();
+  await db.insert(playerAliases).values({ playerId: playerRows[0]!.id, alias: "P1_OldName" });
 
-await db.insert(playerAliases).values({ playerId: playerRows[0]!.id, alias: "P1_OldName" });
+  const s = (i: number) => starRows[i]!.id;
+  const p = (i: number) => playerRows[i]!.id;
+  await db.insert(records).values([
+    { starId: s(0), playerId: p(0), status: "approved", completionOrder: 1 },
+    { starId: s(1), playerId: p(0), status: "approved", completionOrder: 1 },
+    { starId: s(1), playerId: p(1), status: "approved", completionOrder: 2 },
+    { starId: s(2), playerId: p(1), status: "approved", completionOrder: 1 },
+    { starId: s(3), playerId: p(1), status: "pending" },
+  ]);
 
-const s = (i: number) => starRows[i]!.id;
-const p = (i: number) => playerRows[i]!.id;
-await db.insert(records).values([
-  { starId: s(0), playerId: p(0), status: "approved", achievedAt: "2025-03-01" },
-  { starId: s(1), playerId: p(0), status: "approved", achievedAt: "2024-11-12" },
-  { starId: s(1), playerId: p(1), status: "approved", achievedAt: "2025-01-20" },
-  { starId: s(2), playerId: p(1), status: "approved", achievedAt: "2024-06-02" },
-  { starId: s(2), playerId: p(2), status: "approved", achievedAt: "2024-08-30" },
-  { starId: s(3), playerId: p(2), status: "pending" },
-]);
-
-console.log(`Seeded ${starRows.length} stars, ${playerRows.length} players into ${env.TURSO_DATABASE_URL}`);
+  console.log(`Seeded ${starRows.length} stars, ${playerRows.length} players into ${env.TURSO_DATABASE_URL}`);
+} finally {
+  client.close();
+}

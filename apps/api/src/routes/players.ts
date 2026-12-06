@@ -24,10 +24,10 @@ export const playersRoute = new Hono<AppEnv>().get("/:slug", async (c) => {
     records: recs.map(({ record, star }) => ({
       id: record.id,
       videoUrl: record.videoUrl,
-      timeMs: record.timeMs,
+      completionOrder: record.completionOrder,
       achievedAt: record.achievedAt,
       status: record.status,
-      star: { id: star.id, slug: star.slug, name: star.name, position: star.position },
+      star: { id: star.id, slug: star.slug, stage: star.stage, name: star.name, position: star.position, tier: star.tier },
     })),
   };
   return c.json(body);

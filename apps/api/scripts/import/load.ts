@@ -1,0 +1,110 @@
+// Loads data/import.json into the database, REPLACING all list data (hacks, stars, players, records).
+// Local SQLite runs freely; a remote (Turso) database needs --yes.
+//
+// This is for the initial import only. Once people log in and submit records on the new site,
+// re-running it would wipe their data — it will need to become an upsert before then.
+import { createClient } from "@libsql/client";
+import { readFileSync } from "node:fs";
+import { createDb } from "../../src/db/client";
+import { hacks, playerAliases, playerIdentities, players, records, starHacks, stars } from "../../src/db/schema";
+import { loadEnv } from "../../src/load-env";
+import { requireConfirmationForRemote } from "../guard";
+import { IMPORT_FILE, slugify, type ImportFile } from "./common";
+
+const env = loadEnv();
+requireConfirmationForRemote(env.TURSO_DATABASE_URL, "replace all list data in");
+
+const data = JSON.parse(readFileSync(IMPORT_FILE, "utf8")) as ImportFile;
+const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
+const db = createDb(client);
+
+/** Makes slugs unique by appending -2, -3, … */
+function uniqueSlugger(fallback: string) {
+  const used = new Set<string>();
+  return (text: string) => {
+    const base = slugify(text) || fallback;
+    let slug = base;
+    for (let n = 2; used.has(slug); n++) slug = `${base}-${n}`;
+    used.add(slug);
+    return slug;
+  };
+}
+
+/** Inserts in chunks to keep each statement well under SQLite's variable limit. */
+async function insertChunked<T>(rows: T[], insert: (chunk: T[]) => Promise<unknown>, size = 100) {
+  for (let i = 0; i < rows.length; i += size) await insert(rows.slice(i, i + size));
+}
+
+try {
+  const identities = await db.$count(playerIdentities);
+  if (identities > 0 && !process.argv.includes("--force")) {
+    throw new Error(
+      `${identities} player(s) have linked logins. Re-importing would delete them. Pass --force to do it anyway.`,
+    );
+  }
+
+  await db.transaction(async (tx) => {
+    for (const t of [records, playerAliases, playerIdentities, starHacks, stars, players, hacks]) await tx.delete(t);
+
+    const hackRows = await tx.insert(hacks).values(data.hacks).returning();
+    const hackId = new Map(hackRows.map((h) => [h.abbreviation, h.id]));
+
+    const starSlug = uniqueSlugger("star");
+    const starRows = await tx
+      .insert(stars)
+      .values(
+        data.stars.map((s) => ({
+          slug: starSlug(`${s.stage} ${s.name}`),
+          stage: s.stage,
+          name: s.name,
+          position: s.position,
+          tier: s.tier,
+          description: s.description,
+          sourceUrl: s.sourceUrl,
+        })),
+      )
+      .returning({ id: stars.id, position: stars.position });
+    const starId = new Map(starRows.map((s) => [s.position, s.id]));
+
+    await tx
+      .insert(starHacks)
+      .values(data.stars.flatMap((s) => s.hacks.map((h) => ({ starId: starId.get(s.position)!, hackId: hackId.get(h)! }))));
+
+    const playerSlug = uniqueSlugger("player");
+    const playerRows: { id: number; displayName: string }[] = [];
+    await insertChunked(data.players, async (chunk) => {
+      playerRows.push(
+        ...(await tx
+          .insert(players)
+          .values(chunk.map((p) => ({ displayName: p.name, slug: playerSlug(p.name) })))
+          .returning({ id: players.id, displayName: players.displayName })),
+      );
+    });
+    const playerId = new Map(playerRows.map((p) => [p.displayName, p.id]));
+
+    const aliasRows = data.players.flatMap((p) => p.aliases.map((alias) => ({ playerId: playerId.get(p.name)!, alias })));
+    await insertChunked(aliasRows, (chunk) => tx.insert(playerAliases).values(chunk));
+
+    const recordRows = data.stars.flatMap((s) =>
+      s.completions.map((c, i) => {
+        const pid = playerId.get(c.player);
+        if (!pid) throw new Error(`Unknown player "${c.player}" on #${s.position}`);
+        return {
+          starId: starId.get(s.position)!,
+          playerId: pid,
+          videoUrl: c.videoUrl,
+          completionOrder: i + 1,
+          status: "approved" as const,
+        };
+      }),
+    );
+    await insertChunked(recordRows, (chunk) => tx.insert(records).values(chunk));
+
+    console.log(
+      `Loaded ${starRows.length} stars, ${playerRows.length} players, ${recordRows.length} completions, ` +
+        `${hackRows.length} hacks into ${env.TURSO_DATABASE_URL}`,
+    );
+  });
+} finally {
+  client.close();
+}

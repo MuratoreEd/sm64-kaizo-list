@@ -1,65 +1,78 @@
-import type { StarDetail, StarSummary } from "@kaizo/shared";
-import { and, asc, count, eq } from "drizzle-orm";
+import type { HackSummary, StarDetail, StarSummary } from "@kaizo/shared";
+import { and, asc, count, eq, inArray } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
-import { hacks, players, records, stars } from "../db/schema";
+import { hacks, players, records, starHacks, stars } from "../db/schema";
 
-function starQuery(db: Db) {
-  const clears = db
-    .select({ starId: records.starId, n: count().as("n") })
-    .from(records)
-    .where(eq(records.status, "approved"))
-    .groupBy(records.starId)
-    .as("clears");
+type StarRow = typeof stars.$inferSelect;
 
-  return db
-    .select({ star: stars, hack: hacks, clearCount: clears.n })
-    .from(stars)
-    .innerJoin(hacks, eq(stars.hackId, hacks.id))
-    .leftJoin(clears, eq(clears.starId, stars.id))
-    .$dynamic();
-}
+/** Adds hacks and approved clear counts to a set of star rows. */
+async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
+  if (rows.length === 0) return [];
+  const ids = rows.map((r) => r.id);
 
-type StarRow = Awaited<ReturnType<ReturnType<typeof starQuery>["execute"]>>[number];
+  const [hackRows, clearRows] = await Promise.all([
+    db
+      .select({ starId: starHacks.starId, id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name })
+      .from(starHacks)
+      .innerJoin(hacks, eq(starHacks.hackId, hacks.id))
+      .where(inArray(starHacks.starId, ids)),
+    db
+      .select({ starId: records.starId, n: count() })
+      .from(records)
+      .where(and(inArray(records.starId, ids), eq(records.status, "approved")))
+      .groupBy(records.starId),
+  ]);
 
-function toSummary({ star, hack, clearCount }: StarRow): StarSummary {
-  return {
-    id: star.id,
-    slug: star.slug,
-    name: star.name,
-    position: star.position,
-    points: star.points,
-    hack: { id: hack.id, name: hack.name, creators: hack.creators, url: hack.url },
-    clearCount: clearCount ?? 0,
-  };
+  const hacksByStar = new Map<number, HackSummary[]>();
+  for (const { starId, ...hack } of hackRows) {
+    hacksByStar.set(starId, [...(hacksByStar.get(starId) ?? []), hack]);
+  }
+  const clears = new Map(clearRows.map((r) => [r.starId, r.n]));
+
+  return rows.map((s) => ({
+    id: s.id,
+    slug: s.slug,
+    stage: s.stage,
+    name: s.name,
+    position: s.position,
+    tier: s.tier,
+    hacks: hacksByStar.get(s.id) ?? [],
+    clearCount: clears.get(s.id) ?? 0,
+  }));
 }
 
 export const starsRoute = new Hono<AppEnv>()
   .get("/", async (c) => {
-    const rows = await starQuery(c.var.db).orderBy(asc(stars.position));
-    return c.json(rows.map(toSummary));
+    const db = c.var.db;
+    const rows = await db.select().from(stars).orderBy(asc(stars.position));
+    return c.json(await summarize(db, rows));
   })
   .get("/:slug", async (c) => {
     const db = c.var.db;
-    const [row] = await starQuery(db).where(eq(stars.slug, c.req.param("slug"))).limit(1);
-    if (!row) return c.json({ error: "Star not found" }, 404);
+    const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
+    if (!star) return c.json({ error: "Star not found" }, 404);
 
-    const recs = await db
-      .select({ record: records, player: players })
-      .from(records)
-      .innerJoin(players, eq(records.playerId, players.id))
-      .where(and(eq(records.starId, row.star.id), eq(records.status, "approved")))
-      .orderBy(asc(records.achievedAt), asc(records.id));
+    const [[summary], recs] = await Promise.all([
+      summarize(db, [star]),
+      db
+        .select({ record: records, player: players })
+        .from(records)
+        .innerJoin(players, eq(records.playerId, players.id))
+        .where(and(eq(records.starId, star.id), eq(records.status, "approved")))
+        .orderBy(asc(records.completionOrder), asc(records.id)),
+    ]);
 
     const body: StarDetail = {
-      ...toSummary(row),
-      description: row.star.description,
-      videoUrl: row.star.videoUrl,
+      ...summary!,
+      description: star.description,
+      videoUrl: star.videoUrl,
+      sourceUrl: star.sourceUrl,
       records: recs.map(({ record, player }) => ({
         id: record.id,
         videoUrl: record.videoUrl,
-        timeMs: record.timeMs,
+        completionOrder: record.completionOrder,
         achievedAt: record.achievedAt,
         status: record.status,
         player: { id: player.id, slug: player.slug, displayName: player.displayName, country: player.country },

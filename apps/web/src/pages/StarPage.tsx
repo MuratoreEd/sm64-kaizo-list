@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 import { api } from "../api";
 import { QueryView } from "../components";
+import { formatTier, starTitle } from "../format";
 
 export function StarPage() {
   const { slug = "" } = useParams();
@@ -13,19 +14,18 @@ export function StarPage() {
           <p className="muted">
             <Link to="/">← List</Link> · #{star.position}
           </p>
-          <h1>{star.name}</h1>
+          <h1>{starTitle(star)}</h1>
           <p>
-            {star.hack.url ? <a href={star.hack.url}>{star.hack.name}</a> : star.hack.name}
-            {star.hack.creators && <span className="muted"> by {star.hack.creators}</span>}
-            {star.points != null && <span className="muted"> · {star.points} pts</span>}
+            {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}
+            <span className="muted"> · Tier {formatTier(star.tier)}</span>
           </p>
-          {star.description && <p>{star.description}</p>}
           {star.videoUrl && (
             <p>
               <a href={star.videoUrl}>Showcase video</a>
             </p>
           )}
-          <h2>Clears ({star.records.length})</h2>
+          {star.description && <p className="description">{star.description}</p>}
+          <h2>Completions ({star.records.length})</h2>
           {star.records.length === 0 ? (
             <p className="muted">Nobody has cleared this yet.</p>
           ) : (
@@ -33,16 +33,21 @@ export function StarPage() {
               {star.records.map((r) => (
                 <li key={r.id}>
                   <Link to={`/players/${r.player.slug}`}>{r.player.displayName}</Link>
-                  {r.achievedAt && <span className="muted"> · {r.achievedAt}</span>}
                   {r.videoUrl && (
                     <>
                       {" "}
                       · <a href={r.videoUrl}>video</a>
                     </>
                   )}
+                  {r.achievedAt && <span className="muted"> · {r.achievedAt}</span>}
                 </li>
               ))}
             </ol>
+          )}
+          {star.sourceUrl && (
+            <p className="muted small">
+              Imported from <a href={star.sourceUrl}>the Kaizo 64 Archive</a>.
+            </p>
           )}
         </>
       )}

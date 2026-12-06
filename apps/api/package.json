@@ -11,7 +11,9 @@
     "typecheck": "tsc -p .",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
-    "db:seed": "tsx scripts/seed.ts"
+    "db:seed": "tsx scripts/seed.ts",
+    "import:scrape": "tsx scripts/import/scrape.ts",
+    "import:load": "tsx scripts/import/load.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
@@ -25,6 +27,7 @@
     "@cloudflare/workers-types": "^5.20261203.1",
     "@types/node": "^26.6.11",
     "drizzle-kit": "^0.31.11",
+    "node-html-parser": "^9.0.14",
     "typescript": "^7.0.2",
     "wrangler": "^4.171.0"
   }
