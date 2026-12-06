@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/node.ts",
+    "dev": "tsx watch --include .env src/node.ts",
     "dev:worker": "wrangler dev",
     "start": "tsx src/node.ts",
     "deploy": "wrangler deploy",
