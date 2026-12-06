@@ -1,6 +1,6 @@
 # Import report
 
-Generated 2026-12-06T18:23:37.001Z. 120 stars, 80 players, 644 completions, 36 hacks.
+Generated 2026-12-06T18:31:58.662Z. 120 stars, 78 players, 644 completions, 36 hacks.
 
 Fix things by editing `data/overrides.json`, then re-run `npm run import:scrape`.
 
@@ -58,12 +58,11 @@ After merging names, the same person was listed twice on one star; the later ent
 
 _None._
 
-## Player names merged automatically (5)
+## Player names merged automatically (4)
 
 These differ only in capitalisation/punctuation and were treated as one person (most-used spelling wins). Override in `players` if wrong.
 
 - "RobtopX" (14), "RobTopX" (2) → **RobtopX**
-- "Shinji" (8), "shinji" (1) → **Shinji**
 - "katze789" (17), "Katze789" (2) → **katze789**
 - "drunkrazy" (1), "Drunkrazy" (1) → **drunkrazy**
 - "Nils_SM64" (2), "Nils__SM64" (1) → **Nils_SM64**

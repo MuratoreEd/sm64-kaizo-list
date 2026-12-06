@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T18:23:37.001Z",
+  "generatedAt": "2026-12-06T18:31:58.662Z",
   "hacks": [
     {
       "abbreviation": "BSvol1",
@@ -343,12 +343,6 @@
       "aliases": []
     },
     {
-      "name": "Shinji",
-      "aliases": [
-        "shinji"
-      ]
-    },
-    {
       "name": "shisyow",
       "aliases": []
     },
@@ -445,16 +439,17 @@
       "name": "ザマス(Zamasu)",
       "aliases": [
         "Zamasu",
-        "ザマス (Zamasu)"
+        "ザマス (Zamasu)",
+        "ザマスSM64"
       ]
     },
     {
-      "name": "ザマスSM64",
-      "aliases": []
-    },
-    {
-      "name": "しんじ",
-      "aliases": []
+      "name": "しんじ(Shinji)",
+      "aliases": [
+        "Shinji",
+        "shinji",
+        "しんじ"
+      ]
     },
     {
       "name": "ストレンジャー(Stranger)",
@@ -880,7 +875,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=eKzq3ZraqeA"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=bYe8IsaeRjM"
         }
       ]
@@ -1055,7 +1050,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=teSnseLj17I"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=QSkSe2kl0DY"
         },
         {
@@ -1241,7 +1236,7 @@
           "videoUrl": "https://youtu.be/2y_ypLz5f4A?si=TZA6BC0iA6sa0-tN"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://youtu.be/G9FEf7rDkfg?si=uIg8EAqIuoRdohTY"
         }
       ]
@@ -2089,7 +2084,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=ELik4XLGut0"
         },
         {
-          "player": "しんじ",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://youtu.be/BTLpJi1jW3s?si=Cvhsbpn717QlTPMP&t=74"
         },
         {
@@ -2175,7 +2170,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=IEaonOTVI98"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=Sex15pSLZ4c"
         }
       ]
@@ -2220,7 +2215,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=N84ftZmjDaQ"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=_wbdyfZLrNQ"
         },
         {
@@ -2686,7 +2681,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=k7J0MglV5-g"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=KSpPXjirRZk"
         }
       ]
@@ -2801,7 +2796,7 @@
           "videoUrl": "https://youtu.be/5h8qYGReNlM?si=I_25HdL0phttbUAd&t=3559"
         },
         {
-          "player": "ザマスSM64",
+          "player": "ザマス(Zamasu)",
           "videoUrl": "https://youtu.be/5BO9g0nmE_U?si=3WWTh038CMiDlnWb"
         },
         {
@@ -3211,7 +3206,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=9Y9uT98_1pk"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=La3cVvxEuIc"
         }
       ]
@@ -3747,7 +3742,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=9TnBrjfP9p4"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=57gX5fqFY5M"
         },
         {
@@ -3882,7 +3877,7 @@
           "videoUrl": "https://www.youtube.com/watch?v=Rr_I1MBBhdo"
         },
         {
-          "player": "Shinji",
+          "player": "しんじ(Shinji)",
           "videoUrl": "https://www.youtube.com/watch?v=_dx7ebCLgbY"
         },
         {
