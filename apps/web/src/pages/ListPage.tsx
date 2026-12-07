@@ -3,7 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
-import { useIsMod } from "../auth";
+import { useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatHacks, formatTier } from "../format";
 import { StarEditForm } from "../mod/StarEditForm";
@@ -19,6 +19,11 @@ export function ListPage() {
   const section = LIST_SECTIONS.find((s) => s.key === params.get("list")) ?? LIST_SECTIONS[0];
   const headers = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders });
   const header = headers.data?.[`list.${section.key}`];
+  // Your own clears, only when you're logged in with a claimed player.
+  const { me } = useAuth();
+  const mySlug = me?.player?.slug;
+  const mine = useQuery({ queryKey: ["player", mySlug], queryFn: () => api.player(mySlug!), enabled: !!mySlug });
+  const cleared = mySlug ? new Set(mine.data?.records.map((r) => r.star.id)) : null;
   return (
     <>
       <header className={`hero hero-list hero-${section.key}`} style={heroStyle(header)}>
@@ -62,6 +67,7 @@ export function ListPage() {
                   <th className="num">Tier</th>
                   <th className="num hide-narrow">Points</th>
                   <th className="num">Clears</th>
+                  {cleared && <th className="check" title="Stars you've cleared">You</th>}
                 </tr>
               </thead>
               <tbody>
@@ -85,6 +91,15 @@ export function ListPage() {
                       <td className="num tier">{formatTier(s.tier)}</td>
                       <td className="num muted hide-narrow">{s.points === null ? "—" : formatPoints(s.points)}</td>
                       <td className="num">{s.clearCount}</td>
+                      {cleared && (
+                        <td className="check">
+                          {cleared.has(s.id) && (
+                            <span className="checkmark" title="You've cleared this star" aria-label="Cleared">
+                              ✓
+                            </span>
+                          )}
+                        </td>
+                      )}
                     </tr>
                   );
                 })}

@@ -131,6 +131,8 @@ table.list tr.me td { background: var(--row); font-weight: 600; }
 table.list.compact { width: auto; }
 table.list.compact td { padding: 0.15rem 0.8rem; }
 .player-score { font-size: 1.05rem; }
+table.list th.check, table.list td.check { text-align: center; width: 3rem; }
+.checkmark { color: var(--accent); font-weight: 700; font-size: 1.05rem; }
 .tabs { flex-wrap: wrap; }
 .tab { white-space: nowrap; }
 @media (max-width: 700px) {
