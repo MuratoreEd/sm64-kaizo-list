@@ -50,6 +50,13 @@
       "when": 1796653305596,
       "tag": "0006_header_images",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796663770231,
+      "tag": "0007_background_slides",
+      "breakpoints": true
     }
   ]
 }

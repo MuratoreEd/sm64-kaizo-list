@@ -7,6 +7,8 @@ import type { Env } from "./env";
 import type { ImageStore } from "./images/store";
 import { imagesRoute } from "./routes/images";
 import { siteHeadersRoute } from "./routes/site-headers";
+import { activityRoute } from "./routes/activity";
+import { backgroundsRoute } from "./routes/backgrounds";
 import { isAllowedOrigin } from "./origins";
 import { authRoute } from "./routes/auth";
 import { claimsRoute } from "./routes/claims";
@@ -53,6 +55,8 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
   app.route("/mod", modRoute);
   app.route("/images", imagesRoute);
   app.route("/site-headers", siteHeadersRoute);
+  app.route("/backgrounds", backgroundsRoute);
+  app.route("/activity", activityRoute);
 
   app.notFound((c) => c.json({ error: "Not found" }, 404));
   app.onError((err, c) => {

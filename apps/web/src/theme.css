@@ -238,6 +238,102 @@
   :root main { width: 100%; max-width: 1320px; padding: 1.5rem clamp(1.25rem, 3vw, 2.75rem) 3rem; }
 }
 
+/* ---------- background slideshow: course pictures fading one into the next behind everything ---------- */
+:root .backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: #0a0b26; }
+:root .backdrop-slide {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 2.4s ease;
+  background: var(--hero-img) var(--hero-pos, center) / cover no-repeat;
+}
+:root .backdrop-slide.was { opacity: 1; }
+:root .backdrop-slide.on { opacity: 1; z-index: 1; }
+/* dimmed toward the page colour, so it reads as texture rather than a poster */
+:root .backdrop::after {
+  content: ""; position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
+}
+/* the content column gets a near-solid panel so text never sits straight on a photo */
+:root .has-backdrop main {
+  background: color-mix(in srgb, var(--bg) 80%, transparent); min-height: 100vh;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent), 0 0 60px -10px rgb(5 6 30 / 0.5);
+}
+:root .backdrop-caption { display: none; }
+@media (min-width: 900px) {
+  :root .backdrop-caption {
+    display: block; margin: 0; padding: 0 0.6rem; font-size: 0.78rem; line-height: 1.35; color: var(--muted);
+  }
+  :root .backdrop-caption::before { content: "Background: "; }
+  :root .has-backdrop .topbar { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root .backdrop-slide { transition: none; }
+}
+
+/* ---------- the right-hand column on wide screens: star preview and recent activity ---------- */
+@media (min-width: 1500px) {
+  :root .shell.has-rail { grid-template-columns: 228px minmax(0, 1fr) clamp(340px, 21vw, 460px); }
+  :root .has-rail main { margin: 0 auto; }
+  :root .rail {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
+    display: flex; flex-direction: column; gap: 1.75rem; padding: 1.5rem 1.25rem 2.5rem;
+    background: color-mix(in srgb, var(--surface) 70%, transparent);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-left: 1px solid var(--line);
+  }
+  :root .has-rail .star-row.previewed > td:first-child::before {
+    background: color-mix(in srgb, var(--bar) calc(var(--bar-alpha) + 10%), transparent);
+    box-shadow: inset -3px 0 0 var(--bar);
+  }
+}
+:root .rail h2 { font-size: 1.45rem; line-height: 1; margin: 0 0 0.75rem; }
+
+:root .star-preview {
+  border-radius: 16px; overflow: hidden; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgb(5 6 30 / 0.6);
+}
+:root .preview-picture {
+  position: relative; display: block; aspect-ratio: 16 / 10;
+  background: var(--hero-img, none) var(--hero-pos, center) / cover no-repeat,
+    linear-gradient(135deg, color-mix(in srgb, var(--tc) 70%, #0a0b26), #0a0b26);
+}
+:root .preview-picture::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(8 9 36 / 0.85));
+}
+:root .preview-rank {
+  position: absolute; z-index: 1; left: 1rem; bottom: 0.35rem;
+  font-family: "Big Shoulders Display", sans-serif; font-weight: 900; line-height: 1;
+  font-size: calc(2.6rem + var(--d) * 2.6rem);
+  color: color-mix(in oklch, var(--tc), white 18%);
+  text-shadow: 0 0.04em 0 color-mix(in srgb, var(--tc) 45%, black), 0 0.08em 0 color-mix(in srgb, var(--tc) 25%, black), 0 4px 10px rgb(0 0 0 / 0.5);
+}
+:root .preview-body { padding: 0.9rem 1.1rem 1.1rem; }
+:root .star-preview h2 { font-size: 1.65rem; line-height: 1; margin: 0 0 0.6rem; }
+:root .star-preview h2 a { color: var(--fg); }
+:root .star-preview h2 .stage { display: block; font-size: 0.62em; font-weight: 700; }
+:root .preview-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem; margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+:root .tier-chip { background: var(--tc); color: var(--tink); font-weight: 700; border-radius: 6px; padding: 0 0.45rem; }
+:root .preview-clears { margin: 0 0 0.5rem; }
+:root .preview-description {
+  margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--muted);
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+:root .preview-links { gap: 1rem; margin: 0; font-weight: 700; }
+
+:root .activity-list { margin: 0; padding: 0; list-style: none; }
+:root .activity-list li { position: relative; padding: 0.6rem 0 0.6rem 0.95rem; border-bottom: 1px solid var(--line); }
+:root .activity-list li:last-child { border-bottom: 0; }
+/* a short bar in the star's tier colour, like the list's */
+:root .activity-list li::before {
+  content: ""; position: absolute; left: 0; top: 0.75rem; bottom: 0.75rem; width: 4px; border-radius: 2px; background: var(--tc);
+}
+:root .activity-list p { margin: 0 0 0.15rem; font-size: 0.92rem; line-height: 1.4; }
+:root .activity-list time { font-size: 0.78rem; color: var(--muted); }
+:root .activity-star { color: var(--fg); font-weight: 700; }
+:root .activity-player { font-weight: 700; }
+:root .first-clear {
+  display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; vertical-align: 0.1em;
+  background: var(--gold); color: #161a46; font-size: 0.72rem; font-weight: 700; box-shadow: 0 1px 0 #b07800;
+}
+
 /* ---------- controls ---------- */
 :root button, :root .button {
   background: var(--gold); border-color: var(--gold); color: #161a46; font-weight: 700; border-radius: 8px;

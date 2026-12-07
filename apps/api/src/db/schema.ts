@@ -243,3 +243,16 @@ export const siteHeaders = sqliteTable("site_headers", {
   updatedBy: integer("updated_by").references(() => users.id, { onDelete: "set null" }),
   updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
 });
+
+/** The site-wide background slideshow: uploaded pictures (usually of courses) shown one after another. */
+export const backgroundSlides = sqliteTable("background_slides", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),
+  focusX: integer("focus_x").notNull().default(50),
+  focusY: integer("focus_y").notNull().default(50),
+  caption: text("caption"),
+  /** Order in the slideshow (lower first). */
+  sortKey: integer("sort_key").notNull().default(0),
+  createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});

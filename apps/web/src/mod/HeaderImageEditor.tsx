@@ -1,10 +1,22 @@
 import type { HeaderImage, HeaderImageInput } from "@kaizo/shared";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { api } from "../api";
 import { heroStyle } from "../headers";
 import { prepareImage } from "./prepareImage";
 
 type Draft = { imageId: number; url: string; focusX: number; focusY: number };
+
+/** How the picture gets cropped where it's shown: headers are wide strips; backgrounds fill the screen. */
+const SHAPES = {
+  header: [
+    { label: "Wide screen", className: "wide" },
+    { label: "Phone", className: "phone" },
+  ],
+  screen: [
+    { label: "Wide screen", className: "screen" },
+    { label: "Phone", className: "tall" },
+  ],
+};
 
 const clamp = (n: number) => Math.min(100, Math.max(0, Math.round(n)));
 
@@ -18,8 +30,20 @@ export function HeaderImageEditor({
   onCancel,
   pending,
   error,
+  shape = "header",
+  canRemove = true,
+  extraChanged = false,
+  saveLabel = "Save header",
+  children,
 }: {
+  saveLabel?: string;
   current: HeaderImage | null;
+  shape?: keyof typeof SHAPES;
+  /** Show "Remove image" (saves imageId null). */
+  canRemove?: boolean;
+  /** Fields the parent adds as children (e.g. a caption) have changed, so Save is allowed. */
+  extraChanged?: boolean;
+  children?: ReactNode;
   onSave: (input: HeaderImageInput) => void;
   onCancel: () => void;
   pending: boolean;
@@ -64,6 +88,7 @@ export function HeaderImageEditor({
 
   const busy = status !== "idle" || pending;
   const unchanged =
+    !extraChanged &&
     draft?.imageId === current?.imageId && draft?.focusX === current?.focusX && draft?.focusY === current?.focusY;
   const chooser = (
     <label className={`button secondary file-button${busy ? " disabled" : ""}`}>
@@ -110,14 +135,12 @@ export function HeaderImageEditor({
             </div>
           </div>
           <div className="header-previews">
-            <figure>
-              <div className="preview wide" style={heroStyle(draft)} />
-              <figcaption>Wide screen</figcaption>
-            </figure>
-            <figure>
-              <div className="preview phone" style={heroStyle(draft)} />
-              <figcaption>Phone</figcaption>
-            </figure>
+            {SHAPES[shape].map((s) => (
+              <figure key={s.className}>
+                <div className={`preview ${s.className}`} style={heroStyle(draft)} />
+                <figcaption>{s.label}</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       ) : (
@@ -125,17 +148,18 @@ export function HeaderImageEditor({
       )}
 
       {status !== "idle" && <p className="muted">{status === "preparing" ? "Preparing the picture…" : "Uploading…"}</p>}
+      {children}
       {uploadError && <p className="error">{uploadError}</p>}
       {error && <p className="error">{error.message}</p>}
 
       <div className="row">
         {draft && (
           <button disabled={busy || unchanged} onClick={() => onSave({ imageId: draft.imageId, focusX: draft.focusX, focusY: draft.focusY })}>
-            Save header
+            {saveLabel}
           </button>
         )}
         {chooser}
-        {current && (
+        {current && canRemove && (
           <button className="secondary" disabled={busy} onClick={() => onSave({ imageId: null })}>
             Remove image
           </button>

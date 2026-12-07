@@ -63,6 +63,8 @@ const SIMPLE: Record<string, string> = {
   "user.link_player": "Linked account to player",
   "user.unlink_player": "Unlinked account from player",
   "image.upload": "Uploaded an image",
+  "background.create": "Added a background picture",
+  "background.delete": "Removed a background picture",
 };
 
 /** One-line summary of a history entry. */
@@ -89,6 +91,12 @@ export function describe(e: AuditEntry): string {
       const label = SITE_HEADER_SLOTS.find((s) => s.key === (e.after?.slot ?? e.before?.slot))?.label ?? "a";
       return e.after?.imageId === null ? `Removed the ${label} header image` : `Changed the ${label} header image`;
     }
+    case "background.update":
+      return "caption" in (e.after ?? {}) && Object.keys(e.after ?? {}).length === 1
+        ? `Changed a background caption to “${show(e.after?.caption)}”`
+        : "Changed a background picture";
+    case "background.move":
+      return `Moved a background picture ${String(e.after?.direction ?? "")}`;
     case "revert":
       return `Reverted an earlier change (${String(e.after?.action ?? "")})`;
     default:

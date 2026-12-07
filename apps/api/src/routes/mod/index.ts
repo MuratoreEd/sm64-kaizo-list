@@ -5,6 +5,7 @@ import { modAuditRoute } from "./audit";
 import { modHacksRoute } from "./hacks";
 import { modImagesRoute } from "./images";
 import { modSiteHeadersRoute } from "./site-headers";
+import { modBackgroundsRoute } from "./backgrounds";
 import { modPlayersRoute } from "./players";
 import { modRecordsRoute } from "./records";
 import { modStarsRoute } from "./stars";
@@ -18,4 +19,5 @@ export const modRoute = new Hono<AppEnv>()
   .route("/hacks", modHacksRoute)
   .route("/audit", modAuditRoute)
   .route("/images", modImagesRoute)
-  .route("/site-headers", modSiteHeadersRoute);
+  .route("/site-headers", modSiteHeadersRoute)
+  .route("/backgrounds", modBackgroundsRoute);

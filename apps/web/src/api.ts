@@ -1,5 +1,8 @@
 import type {
+  ActivityItem,
   ArchivedStar,
+  BackgroundSlide,
+  BackgroundSlideInput,
   AuditPage,
   ClaimForReview,
   LeaderboardEntry,
@@ -90,6 +93,8 @@ export const api = {
 
   hacks: () => request<HackDetail[]>("GET", "/hacks"),
   siteHeaders: () => request<SiteHeaders>("GET", "/site-headers"),
+  backgrounds: () => request<BackgroundSlide[]>("GET", "/backgrounds"),
+  activity: () => request<ActivityItem[]>("GET", "/activity"),
   leaderboard: (list: string) => request<LeaderboardEntry[]>("GET", `/leaderboard?${q({ list })}`),
   mod: {
     createStar: (input: StarInput) => request<{ id: number; slug: string }>("POST", "/mod/stars", input),
@@ -118,6 +123,10 @@ export const api = {
     uploadImage: (image: Blob) => request<UploadedImage>("POST", "/mod/images", image),
     setStarHeader: (starId: number, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/stars/${starId}/header`, input),
     setSiteHeader: (slot: SiteHeaderSlot, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/site-headers/${slot}`, input),
+    addBackground: (input: BackgroundSlideInput) => request<{ id: number }>("POST", "/mod/backgrounds", input),
+    updateBackground: (id: number, input: BackgroundSlideInput) => request<{ ok: true }>("PUT", `/mod/backgrounds/${id}`, input),
+    moveBackground: (id: number, direction: "up" | "down") => request<{ ok: true }>("POST", `/mod/backgrounds/${id}/move`, { direction }),
+    removeBackground: (id: number) => request<{ ok: true }>("DELETE", `/mod/backgrounds/${id}`),
 
     audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
     revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),

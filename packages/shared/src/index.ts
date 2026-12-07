@@ -302,3 +302,30 @@ export type SiteHeaders = Partial<Record<SiteHeaderSlot, HeaderImage>>;
 
 /** Image uploads: what the API accepts. The site converts pictures to WebP before uploading. */
 export const IMAGE_UPLOAD = { maxBytes: 4 * 1024 * 1024, types: ["image/webp", "image/jpeg", "image/png"] } as const;
+
+// ---------- background slideshow ----------
+
+/** One picture in the site-wide background slideshow, with an optional caption (e.g. the course it shows). */
+export interface BackgroundSlide {
+  id: number;
+  image: HeaderImage;
+  caption: string | null;
+}
+
+/** What a mod sends to add or change a slide. */
+export interface BackgroundSlideInput {
+  imageId: number;
+  focusX?: number;
+  focusY?: number;
+  caption?: string | null;
+}
+
+// ---------- recent activity ----------
+
+type ActivityStar = Pick<StarSummary, "slug" | "stage" | "name" | "position" | "tier">;
+
+/** Something that happened on the list, newest first: a clear, a new star, or a star changing tier. */
+export type ActivityItem =
+  | { kind: "clear"; at: string; star: ActivityStar; player: Pick<PlayerSummary, "slug" | "displayName">; first: boolean }
+  | { kind: "star"; at: string; star: ActivityStar }
+  | { kind: "tier"; at: string; star: ActivityStar; from: number | null; to: number | null };

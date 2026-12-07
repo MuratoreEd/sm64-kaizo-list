@@ -1,6 +1,6 @@
 import { formatPoints, LIST_SECTIONS, sectionRange, type StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useAuth, useIsMod } from "../auth";
@@ -10,6 +10,7 @@ import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
 import { tierStyle } from "../tiers";
 import { heroStyle } from "../headers";
+import { InRail, StarPreview } from "../rail";
 
 export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
@@ -24,6 +25,19 @@ export function ListPage() {
   const mySlug = me?.player?.slug;
   const mine = useQuery({ queryKey: ["player", mySlug], queryFn: () => api.player(mySlug!), enabled: !!mySlug });
   const cleared = mySlug ? new Set(mine.data?.records.map((r) => r.star.id)) : null;
+  // The star shown in the preview beside the list: the one last pointed at, else the section's hardest.
+  const [previewId, setPreviewId] = useState<number | null>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => setPreviewId(null), [section.key]);
+  useEffect(() => () => clearTimeout(hoverTimer.current), []);
+  const inSection = query.data?.filter((s) => s.position >= section.from && s.position <= section.to) ?? [];
+  const previewed = inSection.find((s) => s.id === previewId) ?? inSection[0];
+  const point = (id: number, now = false) => {
+    clearTimeout(hoverTimer.current);
+    // A short wait while hovering, so sweeping the mouse across rows doesn't load every star.
+    if (now) setPreviewId(id);
+    else hoverTimer.current = setTimeout(() => setPreviewId(id), 120);
+  };
   return (
     <>
       <header className={`hero hero-list hero-${section.key}`} style={heroStyle(header)}>
@@ -51,6 +65,11 @@ export function ListPage() {
       </div>
       </header>
       {adding && <AddStar onDone={() => setAdding(false)} />}
+      {previewed && (
+        <InRail>
+          <StarPreview star={previewed} />
+        </InRail>
+      )}
       <QueryView query={query}>
         {(stars) =>
           stars.length === 0 ? (
@@ -75,7 +94,14 @@ export function ListPage() {
                   if (s.position < section.from || s.position > section.to) return null;
                   // Neighbours come from the whole list, so ties across a section boundary still reorder.
                   return (
-                    <tr key={s.id} className="star-row" style={tierStyle(s.tier)}>
+                    <tr
+                      key={s.id}
+                      className={`star-row${s.id === previewed?.id ? " previewed" : ""}`}
+                      style={tierStyle(s.tier)}
+                      onMouseEnter={() => point(s.id)}
+                      onMouseLeave={() => clearTimeout(hoverTimer.current)}
+                      onFocus={() => point(s.id, true)}
+                    >
                       {isMod && (
                         <td className="num">
                           <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />

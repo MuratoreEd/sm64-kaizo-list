@@ -1,9 +1,12 @@
-import { hasRole } from "@kaizo/shared";
+import { hasRole, type BackgroundSlide } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { rememberReturnPath, useAuth } from "./auth";
 import { Avatar } from "./components";
+import { Backdrop } from "./Backdrop";
+import { RAIL_QUERY, RailSlot, RecentActivity, useMediaQuery } from "./rail";
+import { useCallback, useState } from "react";
 
 export function Layout() {
   const { me, loading } = useAuth();
@@ -16,8 +19,13 @@ export function Layout() {
     enabled: isMod,
     refetchInterval: 5 * 60_000,
   });
+  const wide = useMediaQuery(RAIL_QUERY);
+  const [railSlot, setRailSlot] = useState<HTMLElement | null>(null);
+  const [backdrop, setBackdrop] = useState<BackgroundSlide | null>(null);
+  const onShow = useCallback((slide: BackgroundSlide | null) => setBackdrop(slide), []);
   return (
-    <div className="shell">
+    <div className={`shell${wide ? " has-rail" : ""}${backdrop ? " has-backdrop" : ""}`}>
+      <Backdrop onShow={onShow} />
       <header className="topbar">
         <NavLink to="/" className="brand">
           SM64 Kaizo List
@@ -45,10 +53,23 @@ export function Layout() {
             </Link>
           )}
         </nav>
+        {backdrop?.caption && (
+          <p className="backdrop-caption" title="The picture in the background">
+            {backdrop.caption}
+          </p>
+        )}
       </header>
-      <main>
-        <Outlet />
-      </main>
+      <RailSlot.Provider value={wide ? railSlot : null}>
+        <main>
+          <Outlet />
+        </main>
+      </RailSlot.Provider>
+      {wide && (
+        <aside className="rail" aria-label="Star preview and recent activity">
+          <div ref={setRailSlot} />
+          <RecentActivity />
+        </aside>
+      )}
     </div>
   );
 }
