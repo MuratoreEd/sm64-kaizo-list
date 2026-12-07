@@ -5,6 +5,7 @@
 // re-running it would wipe their data — it will need to become an upsert before then.
 import { createClient } from "@libsql/client";
 import { readFileSync } from "node:fs";
+import { clearCache } from "../../src/cache";
 import { createDb } from "../../src/db/client";
 import { isNotNull } from "drizzle-orm";
 import { claimRequests, hacks, playerAliases, players, records, starHacks, stars, users } from "../../src/db/schema";
@@ -111,6 +112,7 @@ try {
         `${hackRows.length} hacks into ${env.TURSO_DATABASE_URL}`,
     );
   });
+  await clearCache(db);
 } finally {
   client.close();
 }

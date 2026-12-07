@@ -11,6 +11,7 @@
 // list under another name, and merge them on the site afterwards.
 import { createClient } from "@libsql/client";
 import { readFileSync, writeFileSync } from "node:fs";
+import { clearCache } from "../../src/cache";
 import { createDb } from "../../src/db/client";
 import { auditLog, hacks, playerAliases, players, records, starHacks, stars } from "../../src/db/schema";
 import { loadEnv } from "../../src/load-env";
@@ -170,6 +171,7 @@ try {
         after: JSON.stringify({ stars: newStars.length, clears: recordRows.length, newPlayers: created.length, newHacks }),
       });
     });
+    await clearCache(db);
     console.log(`Added ${newStars.length} stars and ${clearCount} clears.`);
   }
 } finally {

@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { sessionMiddleware, type SessionUser } from "./auth/session";
+import { clearCache } from "./cache";
 import type { Db } from "./db/client";
 import type { Env } from "./env";
 import type { ImageStore } from "./images/store";
@@ -36,10 +37,34 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
     })(c, next),
   );
 
+  // Per-address request limit (Cloudflare only; see wrangler.toml), so one client can't hammer
+  // the database. Generous: a page view is a handful of requests.
+  app.use("*", async (c, next) => {
+    const ip = c.req.header("cf-connecting-ip");
+    if (c.env.RATE_LIMITER && ip && c.req.method !== "OPTIONS") {
+      const { success } = await c.env.RATE_LIMITER.limit({ key: ip });
+      if (!success) return c.json({ error: "Too many requests, slow down a little" }, 429, { "Retry-After": "60" });
+    }
+    await next();
+  });
+
   app.use("*", async (c, next) => {
     c.set("db", getDb(c.env));
     c.set("images", getImages(c.env));
     await next();
+  });
+
+  // Any write may change what the stored results show (src/cache.ts), so throw them away after it.
+  // Login and logout don't touch list data.
+  app.use("*", async (c, next) => {
+    await next();
+    const method = c.req.method;
+    if (method === "GET" || method === "HEAD" || method === "OPTIONS" || c.req.path.startsWith("/auth")) return;
+    try {
+      await clearCache(c.var.db);
+    } catch (err) {
+      console.error("cache clear failed", err);
+    }
   });
   app.use("*", sessionMiddleware);
 

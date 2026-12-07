@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "tsx watch --include .env src/node.ts",
+    "dev": "tsx watch --include .env src/node.ts --local-db",
+    "dev:live": "tsx watch --include .env src/node.ts",
+    "db:pull": "tsx scripts/pull.ts",
     "dev:worker": "wrangler dev",
     "start": "tsx src/node.ts",
     "deploy": "wrangler deploy",

@@ -24,4 +24,9 @@ export interface Env {
   R2_BUCKET?: string;
   /** Node without R2: folder for uploads. Defaults to ./uploads. */
   IMAGES_DIR?: string;
+
+  /** Identifies the deployed code (the git commit), so stored results from older code are ignored. */
+  BUILD_ID?: string;
+  /** Worker: per-address request limit (wrangler.toml [[ratelimits]]). */
+  RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
 }

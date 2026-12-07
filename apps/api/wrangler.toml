@@ -15,6 +15,14 @@ CORS_ORIGINS = "https://kaizo.charafest.com"
 binding = "IMAGES"
 bucket_name = "sm64-kaizo-images"
 
+# Per-address request limit, so one client can't hammer the database (src/app.ts). Counted per
+# Cloudflare location, so it's approximate. A page view is a handful of requests, so this only
+# stops scripts and runaway loops. period must be 10 or 60 (seconds).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 300, period = 60 }
+
 # Secrets (set with `npx wrangler secret put <NAME>`, or in .dev.vars for `wrangler dev`):
 #   TURSO_DATABASE_URL  e.g. libsql://<db>-<org>.turso.io
 #   TURSO_AUTH_TOKEN

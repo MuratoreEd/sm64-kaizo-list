@@ -2,6 +2,8 @@ import type { ActivityItem } from "@kaizo/shared";
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
+import { cached } from "../cache";
+import type { Db } from "../db/client";
 import { auditLog, players, records, stars } from "../db/schema";
 
 const SHOWN = 20;
@@ -11,7 +13,11 @@ const SHOWN = 20;
  * so it's when they happened on the site; reverted changes and removed stars or clears are left out.
  */
 export const activityRoute = new Hono<AppEnv>().get("/", async (c) => {
-  const db = c.var.db;
+  c.header("Cache-Control", "public, max-age=60");
+  return c.json(await cached(c, "activity", () => loadActivity(c.var.db)));
+});
+
+async function loadActivity(db: Db): Promise<ActivityItem[]> {
   const entries = await db
     .select({ action: auditLog.action, entityId: auditLog.entityId, before: auditLog.before, after: auditLog.after, at: auditLog.createdAt })
     .from(auditLog)
@@ -60,6 +66,5 @@ export const activityRoute = new Hono<AppEnv>().get("/", async (c) => {
       if (t && s && t.from !== t.to) items.push({ kind: "tier", at: at(e.at), star: short(s), from: t.from, to: t.to });
     }
   }
-  c.header("Cache-Control", "public, max-age=60");
-  return c.json(items);
-});
+  return items;
+}

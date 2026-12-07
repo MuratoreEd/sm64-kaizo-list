@@ -1,6 +1,7 @@
 // Fills a LOCAL database with a small FAKE dataset for development without network access.
 // Real data comes from `npm run import:scrape` + `npm run import:load`.
 import { createClient } from "@libsql/client";
+import { clearCache } from "../src/cache";
 import { createDb } from "../src/db/client";
 import { hacks, playerAliases, players, records, starHacks, stars } from "../src/db/schema";
 import { loadEnv } from "../src/load-env";
@@ -47,6 +48,7 @@ try {
     { starId: s(3), playerId: p(1), status: "pending" },
   ]);
 
+  await clearCache(db);
   console.log(`Seeded ${starRows.length} stars, ${playerRows.length} players into ${env.TURSO_DATABASE_URL}`);
 } finally {
   client.close();

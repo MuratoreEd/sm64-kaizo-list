@@ -8,10 +8,12 @@
   ],
   "scripts": {
     "dev": "concurrently -n api,web -c blue,green \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "dev:live": "concurrently -n api,web -c blue,green \"npm run dev:live -w apps/api\" \"npm run dev -w apps/web\"",
     "build": "npm run build -w apps/web",
     "typecheck": "npm run typecheck --workspaces --if-present",
     "db:generate": "npm run db:generate -w apps/api",
     "db:migrate": "npm run db:migrate -w apps/api",
+    "db:pull": "npm run db:pull -w apps/api --",
     "db:seed": "npm run db:seed -w apps/api --",
     "import:scrape": "npm run import:scrape -w apps/api --",
     "import:load": "npm run import:load -w apps/api --",

@@ -256,3 +256,14 @@ export const backgroundSlides = sqliteTable("background_slides", {
   createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
   createdAt: createdAt(),
 });
+
+/**
+ * Stored results of expensive reads (the list, the leaderboards), so a page view reads one row
+ * instead of thousands. Row `__epoch` holds a counter that every write bumps; entries made under an
+ * older epoch are ignored and deleted. See src/cache.ts.
+ */
+export const computedCache = sqliteTable("computed_cache", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+  epoch: integer("epoch").notNull(),
+});

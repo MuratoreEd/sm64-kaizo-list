@@ -57,6 +57,13 @@
       "when": 1796663770231,
       "tag": "0007_background_slides",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796667286679,
+      "tag": "0008_computed_cache",
+      "breakpoints": true
     }
   ]
 }

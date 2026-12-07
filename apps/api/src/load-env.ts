@@ -15,6 +15,7 @@ const KEYS = [
   "R2_SECRET_ACCESS_KEY",
   "R2_BUCKET",
   "IMAGES_DIR",
+  "BUILD_ID",
 ] as const;
 
 /** Reads `.env` if present (Node only); defaults to a local SQLite file. */

@@ -1,6 +1,8 @@
 // Node entry: local dev, and the Docker/Koyeb fallback.
 import { serve } from "@hono/node-server";
 import { createClient } from "@libsql/client";
+import { drizzle } from "drizzle-orm/libsql";
+import { migrate } from "drizzle-orm/libsql/migrator";
 import { createApp } from "./app";
 import { createDb } from "./db/client";
 import { folderStore } from "./images/folder-store";
@@ -8,7 +10,18 @@ import { s3Store, type ImageStore } from "./images/store";
 import { loadEnv } from "./load-env";
 
 const env = loadEnv();
-const db = createDb(createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN }));
+// `npm run dev` uses the local file, so working on the site doesn't spend the live database's reads.
+// `npm run dev:live` (no --local-db) uses whatever .env says.
+if (process.argv.includes("--local-db")) {
+  env.TURSO_DATABASE_URL = "file:local.db";
+  env.TURSO_AUTH_TOKEN = undefined;
+}
+const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
+// Keep the local file's tables up to date, so there's no separate migrate step while developing.
+if (env.TURSO_DATABASE_URL.startsWith("file:")) await migrate(drizzle(client), { migrationsFolder: "./drizzle" });
+// Stored results are keyed by build; restarting (e.g. after a code change) starts fresh ones.
+env.BUILD_ID ??= `node-${Date.now()}`;
+const db = createDb(client);
 const images: ImageStore =
   env.R2_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY && env.R2_BUCKET
     ? s3Store({ accountId: env.R2_ACCOUNT_ID, accessKeyId: env.R2_ACCESS_KEY_ID, secretAccessKey: env.R2_SECRET_ACCESS_KEY, bucket: env.R2_BUCKET })

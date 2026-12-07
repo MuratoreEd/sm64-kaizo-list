@@ -30,8 +30,9 @@ Into Turso (the live site). This **replaces all list data**, so it needs `--yes`
 npm run import:load -- --yes
 ```
 
-> Local commands use `apps/api/.env` if it exists, which points at Turso. To work against the local file instead,
-> rename `.env` while you work, or prefix a command in Git Bash with `TURSO_DATABASE_URL=file:local.db`.
+> Scripts use `apps/api/.env` if it exists, which points at Turso. To run one against the local file instead,
+> prefix it in Git Bash with `TURSO_DATABASE_URL=file:local.db`. (`npm run dev` always uses `local.db`; refresh it
+> from the live site with `npm run db:pull`. `npm run dev:live` runs the local site against Turso.)
 
 ## overrides.json
 

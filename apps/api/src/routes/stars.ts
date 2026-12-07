@@ -1,10 +1,11 @@
 import type { HackSummary, StarDetail, StarSummary } from "@kaizo/shared";
 import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
 import { hacks, images, players, records, starHacks, stars } from "../db/schema";
 import { headerImage } from "../images/headers";
+import { cached } from "../cache";
 import { loadStarPoints } from "../points";
 
 type StarRow = typeof stars.$inferSelect;
@@ -47,19 +48,29 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
   }));
 }
 
-export const starsRoute = new Hono<AppEnv>()
-  .get("/", async (c) => {
+/** Every star on the list, in order, with hacks, clear counts and points. Stored; see src/cache.ts. */
+export function activeStars(c: Context<AppEnv>): Promise<StarSummary[]> {
+  return cached(c, "stars", async () => {
     const db = c.var.db;
     const rows = await db.select().from(stars).where(isNull(stars.archivedAt)).orderBy(asc(stars.position));
-    return c.json(await summarize(db, rows));
+    return summarize(db, rows);
+  });
+}
+
+export const starsRoute = new Hono<AppEnv>()
+  .get("/", async (c) => {
+    return c.json(await activeStars(c));
   })
   .get("/:slug", async (c) => {
     const db = c.var.db;
     const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
     if (!star) return c.json({ error: "Star not found" }, 404);
 
-    const [[summary], recs, [img]] = await Promise.all([
-      summarize(db, [star]),
+    // Active stars come from the stored list (2 rows); archived ones aren't in it, so build theirs.
+    const [summary, recs, [img]] = await Promise.all([
+      star.archivedAt === null
+        ? activeStars(c).then((list) => list.find((s) => s.id === star.id) ?? summarize(db, [star]).then((r) => r[0]))
+        : summarize(db, [star]).then((r) => r[0]),
       db
         .select({ record: records, player: players })
         .from(records)

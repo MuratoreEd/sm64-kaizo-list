@@ -1,5 +1,8 @@
 import { LIST_SECTIONS, starPoints, type LeaderboardEntry, type ListSection } from "@kaizo/shared";
 import { and, asc, eq, isNull } from "drizzle-orm";
+import type { Context } from "hono";
+import type { AppEnv } from "./app";
+import { cached } from "./cache";
 import type { Db } from "./db/client";
 import { players, records, stars } from "./db/schema";
 
@@ -62,6 +65,11 @@ export async function computeLeaderboard(db: Db, section?: ListSection): Promise
     if (i === 0 || key(e.points) !== key(sorted[i - 1]!.points)) rank = i + 1;
     return { ...e, rank, points: Math.round(e.points * 100) / 100 };
   });
+}
+
+/** The leaderboard, stored until the next edit (src/cache.ts). */
+export function leaderboard(c: Context<AppEnv>, section?: ListSection): Promise<LeaderboardEntry[]> {
+  return cached(c, `leaderboard:${section?.key ?? "all"}`, () => computeLeaderboard(c.var.db, section));
 }
 
 export function parseSection(value: string | undefined): ListSection | undefined {
