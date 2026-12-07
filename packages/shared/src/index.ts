@@ -266,6 +266,8 @@ export interface LeaderboardEntry {
   clears: number;
   /** Their highest-placed clear in the board's section. */
   hardest: Pick<StarSummary, "slug" | "stage" | "name" | "position">;
+  /** An account is linked to this player and has submitted at least one clear on the site. */
+  active: boolean;
 }
 
 // ---------- header images ----------

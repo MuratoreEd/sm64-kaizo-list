@@ -44,6 +44,7 @@ export function LeaderboardsPage() {
                 <tr>
                   <th className="num">#</th>
                   <th>Player</th>
+                  <th className="check" title="Linked an account and submitted clears here">On site</th>
                   <th className="num">Points</th>
                   <th className="num">Clears</th>
                   <th className="hide-narrow">Hardest clear</th>
@@ -56,6 +57,13 @@ export function LeaderboardsPage() {
                     <td>
                       <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
                       {e.player.country && <span className="muted"> ({e.player.country})</span>}
+                    </td>
+                    <td className="check">
+                      {e.active && (
+                        <span className="checkmark" title="Linked an account and submitted clears here" aria-label="Linked and submitting">
+                          ✓
+                        </span>
+                      )}
                     </td>
                     <td className="num pts">{formatPoints(e.points)}</td>
                     <td className="num">{e.clears}</td>
