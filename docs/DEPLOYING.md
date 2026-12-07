@@ -63,7 +63,15 @@ Never run it against the database once real data is in it.)
    npx -w apps/api wrangler login
    ```
 
-3. Deploy once by hand. If this is your first Worker, Wrangler asks you to pick a `workers.dev` subdomain
+3. Create the storage bucket for uploaded header images (Cloudflare R2, free up to 10 GB). The deploy
+   fails until it exists, because `wrangler.toml` binds it as `IMAGES`. R2 asks you to enable it on the
+   account once (it may ask for a card even on the free tier).
+
+   ```powershell
+   npx -w apps/api wrangler r2 bucket create sm64-kaizo-images
+   ```
+
+4. Deploy once by hand. If this is your first Worker, Wrangler asks you to pick a `workers.dev` subdomain
    (e.g. `muratoreed`). That gives you `sm64-kaizo-api.muratoreed.workers.dev`.
 
    ```powershell
@@ -72,7 +80,7 @@ Never run it against the database once real data is in it.)
 
    Copy the `https://….workers.dev` URL it prints.
 
-4. Give the Worker the database credentials. Each command prompts you to paste the value:
+5. Give the Worker the database credentials. Each command prompts you to paste the value:
 
    ```powershell
    npx -w apps/api wrangler secret put TURSO_DATABASE_URL
@@ -82,7 +90,7 @@ Never run it against the database once real data is in it.)
    npx -w apps/api wrangler secret put TURSO_AUTH_TOKEN
    ```
 
-5. Check it. Opening `https://sm64-kaizo-api.<you>.workers.dev/health` should show `{"ok":true}`,
+6. Check it. Opening `https://sm64-kaizo-api.<you>.workers.dev/health` should show `{"ok":true}`,
    and `/stars` should show the four placeholder stars.
 
 ## 3. Put the code on GitHub
@@ -254,6 +262,25 @@ npx -w apps/api wrangler secret put ADMINS
 For local testing, add the same lines to `apps/api/.env` (see `apps/api/.env.example`).
 
 Then log in on the site with Discord. You'll be admin straight away. Promote mods from **Mod → Accounts**.
+
+## Header images (uploads)
+
+Mods upload header pictures from a star's page (**Header image**) and from **Mod tools → Header images**
+(the list sections and the leaderboard). The site shrinks each picture to WebP before uploading; the API
+stores it and serves it from `/images/…`.
+
+- **Already deployed before uploads existed?** Create the bucket once (step 2.3 above), run the database
+  migration (`npm run db:migrate`), then deploy. A Worker deployed without the bucket still runs, but
+  uploads fail with a message saying storage isn't set up.
+- **Local development** keeps uploads in `apps/api/uploads/` (ignored by git). Set `IMAGES_DIR` to use
+  another folder.
+- **Docker/Koyeb fallback** has no Worker binding, so it reaches the same bucket through R2's S3 API.
+  In the Cloudflare dashboard, go to R2 → Manage API tokens and create a token with Object Read & Write
+  on `sm64-kaizo-images`, then set these on the container:
+  `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET=sm64-kaizo-images`.
+
+The built-in pictures used when no header is set live in `apps/web/public/headers/`
+(`main.webp`, `extended.webp`, `ultra.webp`). Replace a file to change that default.
 
 ## Later: moving to the real domain
 

@@ -21,7 +21,9 @@ import { ResourcesPage } from "./pages/ResourcesPage";
 import { StarPage } from "./pages/StarPage";
 import { SubmitPage } from "./pages/SubmitPage";
 import { SubmissionsPage } from "./pages/mod/SubmissionsPage";
+import { SiteHeadersPage } from "./pages/mod/SiteHeadersPage";
 import "./styles.css";
+import "./theme.css";
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
@@ -50,6 +52,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="mod/history" element={<HistoryPage />} />
             <Route path="mod/hacks" element={<HacksPage />} />
             <Route path="mod/archived" element={<ArchivedStarsPage />} />
+            <Route path="mod/headers" element={<SiteHeadersPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

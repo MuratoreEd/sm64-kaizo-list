@@ -8,6 +8,8 @@ import { QueryView } from "../components";
 import { formatHacks, formatTier } from "../format";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
+import { tierStyle } from "../tiers";
+import { heroStyle } from "../headers";
 
 export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
@@ -15,9 +17,12 @@ export function ListPage() {
   const [adding, setAdding] = useState(false);
   const [params, setParams] = useSearchParams();
   const section = LIST_SECTIONS.find((s) => s.key === params.get("list")) ?? LIST_SECTIONS[0];
+  const headers = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders });
+  const header = headers.data?.[`list.${section.key}`];
   return (
     <>
-      <div className="row spread">
+      <header className={`hero hero-list hero-${section.key}`} style={heroStyle(header)}>
+      <div className="row spread page-head">
         <h1>{section.label}</h1>
         {isMod && !adding && (
           <span className="row">
@@ -28,7 +33,6 @@ export function ListPage() {
           </span>
         )}
       </div>
-      {adding && <AddStar onDone={() => setAdding(false)} />}
       <div className="tabs">
         {LIST_SECTIONS.map((s) => (
           <button
@@ -40,20 +44,23 @@ export function ListPage() {
           </button>
         ))}
       </div>
+      </header>
+      {adding && <AddStar onDone={() => setAdding(false)} />}
       <QueryView query={query}>
         {(stars) =>
           stars.length === 0 ? (
             <p className="muted">No stars yet.</p>
           ) : (
-            <table className="list">
+            <>
+            <table className="list stars">
               <thead>
                 <tr>
                   {isMod && <th className="num" title="Reorder stars with the same tier" />}
                   <th className="num">#</th>
                   <th>Star</th>
-                  <th>Hack</th>
+                  <th className="hide-narrow">Hack</th>
                   <th className="num">Tier</th>
-                  <th className="num">Points</th>
+                  <th className="num hide-narrow">Points</th>
                   <th className="num">Clears</th>
                 </tr>
               </thead>
@@ -62,27 +69,28 @@ export function ListPage() {
                   if (s.position < section.from || s.position > section.to) return null;
                   // Neighbours come from the whole list, so ties across a section boundary still reorder.
                   return (
-                    <tr key={s.id}>
+                    <tr key={s.id} className="star-row" style={tierStyle(s.tier)}>
                       {isMod && (
                         <td className="num">
                           <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />
                         </td>
                       )}
-                      <td className="num">{s.position}</td>
+                      <td className="num rank">{s.position}</td>
                       <td>
                         <Link to={`/stars/${s.slug}`}>
                           <span className="stage">{s.stage}</span> – {s.name}
                         </Link>
                       </td>
-                      <td className="hack">{formatHacks(s.hacks)}</td>
-                      <td className="num">{formatTier(s.tier)}</td>
-                      <td className="num muted">{s.points === null ? "—" : formatPoints(s.points)}</td>
+                      <td className="hack hide-narrow">{formatHacks(s.hacks)}</td>
+                      <td className="num tier">{formatTier(s.tier)}</td>
+                      <td className="num muted hide-narrow">{s.points === null ? "—" : formatPoints(s.points)}</td>
                       <td className="num">{s.clearCount}</td>
                     </tr>
                   );
                 })}
               </tbody>
             </table>
+            </>
           )
         }
       </QueryView>

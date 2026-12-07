@@ -3,6 +3,8 @@ import type { AppEnv } from "../../app";
 import { requireRole } from "../../auth/session";
 import { modAuditRoute } from "./audit";
 import { modHacksRoute } from "./hacks";
+import { modImagesRoute } from "./images";
+import { modSiteHeadersRoute } from "./site-headers";
 import { modPlayersRoute } from "./players";
 import { modRecordsRoute } from "./records";
 import { modStarsRoute } from "./stars";
@@ -14,4 +16,6 @@ export const modRoute = new Hono<AppEnv>()
   .route("/", modRecordsRoute) // /mod/stars/:id/records…, /mod/records/:id
   .route("/players", modPlayersRoute)
   .route("/hacks", modHacksRoute)
-  .route("/audit", modAuditRoute);
+  .route("/audit", modAuditRoute)
+  .route("/images", modImagesRoute)
+  .route("/site-headers", modSiteHeadersRoute);

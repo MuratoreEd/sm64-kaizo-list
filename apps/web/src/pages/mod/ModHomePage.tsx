@@ -41,6 +41,10 @@ function ModHome() {
           <p className="muted">Full names, creators and links for each hack.</p>
         </li>
         <li className="card">
+          <Link to="/mod/headers">Header images</Link>
+          <p className="muted">Pictures behind the list and leaderboard titles. Star headers are set on each star’s page.</p>
+        </li>
+        <li className="card">
           <Link to="/mod/archived">Archived stars</Link>
           <p className="muted">Stars removed from the list, which can be restored.</p>
         </li>

@@ -3,7 +3,8 @@
 import { and, eq, sql } from "drizzle-orm";
 import { logAction } from "./audit";
 import type { Db } from "./db/client";
-import { auditLog, hacks, playerAliases, players, records, starHacks, stars } from "./db/schema";
+import { auditLog, hacks, images, playerAliases, players, records, starHacks, stars } from "./db/schema";
+import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
 import { fail, nowIso } from "./http";
 import { renumber, type Tx } from "./routes/mod/common";
 import { applyOrder, recordOrder } from "./routes/mod/records";
@@ -28,6 +29,7 @@ export const REVERTABLE = new Set([
   "player.alias_remove",
   "hack.create",
   "hack.update",
+  "site_header.update",
 ]);
 
 const CHANGED_SINCE = "This has changed since. Revert the newer change first.";
@@ -50,7 +52,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
     case "star.update": {
       const current = await loadStarFields(tx, id);
       if (!current) fail(409, "That star no longer exists");
-      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks"]);
+      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks", "headerImageId", "headerFocusX", "headerFocusY"]);
       await applyStarFields(tx, id, restore, actorId);
       return;
     }
@@ -150,6 +152,19 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
       if (!h) fail(409, "That hack no longer exists");
       const restore = checkFields(h as unknown as Json, before, after, ["abbreviation", "name", "creators", "url"]);
       await tx.update(hacks).set(restore).where(eq(hacks.id, id));
+      return;
+    }
+    case "site_header.update": {
+      const slot = String(after.slot);
+      if (!isSlot(slot)) fail(409, "That header no longer exists");
+      const current = await loadSlot(tx, slot);
+      if (!same(current.imageId, after.imageId) || !same(current.focusX, after.focusX) || !same(current.focusY, after.focusY)) fail(409, CHANGED_SINCE);
+      const imageId = (before.imageId as number | null) ?? null;
+      if (imageId !== null) {
+        const [img] = await tx.select({ id: images.id }).from(images).where(eq(images.id, imageId));
+        if (!img) fail(409, "The earlier image no longer exists");
+      }
+      await applySlot(tx, slot, { imageId, focusX: Number(before.focusX ?? 50), focusY: Number(before.focusY ?? 50) }, actorId);
       return;
     }
     default:

@@ -4,6 +4,9 @@ import { HTTPException } from "hono/http-exception";
 import { sessionMiddleware, type SessionUser } from "./auth/session";
 import type { Db } from "./db/client";
 import type { Env } from "./env";
+import type { ImageStore } from "./images/store";
+import { imagesRoute } from "./routes/images";
+import { siteHeadersRoute } from "./routes/site-headers";
 import { isAllowedOrigin } from "./origins";
 import { authRoute } from "./routes/auth";
 import { claimsRoute } from "./routes/claims";
@@ -16,10 +19,10 @@ import { starsRoute } from "./routes/stars";
 import { submissionsRoute } from "./routes/submissions";
 import { usersRoute } from "./routes/users";
 
-export type AppEnv = { Bindings: Env; Variables: { db: Db; user: SessionUser | null } };
+export type AppEnv = { Bindings: Env; Variables: { db: Db; images: ImageStore; user: SessionUser | null } };
 
-/** Builds the app. `getDb` lets each runtime supply its own libSQL client. */
-export function createApp(getDb: (env: Env) => Db) {
+/** Builds the app. Each runtime supplies its own libSQL client and image storage. */
+export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => ImageStore) {
   const app = new Hono<AppEnv>();
 
   app.use("*", (c, next) =>
@@ -33,6 +36,7 @@ export function createApp(getDb: (env: Env) => Db) {
 
   app.use("*", async (c, next) => {
     c.set("db", getDb(c.env));
+    c.set("images", getImages(c.env));
     await next();
   });
   app.use("*", sessionMiddleware);
@@ -47,6 +51,8 @@ export function createApp(getDb: (env: Env) => Db) {
   app.route("/hacks", hacksRoute);
   app.route("/leaderboard", leaderboardRoute);
   app.route("/mod", modRoute);
+  app.route("/images", imagesRoute);
+  app.route("/site-headers", siteHeadersRoute);
 
   app.notFound((c) => c.json({ error: "Not found" }, 404));
   app.onError((err, c) => {

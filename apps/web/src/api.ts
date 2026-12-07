@@ -4,6 +4,10 @@ import type {
   ClaimForReview,
   LeaderboardEntry,
   HackDetail,
+  HeaderImageInput,
+  SiteHeaders,
+  SiteHeaderSlot,
+  UploadedImage,
   StarInput,
   Submission,
   SubmissionForReview,
@@ -40,8 +44,11 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
   const token = getToken();
   const headers: Record<string, string> = {};
   if (token) headers.Authorization = `Bearer ${token}`;
-  if (body !== undefined) headers["Content-Type"] = "application/json";
-  const res = await fetch(`${API_URL}${path}`, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  // A Blob is sent as-is (image uploads); anything else as JSON.
+  if (body instanceof Blob) headers["Content-Type"] = body.type;
+  else if (body !== undefined) headers["Content-Type"] = "application/json";
+  const payload = body === undefined ? undefined : body instanceof Blob ? body : JSON.stringify(body);
+  const res = await fetch(`${API_URL}${path}`, { method, headers, body: payload });
   if (res.status === 401 && token) setToken(null); // expired or revoked session
   if (!res.ok) {
     const err = (await res.json().catch(() => null)) as { error?: string } | null;
@@ -82,6 +89,7 @@ export const api = {
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),
 
   hacks: () => request<HackDetail[]>("GET", "/hacks"),
+  siteHeaders: () => request<SiteHeaders>("GET", "/site-headers"),
   leaderboard: (list: string) => request<LeaderboardEntry[]>("GET", `/leaderboard?${q({ list })}`),
   mod: {
     createStar: (input: StarInput) => request<{ id: number; slug: string }>("POST", "/mod/stars", input),
@@ -106,6 +114,10 @@ export const api = {
     createHack: (input: { abbreviation: string; name?: string; creators?: string; url?: string }) => request<unknown>("POST", "/mod/hacks", input),
     updateHack: (id: number, patch: { abbreviation?: string; name?: string | null; creators?: string | null; url?: string | null }) =>
       request<unknown>("PATCH", `/mod/hacks/${id}`, patch),
+
+    uploadImage: (image: Blob) => request<UploadedImage>("POST", "/mod/images", image),
+    setStarHeader: (starId: number, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/stars/${starId}/header`, input),
+    setSiteHeader: (slot: SiteHeaderSlot, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/site-headers/${slot}`, input),
 
     audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
     revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),

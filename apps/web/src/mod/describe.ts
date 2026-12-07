@@ -1,4 +1,4 @@
-import type { AuditEntry } from "@kaizo/shared";
+import { SITE_HEADER_SLOTS, type AuditEntry } from "@kaizo/shared";
 
 const FIELD: Record<string, string> = {
   stage: "stage",
@@ -15,6 +15,9 @@ const FIELD: Record<string, string> = {
   creators: "creators",
   url: "link",
   role: "role",
+  headerImageId: "header image",
+  headerFocusX: "header focal point",
+  headerFocusY: "header focal point",
 };
 
 function show(v: unknown): string {
@@ -29,7 +32,16 @@ function fieldChanges(e: AuditEntry): string {
   const before = e.before ?? {};
   return Object.keys(after)
     .filter((k) => k in FIELD && k !== "starId")
-    .map((k) => (k === "description" || k === "playerId" ? `changed ${FIELD[k]}` : `${FIELD[k]} ${show(before[k])} → ${show(after[k])}`))
+    .map((k) =>
+      k === "headerImageId"
+        ? after[k] === null ? "removed the header image" : "changed the header image"
+        : k === "headerFocusX" || k === "headerFocusY"
+          ? "moved the header focal point"
+          : k === "description" || k === "playerId"
+            ? `changed ${FIELD[k]}`
+            : `${FIELD[k]} ${show(before[k])} → ${show(after[k])}`,
+    )
+    .filter((s, i, all) => all.indexOf(s) === i)
     .join(", ");
 }
 
@@ -50,6 +62,7 @@ const SIMPLE: Record<string, string> = {
   "claim.reject": "Rejected player claim",
   "user.link_player": "Linked account to player",
   "user.unlink_player": "Unlinked account from player",
+  "image.upload": "Uploaded an image",
 };
 
 /** One-line summary of a history entry. */
@@ -71,6 +84,10 @@ export function describe(e: AuditEntry): string {
     case "player.merge": {
       const source = (e.before?.source as { displayName?: string } | undefined)?.displayName;
       return `Merged “${source ?? "?"}” into this player`;
+    }
+    case "site_header.update": {
+      const label = SITE_HEADER_SLOTS.find((s) => s.key === (e.after?.slot ?? e.before?.slot))?.label ?? "a";
+      return e.after?.imageId === null ? `Removed the ${label} header image` : `Changed the ${label} header image`;
     }
     case "revert":
       return `Reverted an earlier change (${String(e.after?.action ?? "")})`;

@@ -10,6 +10,11 @@ const KEYS = [
   "ADMINS",
   "ALLOW_DEV_LOGIN",
   "API_ORIGIN",
+  "R2_ACCOUNT_ID",
+  "R2_ACCESS_KEY_ID",
+  "R2_SECRET_ACCESS_KEY",
+  "R2_BUCKET",
+  "IMAGES_DIR",
 ] as const;
 
 /** Reads `.env` if present (Node only); defaults to a local SQLite file. */

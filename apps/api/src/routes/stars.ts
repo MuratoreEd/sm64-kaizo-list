@@ -3,7 +3,8 @@ import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
-import { hacks, players, records, starHacks, stars } from "../db/schema";
+import { hacks, images, players, records, starHacks, stars } from "../db/schema";
+import { headerImage } from "../images/headers";
 import { loadStarPoints } from "../points";
 
 type StarRow = typeof stars.$inferSelect;
@@ -57,7 +58,7 @@ export const starsRoute = new Hono<AppEnv>()
     const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
     if (!star) return c.json({ error: "Star not found" }, 404);
 
-    const [[summary], recs] = await Promise.all([
+    const [[summary], recs, [img]] = await Promise.all([
       summarize(db, [star]),
       db
         .select({ record: records, player: players })
@@ -65,6 +66,9 @@ export const starsRoute = new Hono<AppEnv>()
         .innerJoin(players, eq(records.playerId, players.id))
         .where(and(eq(records.starId, star.id), eq(records.status, "approved")))
         .orderBy(asc(records.completionOrder), asc(records.id)),
+      star.headerImageId
+        ? db.select({ key: images.key }).from(images).where(eq(images.id, star.headerImageId))
+        : Promise.resolve([] as { key: string }[]),
     ]);
 
     const body: StarDetail = {
@@ -73,6 +77,7 @@ export const starsRoute = new Hono<AppEnv>()
       description: star.description,
       videoUrl: star.videoUrl,
       sourceUrl: star.sourceUrl,
+      headerImage: headerImage(c, star.headerImageId, img?.key ?? null, star.headerFocusX, star.headerFocusY),
       records: recs.map(({ record, player }) => ({
         id: record.id,
         videoUrl: record.videoUrl,

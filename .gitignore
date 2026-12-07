@@ -10,3 +10,6 @@ dist/
 !.env.example
 .dev.vars
 data/cache/
+
+# Local image uploads (the Node API stores them here when R2 is not configured)
+apps/api/uploads/

@@ -1,0 +1,33 @@
+import type { CSSProperties } from "react";
+
+/** Tier of the hardest star on the list; bars are measured against it. */
+const TOP_TIER = 11.5;
+
+/**
+ * Difficulty relative to the top tier. A tier n star is about as hard as two tier n−2 stars in a row,
+ * so difficulty doubles every 2 tiers: 1 at tier 11.5, ½ at 9.5, ¼ at 7.5, ⅛ at 5.5.
+ */
+export const difficulty = (tier: number | null) => (tier == null ? 0 : Math.min(1, 2 ** ((tier - TOP_TIER) / 2)));
+
+/** The Kaizo 64 Archive's colour for each tier band (a tier rounds to its band at .5), and text colour on it. */
+const TIER_BANDS: { from: number; color: string; ink: string }[] = [
+  { from: 10.5, color: "#3737fa", ink: "#fff" },
+  { from: 9.5, color: "#c8a2c8", ink: "#1b1033" },
+  { from: 8.5, color: "#a020ff", ink: "#fff" },
+  { from: 7.5, color: "#e000e0", ink: "#fff" },
+  { from: 6.5, color: "#c02040", ink: "#fff" },
+  { from: 5.5, color: "#ff2a1a", ink: "#fff" },
+  { from: 4.5, color: "#ff9900", ink: "#2a1600" },
+  { from: 3.5, color: "#cfcf00", ink: "#222200" },
+  { from: -Infinity, color: "#00cf00", ink: "#002200" },
+];
+export const tierBand = (tier: number | null) => TIER_BANDS.find((b) => (tier ?? 0) >= b.from)!;
+
+/** A star row's difficulty bar length (--d) and tier colours (--tc, --tink). */
+export const tierStyle = (tier: number | null) => {
+  const band = tierBand(tier);
+  return { "--d": difficulty(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
+};
+
+/** A leaderboard row's share of the leader's points, for the bar behind it. */
+export const shareStyle = (points: number, top = 0) => ({ "--d": top > 0 ? (points / top).toFixed(4) : "0" }) as CSSProperties;

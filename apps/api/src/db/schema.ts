@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -35,6 +35,10 @@ export const stars = sqliteTable(
     sortKey: integer("sort_key").notNull().default(0),
     /** Set when removed from the list; archived stars keep their clears and can be restored. */
     archivedAt: text("archived_at"),
+    /** Header background for the star's page, and the point (0–100 %) kept in view when it's cropped. */
+    headerImageId: integer("header_image_id").references((): AnySQLiteColumn => images.id, { onDelete: "set null" }),
+    headerFocusX: integer("header_focus_x").notNull().default(50),
+    headerFocusY: integer("header_focus_y").notNull().default(50),
     createdAt: createdAt(),
     updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
   },
@@ -219,3 +223,23 @@ export const submissions = sqliteTable(
   },
   (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId)],
 );
+
+/** An uploaded picture. The file itself lives in object storage (R2, or a folder locally) under `key`. */
+export const images = sqliteTable("images", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  key: text("key").notNull().unique(),
+  contentType: text("content_type").notNull(),
+  bytes: integer("bytes").notNull(),
+  uploadedBy: integer("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+  createdAt: createdAt(),
+});
+
+/** Site-wide header backgrounds (the list sections, the leaderboard), keyed by slot like "list.main". */
+export const siteHeaders = sqliteTable("site_headers", {
+  slot: text("slot").primaryKey(),
+  imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),
+  focusX: integer("focus_x").notNull().default(50),
+  focusY: integer("focus_y").notNull().default(50),
+  updatedBy: integer("updated_by").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
+});

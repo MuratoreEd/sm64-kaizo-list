@@ -14,4 +14,14 @@ export interface Env {
   ALLOW_DEV_LOGIN?: string;
   /** Public origin of this API, used for OAuth callback URLs. Defaults to the request's origin. */
   API_ORIGIN?: string;
+
+  /** Worker: the R2 bucket that holds uploaded images (wrangler.toml [[r2_buckets]]). */
+  IMAGES?: import("./images/store").R2BucketLike;
+  /** Node: reach that bucket over R2's S3 API instead (the Docker/Koyeb fallback). All four needed. */
+  R2_ACCOUNT_ID?: string;
+  R2_ACCESS_KEY_ID?: string;
+  R2_SECRET_ACCESS_KEY?: string;
+  R2_BUCKET?: string;
+  /** Node without R2: folder for uploads. Defaults to ./uploads. */
+  IMAGES_DIR?: string;
 }

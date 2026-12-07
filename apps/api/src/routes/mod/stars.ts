@@ -5,6 +5,7 @@ import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { hacks, starHacks, stars } from "../../db/schema";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
+import { parsePlacement } from "../../images/headers";
 import { uniqueSlug } from "../../slug";
 import { diff, renumber, text, tier, url, type Tx } from "./common";
 
@@ -16,6 +17,10 @@ export type StarFields = {
   description: string | null;
   videoUrl: string | null;
   hacks: string[];
+  /** Header background (set through PUT /mod/stars/:id/header, not the main star form). */
+  headerImageId?: number | null;
+  headerFocusX?: number;
+  headerFocusY?: number;
 };
 
 export async function starHackAbbrs(tx: Tx, starId: number): Promise<string[]> {
@@ -54,6 +59,9 @@ export async function loadStarFields(tx: Tx, starId: number): Promise<StarFields
     description: s.description,
     videoUrl: s.videoUrl,
     hacks: await starHackAbbrs(tx, starId),
+    headerImageId: s.headerImageId,
+    headerFocusX: s.headerFocusX,
+    headerFocusY: s.headerFocusY,
   };
 }
 
@@ -134,6 +142,23 @@ export const modStarsRoute = new Hono<AppEnv>()
     if ("hacks" in body) patch.hacks = parseHacks(body.hacks);
 
     const { before, after, changed } = diff(current, patch);
+    if (!changed) return c.json({ ok: true, changed: false });
+    await db.transaction(async (tx) => {
+      await applyStarFields(tx, starId, after, actor.id);
+      await logAction(tx, actor.id, "star.update", { type: "star", id: starId }, before, after);
+    });
+    return c.json({ ok: true, changed: true });
+  })
+
+  /** PUT { imageId | null, focusX, focusY }: the star page's header background. Logged as a star.update. */
+  .put("/:id/header", async (c) => {
+    const actor = c.var.user!;
+    const starId = intParam(c, "id");
+    const db = c.var.db;
+    const current = await loadStarFields(db, starId);
+    if (!current) fail(404, "Star not found");
+    const p = await parsePlacement(db, await jsonBody(c));
+    const { before, after, changed } = diff(current, { headerImageId: p.imageId, headerFocusX: p.focusX, headerFocusY: p.focusY });
     if (!changed) return c.json({ ok: true, changed: false });
     await db.transaction(async (tx) => {
       await applyStarFields(tx, starId, after, actor.id);

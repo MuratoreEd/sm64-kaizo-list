@@ -42,6 +42,8 @@ export interface StarDetail extends StarSummary {
   description: string | null;
   videoUrl: string | null;
   sourceUrl: string | null;
+  /** Background image for the star page's header, if a mod set one. */
+  headerImage: HeaderImage | null;
   records: (RecordEntry & { player: PlayerSummary })[];
 }
 
@@ -265,3 +267,38 @@ export interface LeaderboardEntry {
   /** Their highest-placed clear in the board's section. */
   hardest: Pick<StarSummary, "slug" | "stage" | "name" | "position">;
 }
+
+// ---------- header images ----------
+
+/** An uploaded image placed as a header background. Focus is the point (0–100 % from left/top) kept in view when cropped. */
+export interface HeaderImage {
+  imageId: number;
+  url: string;
+  focusX: number;
+  focusY: number;
+}
+
+/** What a mod sends to place (or, with imageId null, remove) a header image. */
+export interface HeaderImageInput {
+  imageId: number | null;
+  focusX?: number;
+  focusY?: number;
+}
+
+export interface UploadedImage {
+  id: number;
+  url: string;
+}
+
+/** Site-wide headers mods can set, besides each star's own. */
+export const SITE_HEADER_SLOTS = [
+  { key: "list.main", label: "Main list" },
+  { key: "list.extended", label: "Extended list" },
+  { key: "list.ultra", label: "Ultra Extended list" },
+  { key: "leaderboard", label: "Leaderboard" },
+] as const;
+export type SiteHeaderSlot = (typeof SITE_HEADER_SLOTS)[number]["key"];
+export type SiteHeaders = Partial<Record<SiteHeaderSlot, HeaderImage>>;
+
+/** Image uploads: what the API accepts. The site converts pictures to WebP before uploading. */
+export const IMAGE_UPLOAD = { maxBytes: 4 * 1024 * 1024, types: ["image/webp", "image/jpeg", "image/png"] } as const;

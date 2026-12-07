@@ -2,6 +2,7 @@
 import { createClient } from "@libsql/client/web";
 import { createApp } from "./app";
 import { createDb, type Db } from "./db/client";
+import { missingStore, r2Store } from "./images/store";
 
 let cached: { url: string; db: Db } | undefined;
 
@@ -11,4 +12,4 @@ export default createApp((env) => {
     cached = { url: env.TURSO_DATABASE_URL, db: createDb(client) };
   }
   return cached.db;
-});
+}, (env) => (env.IMAGES ? r2Store(env.IMAGES) : missingStore));

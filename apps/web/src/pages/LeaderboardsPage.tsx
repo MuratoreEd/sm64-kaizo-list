@@ -5,6 +5,8 @@ import { Link, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { QueryView } from "../components";
+import { shareStyle } from "../tiers";
+import { heroStyle } from "../headers";
 
 const BOARDS = [{ key: "all", label: "Overall", range: "" }, ...LIST_SECTIONS.map((s) => ({ key: s.key, label: s.label.replace(" List", ""), range: sectionRange(s) }))];
 
@@ -14,9 +16,11 @@ export function LeaderboardsPage() {
   const query = useQuery({ queryKey: ["leaderboard", board.key], queryFn: () => api.leaderboard(board.key) });
   const [search, setSearch] = useState("");
   const { me } = useAuth();
+  const header = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders }).data?.leaderboard;
 
   return (
     <>
+      <header className={header ? "hero hero-board has-image" : "hero hero-board"} style={heroStyle(header)}>
       <h1>Leaderboard</h1>
       <div className="tabs">
         {BOARDS.map((b) => (
@@ -25,6 +29,7 @@ export function LeaderboardsPage() {
           </button>
         ))}
       </div>
+      </header>
       <input className="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a player…" />
       <QueryView query={query}>
         {(entries) => {
@@ -34,7 +39,7 @@ export function LeaderboardsPage() {
           return shown.length === 0 ? (
             <p className="muted">{entries.length ? "No players match." : "No clears yet."}</p>
           ) : (
-            <table className="list">
+            <table className="list board">
               <thead>
                 <tr>
                   <th className="num">#</th>
@@ -46,13 +51,13 @@ export function LeaderboardsPage() {
               </thead>
               <tbody>
                 {shown.map((e) => (
-                  <tr key={e.player.id} className={e.player.id === me?.player?.id ? "me" : undefined}>
-                    <td className="num">{e.rank}</td>
+                  <tr key={e.player.id} className={e.player.id === me?.player?.id ? "me" : undefined} style={shareStyle(e.points, entries[0]?.points)}>
+                    <td className="num rank">{e.rank}</td>
                     <td>
                       <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
                       {e.player.country && <span className="muted"> ({e.player.country})</span>}
                     </td>
-                    <td className="num">{formatPoints(e.points)}</td>
+                    <td className="num pts">{formatPoints(e.points)}</td>
                     <td className="num">{e.clears}</td>
                     <td className="hack hide-narrow">
                       <Link to={`/stars/${e.hardest.slug}`}>
