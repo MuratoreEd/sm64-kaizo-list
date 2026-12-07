@@ -123,3 +123,16 @@ li.card.row { padding: 0.5rem 0.9rem; }
 .status.rejected { color: var(--accent); border-color: var(--accent); }
 .status.pending { color: #c58a00; border-color: #c58a00; }
 nav .count { margin-left: 0.3rem; background: var(--accent); color: #fff; border-radius: 999px; font-size: 0.7rem; padding: 0 0.4rem; font-weight: 700; }
+
+/* ---------- leaderboard ---------- */
+table.list tr.me td { background: var(--row); font-weight: 600; }
+.how-points { margin-top: 2rem; }
+.how-points summary { cursor: pointer; font-weight: 600; }
+table.list.compact { width: auto; }
+table.list.compact td { padding: 0.15rem 0.8rem; }
+.player-score { font-size: 1.05rem; }
+.tabs { flex-wrap: wrap; }
+.tab { white-space: nowrap; }
+@media (max-width: 700px) {
+  .hide-narrow { display: none; }
+}

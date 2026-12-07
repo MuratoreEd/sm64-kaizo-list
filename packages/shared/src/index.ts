@@ -18,6 +18,8 @@ export interface StarSummary {
   tier: number | null;
   hacks: HackSummary[];
   clearCount: number;
+  /** Points for clearing it (null for archived stars). */
+  points: number | null;
 }
 
 export interface PlayerSummary {
@@ -46,7 +48,10 @@ export interface StarDetail extends StarSummary {
 export interface PlayerDetail extends PlayerSummary {
   /** Other names this player has gone by. */
   aliases: string[];
-  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier"> })[];
+  /** Overall leaderboard rank and points (null with no clears). */
+  rank: number | null;
+  points: number;
+  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier" | "points"> })[];
 }
 
 export interface ApiError {
@@ -212,4 +217,51 @@ export function sectionFor(position: number): ListSection {
 
 export function sectionRange(s: ListSection): string {
   return s.to === Number.POSITIVE_INFINITY ? `#${s.from}+` : `#${s.from}–${s.to}`;
+}
+
+// ---------- points ----------
+
+/**
+ * Points come from a star's position, not its tier:
+ *   points(n) = first · e^(−k · (n−1)^p)
+ * a "stretched exponential" that drops fast near the top and slows down further down.
+ * k and p are solved from three anchors: #1 = first, #2 = second, #refPosition = refPoints.
+ * Change these numbers to reshape the curve; everyone's points update automatically.
+ */
+export const POINTS = { first: 500, second: 450, refPosition: 362, refPoints: 5 } as const;
+
+const K = Math.log(POINTS.first / POINTS.second);
+const P = Math.log(Math.log(POINTS.first / POINTS.refPoints) / K) / Math.log(POINTS.refPosition - 1);
+
+/** Points for list position n (1 = hardest), before tie averaging. */
+export function pointsAtPosition(n: number): number {
+  return POINTS.first * Math.exp(-K * Math.pow(n - 1, P));
+}
+
+/**
+ * Points for each star, given the active list in position order. Neighbouring stars with the same
+ * tier share the average of their positions' points, since their order among themselves is arbitrary.
+ */
+export function starPoints(list: { id: number; position: number; tier: number | null }[]): Map<number, number> {
+  const out = new Map<number, number>();
+  for (let i = 0; i < list.length; ) {
+    let j = i + 1;
+    if (list[i]!.tier !== null) while (j < list.length && list[j]!.tier === list[i]!.tier) j++;
+    const group = list.slice(i, j);
+    const avg = group.reduce((sum, s) => sum + pointsAtPosition(s.position), 0) / group.length;
+    for (const s of group) out.set(s.id, avg);
+    i = j;
+  }
+  return out;
+}
+
+export const formatPoints = (p: number) => p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+export interface LeaderboardEntry {
+  rank: number;
+  player: PlayerSummary;
+  points: number;
+  clears: number;
+  /** Their highest-placed clear in the board's section. */
+  hardest: Pick<StarSummary, "slug" | "stage" | "name" | "position">;
 }

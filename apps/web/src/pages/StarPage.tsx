@@ -1,4 +1,4 @@
-import { LIST_SECTIONS, sectionFor, type StarDetail } from "@kaizo/shared";
+import { formatPoints, LIST_SECTIONS, sectionFor, type StarDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -59,6 +59,7 @@ function Star({ star }: { star: StarDetail }) {
           <p>
             {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}
             <span className="muted"> · Tier {formatTier(star.tier)}</span>
+            {star.points !== null && <span className="muted"> · {formatPoints(star.points)} points</span>}
           </p>
           {star.videoUrl && (
             <p>

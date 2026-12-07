@@ -1,4 +1,4 @@
-import { LIST_SECTIONS, sectionRange, type StarSummary } from "@kaizo/shared";
+import { formatPoints, LIST_SECTIONS, sectionRange, type StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -53,6 +53,7 @@ export function ListPage() {
                   <th>Star</th>
                   <th>Hack</th>
                   <th className="num">Tier</th>
+                  <th className="num">Points</th>
                   <th className="num">Clears</th>
                 </tr>
               </thead>
@@ -75,6 +76,7 @@ export function ListPage() {
                       </td>
                       <td className="hack">{formatHacks(s.hacks)}</td>
                       <td className="num">{formatTier(s.tier)}</td>
+                      <td className="num muted">{s.points === null ? "—" : formatPoints(s.points)}</td>
                       <td className="num">{s.clearCount}</td>
                     </tr>
                   );

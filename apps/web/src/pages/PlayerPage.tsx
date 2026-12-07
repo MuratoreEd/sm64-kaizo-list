@@ -1,4 +1,4 @@
-import { LIST_SECTIONS, type PlayerDetail } from "@kaizo/shared";
+import { formatPoints, LIST_SECTIONS, type PlayerDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -25,6 +25,11 @@ function Player({ player }: { player: PlayerDetail }) {
         {player.displayName}
         {player.country && <span className="muted"> ({player.country})</span>}
       </h1>
+      {player.rank !== null && (
+        <p className="player-score">
+          <Link to="/leaderboards">#{player.rank}</Link> on the leaderboard · <strong>{formatPoints(player.points)}</strong> points
+        </p>
+      )}
       {player.aliases.length > 0 && <p className="muted">Also known as {player.aliases.join(", ")}</p>}
 
       {isMod && (
@@ -70,6 +75,7 @@ function Player({ player }: { player: PlayerDetail }) {
                       )}
                     </td>
                     <td className="num">{formatTier(r.star.tier)}</td>
+                    <td className="num muted">{r.star.points === null ? "—" : formatPoints(r.star.points)}</td>
                   </tr>
                 ))}
               </tbody>

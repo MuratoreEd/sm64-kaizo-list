@@ -4,6 +4,7 @@ import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
 import { hacks, players, records, starHacks, stars } from "../db/schema";
+import { loadStarPoints } from "../points";
 
 type StarRow = typeof stars.$inferSelect;
 
@@ -12,7 +13,7 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
-  const [hackRows, clearRows] = await Promise.all([
+  const [hackRows, clearRows, points] = await Promise.all([
     db
       .select({ starId: starHacks.starId, id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name })
       .from(starHacks)
@@ -23,6 +24,7 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
       .from(records)
       .where(and(inArray(records.starId, ids), eq(records.status, "approved")))
       .groupBy(records.starId),
+    loadStarPoints(db),
   ]);
 
   const hacksByStar = new Map<number, HackSummary[]>();
@@ -40,6 +42,7 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
     tier: s.tier,
     hacks: hacksByStar.get(s.id) ?? [],
     clearCount: clears.get(s.id) ?? 0,
+    points: points.has(s.id) ? Math.round(points.get(s.id)! * 100) / 100 : null,
   }));
 }
 

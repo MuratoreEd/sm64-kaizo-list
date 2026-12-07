@@ -8,6 +8,7 @@ import { isAllowedOrigin } from "./origins";
 import { authRoute } from "./routes/auth";
 import { claimsRoute } from "./routes/claims";
 import { hacksRoute } from "./routes/hacks";
+import { leaderboardRoute } from "./routes/leaderboard";
 import { modRoute } from "./routes/mod";
 import { health } from "./routes/health";
 import { playersRoute } from "./routes/players";
@@ -44,6 +45,7 @@ export function createApp(getDb: (env: Env) => Db) {
   app.route("/users", usersRoute);
   app.route("/submissions", submissionsRoute);
   app.route("/hacks", hacksRoute);
+  app.route("/leaderboard", leaderboardRoute);
   app.route("/mod", modRoute);
 
   app.notFound((c) => c.json({ error: "Not found" }, 404));

@@ -2,6 +2,7 @@ import type {
   ArchivedStar,
   AuditPage,
   ClaimForReview,
+  LeaderboardEntry,
   HackDetail,
   StarInput,
   Submission,
@@ -81,6 +82,7 @@ export const api = {
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),
 
   hacks: () => request<HackDetail[]>("GET", "/hacks"),
+  leaderboard: (list: string) => request<LeaderboardEntry[]>("GET", `/leaderboard?${q({ list })}`),
   mod: {
     createStar: (input: StarInput) => request<{ id: number; slug: string }>("POST", "/mod/stars", input),
     updateStar: (id: number, patch: Partial<StarInput>) => request<{ ok: true }>("PATCH", `/mod/stars/${id}`, patch),
