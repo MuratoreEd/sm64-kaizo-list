@@ -1,7 +1,7 @@
-import type { StarSummary } from "@kaizo/shared";
+import { LIST_SECTIONS, sectionRange, type StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useIsMod } from "../auth";
 import { QueryView } from "../components";
@@ -13,10 +13,12 @@ export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
   const isMod = useIsMod();
   const [adding, setAdding] = useState(false);
+  const [params, setParams] = useSearchParams();
+  const section = LIST_SECTIONS.find((s) => s.key === params.get("list")) ?? LIST_SECTIONS[0];
   return (
     <>
       <div className="row spread">
-        <h1>The List</h1>
+        <h1>{section.label}</h1>
         {isMod && !adding && (
           <span className="row">
             <Link to="/mod/archived" className="muted">
@@ -27,6 +29,17 @@ export function ListPage() {
         )}
       </div>
       {adding && <AddStar onDone={() => setAdding(false)} />}
+      <div className="tabs">
+        {LIST_SECTIONS.map((s) => (
+          <button
+            key={s.key}
+            className={s.key === section.key ? "tab active" : "tab"}
+            onClick={() => setParams(s.key === "main" ? {} : { list: s.key })}
+          >
+            {s.label.replace(" List", "")} <span className="muted">{sectionRange(s)}</span>
+          </button>
+        ))}
+      </div>
       <QueryView query={query}>
         {(stars) =>
           stars.length === 0 ? (
@@ -44,24 +57,28 @@ export function ListPage() {
                 </tr>
               </thead>
               <tbody>
-                {stars.map((s, i) => (
-                  <tr key={s.id}>
-                    {isMod && (
-                      <td className="num">
-                        <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />
+                {stars.map((s, i) => {
+                  if (s.position < section.from || s.position > section.to) return null;
+                  // Neighbours come from the whole list, so ties across a section boundary still reorder.
+                  return (
+                    <tr key={s.id}>
+                      {isMod && (
+                        <td className="num">
+                          <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />
+                        </td>
+                      )}
+                      <td className="num">{s.position}</td>
+                      <td>
+                        <Link to={`/stars/${s.slug}`}>
+                          <span className="stage">{s.stage}</span> – {s.name}
+                        </Link>
                       </td>
-                    )}
-                    <td className="num">{s.position}</td>
-                    <td>
-                      <Link to={`/stars/${s.slug}`}>
-                        <span className="stage">{s.stage}</span> – {s.name}
-                      </Link>
-                    </td>
-                    <td className="hack">{formatHacks(s.hacks)}</td>
-                    <td className="num">{formatTier(s.tier)}</td>
-                    <td className="num">{s.clearCount}</td>
-                  </tr>
-                ))}
+                      <td className="hack">{formatHacks(s.hacks)}</td>
+                      <td className="num">{formatTier(s.tier)}</td>
+                      <td className="num">{s.clearCount}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           )

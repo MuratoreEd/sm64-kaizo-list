@@ -19,6 +19,8 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { PlayerPage } from "./pages/PlayerPage";
 import { ResourcesPage } from "./pages/ResourcesPage";
 import { StarPage } from "./pages/StarPage";
+import { SubmitPage } from "./pages/SubmitPage";
+import { SubmissionsPage } from "./pages/mod/SubmissionsPage";
 import "./styles.css";
 
 const queryClient = new QueryClient({
@@ -41,7 +43,9 @@ createRoot(document.getElementById("root")!).render(
             <Route path="auth/callback" element={<AuthCallbackPage />} />
             <Route path="account" element={<AccountPage />} />
             <Route path="mod" element={<ModHomePage />} />
+            <Route path="submit" element={<SubmitPage />} />
             <Route path="mod/claims" element={<ClaimsPage />} />
+            <Route path="mod/submissions" element={<SubmissionsPage />} />
             <Route path="mod/users" element={<UsersPage />} />
             <Route path="mod/history" element={<HistoryPage />} />
             <Route path="mod/hacks" element={<HacksPage />} />

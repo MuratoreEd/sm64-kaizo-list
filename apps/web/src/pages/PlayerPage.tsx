@@ -1,4 +1,4 @@
-import type { PlayerDetail } from "@kaizo/shared";
+import { LIST_SECTIONS, type PlayerDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -47,25 +47,36 @@ function Player({ player }: { player: PlayerDetail }) {
       )}
 
       <h2>Completions ({player.records.length})</h2>
-      <table className="list">
-        <tbody>
-          {player.records.map((r) => (
-            <tr key={r.id}>
-              <td className="num">#{r.star.position}</td>
-              <td>
-                <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
-                {r.videoUrl && (
-                  <>
-                    {" "}
-                    · <a href={r.videoUrl}>video</a>
-                  </>
-                )}
-              </td>
-              <td className="num">{formatTier(r.star.tier)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {LIST_SECTIONS.map((section) => {
+        const recs = player.records.filter((r) => r.star.position >= section.from && r.star.position <= section.to);
+        if (recs.length === 0) return null;
+        return (
+          <section key={section.key}>
+            <h3>
+              {section.label} <span className="muted">({recs.length})</span>
+            </h3>
+            <table className="list">
+              <tbody>
+                {recs.map((r) => (
+                  <tr key={r.id}>
+                    <td className="num">#{r.star.position}</td>
+                    <td>
+                      <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
+                      {r.videoUrl && (
+                        <>
+                          {" "}
+                          · <a href={r.videoUrl}>video</a>
+                        </>
+                      )}
+                    </td>
+                    <td className="num">{formatTier(r.star.tier)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        );
+      })}
     </>
   );
 }

@@ -191,3 +191,31 @@ export const auditLog = sqliteTable(
   },
   (t) => [index("audit_entity_idx").on(t.entityType, t.entityId), index("audit_created_idx").on(t.createdAt)],
 );
+
+/**
+ * A clear submitted by a logged-in user, waiting for a mod. Approving it creates the `records` row.
+ * Kept apart from `records` so pending clears can never show up on the list, and so someone who
+ * isn't on the list yet can submit (`newPlayerName`; the player is created on approval).
+ */
+export const submissions = sqliteTable(
+  "submissions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    /** Name for a brand-new player, when the account isn't linked to one yet. */
+    newPlayerName: text("new_player_name"),
+    videoUrl: text("video_url").notNull(),
+    achievedAt: text("achieved_at"),
+    note: text("note"),
+    status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
+    /** Shown to the submitter when rejected. */
+    reason: text("reason"),
+    decidedBy: integer("decided_by").references(() => users.id, { onDelete: "set null" }),
+    decidedAt: text("decided_at"),
+    /** The clear created on approval. */
+    recordId: integer("record_id").references(() => records.id, { onDelete: "set null" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId)],
+);

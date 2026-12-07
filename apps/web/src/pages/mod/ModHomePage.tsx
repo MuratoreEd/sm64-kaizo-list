@@ -13,10 +13,16 @@ export function ModHomePage() {
 
 function ModHome() {
   const pending = useQuery({ queryKey: ["claims", "pending"], queryFn: () => api.claims("pending") });
+  const submissions = useQuery({ queryKey: ["submissions", "count"], queryFn: api.pendingSubmissionCount });
   return (
     <>
       <h1>Mod tools</h1>
       <ul className="plain stack">
+        <li className="card">
+          <Link to="/mod/submissions">Clear submissions</Link>
+          {!!submissions.data?.count && <span className="badge">{submissions.data.count} pending</span>}
+          <p className="muted">Clears people submitted. Watch the video, then approve or reject.</p>
+        </li>
         <li className="card">
           <Link to="/mod/claims">Player claims</Link>
           {pending.data && pending.data.length > 0 && <span className="badge">{pending.data.length} pending</span>}

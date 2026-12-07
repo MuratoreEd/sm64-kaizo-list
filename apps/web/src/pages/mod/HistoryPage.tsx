@@ -2,13 +2,14 @@ import { useState } from "react";
 import { RequireRole } from "../../auth";
 import { HistoryList } from "../../mod/HistoryList";
 
-const TYPES = ["all", "star", "record", "player", "hack", "claim", "user"] as const;
+const TYPES = ["all", "star", "record", "player", "hack", "submission", "claim", "user"] as const;
 const LABEL: Record<(typeof TYPES)[number], string> = {
   all: "everything",
   star: "stars",
   record: "clears",
   player: "players",
   hack: "hacks",
+  submission: "submissions",
   claim: "claims",
   user: "accounts",
 };

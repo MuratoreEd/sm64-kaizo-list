@@ -159,3 +159,57 @@ export interface StarInput {
   description: string | null;
   videoUrl: string | null;
 }
+
+// ---------- clear submissions ----------
+
+export type SubmissionStatus = "pending" | "approved" | "rejected";
+
+export interface Submission {
+  id: number;
+  status: SubmissionStatus;
+  star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier">;
+  /** Set when the submitter isn't on the list yet; the player is created on approval. */
+  newPlayerName: string | null;
+  videoUrl: string;
+  achievedAt: string | null;
+  note: string | null;
+  /** Why it was rejected, shown to the submitter. */
+  reason: string | null;
+  createdAt: string;
+  decidedAt: string | null;
+}
+
+export interface SubmissionForReview extends Submission {
+  user: Pick<UserSummary, "id" | "displayName" | "avatarUrl" | "identities">;
+  /** The player the clear will go to (the submitter's linked player), or null for a new player. */
+  player: PlayerSummary | null;
+  decidedBy: { id: number; displayName: string } | null;
+}
+
+export interface SubmissionInput {
+  starId: number;
+  videoUrl: string;
+  achievedAt?: string | null;
+  note?: string | null;
+  /** Only for accounts not linked to a player yet. */
+  newPlayerName?: string | null;
+}
+
+// ---------- list sections ----------
+
+/** The list is one ranking, shown in sections by position. */
+export const LIST_SECTIONS = [
+  { key: "main", label: "Main List", from: 1, to: 120 },
+  { key: "extended", label: "Extended List", from: 121, to: 240 },
+  { key: "ultra", label: "Ultra Extended List", from: 241, to: Number.POSITIVE_INFINITY },
+] as const;
+
+export type ListSection = (typeof LIST_SECTIONS)[number];
+
+export function sectionFor(position: number): ListSection {
+  return LIST_SECTIONS.find((s) => position >= s.from && position <= s.to) ?? LIST_SECTIONS[LIST_SECTIONS.length - 1]!;
+}
+
+export function sectionRange(s: ListSection): string {
+  return s.to === Number.POSITIVE_INFINITY ? `#${s.from}+` : `#${s.from}–${s.to}`;
+}

@@ -66,7 +66,26 @@ npm run import:load -- --yes
 
 The keys under `starPages` and `completions` must match the TSV exactly: `Stage - Star`, with a spaced hyphen.
 
-## Extending the list
+## Extending the list (adding stars to a live site)
 
-Positions are just row numbers, so a legacy extension (121–182) is more rows in the TSV.
-Nothing in the database limits the list to 120.
+`top 120-360.txt` holds #121 onwards (columns: stage, star, course, star number, hack, tier; no header).
+`import:scrape` reads it after `top120.tsv`, so `import.json` covers both.
+
+`import:load` **wipes** the list and won't run once accounts are linked. To add new stars to a list that's
+already in use, use `import:extend`. It only adds stars that aren't in the database yet (with their clears),
+matches players by name or old name, creates the rest, and never changes anything already there.
+
+```powershell
+npm run import:extend
+```
+
+That's a preview: it writes `extend-report.md` (new stars, new players) and changes nothing. Check the new
+players for people already on the list under another name. Then:
+
+```powershell
+npm run import:extend -- --apply --yes
+```
+
+(`--yes` is needed for Turso; a local `file:` database only needs `--apply`.) Re-running is harmless:
+stars already there are skipped. On the site the list is split by position into Main (#1–120),
+Extended (#121–240) and Ultra Extended (#241+), set in `LIST_SECTIONS` in `packages/shared`.

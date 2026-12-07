@@ -1,10 +1,12 @@
 import type { IdentityProvider, Me, PlayerSummary } from "@kaizo/shared";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { api, authUrls, getToken } from "../api";
 import { RequireRole, useAuth } from "../auth";
-import { Avatar, PlayerPicker, PROVIDER_LABEL } from "../components";
+import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../components";
+import { formatTier } from "../format";
+import { useEdit } from "../mod/useEdit";
 
 const ALL_PROVIDERS: IdentityProvider[] = ["discord", "google"];
 
@@ -64,6 +66,16 @@ function Account() {
       <section className="card">
         <h2>Player</h2>
         <PlayerSection me={user} onChange={setMe} />
+      </section>
+
+      <section className="card">
+        <div className="row spread">
+          <h2>My submissions</h2>
+          <Link className="button" to="/submit">
+            Submit a clear
+          </Link>
+        </div>
+        <MySubmissions />
       </section>
 
       <section className="card">
@@ -165,5 +177,50 @@ function PlayerSection({ me, onChange }: { me: Me; onChange: (m: Me) => void }) 
         <PlayerPicker onPick={setPicked} placeholder="Search for your name…" />
       )}
     </>
+  );
+}
+
+const STATUS_LABEL = { pending: "waiting for a mod", approved: "approved", rejected: "rejected" } as const;
+
+function MySubmissions() {
+  const query = useQuery({ queryKey: ["submissions", "mine"], queryFn: api.mySubmissions });
+  const withdraw = useEdit(api.withdrawSubmission);
+  return (
+    <QueryView query={query}>
+      {(subs) =>
+        subs.length === 0 ? (
+          <p className="muted">Nothing submitted yet.</p>
+        ) : (
+          <ul className="plain history">
+            {subs.map((s) => (
+              <li key={s.id}>
+                <div className="row spread">
+                  <span>
+                    <Link to={`/stars/${s.star.slug}`}>
+                      {s.star.stage} – {s.star.name}
+                    </Link>
+                    <span className="muted"> · tier {formatTier(s.star.tier)}</span>
+                  </span>
+                  <span className={`status ${s.status}`}>{STATUS_LABEL[s.status]}</span>
+                </div>
+                <div className="muted small-inline">
+                  submitted {s.createdAt.slice(0, 10)} · <a href={s.videoUrl}>video</a>
+                  {s.reason && <> · reason: “{s.reason}”</>}
+                  {s.status === "pending" && (
+                    <>
+                      {" "}
+                      ·{" "}
+                      <button className="link-button" disabled={withdraw.isPending} onClick={() => withdraw.mutate(s.id)}>
+                        withdraw
+                      </button>
+                    </>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </QueryView>
   );
 }

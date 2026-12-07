@@ -1,5 +1,6 @@
 // Builds data/import.json (+ data/import-report.md) from:
-//   - data/top120.tsv           order, stage/star names, hacks, tiers (the source of truth for the list)
+//   - data/top120.tsv           #1–120: order, stage/star names, hacks, tiers (the source of truth for the list)
+//   - data/top 120-360.txt      #121 onwards, same idea (extra course/star-number columns are ignored)
 //   - the Kaizo 64 Archive site completions and descriptions, one page per star
 //   - data/overrides.json       your manual fixes; edit it and re-run until the report is clean
 //
@@ -23,6 +24,8 @@ import {
 
 const LIST_URL = "https://sites.google.com/view/kaizo64archive/hardest-kaizo-stars/list";
 const LIST_FILE = dataPath("top120.tsv");
+/** #121 onwards. Columns: stage, star, course, star number, hack, tier. */
+const EXTENDED_FILE = dataPath("top 120-360.txt");
 const REFRESH = process.argv.includes("--refresh");
 const FUZZY_THRESHOLD = 0.8;
 
@@ -64,19 +67,30 @@ interface ListRow {
 }
 
 function readList(): ListRow[] {
-  const lines = readFileSync(LIST_FILE, "utf8").split(/\r?\n/).filter((l) => l.trim());
-  return lines.slice(1).map((line, i) => {
-    const [stage = "", name = "", hack = "", tier = ""] = line.split("\t").map(clean);
+  const rows: Omit<ListRow, "position">[] = [];
+  const seen = new Set<string>();
+  const add = (stage: string, name: string, hack: string, tier: string) => {
+    const label = `${stage} - ${name}`;
+    if (seen.has(label.toLowerCase())) return; // the extended file's first row repeats #120
+    seen.add(label.toLowerCase());
     const t = Number.parseFloat(tier);
-    return {
-      position: i + 1,
-      stage,
-      name,
-      hacks: hack.split("/").map(clean).filter(Boolean),
-      tier: Number.isFinite(t) ? t : null,
-      label: `${stage} - ${name}`,
-    };
-  });
+    rows.push({ stage, name, hacks: hack.split("/").map(clean).filter(Boolean), tier: Number.isFinite(t) ? t : null, label });
+  };
+  const lines = (file: string) => readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.trim());
+
+  // Main list: a header row, then stage, star, hack, tier.
+  for (const line of lines(LIST_FILE).slice(1)) {
+    const [stage = "", name = "", hack = "", tier = ""] = line.split("\t").map(clean);
+    add(stage, name, hack, tier);
+  }
+  // Extended list: no header; stage, star, course, star number, hack, tier.
+  if (existsSync(EXTENDED_FILE)) {
+    for (const line of lines(EXTENDED_FILE)) {
+      const [stage = "", name = "", , , hack = "", tier = ""] = line.split("\t").map(clean);
+      add(stage, name, hack, tier);
+    }
+  }
+  return rows.map((r, i) => ({ ...r, position: i + 1 }));
 }
 
 interface SiteEntry {
@@ -146,7 +160,7 @@ function hasAncestor(el: HTMLElement, tag: string): boolean {
 
 const overrides = readOverrides();
 const list = readList();
-console.log(`Read ${list.length} stars from top120.tsv`);
+console.log(`Read ${list.length} stars from the list files`);
 
 console.log("Fetching the archive's list page…");
 const site = parseSiteList(await fetchCached(LIST_URL));

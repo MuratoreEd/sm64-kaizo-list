@@ -4,6 +4,10 @@ import type {
   ClaimForReview,
   HackDetail,
   StarInput,
+  Submission,
+  SubmissionForReview,
+  SubmissionInput,
+  SubmissionStatus,
   ClaimStatus,
   IdentityProvider,
   Me,
@@ -65,6 +69,14 @@ export const api = {
   claims: (status: ClaimStatus) => request<ClaimForReview[]>("GET", `/claims?${q({ status })}`),
   approveClaim: (id: number) => request<{ ok: true }>("POST", `/claims/${id}/approve`),
   rejectClaim: (id: number, reason: string) => request<{ ok: true }>("POST", `/claims/${id}/reject`, { reason }),
+
+  submit: (input: SubmissionInput) => request<{ id: number }>("POST", "/submissions", input),
+  mySubmissions: () => request<Submission[]>("GET", "/submissions/mine"),
+  withdrawSubmission: (id: number) => request<void>("DELETE", `/submissions/${id}`),
+  submissions: (status: SubmissionStatus) => request<SubmissionForReview[]>("GET", `/submissions?${q({ status })}`),
+  pendingSubmissionCount: () => request<{ count: number }>("GET", "/submissions/pending-count"),
+  approveSubmission: (id: number, playerId?: number) => request<{ ok: true }>("POST", `/submissions/${id}/approve`, { playerId }),
+  rejectSubmission: (id: number, reason: string) => request<{ ok: true }>("POST", `/submissions/${id}/reject`, { reason }),
 
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),
 

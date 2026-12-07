@@ -114,3 +114,12 @@ button.danger { background: #b3261e; border-color: #b3261e; }
 .history li.reverted > .row > span { text-decoration: line-through; color: var(--muted); }
 .stack > .card { margin-bottom: 0; }
 li.card.row { padding: 0.5rem 0.9rem; }
+
+/* ---------- submissions ---------- */
+.video { display: flex; flex-direction: column; gap: 0.3rem; }
+.video iframe { width: 100%; max-width: 640px; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; background: #000; }
+.status { font-size: 0.8rem; border-radius: 999px; padding: 0.05rem 0.55rem; border: 1px solid var(--line); white-space: nowrap; }
+.status.approved { color: #2e9e5b; border-color: #2e9e5b; }
+.status.rejected { color: var(--accent); border-color: var(--accent); }
+.status.pending { color: #c58a00; border-color: #c58a00; }
+nav .count { margin-left: 0.3rem; background: var(--accent); color: #fff; border-radius: 999px; font-size: 0.7rem; padding: 0 0.4rem; font-weight: 700; }

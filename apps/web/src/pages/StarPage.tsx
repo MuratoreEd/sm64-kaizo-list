@@ -1,9 +1,9 @@
-import type { StarDetail } from "@kaizo/shared";
+import { LIST_SECTIONS, sectionFor, type StarDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api";
-import { useIsMod } from "../auth";
+import { rememberReturnPath, useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatTier, starTitle } from "../format";
 import { CompletionsEditor } from "../mod/CompletionsEditor";
@@ -19,6 +19,8 @@ export function StarPage() {
 
 function Star({ star }: { star: StarDetail }) {
   const isMod = useIsMod();
+  const { me } = useAuth();
+  const myClear = me?.player && star.records.some((r) => r.player.id === me.player!.id);
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const update = useEdit(api.mod.updateStar.bind(null, star.id), () => setEditing(false));
@@ -27,7 +29,10 @@ function Star({ star }: { star: StarDetail }) {
   return (
     <>
       <p className="muted">
-        <Link to="/">← List</Link>
+        {(() => {
+          const section = star.archived ? LIST_SECTIONS[0] : sectionFor(star.position);
+          return <Link to={section.key === "main" ? "/" : `/?list=${section.key}`}>← {section.label}</Link>;
+        })()}
         {!star.archived && <> · #{star.position}</>}
       </p>
       {star.archived && <p className="banner">This star has been removed from the list.</p>}
@@ -93,7 +98,21 @@ function Star({ star }: { star: StarDetail }) {
         </section>
       )}
 
-      <h2>Completions ({star.records.length})</h2>
+      <div className="row spread">
+        <h2>Completions ({star.records.length})</h2>
+        {!star.archived &&
+          (me ? (
+            !myClear && (
+              <Link className="button" to={`/submit?star=${star.slug}`}>
+                Submit your clear
+              </Link>
+            )
+          ) : (
+            <Link to="/login" onClick={() => rememberReturnPath(`/stars/${star.slug}`)}>
+              Log in to submit a clear
+            </Link>
+          ))}
+      </div>
       {isMod ? (
         <CompletionsEditor star={star} />
       ) : star.records.length === 0 ? (

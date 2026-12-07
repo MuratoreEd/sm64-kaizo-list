@@ -13,7 +13,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "import:scrape": "tsx scripts/import/scrape.ts",
-    "import:load": "tsx scripts/import/load.ts"
+    "import:load": "tsx scripts/import/load.ts",
+    "import:extend": "tsx scripts/import/extend.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

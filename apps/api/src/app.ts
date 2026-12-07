@@ -12,6 +12,7 @@ import { modRoute } from "./routes/mod";
 import { health } from "./routes/health";
 import { playersRoute } from "./routes/players";
 import { starsRoute } from "./routes/stars";
+import { submissionsRoute } from "./routes/submissions";
 import { usersRoute } from "./routes/users";
 
 export type AppEnv = { Bindings: Env; Variables: { db: Db; user: SessionUser | null } };
@@ -41,6 +42,7 @@ export function createApp(getDb: (env: Env) => Db) {
   app.route("/players", playersRoute);
   app.route("/claims", claimsRoute);
   app.route("/users", usersRoute);
+  app.route("/submissions", submissionsRoute);
   app.route("/hacks", hacksRoute);
   app.route("/mod", modRoute);
 
