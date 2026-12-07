@@ -1,7 +1,7 @@
 import { LIST_SECTIONS, starPoints, type LeaderboardEntry, type ListSection } from "@kaizo/shared";
-import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import type { Db } from "./db/client";
-import { players, records, stars, submissions, users } from "./db/schema";
+import { players, records, stars } from "./db/schema";
 
 /** Points for every star currently on the list (archived stars aren't worth anything). */
 export async function loadStarPoints(db: Db): Promise<Map<number, number>> {
@@ -18,7 +18,7 @@ export async function loadStarPoints(db: Db): Promise<Map<number, number>> {
  * moves. `section` limits it to clears in one part of the list (points per star stay the same).
  */
 export async function computeLeaderboard(db: Db, section?: ListSection): Promise<LeaderboardEntry[]> {
-  const [points, rows, activeRows] = await Promise.all([
+  const [points, rows] = await Promise.all([
     loadStarPoints(db),
     db
       .select({
@@ -36,14 +36,7 @@ export async function computeLeaderboard(db: Db, section?: ListSection): Promise
       .innerJoin(stars, eq(records.starId, stars.id))
       .innerJoin(players, eq(records.playerId, players.id))
       .where(and(eq(records.status, "approved"), isNull(stars.archivedAt))),
-    // Players whose linked account has submitted something here.
-    db
-      .selectDistinct({ playerId: users.playerId })
-      .from(users)
-      .innerJoin(submissions, eq(submissions.userId, users.id))
-      .where(isNotNull(users.playerId)),
   ]);
-  const active = new Set(activeRows.map((r) => r.playerId));
 
   const byPlayer = new Map<number, Omit<LeaderboardEntry, "rank">>();
   for (const r of rows) {
@@ -51,7 +44,7 @@ export async function computeLeaderboard(db: Db, section?: ListSection): Promise
     const star = { slug: r.starSlug, stage: r.stage, name: r.name, position: r.position };
     let e = byPlayer.get(r.playerId);
     if (!e) {
-      e = { player: { id: r.playerId, slug: r.slug, displayName: r.displayName, country: r.country }, points: 0, clears: 0, hardest: star, active: active.has(r.playerId) };
+      e = { player: { id: r.playerId, slug: r.slug, displayName: r.displayName, country: r.country }, points: 0, clears: 0, hardest: star };
       byPlayer.set(r.playerId, e);
     }
     e.points += points.get(r.starId) ?? 0;
