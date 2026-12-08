@@ -208,7 +208,7 @@
   --meter-w: 8rem;
   --tier-spectrum: linear-gradient(90deg,
     #00cf00 0 25%, #cfcf00 0 33.33%, #ff9900 0 41.67%, #ff2a1a 0 50%, #c02040 0 58.33%,
-    #e000e0 0 66.67%, #a020ff 0 75%, #c8a2c8 0 83.33%, #3737fa 0);
+    #e000e0 0 66.67%, #a020ff 0 75%, #c8a2c8 0 83.33%, #3737fa 0 91.67%, #00c8e8 0);
 }
 :root .tier-meter {
   position: relative; display: inline-block; flex: none; width: var(--meter-w); height: 0.85rem; vertical-align: middle;

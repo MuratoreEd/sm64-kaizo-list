@@ -11,6 +11,7 @@ export const difficulty = (tier: number | null) => (tier == null ? 0 : Math.min(
 
 /** The Kaizo 64 Archive's colour for each tier band (a tier rounds to its band at .5), and text colour on it. */
 const TIER_BANDS: { from: number; color: string; ink: string }[] = [
+  { from: 11.5, color: "#00c8e8", ink: "#00242b" }, // t12: ours, past the archive's top (blue); the next hue on its wheel
   { from: 10.5, color: "#3737fa", ink: "#fff" },
   { from: 9.5, color: "#c8a2c8", ink: "#1b1033" },
   { from: 8.5, color: "#a020ff", ink: "#fff" },
