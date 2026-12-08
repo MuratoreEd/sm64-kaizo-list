@@ -44,7 +44,22 @@ export interface StarDetail extends StarSummary {
   sourceUrl: string | null;
   /** Background image for the star page's header, if a mod set one. */
   headerImage: HeaderImage | null;
-  records: (RecordEntry & { player: PlayerSummary })[];
+  /** Banned players' clears are left out, except for mods, who get them with `banned: true`. */
+  records: (RecordEntry & { player: PlayerSummary & { banned?: boolean } })[];
+}
+
+/** A ban on a player: their clears are hidden from the site and they can't submit. */
+export interface PlayerBan {
+  at: string;
+  reason: string | null;
+  by: { id: number; displayName: string } | null;
+}
+
+/** Mod list of banned players. */
+export interface BannedPlayer extends PlayerSummary {
+  ban: PlayerBan;
+  /** Approved clears, hidden while banned. */
+  clears: number;
 }
 
 export interface PlayerDetail extends PlayerSummary {
@@ -53,6 +68,8 @@ export interface PlayerDetail extends PlayerSummary {
   /** Overall leaderboard rank and points (null with no clears). */
   rank: number | null;
   points: number;
+  /** Only mods ever see a banned player's page; for everyone else it's not found. */
+  ban: PlayerBan | null;
   records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier" | "points"> })[];
 }
 
@@ -90,6 +107,8 @@ export interface Me {
   avatarUrl: string | null;
   role: Role;
   player: PlayerSummary | null;
+  /** The linked player is banned: no submitting. */
+  banned: boolean;
   identities: LinkedIdentity[];
   pendingClaim: ClaimRequest | null;
 }

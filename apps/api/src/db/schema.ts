@@ -65,6 +65,10 @@ export const players = sqliteTable("players", {
   slug: text("slug").notNull().unique(),
   displayName: text("display_name").notNull(),
   country: text("country"),
+  /** Set while the player is banned: their clears are hidden everywhere and they can't submit. */
+  bannedAt: text("banned_at"),
+  banReason: text("ban_reason"),
+  bannedBy: integer("banned_by").references((): AnySQLiteColumn => users.id, { onDelete: "set null" }),
   createdAt: createdAt(),
 });
 

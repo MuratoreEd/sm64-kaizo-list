@@ -1,9 +1,10 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { hasRole, type BannedPlayer } from "@kaizo/shared";
+import { and, count, desc, eq, inArray, isNotNull } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { claimRequests, playerAliases, players, records, users } from "../../db/schema";
-import { fail, intParam, jsonBody } from "../../http";
+import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { uniqueSlug } from "../../slug";
 import { diff, id, text, type Tx } from "./common";
 
@@ -19,6 +20,69 @@ export async function createPlayer(tx: Tx, actorId: number, displayName: string,
 }
 
 export const modPlayersRoute = new Hono<AppEnv>()
+  /** Banned players, most recently banned first. */
+  .get("/banned", async (c) => {
+    const db = c.var.db;
+    const rows = await db
+      .select({ player: players, by: { id: users.id, displayName: users.displayName } })
+      .from(players)
+      .leftJoin(users, eq(players.bannedBy, users.id))
+      .where(isNotNull(players.bannedAt))
+      .orderBy(desc(players.bannedAt));
+    const ids = rows.map((r) => r.player.id);
+    const clearRows = ids.length
+      ? await db
+          .select({ playerId: records.playerId, n: count() })
+          .from(records)
+          .where(and(inArray(records.playerId, ids), eq(records.status, "approved")))
+          .groupBy(records.playerId)
+      : [];
+    const clears = new Map(clearRows.map((r) => [r.playerId, r.n]));
+    const body: BannedPlayer[] = rows.map(({ player: p, by }) => ({
+      id: p.id,
+      slug: p.slug,
+      displayName: p.displayName,
+      country: p.country,
+      ban: { at: p.bannedAt!, reason: p.banReason, by: by?.id ? by : null },
+      clears: clears.get(p.id) ?? 0,
+    }));
+    return c.json(body);
+  })
+
+  /**
+   * Ban { reason }: hides the player's clears everywhere (star pages, leaderboards, activity, their
+   * page) and stops their account submitting. Nothing is deleted, so unbanning brings it all back.
+   * Players linked to a mod or admin account can only be banned by an admin.
+   */
+  .post("/:id/ban", async (c) => {
+    const actor = c.var.user!;
+    const playerId = intParam(c, "id");
+    const reason = text(await jsonBody(c), "reason", { max: 500 });
+    const db = c.var.db;
+    const [p] = await db.select().from(players).where(eq(players.id, playerId));
+    if (!p) fail(404, "Player not found");
+    if (p.bannedAt) fail(409, "That player is already banned");
+    const [account] = await db.select({ id: users.id, role: users.role }).from(users).where(eq(users.playerId, playerId));
+    if (account?.id === actor.id) fail(400, "You can't ban yourself");
+    if (account && hasRole(account.role, "mod") && !hasRole(actor.role, "admin")) fail(403, "Only an admin can ban a mod's player");
+    const bannedAt = nowIso();
+    await db.update(players).set({ bannedAt, banReason: reason, bannedBy: actor.id }).where(eq(players.id, playerId));
+    await logAction(db, actor.id, "player.ban", { type: "player", id: playerId }, undefined, { reason });
+    return c.json({ ok: true });
+  })
+
+  .post("/:id/unban", async (c) => {
+    const actor = c.var.user!;
+    const playerId = intParam(c, "id");
+    const db = c.var.db;
+    const [p] = await db.select().from(players).where(eq(players.id, playerId));
+    if (!p) fail(404, "Player not found");
+    if (!p.bannedAt) fail(409, "That player isn't banned");
+    await db.update(players).set({ bannedAt: null, banReason: null, bannedBy: null }).where(eq(players.id, playerId));
+    await logAction(db, actor.id, "player.unban", { type: "player", id: playerId }, { reason: p.banReason, bannedAt: p.bannedAt }, undefined);
+    return c.json({ ok: true });
+  })
+
   .post("/", async (c) => {
     const body = await jsonBody(c);
     const name = text(body, "displayName", { max: 60, required: true })!;

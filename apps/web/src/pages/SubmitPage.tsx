@@ -36,6 +36,14 @@ function Submit() {
     );
   const [sent, setSent] = useState<{ kind: Kind; title: string } | null>(null);
 
+  if (me!.banned)
+    return (
+      <div className="narrow">
+        <h1>Submit</h1>
+        <p>You’re banned from the list, so you can’t submit clears or stars.</p>
+      </div>
+    );
+
   if (me!.pendingClaim)
     return (
       <div className="narrow">

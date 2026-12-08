@@ -1,4 +1,4 @@
-import type { HackSummary, StarDetail, StarSummary } from "@kaizo/shared";
+import { hasRole, type HackSummary, type StarDetail, type StarSummary } from "@kaizo/shared";
 import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
@@ -24,7 +24,8 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
     db
       .select({ starId: records.starId, n: count() })
       .from(records)
-      .where(and(inArray(records.starId, ids), eq(records.status, "approved")))
+      .innerJoin(players, eq(records.playerId, players.id))
+      .where(and(inArray(records.starId, ids), eq(records.status, "approved"), isNull(players.bannedAt)))
       .groupBy(records.starId),
     loadStarPoints(db),
   ]);
@@ -63,6 +64,8 @@ export const starsRoute = new Hono<AppEnv>()
   })
   .get("/:slug", async (c) => {
     const db = c.var.db;
+    // Mods also get banned players' clears (marked), so they can still order and edit them.
+    const isMod = hasRole(c.var.user?.role, "mod");
     const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
     if (!star) return c.json({ error: "Star not found" }, 404);
 
@@ -75,7 +78,7 @@ export const starsRoute = new Hono<AppEnv>()
         .select({ record: records, player: players })
         .from(records)
         .innerJoin(players, eq(records.playerId, players.id))
-        .where(and(eq(records.starId, star.id), eq(records.status, "approved")))
+        .where(and(eq(records.starId, star.id), eq(records.status, "approved"), isMod ? undefined : isNull(players.bannedAt)))
         .orderBy(asc(records.completionOrder), asc(records.id)),
       star.headerImageId
         ? db.select({ key: images.key }).from(images).where(eq(images.id, star.headerImageId))
@@ -95,7 +98,13 @@ export const starsRoute = new Hono<AppEnv>()
         completionOrder: record.completionOrder,
         achievedAt: record.achievedAt,
         status: record.status,
-        player: { id: player.id, slug: player.slug, displayName: player.displayName, country: player.country },
+        player: {
+          id: player.id,
+          slug: player.slug,
+          displayName: player.displayName,
+          country: player.country,
+          ...(player.bannedAt ? { banned: true } : {}),
+        },
       })),
     };
     return c.json(body);

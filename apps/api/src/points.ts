@@ -38,7 +38,7 @@ export async function computeLeaderboard(db: Db, section?: ListSection): Promise
       .from(records)
       .innerJoin(stars, eq(records.starId, stars.id))
       .innerJoin(players, eq(records.playerId, players.id))
-      .where(and(eq(records.status, "approved"), isNull(stars.archivedAt))),
+      .where(and(eq(records.status, "approved"), isNull(stars.archivedAt), isNull(players.bannedAt))),
   ]);
 
   const byPlayer = new Map<number, Omit<LeaderboardEntry, "rank">>();

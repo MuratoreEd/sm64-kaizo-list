@@ -179,3 +179,4 @@ table.list tbody tr.section-row:hover { background: transparent; }
 .new-star-fields .full { grid-column: 1 / -1; }
 .new-star-fields label, .new-star-fields .full { display: flex; flex-direction: column; gap: 0.3rem; }
 @media (max-width: 700px) { .new-star-fields { grid-template-columns: 1fr; } }
+.ban-note { border-left: 3px solid #b3261e; padding-left: 0.8rem; }

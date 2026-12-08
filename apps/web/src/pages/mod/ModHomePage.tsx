@@ -48,6 +48,10 @@ function ModHome() {
           <Link to="/mod/archived">Archived stars</Link>
           <p className="muted">Stars removed from the list, which can be restored.</p>
         </li>
+        <li className="card">
+          <Link to="/mod/banned">Banned players</Link>
+          <p className="muted">Players whose clears are hidden and who can’t submit. Ban or unban from a player’s page.</p>
+        </li>
       </ul>
       <p className="muted">
         Stars, clears and players are edited right on their own pages: when you’re logged in as a mod you’ll see edit buttons there.

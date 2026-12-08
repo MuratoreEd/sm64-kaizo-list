@@ -59,6 +59,11 @@ function RecordRow({ record, onUp, onDown, busy }: { record: Rec; onUp?: () => v
           </button>
         </span>
         <Link to={`/players/${record.player.slug}`}>{record.player.displayName}</Link>
+        {record.player.banned && (
+          <span className="badge" title="Hidden from everyone but mods">
+            banned
+          </span>
+        )}
         {!editing && (
           <>
             {record.videoUrl ? <a href={record.videoUrl}>video</a> : <span className="muted">no video</span>}

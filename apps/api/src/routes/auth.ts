@@ -93,6 +93,7 @@ export async function loadMe(db: Db, userId: number): Promise<Me | null> {
     avatarUrl: row.user.avatarUrl,
     role: row.user.role,
     player: row.player ? toPlayer(row.player) : null,
+    banned: !!row.player?.bannedAt,
     identities: identities.map((i) => ({ provider: i.provider, username: i.providerUsername, linkedAt: i.linkedAt })),
     pendingClaim: claim
       ? {

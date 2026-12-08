@@ -71,6 +71,13 @@
       "when": 1796730952480,
       "tag": "0009_submit_new_star",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796740516955,
+      "tag": "0010_player_bans",
+      "breakpoints": true
     }
   ]
 }

@@ -53,6 +53,7 @@ const SIMPLE: Record<string, string> = {
   "record.delete": "Removed clear",
   "records.reorder": "Reordered clears",
   "player.create": "Added player",
+  "player.unban": "Unbanned player",
   "hack.create": "Added hack",
   "submission.create": "Submitted a clear",
   "submission.approve": "Approved a submitted clear",
@@ -79,6 +80,8 @@ export function describe(e: AuditEntry): string {
       return `Edited: ${fieldChanges(e) || "no visible change"}`;
     case "star.move":
       return `Moved ${String(e.after?.direction ?? "")} among stars with the same tier`;
+    case "player.ban":
+      return e.after?.reason ? `Banned player: “${show(e.after.reason)}”` : "Banned player";
     case "player.alias_add":
       return `Added old name “${show(e.after?.alias)}”`;
     case "player.alias_remove":

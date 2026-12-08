@@ -78,6 +78,13 @@ export const submissionsRoute = new Hono<AppEnv>()
     const videoUrl = url(body, "videoUrl") ?? fail(400, "A video link is required");
     const note = text(body, "note", { max: 500 });
     const db = c.var.db;
+    const [account] = await db
+      .select({ playerId: users.playerId, bannedAt: players.bannedAt })
+      .from(users)
+      .leftJoin(players, eq(users.playerId, players.id))
+      .where(eq(users.id, user.id));
+    if (account?.bannedAt) fail(403, "You're banned from the list, so you can't submit.");
+    const playerId = account?.playerId ?? null;
 
     let starId: number | null = null;
     let newStar: NewStarProposal | null = null;
@@ -99,8 +106,6 @@ export const submissionsRoute = new Hono<AppEnv>()
     // A new star whose video isn't the submitter's own clear adds no clear, so it needs no player.
     const addsClear = !newStar || newStar.ownClear;
     const achievedAt = addsClear ? date(body, "achievedAt") : null;
-    const [account] = await db.select({ playerId: users.playerId }).from(users).where(eq(users.id, user.id));
-    const playerId = account?.playerId ?? null;
 
     let newPlayerName: string | null = null;
     if (playerId) {
@@ -235,6 +240,12 @@ export const submissionsRoute = new Hono<AppEnv>()
     const [sub] = await db.select().from(submissions).where(eq(submissions.id, id));
     if (!sub || sub.status !== "pending") fail(404, "No pending submission with that id");
     if (sub.userId === mod.id && !hasRole(mod.role, "admin")) fail(403, "Another mod has to approve your own submission");
+    const [submitter] = await db
+      .select({ bannedAt: players.bannedAt })
+      .from(users)
+      .innerJoin(players, eq(users.playerId, players.id))
+      .where(eq(users.id, sub.userId));
+    if (submitter?.bannedAt) fail(409, "The submitter is banned. Reject this submission instead.");
 
     const recordId = await db.transaction(async (tx) => {
       let starId = sub.starId;
@@ -255,8 +266,9 @@ export const submissionsRoute = new Hono<AppEnv>()
       if (!playerId) {
         const chosen = Number(body?.playerId);
         if (Number.isInteger(chosen) && chosen > 0) {
-          const [p] = await tx.select({ id: players.id }).from(players).where(eq(players.id, chosen));
+          const [p] = await tx.select({ id: players.id, bannedAt: players.bannedAt }).from(players).where(eq(players.id, chosen));
           if (!p) fail(404, "Player not found");
+          if (p.bannedAt) fail(409, "That player is banned. Reject this submission instead.");
           const [owner] = await tx.select({ id: users.id }).from(users).where(eq(users.playerId, chosen));
           if (owner) fail(409, "That player is already linked to another account");
           playerId = chosen;

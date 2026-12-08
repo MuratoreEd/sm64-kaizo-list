@@ -25,6 +25,13 @@ function Player({ player }: { player: PlayerDetail }) {
         {player.displayName}
         {player.country && <span className="muted"> ({player.country})</span>}
       </h1>
+      {player.ban && (
+        <p className="ban-note">
+          <strong>Banned</strong> on {player.ban.at.slice(0, 10)}
+          {player.ban.by && <> by {player.ban.by.displayName}</>}
+          {player.ban.reason && <>: “{player.ban.reason}”</>}. Only mods can see this page; their clears are hidden everywhere else.
+        </p>
+      )}
       {player.rank !== null && (
         <p className="player-score">
           <Link to="/leaderboards">#{player.rank}</Link> on the leaderboard · <strong>{formatPoints(player.points)}</strong> points

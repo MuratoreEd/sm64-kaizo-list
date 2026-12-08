@@ -12,6 +12,8 @@ export function PlayerEditPanel({ player }: { player: PlayerDetail }) {
   const [country, setCountry] = useState(player.country ?? "");
   const [alias, setAlias] = useState("");
   const [mergeTarget, setMergeTarget] = useState<PlayerSummary | null>(null);
+  const [banning, setBanning] = useState(false);
+  const [banReason, setBanReason] = useState("");
 
   const save = useEdit(() => api.mod.updatePlayer(player.id, { displayName: name.trim(), country: country.trim() || null }));
   const addAlias = useEdit(() => api.mod.addAlias(player.id, alias.trim()), () => setAlias(""));
@@ -20,7 +22,9 @@ export function PlayerEditPanel({ player }: { player: PlayerDetail }) {
     () => api.mod.mergePlayer(player.id, mergeTarget!.id),
     (r) => navigate(`/players/${r.slug}`, { replace: true }),
   );
-  const error = save.error ?? addAlias.error ?? removeAlias.error ?? merge.error;
+  const ban = useEdit(() => api.mod.banPlayer(player.id, banReason.trim() || null), () => setBanning(false));
+  const unban = useEdit(() => api.mod.unbanPlayer(player.id));
+  const error = save.error ?? addAlias.error ?? removeAlias.error ?? merge.error ?? ban.error ?? unban.error;
 
   return (
     <section className="card stack">
@@ -89,6 +93,45 @@ export function PlayerEditPanel({ player }: { player: PlayerDetail }) {
           </div>
         ) : (
           <PlayerPicker onPick={(p) => p.id !== player.id && setMergeTarget(p)} placeholder="Search for the player to keep…" />
+        )}
+      </div>
+      <div>
+        <strong>{player.ban ? "Banned" : "Ban from the list"}</strong>
+        {player.ban ? (
+          <div className="row">
+            <span className="muted small-inline">Their clears are hidden from star pages, leaderboards and activity, and they can’t submit.</span>
+            <button className="secondary" disabled={unban.isPending} onClick={() => unban.mutate(undefined)}>
+              Unban
+            </button>
+          </div>
+        ) : (
+          <>
+            <p className="muted small-inline">
+              Hides their clears from star pages, leaderboards and activity, hides this page from everyone but mods, and stops their
+              account submitting. Nothing is deleted: unbanning brings it all back.
+            </p>
+            {banning ? (
+              <form
+                className="row"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  ban.mutate(undefined);
+                }}
+              >
+                <input value={banReason} onChange={(e) => setBanReason(e.target.value)} maxLength={500} placeholder="Reason (for mods)" autoFocus />
+                <button type="submit" className="danger" disabled={ban.isPending}>
+                  Ban {player.displayName}
+                </button>
+                <button type="button" className="secondary" onClick={() => setBanning(false)}>
+                  Cancel
+                </button>
+              </form>
+            ) : (
+              <button className="secondary" onClick={() => setBanning(true)}>
+                Ban…
+              </button>
+            )}
+          </>
         )}
       </div>
       {error && <p className="error">{error.message}</p>}

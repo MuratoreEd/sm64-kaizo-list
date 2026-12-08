@@ -1,6 +1,7 @@
 import type {
   ActivityItem,
   ArchivedStar,
+  BannedPlayer,
   BackgroundSlide,
   BackgroundSlideInput,
   AuditPage,
@@ -116,6 +117,9 @@ export const api = {
     updatePlayer: (id: number, patch: { displayName?: string; country?: string | null }) => request<unknown>("PATCH", `/mod/players/${id}`, patch),
     addAlias: (id: number, alias: string) => request<unknown>("POST", `/mod/players/${id}/aliases`, { alias }),
     removeAlias: (id: number, alias: string) => request<unknown>("POST", `/mod/players/${id}/aliases/remove`, { alias }),
+    bannedPlayers: () => request<BannedPlayer[]>("GET", "/mod/players/banned"),
+    banPlayer: (id: number, reason: string | null) => request<{ ok: true }>("POST", `/mod/players/${id}/ban`, { reason }),
+    unbanPlayer: (id: number) => request<{ ok: true }>("POST", `/mod/players/${id}/unban`, {}),
     mergePlayer: (id: number, intoPlayerId: number) => request<{ ok: true; slug: string }>("POST", `/mod/players/${id}/merge`, { intoPlayerId }),
 
     createHack: (input: { abbreviation: string; name?: string; creators?: string; url?: string }) => request<unknown>("POST", "/mod/hacks", input),

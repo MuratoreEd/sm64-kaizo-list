@@ -42,7 +42,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
           .from(records)
           .innerJoin(stars, eq(records.starId, stars.id))
           .innerJoin(players, eq(records.playerId, players.id))
-          .where(and(inArray(records.id, recordIds), eq(records.status, "approved"), isNull(stars.archivedAt)))
+          .where(and(inArray(records.id, recordIds), eq(records.status, "approved"), isNull(stars.archivedAt), isNull(players.bannedAt)))
       : [],
     starIds.length ? db.select().from(stars).where(and(inArray(stars.id, starIds), isNull(stars.archivedAt))) : [],
   ]);

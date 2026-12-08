@@ -1,8 +1,8 @@
-import type { PlayerDetail, PlayerSummary } from "@kaizo/shared";
+import { hasRole, type PlayerDetail, type PlayerSummary } from "@kaizo/shared";
 import { and, asc, eq, isNull } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
-import { playerAliases, players, records, stars } from "../db/schema";
+import { playerAliases, players, records, stars, users } from "../db/schema";
 import { cached } from "../cache";
 import { leaderboard } from "../points";
 import { activeStars } from "./stars";
@@ -34,6 +34,12 @@ export const playersRoute = new Hono<AppEnv>()
   const db = c.var.db;
   const [player] = await db.select().from(players).where(eq(players.slug, c.req.param("slug"))).limit(1);
   if (!player) return c.json({ error: "Player not found" }, 404);
+  // A banned player's page is gone for everyone but mods.
+  const isMod = hasRole(c.var.user?.role, "mod");
+  if (player.bannedAt && !isMod) return c.json({ error: "Player not found" }, 404);
+  const [bannedBy] = player.bannedBy
+    ? await db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.id, player.bannedBy))
+    : [];
 
   const [recs, aliases, points, board] = await Promise.all([
     db
@@ -56,6 +62,7 @@ export const playersRoute = new Hono<AppEnv>()
     aliases: aliases.map((a) => a.alias).sort(),
     rank: entry?.rank ?? null,
     points: entry?.points ?? 0,
+    ban: player.bannedAt ? { at: player.bannedAt, reason: player.banReason, by: bannedBy ?? null } : null,
     records: recs.map(({ record, star }) => ({
       id: record.id,
       videoUrl: record.videoUrl,
