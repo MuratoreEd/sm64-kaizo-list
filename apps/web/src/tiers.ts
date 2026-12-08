@@ -23,10 +23,19 @@ const TIER_BANDS: { from: number; color: string; ink: string }[] = [
 ];
 export const tierBand = (tier: number | null) => TIER_BANDS.find((b) => (tier ?? 0) >= b.from)!;
 
-/** A star row's difficulty bar length (--d) and tier colours (--tc, --tink). */
+/** Blocks on the tier meter: tiers 1 to 12. */
+export const METER_BLOCKS = 12;
+
+/** A star's whole tier: tier n runs from n−0.5 up to n+0.49, so 9.5 is a t10 and 11.5 a t12. */
+export const wholeTier = (tier: number) => Math.floor(tier + 0.5);
+
+/** How much of the tier meter is lit: one block per whole tier. */
+export const meterFill = (tier: number | null) => (tier == null ? 0 : Math.min(1, Math.max(0, wholeTier(tier) / METER_BLOCKS)));
+
+/** A star's difficulty (--d, sizes the rank numeral), meter fill (--t) and tier colours (--tc, --tink). */
 export const tierStyle = (tier: number | null) => {
   const band = tierBand(tier);
-  return { "--d": difficulty(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
+  return { "--d": difficulty(tier).toFixed(4), "--t": meterFill(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
 };
 
 /** A leaderboard row's share of the leader's points, for the bar behind it. */

@@ -50,17 +50,22 @@ export function StarPreview({ star }: { star: StarSummary }) {
   const picture = d ? starPicture(d.headerImage, d.videoUrl) : undefined;
   return (
     <section className="star-preview" style={tierStyle(star.tier)} aria-live="polite">
-      <Link to={`/stars/${star.slug}`} className="preview-picture" style={picture} tabIndex={-1} aria-hidden>
-        <span className="preview-rank">{star.position}</span>
-      </Link>
+      {/* Only stars with a picture get the picture block; the rest show their rank beside the title. */}
+      {picture && (
+        <Link to={`/stars/${star.slug}`} className="preview-picture" style={picture} tabIndex={-1} aria-hidden>
+          <span className="preview-rank">{star.position}</span>
+        </Link>
+      )}
       <div className="preview-body">
-        <h2>
+        <h2 className={picture ? undefined : "with-rank"}>
+          {!picture && <span className="preview-rank">{star.position}</span>}
           <Link to={`/stars/${star.slug}`}>
             <span className="stage">{star.stage}</span> {star.name}
           </Link>
         </h2>
         <p className="preview-facts">
           <span className="tier-chip">Tier {formatTier(star.tier)}</span>
+          <span className="tier-meter" aria-hidden />
           <span>{formatHacks(star.hacks)}</span>
           {star.points !== null && <span>{formatPoints(star.points)} pts</span>}
         </p>

@@ -184,7 +184,12 @@ export function ListPage() {
                         </Link>
                       </td>
                       <td className="hack hide-narrow">{formatHacks(s.hacks)}</td>
-                      <td className="num tier">{formatTier(s.tier)}</td>
+                      <td className="num tier" title={s.tier == null ? undefined : `Tier ${formatTier(s.tier)}`}>
+                        <span className="tier-cell">
+                          <span className="tier-meter hide-narrow" aria-hidden />
+                          <span className="tier-num">{formatTier(s.tier)}</span>
+                        </span>
+                      </td>
                       <td className="num muted hide-narrow">{s.points === null ? "—" : formatPoints(s.points)}</td>
                       <td className="num">{s.clearCount}</td>
                       {cleared && (
