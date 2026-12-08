@@ -1,6 +1,6 @@
-import { formatPoints, LIST_SECTIONS, sectionRange, type StarSummary } from "@kaizo/shared";
+import { formatPoints, LIST_SECTIONS, sectionFor, sectionRange, type HackSummary, type StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useAuth, useIsMod } from "../auth";
@@ -18,6 +18,30 @@ export function ListPage() {
   const [adding, setAdding] = useState(false);
   const [params, setParams] = useSearchParams();
   const section = LIST_SECTIONS.find((s) => s.key === params.get("list")) ?? LIST_SECTIONS[0];
+  // Search and hack filter: done here on the list already loaded, so they cost no requests.
+  const search = params.get("q") ?? "";
+  const hackFilter = params.get("hack") ?? "";
+  const filtering = search.trim() !== "" || hackFilter !== "";
+  const setFilter = (key: "q" | "hack", value: string) =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        return next;
+      },
+      { replace: true },
+    );
+  const clearFilters = () =>
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("q");
+        next.delete("hack");
+        return next;
+      },
+      { replace: true },
+    );
   const headers = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders });
   const header = headers.data?.[`list.${section.key}`];
   // Your own clears, only when you're logged in with a claimed player.
@@ -30,8 +54,17 @@ export function ListPage() {
   const hoverTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => setPreviewId(null), [section.key]);
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
-  const inSection = query.data?.filter((s) => s.position >= section.from && s.position <= section.to) ?? [];
-  const previewed = inSection.find((s) => s.id === previewId) ?? inSection[0];
+  const hackOptions = useMemo(() => allHacks(query.data ?? []), [query.data]);
+  // While filtering, matches come from every section; otherwise just the open tab's stars.
+  const shown = useMemo(() => {
+    const all = query.data ?? [];
+    if (filtering) return all.filter(matches(search, hackFilter));
+    return all.filter((s) => s.position >= section.from && s.position <= section.to);
+  }, [query.data, filtering, search, hackFilter, section]);
+  const shownIds = new Set(shown.map((s) => s.id));
+  const matchCounts = new Map(LIST_SECTIONS.map((sec) => [sec.key, shown.filter((s) => sectionFor(s.position).key === sec.key).length]));
+  const previewed = shown.find((s) => s.id === previewId) ?? shown[0];
+  const columns = 5 + (isMod ? 1 : 0) + (cleared ? 1 : 0);
   const point = (id: number, now = false) => {
     clearTimeout(hoverTimer.current);
     // A short wait while hovering, so sweeping the mouse across rows doesn't load every star.
@@ -56,14 +89,38 @@ export function ListPage() {
         {LIST_SECTIONS.map((s) => (
           <button
             key={s.key}
-            className={s.key === section.key ? "tab active" : "tab"}
+            className={s.key === section.key && !filtering ? "tab active" : "tab"}
             onClick={() => setParams(s.key === "main" ? {} : { list: s.key })}
           >
-            {s.label.replace(" List", "")} <span className="muted">{sectionRange(s)}</span>
+            {s.label.replace(" List", "")}{" "}
+            <span className="muted">{filtering ? `${matchCounts.get(s.key)} found` : sectionRange(s)}</span>
           </button>
         ))}
       </div>
       </header>
+      <div className="row list-filters">
+        <input
+          type="search"
+          className="star-search"
+          placeholder="Search stars…"
+          aria-label="Search stars by stage or name"
+          value={search}
+          onChange={(e) => setFilter("q", e.target.value)}
+        />
+        <select aria-label="Filter by hack" value={hackFilter} onChange={(e) => setFilter("hack", e.target.value)}>
+          <option value="">All hacks</option>
+          {hackOptions.map((h) => (
+            <option key={h.id} value={h.abbreviation}>
+              {h.name ? `${h.abbreviation} – ${h.name}` : h.abbreviation}
+            </option>
+          ))}
+        </select>
+        {filtering && (
+          <button className="secondary" onClick={clearFilters}>
+            Clear
+          </button>
+        )}
+      </div>
       {adding && <AddStar onDone={() => setAdding(false)} />}
       {previewed && (
         <InRail>
@@ -74,6 +131,8 @@ export function ListPage() {
         {(stars) =>
           stars.length === 0 ? (
             <p className="muted">No stars yet.</p>
+          ) : filtering && shown.length === 0 ? (
+            <p className="muted">No stars match.</p>
           ) : (
             <>
             <table className="list stars">
@@ -91,11 +150,21 @@ export function ListPage() {
               </thead>
               <tbody>
                 {stars.map((s, i) => {
-                  if (s.position < section.from || s.position > section.to) return null;
+                  if (!shownIds.has(s.id)) return null;
+                  // While filtering, a heading row starts each section's matches.
+                  const sec = sectionFor(s.position);
+                  const firstOfSection = filtering && shown.find((x) => sectionFor(x.position).key === sec.key)?.id === s.id;
                   // Neighbours come from the whole list, so ties across a section boundary still reorder.
                   return (
+                    <Fragment key={s.id}>
+                    {firstOfSection && (
+                      <tr className="section-row">
+                        <td colSpan={columns}>
+                          {sec.label} <span className="muted">{sectionRange(sec)}</span>
+                        </td>
+                      </tr>
+                    )}
                     <tr
-                      key={s.id}
                       className={`star-row${s.id === previewed?.id ? " previewed" : ""}`}
                       style={tierStyle(s.tier)}
                       onMouseEnter={() => point(s.id)}
@@ -104,7 +173,7 @@ export function ListPage() {
                     >
                       {isMod && (
                         <td className="num">
-                          <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />
+                          {!filtering && <TieButtons star={s} prev={stars[i - 1]} next={stars[i + 1]} />}
                         </td>
                       )}
                       <td className="num rank">{s.position}</td>
@@ -127,6 +196,7 @@ export function ListPage() {
                         </td>
                       )}
                     </tr>
+                    </Fragment>
                   );
                 })}
               </tbody>
@@ -137,6 +207,25 @@ export function ListPage() {
       </QueryView>
     </>
   );
+}
+
+/** Every hack that has a star on the list, by abbreviation. */
+function allHacks(stars: StarSummary[]): HackSummary[] {
+  const byId = new Map<number, HackSummary>();
+  for (const s of stars) for (const h of s.hacks) byId.set(h.id, h);
+  return [...byId.values()].sort((a, b) => a.abbreviation.localeCompare(b.abbreviation));
+}
+
+const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/** A star matches when it has the hack (if one is picked) and every word of the search is in its stage or name. */
+function matches(search: string, hack: string) {
+  const words = fold(search).split(/\s+/).filter(Boolean);
+  return (s: StarSummary) => {
+    if (hack && !s.hacks.some((h) => h.abbreviation === hack)) return false;
+    const text = fold(`${s.stage} ${s.name}`);
+    return words.every((w) => text.includes(w));
+  };
 }
 
 /** ▲▼ only where a neighbour has exactly the same tier; otherwise the tier decides the order. */

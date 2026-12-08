@@ -167,3 +167,10 @@ table.list th.check, table.list td.check { text-align: center; width: 3rem; }
 .field { display: flex; flex-direction: column; gap: 0.25rem; }
 .slideshow-admin { margin-top: 2.5rem; }
 .slide-row { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1rem; align-items: center; }
+
+/* ---------- list search and hack filter ---------- */
+.list-filters { margin-bottom: 1rem; }
+.list-filters .star-search { flex: 1 1 14rem; min-width: 0; }
+.list-filters select { width: 14rem; max-width: 100%; text-overflow: ellipsis; }
+table.list tr.section-row td { font-weight: 600; padding-top: 1rem; background: transparent; }
+table.list tbody tr.section-row:hover { background: transparent; }
