@@ -1,5 +1,5 @@
-import { hasRole, type Submission, type SubmissionForReview, type SubmissionStatus } from "@kaizo/shared";
-import { and, count, desc, eq, inArray, sql } from "drizzle-orm";
+import { hasRole, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus } from "@kaizo/shared";
+import { and, count, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
@@ -8,8 +8,26 @@ import { requireRole, requireUser } from "../auth/session";
 import type { Db } from "../db/client";
 import { claimRequests, playerAliases, players, records, stars, submissions, userIdentities, users } from "../db/schema";
 import { fail, intParam, jsonBody, nowIso } from "../http";
-import { date, text, url } from "./mod/common";
+import { date, text, tier, url } from "./mod/common";
 import { createPlayer } from "./mod/players";
+import { createStar, parseHacks } from "./mod/stars";
+
+/** Stage, name, tier and hacks of a star, from a request body. */
+function parseStar(v: unknown, tierRequired: boolean) {
+  if (!v || typeof v !== "object" || Array.isArray(v)) fail(400, "Expected the new star's details");
+  const body = v as Record<string, unknown>;
+  const starTier = tier(body);
+  if (tierRequired && starTier === null) fail(400, "Give a tier for the new star");
+  return {
+    stage: text(body, "stage", { max: 100, required: true })!,
+    name: text(body, "name", { max: 150, required: true })!,
+    tier: starTier,
+    hacks: parseHacks(body.hacks) ?? fail(400, "A star needs at least one hack"),
+  };
+}
+
+const sameStar = (a: { stage: string; name: string }, b: { stage: string; name: string }) =>
+  a.stage.toLowerCase() === b.stage.toLowerCase() && a.name.toLowerCase() === b.name.toLowerCase();
 
 /** Keeps one account from flooding the queue. */
 const MAX_PENDING = 25;
@@ -34,13 +52,14 @@ async function findPlayerByName(db: Db, name: string) {
   return byAlias ?? null;
 }
 
-type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect };
+type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect | null };
 
 function toSubmission({ sub, star }: Row): Submission {
   return {
     id: sub.id,
     status: sub.status,
-    star: { id: star.id, slug: star.slug, stage: star.stage, name: star.name, position: star.position, tier: star.tier },
+    star: star && { id: star.id, slug: star.slug, stage: star.stage, name: star.name, position: star.position, tier: star.tier },
+    newStar: sub.newStar ?? null,
     newPlayerName: sub.newPlayerName,
     videoUrl: sub.videoUrl,
     achievedAt: sub.achievedAt,
@@ -52,36 +71,55 @@ function toSubmission({ sub, star }: Row): Submission {
 }
 
 export const submissionsRoute = new Hono<AppEnv>()
-  /** Submit a clear. */
+  /** Submit a clear of a listed star, or (with `newStar`) a star to add to the list. */
   .post("/", async (c) => {
     const user = requireUser(c.var.user);
     const body = await jsonBody(c);
-    const starId = Number(body.starId);
-    if (!Number.isInteger(starId)) fail(400, "Pick a star");
     const videoUrl = url(body, "videoUrl") ?? fail(400, "A video link is required");
-    const achievedAt = date(body, "achievedAt");
     const note = text(body, "note", { max: 500 });
     const db = c.var.db;
 
-    const [star] = await db.select({ id: stars.id, archivedAt: stars.archivedAt }).from(stars).where(eq(stars.id, starId));
-    if (!star || star.archivedAt) fail(404, "Star not found");
+    let starId: number | null = null;
+    let newStar: NewStarProposal | null = null;
+    if (body.newStar) {
+      const ownClear = (body.newStar as Record<string, unknown>).ownClear !== false;
+      const parsed = parseStar(body.newStar, true);
+      newStar = { ...parsed, tier: parsed.tier!, ownClear };
+      const listed = await db
+        .select({ stage: stars.stage, name: stars.name })
+        .from(stars)
+        .where(and(isNull(stars.archivedAt), sql`lower(${stars.name}) = ${newStar.name.toLowerCase()}`));
+      if (listed.some((s) => sameStar(s, newStar!))) fail(409, "That star is already on the list. Submit a clear of it instead.");
+    } else {
+      starId = Number(body.starId);
+      if (!Number.isInteger(starId)) fail(400, "Pick a star");
+      const [star] = await db.select({ id: stars.id, archivedAt: stars.archivedAt }).from(stars).where(eq(stars.id, starId));
+      if (!star || star.archivedAt) fail(404, "Star not found");
+    }
+    // A new star whose video isn't the submitter's own clear adds no clear, so it needs no player.
+    const addsClear = !newStar || newStar.ownClear;
+    const achievedAt = addsClear ? date(body, "achievedAt") : null;
     const [account] = await db.select({ playerId: users.playerId }).from(users).where(eq(users.id, user.id));
     const playerId = account?.playerId ?? null;
 
     let newPlayerName: string | null = null;
     if (playerId) {
-      const [dup] = await db.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
-      if (dup) fail(409, "You already have a clear on this star");
+      if (starId !== null) {
+        const [dup] = await db.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
+        if (dup) fail(409, "You already have a clear on this star");
+      }
     } else {
       const [claim] = await db
         .select({ id: claimRequests.id })
         .from(claimRequests)
         .where(and(eq(claimRequests.userId, user.id), eq(claimRequests.status, "pending")));
       if (claim) fail(409, "Your player claim is still waiting for a mod. You can submit once it's approved.");
-      newPlayerName = text(body, "newPlayerName", { max: 60, required: true });
-      const existing = await findPlayerByName(db, newPlayerName!);
-      if (existing)
-        fail(409, `“${existing.displayName}” is already on the list. If that's you, claim that player from your account page first.`);
+      if (addsClear) {
+        newPlayerName = text(body, "newPlayerName", { max: 60, required: true });
+        const existing = await findPlayerByName(db, newPlayerName!);
+        if (existing)
+          fail(409, `“${existing.displayName}” is already on the list. If that's you, claim that player from your account page first.`);
+      }
     }
 
     const [{ n: pendingCount }] = (await db
@@ -89,17 +127,31 @@ export const submissionsRoute = new Hono<AppEnv>()
       .from(submissions)
       .where(and(eq(submissions.userId, user.id), eq(submissions.status, "pending")))) as [{ n: number }];
     if (pendingCount >= MAX_PENDING) fail(429, `You have ${MAX_PENDING} submissions waiting already. Wait for a mod to review them.`);
-    const [same] = await db
-      .select({ id: submissions.id })
-      .from(submissions)
-      .where(and(eq(submissions.userId, user.id), eq(submissions.starId, starId), eq(submissions.status, "pending")));
-    if (same) fail(409, "You already submitted a clear for this star. It's waiting for a mod.");
+    if (starId !== null) {
+      const [same] = await db
+        .select({ id: submissions.id })
+        .from(submissions)
+        .where(and(eq(submissions.userId, user.id), eq(submissions.starId, starId), eq(submissions.status, "pending")));
+      if (same) fail(409, "You already submitted a clear for this star. It's waiting for a mod.");
+    } else {
+      const waiting = await db
+        .select({ newStar: submissions.newStar })
+        .from(submissions)
+        .where(and(eq(submissions.userId, user.id), isNull(submissions.starId), eq(submissions.status, "pending")));
+      if (waiting.some((w) => w.newStar && sameStar(w.newStar, newStar!))) fail(409, "You already submitted this star. It's waiting for a mod.");
+    }
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, starId, newPlayerName, videoUrl, achievedAt, note })
+      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, achievedAt, note })
       .returning({ id: submissions.id });
-    await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, { starId, playerId, newPlayerName, videoUrl });
+    await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, {
+      starId,
+      newStar,
+      playerId,
+      newPlayerName,
+      videoUrl,
+    });
     return c.json({ id: sub!.id }, 201);
   })
 
@@ -109,7 +161,7 @@ export const submissionsRoute = new Hono<AppEnv>()
     const rows = await c.var.db
       .select({ sub: submissions, star: stars })
       .from(submissions)
-      .innerJoin(stars, eq(submissions.starId, stars.id))
+      .leftJoin(stars, eq(submissions.starId, stars.id))
       .where(eq(submissions.userId, user.id))
       .orderBy(desc(submissions.id))
       .limit(200);
@@ -137,7 +189,7 @@ export const submissionsRoute = new Hono<AppEnv>()
     const rows = await db
       .select({ sub: submissions, star: stars, user: users, player: players, decider: { id: decider.id, displayName: decider.displayName } })
       .from(submissions)
-      .innerJoin(stars, eq(submissions.starId, stars.id))
+      .leftJoin(stars, eq(submissions.starId, stars.id))
       .innerJoin(users, eq(submissions.userId, users.id))
       .leftJoin(players, eq(users.playerId, players.id))
       .leftJoin(decider, eq(submissions.decidedBy, decider.id))
@@ -171,7 +223,9 @@ export const submissionsRoute = new Hono<AppEnv>()
   /**
    * Approve: adds the clear to the star (last in completion order). For a submitter not yet on
    * the list, creates their player (or uses `playerId` if the mod picks an existing one) and
-   * links their account to it.
+   * links their account to it. A new-star submission first creates the star, from `star` (the
+   * mod's final stage, name, tier and hacks) or else as proposed, with the video as its showcase;
+   * the clear is only added when the video is the submitter's own.
    */
   .post("/:id/approve", requireRole("mod"), async (c) => {
     const mod = c.var.user!;
@@ -183,6 +237,19 @@ export const submissionsRoute = new Hono<AppEnv>()
     if (sub.userId === mod.id && !hasRole(mod.role, "admin")) fail(403, "Another mod has to approve your own submission");
 
     const recordId = await db.transaction(async (tx) => {
+      let starId = sub.starId;
+      if (starId === null) {
+        const proposal = sub.newStar ?? fail(500, "Submission has no star");
+        const fields = parseStar(body?.star ?? proposal, false);
+        const star = await createStar(tx, mod.id, { ...fields, description: null, videoUrl: sub.videoUrl });
+        starId = star.id;
+        if (!proposal.ownClear) {
+          await tx.update(submissions).set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso() }).where(eq(submissions.id, id));
+          await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, recordId: null });
+          return null;
+        }
+      }
+
       const [account] = await tx.select({ playerId: users.playerId }).from(users).where(eq(users.id, sub.userId));
       let playerId = account?.playerId ?? null;
       if (!playerId) {
@@ -200,16 +267,16 @@ export const submissionsRoute = new Hono<AppEnv>()
         await logAction(tx, mod.id, "user.link_player", { type: "user", id: sub.userId }, { playerId: null }, { playerId, reason: `submission ${id}` });
       }
 
-      const [dup] = await tx.select({ id: records.id }).from(records).where(and(eq(records.starId, sub.starId), eq(records.playerId, playerId)));
+      const [dup] = await tx.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
       if (dup) fail(409, "That player already has a clear on this star. Reject this submission instead.");
       const [{ maxOrder }] = (await tx
         .select({ maxOrder: sql<number>`coalesce(max(${records.completionOrder}), 0)` })
         .from(records)
-        .where(eq(records.starId, sub.starId))) as [{ maxOrder: number }];
+        .where(eq(records.starId, starId))) as [{ maxOrder: number }];
       const [record] = await tx
         .insert(records)
         .values({
-          starId: sub.starId,
+          starId,
           playerId,
           videoUrl: sub.videoUrl,
           achievedAt: sub.achievedAt,
@@ -219,8 +286,11 @@ export const submissionsRoute = new Hono<AppEnv>()
         })
         .returning();
       await logAction(tx, mod.id, "record.create", { type: "record", id: record!.id }, undefined, record);
-      await tx.update(submissions).set({ status: "approved", decidedBy: mod.id, decidedAt: nowIso(), recordId: record!.id }).where(eq(submissions.id, id));
-      await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId: sub.starId, playerId, recordId: record!.id });
+      await tx
+        .update(submissions)
+        .set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso(), recordId: record!.id })
+        .where(eq(submissions.id, id));
+      await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, playerId, recordId: record!.id });
       return record!.id;
     });
     return c.json({ ok: true, recordId });

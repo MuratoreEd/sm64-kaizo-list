@@ -1,4 +1,4 @@
-import { formatPoints, LIST_SECTIONS, sectionFor, sectionRange, type HackSummary, type StarSummary } from "@kaizo/shared";
+import { formatPoints, LIST_SECTIONS, sectionFor, sectionRange, type StarSummary } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -11,6 +11,7 @@ import { useEdit } from "../mod/useEdit";
 import { tierStyle } from "../tiers";
 import { heroStyle } from "../headers";
 import { InRail, StarPreview } from "../rail";
+import { allHacks, hackLabel, starMatcher } from "../starFilter";
 
 export function ListPage() {
   const query = useQuery({ queryKey: ["stars"], queryFn: api.stars });
@@ -58,7 +59,7 @@ export function ListPage() {
   // While filtering, matches come from every section; otherwise just the open tab's stars.
   const shown = useMemo(() => {
     const all = query.data ?? [];
-    if (filtering) return all.filter(matches(search, hackFilter));
+    if (filtering) return all.filter(starMatcher(search, hackFilter));
     return all.filter((s) => s.position >= section.from && s.position <= section.to);
   }, [query.data, filtering, search, hackFilter, section]);
   const shownIds = new Set(shown.map((s) => s.id));
@@ -111,7 +112,7 @@ export function ListPage() {
           <option value="">All hacks</option>
           {hackOptions.map((h) => (
             <option key={h.id} value={h.abbreviation}>
-              {h.name ? `${h.abbreviation} – ${h.name}` : h.abbreviation}
+              {hackLabel(h)}
             </option>
           ))}
         </select>
@@ -207,25 +208,6 @@ export function ListPage() {
       </QueryView>
     </>
   );
-}
-
-/** Every hack that has a star on the list, by abbreviation. */
-function allHacks(stars: StarSummary[]): HackSummary[] {
-  const byId = new Map<number, HackSummary>();
-  for (const s of stars) for (const h of s.hacks) byId.set(h.id, h);
-  return [...byId.values()].sort((a, b) => a.abbreviation.localeCompare(b.abbreviation));
-}
-
-const fold = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-
-/** A star matches when it has the hack (if one is picked) and every word of the search is in its stage or name. */
-function matches(search: string, hack: string) {
-  const words = fold(search).split(/\s+/).filter(Boolean);
-  return (s: StarSummary) => {
-    if (hack && !s.hacks.some((h) => h.abbreviation === hack)) return false;
-    const text = fold(`${s.stage} ${s.name}`);
-    return words.every((w) => text.includes(w));
-  };
 }
 
 /** ▲▼ only where a neighbour has exactly the same tier; otherwise the tier decides the order. */

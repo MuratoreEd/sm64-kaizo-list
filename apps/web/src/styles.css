@@ -174,3 +174,8 @@ table.list th.check, table.list td.check { text-align: center; width: 3rem; }
 .list-filters select { width: 14rem; max-width: 100%; text-overflow: ellipsis; }
 table.list tr.section-row td { font-weight: 600; padding-top: 1rem; background: transparent; }
 table.list tbody tr.section-row:hover { background: transparent; }
+.chip.small { font-size: 0.75rem; padding: 0 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
+.new-star-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.new-star-fields .full { grid-column: 1 / -1; }
+.new-star-fields label, .new-star-fields .full { display: flex; flex-direction: column; gap: 0.3rem; }
+@media (max-width: 700px) { .new-star-fields { grid-template-columns: 1fr; } }

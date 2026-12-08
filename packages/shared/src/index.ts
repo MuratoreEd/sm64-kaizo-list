@@ -171,10 +171,24 @@ export interface StarInput {
 
 export type SubmissionStatus = "pending" | "approved" | "rejected";
 
+/** A star someone asked to have added to the list. */
+export interface NewStarProposal {
+  stage: string;
+  name: string;
+  /** The tier the submitter suggests; the mod sets the real one on approval. */
+  tier: number;
+  hacks: string[];
+  /** The video is the submitter's own clear, added to the star when it's approved. */
+  ownClear: boolean;
+}
+
 export interface Submission {
   id: number;
   status: SubmissionStatus;
-  star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier">;
+  /** The star the clear is for. Null for a new star that hasn't been approved yet. */
+  star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier"> | null;
+  /** Set when this submission asks for a new star (approved ones also have `star`, the star it became). */
+  newStar: NewStarProposal | null;
   /** Set when the submitter isn't on the list yet; the player is created on approval. */
   newPlayerName: string | null;
   videoUrl: string;
@@ -194,12 +208,22 @@ export interface SubmissionForReview extends Submission {
 }
 
 export interface SubmissionInput {
-  starId: number;
+  /** The star the clear is for; leave out and give `newStar` to propose a new star instead. */
+  starId?: number | null;
+  newStar?: NewStarProposal | null;
   videoUrl: string;
   achievedAt?: string | null;
   note?: string | null;
   /** Only for accounts not linked to a player yet. */
   newPlayerName?: string | null;
+}
+
+/** What a mod can change about a proposed star when approving it. */
+export interface NewStarApproval {
+  stage: string;
+  name: string;
+  tier: number | null;
+  hacks: string[];
 }
 
 // ---------- list sections ----------

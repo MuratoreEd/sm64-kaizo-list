@@ -75,7 +75,24 @@ export async function applyStarFields(tx: Tx, starId: number, fields: Partial<St
   if ("tier" in columns) await renumber(tx);
 }
 
-function parseHacks(v: unknown): string[] | undefined {
+/** Adds a star (placed by its tier) with its hacks, logged as star.create. Returns the new star row. */
+export async function createStar(tx: Tx, actorId: number, fields: StarFields) {
+  const slug = await uniqueSlug(`${fields.stage} ${fields.name}`, "star", async (s) =>
+    (await tx.select({ id: stars.id }).from(stars).where(eq(stars.slug, s))).length > 0,
+  );
+  const [{ maxKey }] = (await tx.select({ maxKey: sql<number>`coalesce(max(${stars.sortKey}), 0)` }).from(stars)) as [{ maxKey: number }];
+  const { hacks: hackList, ...columns } = fields;
+  const [star] = await tx
+    .insert(stars)
+    .values({ ...columns, slug, position: 0, sortKey: maxKey + 1 })
+    .returning();
+  await setStarHacks(tx, star!.id, hackList, actorId);
+  await renumber(tx);
+  await logAction(tx, actorId, "star.create", { type: "star", id: star!.id }, undefined, fields);
+  return star!;
+}
+
+export function parseHacks(v: unknown): string[] | undefined {
   if (v === undefined) return undefined;
   if (!Array.isArray(v) || v.some((h) => typeof h !== "string")) fail(400, "hacks must be a list of abbreviations");
   const list = [...new Set((v as string[]).map((h) => h.trim()).filter(Boolean))];
@@ -107,22 +124,7 @@ export const modStarsRoute = new Hono<AppEnv>()
       videoUrl: url(body, "videoUrl"),
       hacks: parseHacks(body.hacks) ?? fail(400, "A star needs at least one hack"),
     };
-    const db = c.var.db;
-    const slug = await uniqueSlug(`${fields.stage} ${fields.name}`, "star", async (s) =>
-      (await db.select({ id: stars.id }).from(stars).where(eq(stars.slug, s))).length > 0,
-    );
-    const created = await db.transaction(async (tx) => {
-      const [{ maxKey }] = (await tx.select({ maxKey: sql<number>`coalesce(max(${stars.sortKey}), 0)` }).from(stars)) as [{ maxKey: number }];
-      const { hacks: hackList, ...columns } = fields;
-      const [star] = await tx
-        .insert(stars)
-        .values({ ...columns, slug, position: 0, sortKey: maxKey + 1 })
-        .returning();
-      await setStarHacks(tx, star!.id, hackList, actor.id);
-      await renumber(tx);
-      await logAction(tx, actor.id, "star.create", { type: "star", id: star!.id }, undefined, fields);
-      return star!;
-    });
+    const created = await c.var.db.transaction((tx) => createStar(tx, actor.id, fields));
     return c.json({ id: created.id, slug: created.slug }, 201);
   })
 

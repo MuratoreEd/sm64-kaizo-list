@@ -196,10 +196,17 @@ function MySubmissions() {
               <li key={s.id}>
                 <div className="row spread">
                   <span>
-                    <Link to={`/stars/${s.star.slug}`}>
-                      {s.star.stage} – {s.star.name}
-                    </Link>
-                    <span className="muted"> · tier {formatTier(s.star.tier)}</span>
+                    {s.star ? (
+                      <Link to={`/stars/${s.star.slug}`}>
+                        {s.star.stage} – {s.star.name}
+                      </Link>
+                    ) : (
+                      <>
+                        {s.newStar?.stage} – {s.newStar?.name}
+                      </>
+                    )}
+                    {s.newStar && <span className="chip small">new star</span>}
+                    <span className="muted"> · tier {formatTier(s.star?.tier ?? s.newStar?.tier ?? null)}</span>
                   </span>
                   <span className={`status ${s.status}`}>{STATUS_LABEL[s.status]}</span>
                 </div>

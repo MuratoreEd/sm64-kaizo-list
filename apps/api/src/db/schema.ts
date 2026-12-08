@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { NewStarProposal } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -206,7 +207,10 @@ export const submissions = sqliteTable(
   {
     id: integer("id").primaryKey({ autoIncrement: true }),
     userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
-    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    /** The star the clear is for. Null while a new-star submission waits; set to the new star on approval. */
+    starId: integer("star_id").references(() => stars.id, { onDelete: "cascade" }),
+    /** A proposed new star (stage, name, suggested tier, hacks, ownClear), as JSON. Null for a plain clear. */
+    newStar: text("new_star", { mode: "json" }).$type<NewStarProposal>(),
     /** Name for a brand-new player, when the account isn't linked to one yet. */
     newPlayerName: text("new_player_name"),
     videoUrl: text("video_url").notNull(),

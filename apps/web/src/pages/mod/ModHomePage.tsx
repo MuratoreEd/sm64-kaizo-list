@@ -19,9 +19,9 @@ function ModHome() {
       <h1>Mod tools</h1>
       <ul className="plain stack">
         <li className="card">
-          <Link to="/mod/submissions">Clear submissions</Link>
+          <Link to="/mod/submissions">Submissions</Link>
           {!!submissions.data?.count && <span className="badge">{submissions.data.count} pending</span>}
-          <p className="muted">Clears people submitted. Watch the video, then approve or reject.</p>
+          <p className="muted">Clears and new stars people submitted. Watch the video, then approve or reject.</p>
         </li>
         <li className="card">
           <Link to="/mod/claims">Player claims</Link>

@@ -12,6 +12,7 @@ import type {
   SiteHeaderSlot,
   UploadedImage,
   StarInput,
+  NewStarApproval,
   Submission,
   SubmissionForReview,
   SubmissionInput,
@@ -86,7 +87,8 @@ export const api = {
   withdrawSubmission: (id: number) => request<void>("DELETE", `/submissions/${id}`),
   submissions: (status: SubmissionStatus) => request<SubmissionForReview[]>("GET", `/submissions?${q({ status })}`),
   pendingSubmissionCount: () => request<{ count: number }>("GET", "/submissions/pending-count"),
-  approveSubmission: (id: number, playerId?: number) => request<{ ok: true }>("POST", `/submissions/${id}/approve`, { playerId }),
+  approveSubmission: (id: number, playerId?: number, star?: NewStarApproval) =>
+    request<{ ok: true }>("POST", `/submissions/${id}/approve`, { playerId, star }),
   rejectSubmission: (id: number, reason: string) => request<{ ok: true }>("POST", `/submissions/${id}/reject`, { reason }),
 
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),
