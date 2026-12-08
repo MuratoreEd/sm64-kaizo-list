@@ -41,8 +41,12 @@ function ModHome() {
           <p className="muted">Full names, creators and links for each hack.</p>
         </li>
         <li className="card">
+          <Link to="/mod/levels">Level headers</Link>
+          <p className="muted">One picture per level, shared by its stars’ pages and preview cards. Lists the levels still missing one.</p>
+        </li>
+        <li className="card">
           <Link to="/mod/headers">Header images</Link>
-          <p className="muted">Pictures behind the list and leaderboard titles. Star headers are set on each star’s page.</p>
+          <p className="muted">Pictures behind the list and leaderboard titles, and the background slideshow.</p>
         </li>
         <li className="card">
           <Link to="/mod/archived">Archived stars</Link>

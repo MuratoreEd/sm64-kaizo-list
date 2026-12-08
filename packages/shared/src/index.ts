@@ -57,6 +57,16 @@ export interface PlayerBan {
   by: { id: number; displayName: string } | null;
 }
 
+/** A level (a stage in its hacks) on the mod level-headers page. Its stars share one header picture. */
+export interface LevelEntry {
+  level: string;
+  stage: string;
+  hacks: HackSummary[];
+  /** The level's stars on the list, hardest first. Setting the header goes through the first one. */
+  stars: Pick<StarSummary, "id" | "slug" | "name" | "position" | "tier">[];
+  header: HeaderImage | null;
+}
+
 /** Mod list of banned players. */
 export interface BannedPlayer extends PlayerSummary {
   ban: PlayerBan;

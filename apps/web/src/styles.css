@@ -180,3 +180,8 @@ table.list tbody tr.section-row:hover { background: transparent; }
 .new-star-fields label, .new-star-fields .full { display: flex; flex-direction: column; gap: 0.3rem; }
 @media (max-width: 700px) { .new-star-fields { grid-template-columns: 1fr; } }
 .ban-note { border-left: 3px solid #b3261e; padding-left: 0.8rem; }
+.level-row { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1rem; align-items: center; }
+.level-missing { display: grid; place-items: center; color: var(--muted); border: 1px dashed var(--line); background: transparent; font-size: 0.85rem; }
+.level-stars { line-height: 1.6; }
+.level-editor { margin-top: 1rem; }
+@media (max-width: 700px) { .level-row { grid-template-columns: 1fr; } }

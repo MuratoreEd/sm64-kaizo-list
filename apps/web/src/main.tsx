@@ -9,6 +9,7 @@ import { AuthCallbackPage } from "./pages/AuthCallbackPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ArchivedStarsPage } from "./pages/mod/ArchivedStarsPage";
 import { BannedPlayersPage } from "./pages/mod/BannedPlayersPage";
+import { LevelHeadersPage } from "./pages/mod/LevelHeadersPage";
 import { ClaimsPage } from "./pages/mod/ClaimsPage";
 import { HacksPage } from "./pages/mod/HacksPage";
 import { HistoryPage } from "./pages/mod/HistoryPage";
@@ -54,6 +55,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="mod/hacks" element={<HacksPage />} />
             <Route path="mod/archived" element={<ArchivedStarsPage />} />
             <Route path="mod/banned" element={<BannedPlayersPage />} />
+            <Route path="mod/levels" element={<LevelHeadersPage />} />
             <Route path="mod/headers" element={<SiteHeadersPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>

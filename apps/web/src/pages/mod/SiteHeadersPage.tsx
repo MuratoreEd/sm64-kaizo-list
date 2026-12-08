@@ -26,7 +26,7 @@ function SiteHeaders() {
       </p>
       <h1>Header images</h1>
       <p className="muted">
-        The pictures behind the big titles on the list and the leaderboard, and the slideshow behind the whole site. Each star’s own header is set from that star’s page.
+        The pictures behind the big titles on the list and the leaderboard, and the slideshow behind the whole site. Star pages use their level’s picture, set on <Link to="/mod/levels">Level headers</Link>.
       </p>
       <QueryView query={query}>
         {(headers) => (

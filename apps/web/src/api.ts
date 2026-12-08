@@ -2,6 +2,7 @@ import type {
   ActivityItem,
   ArchivedStar,
   BannedPlayer,
+  LevelEntry,
   BackgroundSlide,
   BackgroundSlideInput,
   AuditPage,
@@ -127,6 +128,7 @@ export const api = {
       request<unknown>("PATCH", `/mod/hacks/${id}`, patch),
 
     uploadImage: (image: Blob) => request<UploadedImage>("POST", "/mod/images", image),
+    levels: () => request<LevelEntry[]>("GET", "/mod/levels"),
     setStarHeader: (starId: number, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/stars/${starId}/header`, input),
     setSiteHeader: (slot: SiteHeaderSlot, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/site-headers/${slot}`, input),
     addBackground: (input: BackgroundSlideInput) => request<{ id: number }>("POST", "/mod/backgrounds", input),

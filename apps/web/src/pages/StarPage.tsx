@@ -10,7 +10,6 @@ import { CompletionsEditor } from "../mod/CompletionsEditor";
 import { HistoryList } from "../mod/HistoryList";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
-import { HeaderImageEditor } from "../mod/HeaderImageEditor";
 import { heroStyle } from "../headers";
 
 export function StarPage() {
@@ -25,8 +24,6 @@ function Star({ star }: { star: StarDetail }) {
   const myClear = me?.player && star.records.some((r) => r.player.id === me.player!.id);
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
-  const [editingHeader, setEditingHeader] = useState(false);
-  const setHeader = useEdit(api.mod.setStarHeader.bind(null, star.id), () => setEditingHeader(false));
   const update = useEdit(api.mod.updateStar.bind(null, star.id), () => setEditing(false));
   const archive = useEdit(() => (star.archived ? api.mod.restoreStar(star.id) : api.mod.archiveStar(star.id)));
 
@@ -92,32 +89,17 @@ function Star({ star }: { star: StarDetail }) {
           >
             {star.archived ? "Restore to the list" : "Archive (remove from list)"}
           </button>
-          <button className="secondary" onClick={() => setEditingHeader((v) => !v)}>
-            Header image
-          </button>
+          <Link
+            className="button secondary"
+            to={`/mod/levels?show=all&q=${encodeURIComponent(star.stage)}`}
+          >
+            Level header
+          </Link>
           <button className="secondary" onClick={() => setShowHistory((v) => !v)}>
             {showHistory ? "Hide history" : "History"}
           </button>
           {archive.isError && <span className="error">{archive.error.message}</span>}
         </div>
-      )}
-      {isMod && editingHeader && (
-        <section className="card">
-          <h2>Level header image</h2>
-          <p className="muted small-inline">
-            Shared by every star in {star.stage}
-            {star.hacks.length > 0 && <> ({star.hacks.map((h) => h.abbreviation).join(" / ")})</>}
-            {star.levelStarCount > 1 ? `: ${star.levelStarCount} stars on the list` : ""}. Shown at the top of their star pages and on
-            their preview cards.
-          </p>
-          <HeaderImageEditor
-            current={star.headerImage}
-            pending={setHeader.isPending}
-            error={setHeader.error}
-            onSave={(input) => setHeader.mutate(input)}
-            onCancel={() => setEditingHeader(false)}
-          />
-        </section>
       )}
       {isMod && showHistory && (
         <section className="card">
