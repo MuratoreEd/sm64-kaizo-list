@@ -103,7 +103,13 @@ function Star({ star }: { star: StarDetail }) {
       )}
       {isMod && editingHeader && (
         <section className="card">
-          <h2>Header image</h2>
+          <h2>Level header image</h2>
+          <p className="muted small-inline">
+            Shared by every star in {star.stage}
+            {star.hacks.length > 0 && <> ({star.hacks.map((h) => h.abbreviation).join(" / ")})</>}
+            {star.levelStarCount > 1 ? `: ${star.levelStarCount} stars on the list` : ""}. Shown at the top of their star pages and on
+            their preview cards.
+          </p>
           <HeaderImageEditor
             current={star.headerImage}
             pending={setHeader.isPending}

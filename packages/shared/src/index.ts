@@ -42,8 +42,10 @@ export interface StarDetail extends StarSummary {
   description: string | null;
   videoUrl: string | null;
   sourceUrl: string | null;
-  /** Background image for the star page's header, if a mod set one. */
+  /** Header picture of the star's level (its stage in its hacks), if a mod set one. Shared by the level's stars. */
   headerImage: HeaderImage | null;
+  /** Stars on the list in the same level, which share the header picture. */
+  levelStarCount: number;
   /** Banned players' clears are left out, except for mods, who get them with `banned: true`. */
   records: (RecordEntry & { player: PlayerSummary & { banned?: boolean } })[];
 }

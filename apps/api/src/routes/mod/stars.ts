@@ -6,6 +6,7 @@ import { logAction } from "../../audit";
 import { hacks, starHacks, stars } from "../../db/schema";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { parsePlacement } from "../../images/headers";
+import { applyLevelHeader, loadLevelHeader, starLevel } from "../../levels";
 import { uniqueSlug } from "../../slug";
 import { diff, renumber, text, tier, url, type Tx } from "./common";
 
@@ -152,19 +153,22 @@ export const modStarsRoute = new Hono<AppEnv>()
     return c.json({ ok: true, changed: true });
   })
 
-  /** PUT { imageId | null, focusX, focusY }: the star page's header background. Logged as a star.update. */
+  /**
+   * PUT { imageId | null, focusX, focusY }: the header picture of this star's level, shared by every
+   * star in the same stage and hack (star page header and preview card). Logged as level_header.update
+   * on the star it was set from.
+   */
   .put("/:id/header", async (c) => {
     const actor = c.var.user!;
     const starId = intParam(c, "id");
     const db = c.var.db;
-    const current = await loadStarFields(db, starId);
-    if (!current) fail(404, "Star not found");
+    const level = (await starLevel(db, starId)) ?? fail(404, "Star not found");
     const p = await parsePlacement(db, await jsonBody(c));
-    const { before, after, changed } = diff(current, { headerImageId: p.imageId, headerFocusX: p.focusX, headerFocusY: p.focusY });
-    if (!changed) return c.json({ ok: true, changed: false });
+    const current = await loadLevelHeader(db, level);
+    if (current.imageId === p.imageId && current.focusX === p.focusX && current.focusY === p.focusY) return c.json({ ok: true, changed: false });
     await db.transaction(async (tx) => {
-      await applyStarFields(tx, starId, after, actor.id);
-      await logAction(tx, actor.id, "star.update", { type: "star", id: starId }, before, after);
+      await applyLevelHeader(tx, level, p, actor.id);
+      await logAction(tx, actor.id, "level_header.update", { type: "star", id: starId }, current, { level, ...p });
     });
     return c.json({ ok: true, changed: true });
   })

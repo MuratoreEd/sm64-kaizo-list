@@ -90,6 +90,8 @@ export function describe(e: AuditEntry): string {
       const source = (e.before?.source as { displayName?: string } | undefined)?.displayName;
       return `Merged “${source ?? "?"}” into this player`;
     }
+    case "level_header.update":
+      return e.after?.imageId === null ? "Removed the level header image" : "Changed the level header image (shared by the level's stars)";
     case "site_header.update": {
       const label = SITE_HEADER_SLOTS.find((s) => s.key === (e.after?.slot ?? e.before?.slot))?.label ?? "a";
       return e.after?.imageId === null ? `Removed the ${label} header image` : `Changed the ${label} header image`;

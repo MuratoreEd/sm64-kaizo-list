@@ -7,6 +7,7 @@ import { auditLog, backgroundSlides, hacks, images, playerAliases, players, reco
 import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
 import { loadSlide } from "./routes/backgrounds";
 import { fail, nowIso } from "./http";
+import { applyLevelHeader, loadLevelHeader } from "./levels";
 import { renumber, type Tx } from "./routes/mod/common";
 import { applyOrder, recordOrder } from "./routes/mod/records";
 import { applyStarFields, loadStarFields, setArchived } from "./routes/mod/stars";
@@ -31,6 +32,7 @@ export const REVERTABLE = new Set([
   "hack.create",
   "hack.update",
   "site_header.update",
+  "level_header.update",
   "background.create",
   "background.update",
   "background.delete",
@@ -169,6 +171,18 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
         if (!img) fail(409, "The earlier image no longer exists");
       }
       await applySlot(tx, slot, { imageId, focusX: Number(before.focusX ?? 50), focusY: Number(before.focusY ?? 50) }, actorId);
+      return;
+    }
+    case "level_header.update": {
+      const level = String(after.level);
+      const current = await loadLevelHeader(tx, level);
+      if (!same(current.imageId, after.imageId) || !same(current.focusX, after.focusX) || !same(current.focusY, after.focusY)) fail(409, CHANGED_SINCE);
+      const imageId = (before.imageId as number | null) ?? null;
+      if (imageId !== null) {
+        const [img] = await tx.select({ id: images.id }).from(images).where(eq(images.id, imageId));
+        if (!img) fail(409, "The earlier image no longer exists");
+      }
+      await applyLevelHeader(tx, level, { imageId, focusX: Number(before.focusX ?? 50), focusY: Number(before.focusY ?? 50) }, actorId);
       return;
     }
     case "background.create": {

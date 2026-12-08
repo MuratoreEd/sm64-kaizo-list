@@ -3,9 +3,10 @@ import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
 import type { Db } from "../db/client";
-import { hacks, images, players, records, starHacks, stars } from "../db/schema";
+import { hacks, images, levelHeaders, players, records, starHacks, stars } from "../db/schema";
 import { headerImage } from "../images/headers";
 import { cached } from "../cache";
+import { levelKey } from "../levels";
 import { loadStarPoints } from "../points";
 
 type StarRow = typeof stars.$inferSelect;
@@ -69,29 +70,33 @@ export const starsRoute = new Hono<AppEnv>()
     const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
     if (!star) return c.json({ error: "Star not found" }, 404);
 
-    // Active stars come from the stored list (2 rows); archived ones aren't in it, so build theirs.
-    const [summary, recs, [img]] = await Promise.all([
-      star.archivedAt === null
-        ? activeStars(c).then((list) => list.find((s) => s.id === star.id) ?? summarize(db, [star]).then((r) => r[0]))
-        : summarize(db, [star]).then((r) => r[0]),
+    const [list, recs] = await Promise.all([
+      activeStars(c),
       db
         .select({ record: records, player: players })
         .from(records)
         .innerJoin(players, eq(records.playerId, players.id))
         .where(and(eq(records.starId, star.id), eq(records.status, "approved"), isMod ? undefined : isNull(players.bannedAt)))
         .orderBy(asc(records.completionOrder), asc(records.id)),
-      star.headerImageId
-        ? db.select({ key: images.key }).from(images).where(eq(images.id, star.headerImageId))
-        : Promise.resolve([] as { key: string }[]),
     ]);
+    // Active stars come from the stored list (2 rows); archived ones aren't in it, so build theirs.
+    const summary = (star.archivedAt === null ? list.find((s) => s.id === star.id) : undefined) ?? (await summarize(db, [star]))[0]!;
+    // The header picture belongs to the level (stage + hacks), shared by its stars.
+    const level = levelKey(summary.stage, summary.hacks.map((h) => h.id));
+    const [header] = await db
+      .select({ imageId: levelHeaders.imageId, key: images.key, focusX: levelHeaders.focusX, focusY: levelHeaders.focusY })
+      .from(levelHeaders)
+      .innerJoin(images, eq(levelHeaders.imageId, images.id))
+      .where(eq(levelHeaders.level, level));
 
     const body: StarDetail = {
-      ...summary!,
+      ...summary,
       archived: star.archivedAt !== null,
       description: star.description,
       videoUrl: star.videoUrl,
       sourceUrl: star.sourceUrl,
-      headerImage: headerImage(c, star.headerImageId, img?.key ?? null, star.headerFocusX, star.headerFocusY),
+      headerImage: header ? headerImage(c, header.imageId, header.key, header.focusX, header.focusY) : null,
+      levelStarCount: list.filter((s) => levelKey(s.stage, s.hacks.map((h) => h.id)) === level).length,
       records: recs.map(({ record, player }) => ({
         id: record.id,
         videoUrl: record.videoUrl,

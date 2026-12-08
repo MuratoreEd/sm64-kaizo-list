@@ -37,6 +37,7 @@ export const stars = sqliteTable(
     /** Set when removed from the list; archived stars keep their clears and can be restored. */
     archivedAt: text("archived_at"),
     /** Header background for the star's page, and the point (0–100 %) kept in view when it's cropped. */
+    /** No longer used: headers belong to the level (level_headers). Kept so old history still reads. */
     headerImageId: integer("header_image_id").references((): AnySQLiteColumn => images.id, { onDelete: "set null" }),
     headerFocusX: integer("header_focus_x").notNull().default(50),
     headerFocusY: integer("header_focus_y").notNull().default(50),
@@ -245,6 +246,20 @@ export const images = sqliteTable("images", {
 /** Site-wide header backgrounds (the list sections, the leaderboard), keyed by slot like "list.main". */
 export const siteHeaders = sqliteTable("site_headers", {
   slot: text("slot").primaryKey(),
+  imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),
+  focusX: integer("focus_x").notNull().default(50),
+  focusY: integer("focus_y").notNull().default(50),
+  updatedBy: integer("updated_by").references(() => users.id, { onDelete: "set null" }),
+  updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
+});
+
+/**
+ * Header picture for a level (a stage in a hack), shared by every star in it: the star page header
+ * and the star preview card. `level` is the stage, trimmed and lowercased, then "|", then the
+ * star's hack ids sorted and comma-joined (see levelKey in src/levels.ts).
+ */
+export const levelHeaders = sqliteTable("level_headers", {
+  level: text("level").primaryKey(),
   imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),
   focusX: integer("focus_x").notNull().default(50),
   focusY: integer("focus_y").notNull().default(50),
