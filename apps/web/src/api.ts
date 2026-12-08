@@ -78,6 +78,7 @@ export const api = {
   linkTicket: () => request<{ ticket: string }>("POST", "/auth/link-ticket"),
   unlinkIdentity: (provider: IdentityProvider) => request<Me>("DELETE", `/auth/identities/${provider}`),
 
+  claimSuggestions: () => request<PlayerSummary[]>("GET", "/claims/suggestions"),
   createClaim: (playerId: number, note: string) => request<Me>("POST", "/claims", { playerId, note }),
   cancelClaim: (id: number) => request<Me>("DELETE", `/claims/${id}`),
   claims: (status: ClaimStatus) => request<ClaimForReview[]>("GET", `/claims?${q({ status })}`),

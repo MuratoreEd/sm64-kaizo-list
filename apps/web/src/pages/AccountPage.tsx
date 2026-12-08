@@ -5,6 +5,7 @@ import { Link, useLocation } from "react-router";
 import { api, authUrls, getToken } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../components";
+import { useClaimSuggestions } from "../ClaimPrompt";
 import { formatTier } from "../format";
 import { useEdit } from "../mod/useEdit";
 
@@ -22,7 +23,8 @@ function Account() {
   const { me, logout } = useAuth();
   const queryClient = useQueryClient();
   const location = useLocation();
-  const flash = (location.state as { flash?: string } | null)?.flash;
+  const state = location.state as { flash?: string; claim?: PlayerSummary; claimFocus?: boolean } | null;
+  const flash = state?.flash;
   const setMe = (m: Me) => queryClient.setQueryData(["me", getToken()], m);
 
   const [name, setName] = useState(me!.displayName);
@@ -65,7 +67,7 @@ function Account() {
 
       <section className="card">
         <h2>Player</h2>
-        <PlayerSection me={user} onChange={setMe} />
+        <PlayerSection me={user} onChange={setMe} initial={state?.claim ?? null} focus={!!state?.claimFocus} />
       </section>
 
       <section className="card">
@@ -114,8 +116,19 @@ function Account() {
   );
 }
 
-function PlayerSection({ me, onChange }: { me: Me; onChange: (m: Me) => void }) {
-  const [picked, setPicked] = useState<PlayerSummary | null>(null);
+function PlayerSection({
+  me,
+  onChange,
+  initial,
+  focus,
+}: {
+  me: Me;
+  onChange: (m: Me) => void;
+  initial: PlayerSummary | null;
+  focus: boolean;
+}) {
+  const [picked, setPicked] = useState<PlayerSummary | null>(initial);
+  const suggestions = useClaimSuggestions(me);
   const [note, setNote] = useState("");
   const claim = useMutation({ mutationFn: () => api.createClaim(picked!.id, note), onSuccess: onChange });
   const cancel = useMutation({ mutationFn: () => api.cancelClaim(me.pendingClaim!.id), onSuccess: onChange });
@@ -174,7 +187,19 @@ function PlayerSection({ me, onChange }: { me: Me; onChange: (m: Me) => void }) 
           {claim.isError && <p className="error">{claim.error.message}</p>}
         </form>
       ) : (
-        <PlayerPicker onPick={setPicked} placeholder="Search for your name…" />
+        <>
+          {!!suggestions.data?.length && (
+            <div className="row claim-suggestions">
+              <span className="muted">Looks like you:</span>
+              {suggestions.data.map((p) => (
+                <button key={p.id} type="button" className="secondary" onClick={() => setPicked(p)}>
+                  {p.displayName}
+                </button>
+              ))}
+            </div>
+          )}
+          <PlayerPicker onPick={setPicked} placeholder="Search for your name…" autoFocus={focus} />
+        </>
       )}
     </>
   );

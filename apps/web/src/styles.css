@@ -185,3 +185,7 @@ table.list tbody tr.section-row:hover { background: transparent; }
 .level-stars { line-height: 1.6; }
 .level-editor { margin-top: 1rem; }
 @media (max-width: 700px) { .level-row { grid-template-columns: 1fr; } }
+
+.claim-prompt { border-color: var(--accent); }
+.claim-prompt h2 { margin-top: 0; }
+.claim-suggestions { flex-wrap: wrap; margin-bottom: 0.6rem; }

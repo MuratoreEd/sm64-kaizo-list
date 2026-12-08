@@ -1,4 +1,4 @@
-import { hasRole, type ClaimForReview, type ClaimStatus } from "@kaizo/shared";
+import { hasRole, type ClaimForReview, type ClaimStatus, type PlayerSummary } from "@kaizo/shared";
 import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
@@ -7,8 +7,23 @@ import { requireRole, requireUser } from "../auth/session";
 import { claimRequests, players, records, userIdentities, users } from "../db/schema";
 import { fail, intParam, jsonBody, nowIso } from "../http";
 import { loadMe } from "./auth";
+import { suggestPlayers } from "../claimMatch";
+import { playerNames, toSummary } from "./players";
 
 export const claimsRoute = new Hono<AppEnv>()
+  /** Players whose names look like this account's names, for the "claim your player" prompt. */
+  .get("/suggestions", async (c) => {
+    const user = requireUser(c.var.user);
+    const db = c.var.db;
+    const [[me], identities] = await Promise.all([
+      db.select({ displayName: users.displayName, playerId: users.playerId }).from(users).where(eq(users.id, user.id)),
+      db.select({ username: userIdentities.providerUsername }).from(userIdentities).where(eq(userIdentities.userId, user.id)),
+    ]);
+    if (!me || me.playerId) return c.json([] as PlayerSummary[]);
+    const names = [me.displayName, ...identities.flatMap((i) => (i.username ? [i.username] : []))];
+    return c.json(suggestPlayers(names, await playerNames(c)).map(toSummary) satisfies PlayerSummary[]);
+  })
+
   /** "I am this player." */
   .post("/", async (c) => {
     const user = requireUser(c.var.user);

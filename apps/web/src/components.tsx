@@ -32,13 +32,21 @@ function useDebounced<T>(value: T, ms: number): T {
 }
 
 /** Type-to-search player picker. */
-export function PlayerPicker({ onPick, placeholder = "Search players…" }: { onPick: (p: PlayerSummary) => void; placeholder?: string }) {
+export function PlayerPicker({
+  onPick,
+  placeholder = "Search players…",
+  autoFocus,
+}: {
+  onPick: (p: PlayerSummary) => void;
+  placeholder?: string;
+  autoFocus?: boolean;
+}) {
   const [text, setText] = useState("");
   const search = useDebounced(text.trim(), 250);
   const query = useQuery({ queryKey: ["player-search", search], queryFn: () => api.searchPlayers(search), enabled: search.length > 0 });
   return (
     <div className="picker">
-      <input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} />
+      <input value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} autoFocus={autoFocus} />
       {search && (
         <ul className="picker-results">
           {query.isPending && <li className="muted">Searching…</li>}

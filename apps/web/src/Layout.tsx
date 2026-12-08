@@ -5,6 +5,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { rememberReturnPath, useAuth } from "./auth";
 import { Avatar } from "./components";
 import { Backdrop } from "./Backdrop";
+import { ClaimPrompt } from "./ClaimPrompt";
 import { RAIL_QUERY, RailSlot, RecentActivity, useMediaQuery } from "./rail";
 import { useCallback, useState } from "react";
 
@@ -61,6 +62,7 @@ export function Layout() {
       </header>
       <RailSlot.Provider value={wide ? railSlot : null}>
         <main>
+          <ClaimPrompt />
           <Outlet />
         </main>
       </RailSlot.Provider>
