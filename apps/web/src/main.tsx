@@ -24,6 +24,7 @@ import { StarPage } from "./pages/StarPage";
 import { SubmitPage } from "./pages/SubmitPage";
 import { SubmissionsPage } from "./pages/mod/SubmissionsPage";
 import { SiteHeadersPage } from "./pages/mod/SiteHeadersPage";
+import { UsagePage } from "./pages/admin/UsagePage";
 import "./styles.css";
 import "./theme.css";
 
@@ -57,6 +58,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="mod/banned" element={<BannedPlayersPage />} />
             <Route path="mod/levels" element={<LevelHeadersPage />} />
             <Route path="mod/headers" element={<SiteHeadersPage />} />
+            <Route path="admin/usage" element={<UsagePage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Route>
         </Routes>

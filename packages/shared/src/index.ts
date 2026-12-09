@@ -384,3 +384,31 @@ export type ActivityItem =
   | { kind: "clear"; at: string; star: ActivityStar; player: Pick<PlayerSummary, "slug" | "displayName">; first: boolean }
   | { kind: "star"; at: string; star: ActivityStar }
   | { kind: "tier"; at: string; star: ActivityStar; from: number | null; to: number | null };
+
+// ---------- service usage (admin) ----------
+
+/** One measured quantity against its free-tier limit. */
+export interface UsageMeter {
+  label: string;
+  used: number;
+  /** null when there is no limit to compare against (shown as a plain number). */
+  limit: number | null;
+  unit: "bytes" | "count";
+  /** What the number covers: right now, since 00:00 UTC, or this month / billing cycle. */
+  period: "now" | "day" | "month";
+  note?: string;
+}
+
+/** One provider's usage, or why it couldn't be read. */
+export interface UsageService {
+  name: string;
+  status: "ok" | "unconfigured" | "error";
+  /** For "unconfigured": which secrets to set. For "error": what went wrong. */
+  message?: string;
+  meters: UsageMeter[];
+}
+
+export interface UsageReport {
+  checkedAt: string;
+  services: UsageService[];
+}

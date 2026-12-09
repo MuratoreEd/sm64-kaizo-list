@@ -29,4 +29,13 @@ export interface Env {
   BUILD_ID?: string;
   /** Worker: per-address request limit (wrangler.toml [[ratelimits]]). */
   RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+
+  /** Admin usage page (src/usage.ts). A Turso *platform* API token (`turso auth api-tokens mint`), not the database token. */
+  TURSO_PLATFORM_TOKEN?: string;
+  /** The Turso organization (or personal account) slug that owns the database. */
+  TURSO_ORG?: string;
+  /** Admin usage page: a Cloudflare API token with only Account Analytics: Read. */
+  CF_ANALYTICS_TOKEN?: string;
+  /** The Cloudflare account id the Worker and R2 bucket live in. */
+  CF_ACCOUNT_ID?: string;
 }

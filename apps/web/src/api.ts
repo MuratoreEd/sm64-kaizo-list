@@ -28,6 +28,7 @@ import type {
   StarDetail,
   StarSummary,
   UserSummary,
+  UsageReport,
 } from "@kaizo/shared";
 
 export const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:8787").replace(/\/$/, "");
@@ -139,6 +140,9 @@ export const api = {
 
     audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
     revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),
+  },
+  admin: {
+    usage: (refresh = false) => request<UsageReport>("GET", `/admin/usage${refresh ? "?refresh=1" : ""}`),
   },
   updateUser: (id: number, patch: { role?: Role; playerId?: number | null }) => request<UserSummary>("PATCH", `/users/${id}`, patch),
 };

@@ -16,6 +16,7 @@ import { claimsRoute } from "./routes/claims";
 import { hacksRoute } from "./routes/hacks";
 import { leaderboardRoute } from "./routes/leaderboard";
 import { modRoute } from "./routes/mod";
+import { adminRoute } from "./routes/admin";
 import { health } from "./routes/health";
 import { playersRoute } from "./routes/players";
 import { starsRoute } from "./routes/stars";
@@ -78,6 +79,7 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
   app.route("/hacks", hacksRoute);
   app.route("/leaderboard", leaderboardRoute);
   app.route("/mod", modRoute);
+  app.route("/admin", adminRoute);
   app.route("/images", imagesRoute);
   app.route("/site-headers", siteHeadersRoute);
   app.route("/backgrounds", backgroundsRoute);

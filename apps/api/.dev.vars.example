@@ -6,3 +6,8 @@ DISCORD_CLIENT_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
 ADMINS=
+# Admin usage page (optional): Turso platform token + org slug, Cloudflare Account Analytics: Read token + account id.
+TURSO_PLATFORM_TOKEN=
+TURSO_ORG=
+CF_ANALYTICS_TOKEN=
+CF_ACCOUNT_ID=

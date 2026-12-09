@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api } from "../../api";
-import { RequireRole } from "../../auth";
+import { RequireRole, useAuth } from "../../auth";
+import { hasRole } from "@kaizo/shared";
 
 export function ModHomePage() {
   return (
@@ -14,6 +15,7 @@ export function ModHomePage() {
 function ModHome() {
   const pending = useQuery({ queryKey: ["claims", "pending"], queryFn: () => api.claims("pending") });
   const submissions = useQuery({ queryKey: ["submissions", "count"], queryFn: api.pendingSubmissionCount });
+  const isAdmin = hasRole(useAuth().me?.role, "admin");
   return (
     <>
       <h1>Mod tools</h1>
@@ -56,6 +58,13 @@ function ModHome() {
           <Link to="/mod/banned">Banned players</Link>
           <p className="muted">Players whose clears are hidden and who can’t submit. Ban or unban from a player’s page.</p>
         </li>
+        {isAdmin && (
+          <li className="card">
+            <Link to="/admin/usage">Service usage</Link>
+            <span className="badge">admin</span>
+            <p className="muted">How close the database, API and image storage are to their free-tier limits.</p>
+          </li>
+        )}
       </ul>
       <p className="muted">
         Stars, clears and players are edited right on their own pages: when you’re logged in as a mod you’ll see edit buttons there.

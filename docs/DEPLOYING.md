@@ -282,6 +282,45 @@ stores it and serves it from `/images/…`.
 The built-in pictures used when no header is set live in `apps/web/public/headers/`
 (`main.webp`, `extended.webp`, `ultra.webp`). Replace a file to change that default.
 
+## Usage dashboard
+
+Admins see **Mod tools → Service usage** (`/admin/usage`), which shows how close Turso, Workers and R2
+are to their free-tier limits. It needs two read-only tokens, which the API keeps as Worker secrets.
+Until they're set, the page loads but shows "not set up" for that service.
+
+**Turso** (database storage, rows read and written):
+
+1. Install the Turso CLI and log in (`turso auth login`). Turso only documents making platform tokens
+   with the CLI, not the web dashboard. Find your organization slug with `turso org list`; a personal
+   account's slug is your username.
+2. Make a platform API token limited to that organization:
+   ```sh
+   turso auth api-tokens mint usage-dashboard --org <your-org-slug>
+   ```
+   Always pass `--org`: tokens made without it are deprecated. This is a different token from
+   `TURSO_AUTH_TOKEN`, which only opens the database.
+3. Save both on the Worker:
+   ```sh
+   npx -w apps/api wrangler secret put TURSO_PLATFORM_TOKEN
+   npx -w apps/api wrangler secret put TURSO_ORG
+   ```
+
+**Cloudflare** (Worker requests, R2 storage and operations):
+
+1. Cloudflare dashboard → profile icon → **My Profile** → **API Tokens** → **Create Token** →
+   **Create Custom Token**. Give it one permission, **Account → Account Analytics → Read**, scoped to
+   your account. Don't reuse the deploy token: it can change the Worker, and this one lives inside it.
+2. Copy your **Account ID** from the right-hand side of the Workers & Pages overview.
+3. Save both on the Worker:
+   ```sh
+   npx -w apps/api wrangler secret put CF_ANALYTICS_TOKEN
+   npx -w apps/api wrangler secret put CF_ACCOUNT_ID
+   ```
+
+Figures are fetched at most once every 10 minutes per Worker instance (the Refresh button skips that).
+The limits are the free-plan ones, set in `LIMITS` in `apps/api/src/usage.ts`. Update them there if
+you upgrade a plan.
+
 ## Later: moving to the real domain
 
 Once you buy the real domain (say `kaizolist.com`):

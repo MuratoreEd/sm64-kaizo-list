@@ -189,3 +189,18 @@ table.list tbody tr.section-row:hover { background: transparent; }
 .claim-prompt { border-color: var(--accent); }
 .claim-prompt h2 { margin-top: 0; }
 .claim-suggestions { flex-wrap: wrap; margin-bottom: 0.6rem; }
+
+/* ---------- admin usage page ---------- */
+.usage-summary { margin: 0 0 1rem; }
+.usage-summary p { margin: 0; }
+.usage-meters { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 1.5rem; }
+.usage-meter { --level: var(--accent); }
+.usage-meter.is-warning { --level: #fbb315; }
+.usage-meter.is-critical { --level: #dc3c3d; }
+/* The empty track is a lighter step of the fill's own colour, so the state reads across the whole bar. */
+.usage-track { height: 8px; border-radius: 999px; margin: 0.3rem 0; background: color-mix(in srgb, var(--level) 18%, transparent); overflow: hidden; }
+.usage-fill { height: 100%; min-width: 4px; border-radius: 999px; background: var(--level); }
+.usage-icon { display: inline-block; min-width: 1em; text-align: center; font-weight: 700; }
+.usage-icon.is-ok { color: #0aac23; }
+.usage-icon.is-warning { color: #c98a00; }
+.usage-icon.is-critical { color: #dc3c3d; }
