@@ -4,6 +4,7 @@
 // Neither API says what the plan allows, so the free-tier limits live here. Change them after upgrading a plan.
 import type { UsageMeter, UsageReport, UsageService } from "@kaizo/shared";
 import type { Env } from "./env";
+import type { R2BucketLike } from "./images/store";
 
 const GB = 1000 ** 3;
 
@@ -118,7 +119,13 @@ function cloudflareUsage(env: Env): Promise<UsageService>[] {
     return [Promise.resolve({ ...missing, name: "Cloudflare Workers" }), Promise.resolve({ ...missing, name: "Cloudflare R2" })];
   }
   const account = fetchCloudflare(env.CF_ANALYTICS_TOKEN, env.CF_ACCOUNT_ID);
-  return [settle("Cloudflare Workers", async () => workersService(await account)), settle("Cloudflare R2", async () => r2Service(await account))];
+  const stored = env.IMAGES?.list
+    ? bucketSize(env.IMAGES).catch((err) => (console.error("usage: listing the images bucket", err), null))
+    : Promise.resolve(null);
+  return [
+    settle("Cloudflare Workers", async () => workersService(await account)),
+    settle("Cloudflare R2", async () => r2Service(await account, await stored)),
+  ];
 }
 
 async function fetchCloudflare(token: string, accountId: string): Promise<CfAccount> {
@@ -161,7 +168,24 @@ function workersService(acct: CfAccount): UsageService {
   };
 }
 
-function r2Service(acct: CfAccount): UsageService {
+/**
+ * Adds up the images bucket by listing it. Cloudflare's storage analytics lag (a new bucket can read 0 B
+ * for days), so the bucket itself is the better source. One Class A operation per 1000 objects.
+ */
+async function bucketSize(bucket: R2BucketLike): Promise<{ bytes: number; objects: number }> {
+  let bytes = 0;
+  let objects = 0;
+  let cursor: string | undefined;
+  do {
+    const page = await bucket.list!({ cursor, limit: 1000 });
+    for (const o of page.objects) bytes += o.size;
+    objects += page.objects.length;
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return { bytes, objects };
+}
+
+function r2Service(acct: CfAccount, stored: { bytes: number; objects: number } | null): UsageService {
   // Newest storage sample per bucket (rows are newest first), summed over buckets.
   const latest = new Map<string, CfAccount["r2Storage"][number]["max"]>();
   for (const g of acct.r2Storage) if (!latest.has(g.dimensions.bucketName)) latest.set(g.dimensions.bucketName, g.max);
@@ -179,12 +203,21 @@ function r2Service(acct: CfAccount): UsageService {
     if (R2_CLASS_B.has(action)) classB += g.sum.requests;
     else classA += g.sum.requests;
   }
+  // Prefer the listed size; analytics cover every bucket on the account but lag behind.
+  const storage = stored && stored.bytes >= bytes ? { ...stored, from: "images bucket" } : { bytes, objects, from: "Cloudflare analytics" };
   const l = LIMITS.r2;
   return {
     name: "Cloudflare R2",
     status: "ok",
     meters: [
-      { label: "Storage", used: bytes, limit: l.storageBytes, unit: "bytes", period: "now", note: `${objects.toLocaleString("en")} objects` },
+      {
+        label: "Storage",
+        used: storage.bytes,
+        limit: l.storageBytes,
+        unit: "bytes",
+        period: "now",
+        note: `${storage.objects.toLocaleString("en")} objects · from ${storage.from}`,
+      },
       { label: "Class A operations (writes, lists)", used: classA, limit: l.classA, unit: "count", period: "month", note: "Since the 1st (UTC)" },
       { label: "Class B operations (reads)", used: classB, limit: l.classB, unit: "count", period: "month", note: "Since the 1st (UTC)" },
     ],

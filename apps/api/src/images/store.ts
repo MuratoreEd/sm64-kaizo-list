@@ -18,6 +18,8 @@ export interface ImageStore {
 export interface R2BucketLike {
   put(key: string, value: ArrayBuffer, options?: { httpMetadata?: { contentType?: string } }): Promise<unknown>;
   get(key: string): Promise<{ body: ReadableStream; httpMetadata?: { contentType?: string } } | null>;
+  /** Used by the admin usage page to add up what's stored. */
+  list?(options?: { cursor?: string; limit?: number }): Promise<{ objects: { size: number }[]; truncated: boolean; cursor?: string }>;
 }
 
 export function r2Store(bucket: R2BucketLike): ImageStore {
