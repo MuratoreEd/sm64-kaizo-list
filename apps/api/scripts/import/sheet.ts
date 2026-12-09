@@ -9,50 +9,14 @@
 // Matching ignores case, punctuation and accents ("Bonds Towards" = "Bonds Toward"). Stars with the
 // same stage and name in different hacks are separate stars. Writes data/sheet-report.md.
 import { createClient } from "@libsql/client";
-import { readFileSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { loadEnv } from "../../src/load-env";
-import { clean, dataPath, looseKey, similarity, siteTier } from "./common";
+import { clean, dataPath, looseKey, readSheet, similarity, siteTier } from "./common";
 
-const SHEET_ID = "10EB3izhiRCllYq-unhXnWqM0o70NZXyuFtZvuyGHoSQ";
-/** The monthly "sorted list" snapshot tab. */
-const DEFAULT_GID = "217150270";
 export const SHEET_NEW_FILE = dataPath("sheet-new.tsv");
 const REPORT = dataPath("sheet-report.md");
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-
-function parseCsv(text: string): string[][] {
-  const rows: string[][] = [];
-  let row: string[] = [];
-  let field = "";
-  let quoted = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i]!;
-    if (quoted) {
-      if (c !== '"') field += c;
-      else if (text[i + 1] === '"') field += c, i++;
-      else quoted = false;
-    } else if (c === '"') quoted = true;
-    else if (c === ",") row.push(field), (field = "");
-    else if (c === "\n" || c === "\r") {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(field), rows.push(row), (row = []), (field = "");
-    } else field += c;
-  }
-  if (field || row.length) row.push(field), rows.push(row);
-  return rows;
-}
-
-async function readSheet(): Promise<string> {
-  const file = arg("file");
-  if (file) return readFileSync(file, "utf8");
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${arg("gid") ?? DEFAULT_GID}`;
-  const res = await fetch(url);
-  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("csv")) {
-    throw new Error(`Couldn't download the sheet (HTTP ${res.status}). Is it still shared as "anyone with the link"?`);
-  }
-  return res.text();
-}
 
 interface SheetRow {
   rank: string;
@@ -64,7 +28,7 @@ interface SheetRow {
   rating: number | null;
 }
 
-const rows = parseCsv(await readSheet());
+const rows = await readSheet(arg("gid"), arg("file"));
 const headerAt = rows.findIndex((r) => r[0]?.trim() === "Rank" && /level/i.test(r[2] ?? ""));
 if (headerAt < 0) throw new Error('No "Rank, , Level name, Star name, …" header row found in the sheet.');
 const sheet: SheetRow[] = rows

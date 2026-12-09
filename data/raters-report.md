@@ -1,0 +1,405 @@
+# Victors from the sheet's ratings
+
+372 stars on the site have no clears. 372 of them have raters in the sheet.
+
+## Clears to add (372)
+
+Each star's raters in the sheet, as the site players they become. _(new)_: no such player on the site.
+
+- t8.5 Luminity - Red Coins [WC2]: youz512
+- t7.33 Keqing's Real Estate - Stellar Restoration [WC2]: MorningStormSM64, shisyow
+- t7.25 Mualani Cauldron - Red Coins [WC2]: MorningStormSM64, shisyow, WBM
+- t6.95 Ayaka's Domination - The True Coni Destroyer [WC2]: MorningStormSM64, shisyow
+- t6.62 Jungle of the Profaned Flame - Tower of Gold [SecS]: Coni
+- t6.6 Surreal Ascended Devotion - Red Coins [CotE]: Crossbonnie, MorningStormSM64
+- t6.58 Deteriorated Astral Plane - Dispersed Astral Projections [CotE]: Crossbonnie, MorningStormSM64
+- t6.5 Furina Cauldron - Nation of Justice and Tragic Brats [WC2]: MorningStormSM64, shisyow
+- t6.35 Aftershock Nightmare - Red Coins [RoW]: shisyow
+- t6.2 Transparent Obscure Ruins - 75 Red Coins Impossible [SM76NE]: Motchy
+- t6.2 Tsucnent's Dream But Green - Red Coins But Green [SMTC]: katze789
+- t6.1 Apocalyptic Terrace - Coins of Pains [TBV]: Motchy
+- t6.1 Spectral Shadows - First 17 Reds of Nightmare [RoW]: shisyow
+- t6.05 Pseudo Space - Interdimensional Matter Transporter [KTSSRM2024]: katze789
+- t6.05 Super Kaizo - Star At the End [ADS]: katze789
+- t6 Forbidden Cave - Imprisoned Red Coins -MC-VC-WC (Hard Version) [MatFA II]: MorningStormSM64
+- t5.93 After the Starstorm - Goodbye Forsaken World [VA]: A_Random_Player, shisyow
+- t5.9 Super Mario Can't Stop - Course 4 Star [SMCS]: PedMin
+- t5.85 Crudela - Red Coin Cory [AS]: katze789
+- t5.85 Strange Sands - The Beginning is A New End [DJ]: katze789
+- t5.75 Lost Dark World - Normalx71 Loses 45 Reds [SM76NE]: Motchy
+- t5.7 Everlasting Encore - Beyond Sorrow And Suffering [SQ64:SE]: katze789
+- t5.65 Hyper-Ultra Sky - Small Purple Area [TBV]: Motchy
+- t5.63 Wall Wall Polandcholy - Red Coins [CotE]: Crossbonnie, MorningStormSM64
+- t5.58 Along Changjiang River - Sanxia's Past and Future [MTiC]: katze789, Motchy
+- t5.55 Strange Sands - Strenuous Sand Spires [DJ]: katze789
+- t5.5 Infrared Paradise - Red Coins [RoW]: shisyow
+- t5.5 Sandronic Bureau - Death Floor Basement [WC2]: youz512
+- t5.45 Cloudy Claustrophobic Caverns - Spooky Spelunking [KTSSRM2024]: hellrage1341, katze789, RedSlim777
+- t5.4 Starlight Runway - Shutdown the Handroid [SRPM]: katze789
+- t5.35 Bowser's Final Promenade But Green - Red Coins But Green [SMTC]: katze789
+- t5.3 Interdimensional Rainbow Realm - The Great Ascension [74FF]: Dolphino
+- t5.2 Ministry of Satan - Bloody Tears of Heresy [CotE]: Crossbonnie, MorningStormSM64
+- t5.1 Convenient Conceit Coffin - Course 4 Star [CoCoCo]: Unendlich, youz512
+- t5.05 Absolute Red Sky - 100 Coins [MatFA II]: MorningStormSM64
+- t5 Absolute Red Sky - Red Coins in the Sky -VC- [MatFA II]: MorningStormSM64
+- t4.9 Pit of Repentance - Living With the Reprocussions [CotE]: Crossbonnie, MorningStormSM64
+- t4.81 Bowser's Trickier Castle - Red Coins [TAIC]: katze789, KingToad64, MorningStormSM64, PlutoTheThing, SirNoCancel, WBM
+- t4.8 Forbidden Cave - 100 Coins (Hard Version) [MatFA II]: MorningStormSM64
+- t4.68 Canyon of Yeenis - Please Just Do Better [VA]: A_Random_Player, katze789
+- t4.6 Techno Techbase - Red Coins [CotE]: Crossbonnie, MorningStormSM64
+- t4.53 Hu Tao Funeral Realm - Path of Faded Torches [WC2]: MorningStormSM64, shisyow
+- t4.5 Crystal City - Through Skyscrapers And Stars [KTSSRM2024]: hellrage1341, katze789
+- t4.35 Realm of Torment - Dawn of the Black Hearts [CotE]: Crossbonnie, MorningStormSM64, shisyow, youz512
+- t4.3 Global Apocalypse - Red Coins [RoW]: shisyow
+- t4.3 Sandy Pure Zone - 12 Daring Coins of the Sand [SMTTZEE]: katze789
+- t4.25 Eternal Lethality - Star 7 [RoW]: Motchy
+- t4.18 Periligion's Delusion Factory - Red Coins [WC2]: MorningStormSM64, shisyow, WBM
+- t4.15 Dark and Muddy Cocktail - 100 Coins [SM74EEE]: katze789
+- t4.15 Rainbow Capitalism - 15 Zesty Gyatts From Ohio [NoDum]: katze789
+- t4.15 Strange Sands - Speed Sliding in the Cavern [DJ]: katze789
+- t4.1 Biggie Sands - 12 Coins With A Twist [NoDum]: katze789
+- t4.1 Inside The Nightmare - Red Coins [TBV]: Motchy
+- t4.1 Luminity - Electro Star [WC2]: youz512
+- t4.05 Forlorn Crucible - Huge Tower [OM]: katze789
+- t4.03 A New Love - Invisible Holes [WC2]: WBM, youz512
+- t3.9 Destruction - Notice Me Senpai [SM74E6]: katze789
+- t3.9 Floating Fall Mountains - Red Coin Search in the Fall [TAIC2U]: katze789
+- t3.83 Battlefield of Doom - 15 Scattered Red Coins [64EE]: katze789, Motchy
+- t3.8 Dark Obelisk (by Lincrash) - Star At the End [KT2]: katze789
+- t3.8 Lost Dark World - 100 Coins [SM76NE]: Motchy
+- t3.7 After the Starstorm - The Last Raindrops [VA]: A_Random_Player, shisyow
+- t3.7 Hell - 50 Coins [TSMBSS64]: katze789
+- t3.67 Columbina's Lunar Hideout - Massive Moon Tower [WC2]: MorningStormSM64, shisyow, WBM
+- t3.65 The Lava Hell Reloaded - Explore the Lava Underground [LHR]: katze789
+- t3.63 Bonds Toward the Future - A Star of Hope in the Blue Sky [TWDE]: アクロさん(Akuro), Amsixx, あやだか(Ayadaka), BombasticDaniel, コウガ兵(Kougahei), MorningStormSM64, もっきゅん(mokkyun), Nuwitch, りみゅー(Rhymew555), ShiKiT, sill, SomeBro, ストレンジャー(Stranger), てのり(Tenori), WBM, YuKa
+- t3.62 Lana's Dream - Souvenirs from a Distant Past [CotE]: あやだか(Ayadaka), Crossbonnie, MorningStormSM64, nekosuke, shisyow, youz512
+- t3.55 Desolate Wilderness - The Mission of A Hero [KTSSRM2024]: hellrage1341, katze789, SHING _(new)_
+- t3.55 Sub to Dar Gos - - [MTA]: katze789, SomeBro
+- t3.53 Hu Tao Funeral Realm - Afterlife Constellation [WC2]: MorningStormSM64, shisyow
+- t3.52 Polluted Snow Mountain - Absolutely Merciless Crystal [AA]: Motchy, shisyow, youz512
+- t3.5 A New Love - BLJ Path [WC2]: WBM
+- t3.5 Sandronic Bureau - Pole Tower [WC2]: youz512
+- t3.4 After the Starstorm - Legendary Magic [VA]: A_Random_Player, shisyow
+- t3.4 Formidable Factory - Manufactured Red Coins [74FF]: RedSlim777
+- t3.4 Renaissance Lair - Treasures of a Renaissance [CotE]: Crossbonnie, MorningStormSM64
+- t3.4 Shoutouts to Scam Likely - Period Currency -From Rev- [SM74EEMR]: katze789
+- t3.38 Uranium-Tainted Cave - The Last Survivor in the Cave [AA]: Motchy, shisyow
+- t3.35 ...Hell - Star At the End [PS]: katze789
+- t3.35 Deadly Horror - Comprehensive Red Coins Challenge [SBK64KBS]: katze789, MorningStormSM64, shisyow
+- t3.35 Mare Tranquillitatis - 100 Coins [SMEJ]: あやだか(Ayadaka), MorningStormSM64, Serium, shisyow, Unendlich
+- t3.35 Old Scheisshaus Slide - Red Coins [SM74EEMR]: katze789
+- t3.3 Danger Glow - 12 Objects of Manipulation -WC MC- [RoW]: shisyow
+- t3.3 Luminity - Anemo Star [WC2]: youz512
+- t3.3 Sandronic Bureau - Metal Ball Tower [WC2]: youz512
+- t3.3 Stevie Wonder Experience - Top Star [SM74EEMR]: katze789
+- t3.26 Death Valley - Incredibly Shitty Desert Coins [SAB]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t3.25 The Cauldron Server - Really Bad Wallkicks [SM74EEMR]: katze789
+- t3.2 Stevie Wonder Experience - Red Coins [SM74EEMR]: katze789
+- t3.18 Laundry Sphere - Please Wash the Dishes [VA]: A_Random_Player, katze789
+- t3.18 Project Viper - You Did It !!!!! [PV]: Motchy, shisyow
+- t3.17 Ayaka's Domination - Ayakannihiliation [WC2]: MorningStormSM64, RedSlim777, shisyow
+- t3.15 Slaughter Sphere - 8 Dumb Ways to Die [SM74TYAEE]: katze789
+- t3.15 Time Star Shrine - Red Coins [FE]: katze789, shisyow
+- t3.15 Ultra Sky - An Extremely Small Road [SM76NE]: Motchy
+- t3.1 Deteriorated Astral Plane - Return to Castle Nostalgie [CotE]: Crossbonnie, MorningStormSM64, shisyow
+- t3 Aftershock Nightmare - Star 6 [RoW]: shisyow
+- t2.95 Ruined Relics of Time - King of the Dead [CotE]: あやだか(Ayadaka), Crossbonnie, MorningStormSM64, shisyow
+- t2.85 Rainbow Shadows - 130 Coins [TBV]: Motchy
+- t2.81 Medieval Maroon Complex - Wing Cap Star [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t2.8 Luminity - Hydro Star [WC2]: youz512
+- t2.8 Medieval Maroon Complex - Precise Long Jump [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t2.8 Prisma Parallel Universe - Radiant King Bob-omb Showdown [PPU]: PedMin
+- t2.8 Spectral Shadows - The Beginning of Wrath [RoW v0.5]: shisyow
+- t2.77 Bleak and Blank - Reddish Infernal Room [UT]: Amsixx, MorningStormSM64, RedSlim777
+- t2.75 Medieval Maroon Complex - Metal Cap Star [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t2.75 Strange Sands - The Past Less Travelled [DJ]: katze789
+- t2.7 Acid Terrace - 1 in Every 1 Trillion Survive This [RoW]: shisyow
+- t2.7 Columbina's Lunar Hideout - Metal Cap Star [WC2]: MorningStormSM64, shisyow, WBM
+- t2.7 Dum Letters - 100 Coins [NoDum]: katze789
+- t2.7 Keqing's Real Estate - Gathering Electro Particles [WC2]: MorningStormSM64, shisyow
+- t2.7 Maroon Wasteland - Red Coins (Demo Version) [LU2]: MorningStormSM64, もっきゅん(mokkyun), りみゅー(Rhymew555), てのり(Tenori), Unendlich, YuKa
+- t2.7 System of an Inferno - Hellfire Red Coins [74FF]: RedSlim777
+- t2.68 Hu Tao Funeral Realm - Coffin Watcher [WC2]: Coni, MorningStormSM64, shisyow
+- t2.68 Pit of Panga - P-Break [KTSSRM2024]: A_Random_Player, hellrage1341, katze789, RedSlim777, WBM
+- t2.66 Medieval Maroon Complex - Shell Star [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t2.65 Ultra Sky - Transparent Box Behind The Rhombus [SM76NE]: Motchy
+- t2.65 Vipers Last Memories - Red Coins [VK]: katze789
+- t2.62 Gloomy Heart - Divine Worth [RtD]: katze789, Motchy, Yuya
+- t2.6 Forbidden Cave - Nonsensical Walljumps -VC- [MatFA II]: MorningStormSM64
+- t2.6 Katze Please Precipitous Distress - The Impossible Path Beyond the Boxes [VA]: Motchy
+- t2.6 Rainbow Shadows - A Hole on the Wall [TBV]: Motchy
+- t2.6 Rainbow Shadows - Platform Ride Jump [TBV]: Motchy
+- t2.6 System of A Slidey Town - The Town Inside Me [SM74EEMR]: katze789
+- t2.6 Transparent Obscure Ruins - The Shiny Objects [SM76NE]: Motchy
+- t2.58 Furina Cauldron - Death Floor Theatrics [WC2]: MorningStormSM64, shisyow
+- t2.55 Ultra Sky - Walljumping And The Small Boxes [SM76NE]: Motchy
+- t2.53 Lost Ghetto Town - Ghetto 12 Red Coins [NoDum]: katze789, MorningStormSM64
+- t2.53 Soulless Mountain - Red Cover in White Mist [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t2.5 Bowser's Red Fortaleza - Red Coins [RoW]: shisyow
+- t2.5 Prisma Parallel Universe - Thins DX [PPU]: PedMin
+- t2.5 Surreal Ascended Devotion - Secrets [CotE]: Crossbonnie, MorningStormSM64
+- t2.5 Volcanic Diamond Cave - Reds in the Depths of the Cave -MC-VC- [MatFA]: Bellring, katze789
+- t2.48 Weegee Hut Jr's - 15 Bullshit ! Boxes [NoDum]: katze789, MorningStormSM64
+- t2.45 A New Love - Polekick Quartet [WC2]: WBM, youz512
+- t2.45 Pain Sphere - Boxes of Failure [SM74TYAEE]: katze789
+- t2.45 Pure Snow Zone - 12 Precarious Coins of the Pure [SMTTZEE]: katze789
+- t2.45 Rainbow Capitalism - 100 Coins [NoDum]: katze789
+- t2.45 Rainbow Shadows - The Crossing of Pain [TBV]: Motchy
+- t2.45 Transparent Obscure Ruins - 100 Coins [SM76NE]: Motchy
+- t2.43 Hu Tao Funeral Realm - The Funeral Parlor's Secret [WC2]: Coni, MorningStormSM64, shisyow
+- t2.4 Acid Terrace - Journey to the Death [RoW]: shisyow
+- t2.4 Bowser's Rainbow Realm - Secrets [SM74TYAEE]: katze789
+- t2.4 Chimera Ocean - Gay SS Rank 2.0 [SS']: katze789, Motchy
+- t2.4 Transparent Obscure Ruins - Transparent Floors [SM76NE]: Motchy
+- t2.35 Columbina's Lunar Hideout - Invisible Fire Spewer [WC2]: MorningStormSM64, shisyow, WBM
+- t2.35 Eternal Lethality - Star 4 [RoW]: Motchy
+- t2.35 It Is Currently Snowing - Box Party [TWWW]: katze789
+- t2.35 Pluto's Challenge - Renaissance of the Beloved [PC]: Alemonster, katze789, Motchy, shisyow
+- t2.3 Ministry of Satan - Mind Breaker [CotE]: Crossbonnie, MorningStormSM64
+- t2.3 Red Dead Redepthtion - Red is Dead Coins [SM74EEMR]: katze789
+- t2.3 Spectral Shadows - Top of the Central Tower [RoW v0.5]: Motchy, shisyow
+- t2.3 Strange Sands - Pleasure Test [DJ]: katze789
+- t2.28 Floating Sky Beach Island - Red Coins [RtD]: katze789, Motchy
+- t2.28 Mualani Cauldron - Secrets [WC2]: MorningStormSM64, shisyow, WBM
+- t2.25 Bowser's Goon Cave - Red Coins [NoDum]: katze789
+- t2.25 Gauntlet of the Gods - Wing Cap Star [SM74TYAEE]: katze789
+- t2.25 Literally Celeste - 100 Coins [SM74EEMR]: katze789
+- t2.25 Ultra Sky - 100 Coins [SM76NE]: Motchy
+- t2.23 A Donderful Happy Dream - Discolored ADHD Castles [JCBH3]: MorningStormSM64, Motchy, RedSlim777, shisyow, Unendlich
+- t2.2 Absolute Red Sky - Thinly-Sliced Walljumps [MatFA II]: MorningStormSM64
+- t2.2 Acid Terrace - Game of the Lava Road Part 99999 [RoW]: shisyow
+- t2.2 Bowser's Grey Fortaleza - Red Coins [RoW]: shisyow
+- t2.2 Finally, the Third Sphere - The True Final Nightmare... [KR3]: katze789, Motchy
+- t2.2 Infrared Paradise - Star 4 [RoW]: shisyow
+- t2.2 Solemn Judgment - Red Coins [RtD]: katze789, Motchy, shisyow, Yuya
+- t2.2 Transparent Obscure Ruins - Hidden on a Wall [SM76NE]: Motchy
+- t2.19 MongLee - - [M2]: A_Random_Player, katze789, ShiKiT, SomeBro
+- t2.19 Stardust Constipation - Interstellar Infinity [KTSSRM2024]: A_Random_Player, hellrage1341, katze789, RedSlim777, WBM
+- t2.15 Eternal Lethality - Star 1 [RoW]: Motchy
+- t2.15 Gauntlet of the Gods - Tower Star [SM74TYAEE]: katze789
+- t2.15 Transparent Obscure Ruins - The Black Way [SM76NE]: Motchy
+- t2.12 Roseate Permafrost - Frozen Roseate Despair [CotE]: あやだか(Ayadaka), Crossbonnie, MorningStormSM64, nekosuke, shisyow, youz512
+- t2.1 Columbina's Lunar Hideout - Secret [WC2]: MorningStormSM64, shisyow, WBM
+- t2.1 Global Apocalypse - Star 3 [RoW]: shisyow
+- t2.08 Medieval Maroon Complex - Secrets [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t2.05 Bowser's Bodacious Botany - Box Star [SM74EEMR]: katze789
+- t2.05 Cliff of Cliffs - Extreme Red And Single Coin Hunt [SM74E6]: katze789
+- t2.05 Dum Letters - What is Red And Spherrical? [NoDum]: katze789
+- t2.05 Forbidden Cave - From One Side to Another -MC- [MatFA II]: MorningStormSM64
+- t2.05 Lost Ghetto Town - 100 Coins [NoDum]: katze789
+- t2.05 Rainbow Shadows - Very Fire [TBV]: Motchy
+- t2.05 Skycastle 64 - 100 Coins [SC64]: katze789
+- t2.03 Trigonophobia - Star At the ENd [SNRR]: katze789, shisyow
+- t2 Global Apocalypse - Star 4 [RoW]: shisyow
+- t2 Mario's Mysterious Multitask - Level 2 Star [MMM]: katze789, Unendlich
+- t2 Rainbow Shadows - The Anti-Social Hexagon [TBV]: Motchy
+- t2 Renaissance Lair - At the Speed of Light [CotE]: Crossbonnie, MorningStormSM64
+- t2 Spectral Shadows - 130 Coins [RoW]: shisyow
+- t2 Ultra Sky - Show Me Your Skills [SM76NE]: Motchy
+- t1.98 Acidic Ascension - Confluenced Congression [FE]: katze789, shisyow
+- t1.95 Bowser's Land of Fantasy But Green - Curse of Dream And Reality But Green [SMTC]: katze789
+- t1.95 Brainrot Kaizo - Star [BKD]: katze789, Motchy, shisyow
+- t1.95 Edils Ytsud Dlo - Metal Box Star [SM74E6]: katze789
+- t1.95 Lost Dark World - Koopa Shell Ride Minigame [SM76NE]: Motchy
+- t1.93 A Donderful Happy Dream - Mr Leopalace [JCBH3]: MorningStormSM64, Motchy, RedSlim777, shisyow, Unendlich
+- t1.9 Pit of Repentance - 100 Coins [CotE]: Crossbonnie, MorningStormSM64
+- t1.9 Sandronic Bureau - Imprisoned Star [WC2]: youz512
+- t1.9 Sandy Pure Zone - 100 Coins [SMTTZEE]: katze789
+- t1.9 Shoutouts to Scam Likely - 100 Coins [SM74EEMR]: katze789
+- t1.9 Spruce Stem But Green - 10 Spinning Fruits in Forest Town But Green [SMTC]: katze789
+- t1.85 Global Apocalypse - Star 7 [RoW]: shisyow
+- t1.85 I Was Born in the River - Shell Star [SM74EEMR]: katze789
+- t1.85 I Was Born in the River - Top Star [SM74EEMR]: katze789
+- t1.85 Pain Sphere - 100 Coins [SM74TYAEE]: katze789
+- t1.85 Pain Sphere - 8 Shades of Reds [SM74TYAEE]: katze789
+- t1.8 Biggie Sands - 100 Coins [NoDum]: katze789
+- t1.8 Danger Bridge - Encounter With Snufits [RoW v0.5]: Motchy
+- t1.8 Global Apocalypse - Star 5 [RoW]: shisyow
+- t1.8 I Was Born in the River - Red Coins [SM74EEMR]: katze789
+- t1.8 Katze Please Precipitous Distress - The Grueling Road to the Summit [VA]: Motchy
+- t1.8 Sandronic Bureau - QSLG Tower [WC2]: youz512
+- t1.8 The Academy - First Floor - Eight Red Rewards [MatFA]: katze789
+- t1.79 Central Underground Station - The Root of Bienvenue's Evil -MC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.78 Absolute Red Sky - Withering Green House -VC- [MatFA II]: MorningStormSM64, shisyow
+- t1.75 Luminity - Geo Star [WC2]: youz512
+- t1.73 Battlefield of Doom - King Bob-omb's Revenge [64EE]: katze789, Motchy
+- t1.71 Remnants of A Town - 100 Coins [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.7 Bowser's Bodacious Botany - Red Coins [SM74EEMR]: katze789
+- t1.7 Bowser's Bodacious Botany - Top Star [SM74EEMR]: katze789
+- t1.7 Slaughter Sphere - Mostly Lively Puzzle [SM74TYAEE]: katze789
+- t1.7 Stevie Wonder Experience - Secrets [SM74EEMR]: katze789
+- t1.68 Columbina's Lunar Hideout - Thin Diagonals [WC2]: MorningStormSM64, shisyow, WBM
+- t1.68 Remnants of A Town - A Cold Architect -MC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.65 Remnants of A Town - Eight Glimmers of Hope -MC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.65 Slaughter Sphere - 100 Coins [SM74TYAEE]: katze789
+- t1.64 Hibanya's Final Memory - Eternal Spiral [IoF]: katze789, miam, MorningStormSM64, slint687, Unendlich
+- t1.63 Corrupted Corridors - Boo Star [MQ2K]: katze789, MorningStormSM64, shisyow
+- t1.62 Absolute Red Sky - A Rocky Roundabout [MatFA II]: katze789, MorningStormSM64, shisyow
+- t1.6 A Donderful Happy Dream - Iraira Stick [JCBH3]: MorningStormSM64, Motchy, Patinho, RedSlim777, shisyow, Unendlich
+- t1.6 Bowser's Youthday Promenade But Green - Red Coins But Green [SMTC]: katze789
+- t1.6 Snowy Sand Zone - 12 Dangerous Coins of the Snow [SMTTZEE]: katze789
+- t1.59 Remnants of A Town - Frozen in Time -MC- -VC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.58 Renaissance Lair - Spiritual Awakening [CotE]: Crossbonnie, MorningStormSM64
+- t1.55 Gauntlet of the Gods - Ending Star [SM74TYAEE]: katze789
+- t1.55 Gauntlet of the Gods - Roof Star [SM74TYAEE]: katze789
+- t1.55 Global Apocalypse - Star 2 [RoW]: shisyow
+- t1.55 Katze Please Precipitous Distress - A Further Obsession with 72 [VA]: Motchy
+- t1.55 Katze Please Precipitous Distress - Magnitude Obsession [VA]: Motchy
+- t1.55 Red Dead Redepthtion - 100 Coins [SM74EEMR]: katze789
+- t1.55 The Math Formula - The Secrets of SNR [SNRR]: katze789
+- t1.55 Zebra - Spicy Remarks [CCC]: katze789
+- t1.53 Astounding Ocean - Undersea Adventure [KTSSRM2024]: A_Random_Player, hellrage1341, katze789, RedSlim777, WBM
+- t1.53 Mario's Mysterious Multitask - Level 1 Star [MMM]: katze789, shisyow
+- t1.53 The Big Sky Awaits You - The Big Sky Teams of Doom [TFD]: katze789, Motchy
+- t1.51 Stories of Monster - Staple Graveyard [JCBH3]: MorningStormSM64, Motchy, RedSlim777, shisyow, Unendlich
+- t1.5 Acidic Ascension - 100 Coins [FE]: shisyow
+- t1.5 Bowser's Palace - Red Coins [SM64LWRNE]: shisyow
+- t1.5 Global Apocalypse - Star 1 [RoW]: shisyow
+- t1.5 Hu Tao Funeral Realm - Journey Beyond Mortality [WC2]: Coni, MorningStormSM64, shisyow
+- t1.5 Impossible Mode - Star [IWCCSICGTPTCSCSICGTSP64]: katze789
+- t1.5 Interdimensional Rainbow Realm - Invis AND Slopes? [74FF]: Dolphino
+- t1.48 Spectral Shadows - Jumps to the Side [RoW v0.5]: Motchy, shisyow
+- t1.45 Acid Underground - Red Coins [MatFA]: Bellring, katze789, shisyow
+- t1.45 Skydoesminecraft - KBR1 Throwback [TWWW]: katze789
+- t1.43 Deteriorated Astral Plane - 100 Coins [CotE]: Crossbonnie, MorningStormSM64, shisyow
+- t1.43 Deteriorated Astral Plane - Physics-Defying Stronghold [CotE]: Crossbonnie, MorningStormSM64, shisyow
+- t1.43 Midnight Miscolored Plagues - The Plague's Desirement [FE]: katze789, shisyow
+- t1.4 Aftershock Nightmare - Star 4 [RoW]: shisyow
+- t1.4 Biggie Sands - The Secrets Are A Canon Event [NoDum]: katze789
+- t1.4 Bowser's Cathedral - Red Coins [MatFA II]: MorningStormSM64
+- t1.4 Transparent Obscure Ruins - Invisible Box, Outside The Black Walls [SM76NE]: Motchy
+- t1.4 Trials of Death - 100 Coins [NoDum]: katze789
+- t1.4 Trials of Death - Incredibly Gassy [NoDum]: katze789
+- t1.4 Wing Cap - Cap Switch Star [TWWW]: katze789
+- t1.39 Interstellar Asteroid - A Galactic Catastrophe That Starts Suddenly [RtD]: katze789, Motchy, shisyow, Yuya
+- t1.39 Legendary Utopia - Red Coins Area 2 [SMEJ]: あやだか(Ayadaka), katze789, MorningStormSM64, もっきゅん(mokkyun), nekosuke, RedSlim777, Serium, shisyow, てのり(Tenori), Unendlich, Yuya
+- t1.35 5AM Hangover - Star at the End [MQ-4]: katze789
+- t1.35 Devour Realm (by sizz and bloody) - Devour Realm [KT2]: katze789
+- t1.35 It Is Currently Snowing - Poverty Poverty Thins [TWWW]: katze789
+- t1.35 Spectral Shadows - Top of the Central Tower [RoW]: Patinho, shisyow
+- t1.35 Temporal Blackout - More Red Lights [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.32 The Academy - Second Floor - Eight Red Rewards [MatFA]: Bellring, katze789, shisyow
+- t1.3 Aftershock Nightmare - Star 3 [RoW]: shisyow
+- t1.3 Crumb Climb But Green - Magic Space "Astered" Belt But Green [SMTC]: katze789
+- t1.3 Gauntlet of the Gods - Secrets [SM74TYAEE]: katze789
+- t1.3 Magic Mushroom Cliffs - Acidclaus's Coin Hunting [NoDum]: katze789
+- t1.3 Night Out With Skull Kid - Scarry [NoDum]: katze789
+- t1.3 Old Sus Slide - Red Coins [NoDum]: katze789
+- t1.3 The Cauldron Server - 100 Coins [SM74EEMR]: katze789
+- t1.3 The Cauldron Server - Red Coins That Died For Your Sins [SM74EEMR]: katze789
+- t1.3 Ultra Lava Soils - Coin Puzzle Time!!! [TBV]: katze789, Motchy, shisyow
+- t1.25 120 Coin Comet - Red Coins [NoDum]: katze789
+- t1.25 Dark Dimension - Secrets [SM74TYAEE]: katze789
+- t1.25 Katze Please Precipitous Distress - Detour to Traumatic Tragedy [VA]: Motchy
+- t1.25 Rambi's Reverie - A-Maze-Ing Emergency Exit [TWDE]: Ichbinback44, katze789, MorningStormSM64, Motchy, WBM
+- t1.25 Wall Wall Mountain But Green - Red Coins But Green [SMTC]: katze789
+- t1.23 Brave Man Last Path - Death Floor Tower [IoC]: katze789, MorningStormSM64, slint687, Unendlich
+- t1.23 Dark Zirkon City - Dark Castle Red Coins [SBK64KBS]: katze789, shisyow
+- t1.23 Infrared Paradise - Further back on the Roof [RoW]: Motchy, shisyow
+- t1.23 Mualani Cauldron - Wiggler Star [WC2]: MorningStormSM64, shisyow, WBM
+- t1.23 Toasted Coast But Green - Collecting the Legacy Flags But Green [SMTC]: katze789, shisyow
+- t1.22 Interstellar Asteroid - Secret Mission to Oumuamua [RtD]: katze789, Motchy, Yuya
+- t1.2 Bowser's Skibidi Palace - Red Coins [NoDum]: katze789
+- t1.2 Forbidden Cave - Another Waltz With the Heave-Hos [MatFA II]: MorningStormSM64
+- t1.2 Malicious Snow Castle - Red Rent Control Laws [NoDum]: katze789
+- t1.2 Nascent Cave - Red Coins [LU1.5]: A_Random_Player, katze789, MorningStormSM64, shisyow, Unendlich
+- t1.2 Night Out With Skull Kid - Hookup at the Castle [NoDum]: katze789
+- t1.2 Spectral Shadows - Battle With Eyerok Again! [RoW]: shisyow
+- t1.2 Spectral Shadows - The Beginning of Wrath [RoW]: shisyow
+- t1.18 Absolute Red Sky - The Conquest of the Right Angle [MatFA II]: MorningStormSM64, RedSlim777, shisyow
+- t1.15 Aftershock Nightmare - Star 2 [RoW]: shisyow
+- t1.15 Corrupted Corridors - Red Coins [MQ2K]: MorningStormSM64, shisyow
+- t1.15 Katze Please Precipitous Distress - Contrasting Complex [VA]: Motchy
+- t1.15 Kingdom of Eternity - Wall Kick Accuracy Test [CotE:IW]: Crossbonnie, shisyow
+- t1.15 Old Amber Cauldron - Bit of an Unflattering Angle for Poor Amber Here [WC2.1:TSL]: katze789, MorningStormSM64, Motchy, RedSlim777, shisyow
+- t1.15 Remnants of A Town - An Infernal Hell -MC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.13 Deteriorated Astral Plane - Spirit of the Stars [CotE]: Crossbonnie, MorningStormSM64, shisyow
+- t1.13 Infrared Paradise - Hidden Slopes Along the Way [RoW]: Motchy, shisyow
+- t1.13 Songs Beyond the Storm - Thunderstruck Fright [FE]: katze789, shisyow
+- t1.1 Forbidden Cave - Down to the Cauldron -MC-WC- [MatFA II]: MorningStormSM64, RedSlim777
+- t1.1 Kick a Sky - Uncontrollable Feelings [SMTC]: Alemonster, katze789, Motchy, RedSlim777
+- t1.1 Magic Mushroom Cliffs - 100 Coins [NoDum]: katze789
+- t1.1 Remnants of A Town - A Magnificient View from Above -MC- [MatFA II]: katze789, MorningStormSM64, RedSlim777, shisyow
+- t1.1 The Horror Quicksand Towers - Collect 16 Horror Coins [SM78CPS]: katze789, Motchy, shisyow
+- t1.05 Ancient Aqua Palace - Red Treasures of the Lagoon [IW]: katze789
+- t1 Crispy Crazy Canyon - Red Jewels of the Oasis [CotE]: Crossbonnie, MorningStormSM64
+- t1 Sanguine Agony - Agonizing Remorse [SwBg]: Motchy
+- t1 Spectral Shadows - Jumps to the Side [RoW]: shisyow
+- t1 Ultra Sky - 2 Suspicious Floating Pillars [SM76NE]: Motchy
+- t1 Windy Fortress - Battle With the Wind [RoW]: shisyow
+- t0.99 Everlasting Joancore - Red Coins [SJB641.5OKA]: Alemonster, katze789, Motchy, RedSlim777, shisyow
+- t0.99 Playing - Star 1 [24HHGC]: Alemonster, katze789, Motchy, shisyow
+- t0.98 BALLZ BALLZ Melancholy - Hemorrhoids [SB2]: katze789, MorningStormSM64, shisyow
+- t0.98 Fate of Dust - Red Coins [LU1.5]: katze789, MorningStormSM64, nekosuke, shisyow, Unendlich, Winter
+- t0.98 Frostbite Sanctum - Red Coins [CotE]: あやだか(Ayadaka), Crossbonnie, MorningStormSM64, nekosuke, shisyow, youz512
+- t0.98 Infrared Paradise - Descent from the Inferno [RoW]: Motchy, shisyow
+- t0.97 Dipid Ballzence - Akuroids [SB3]: Alemonster, katze789, MorningStormSM64, RedSlim777, shisyow
+- t0.96 The Darkness Supernova - Red Coins [KR2TVBA]: Alemonster, katze789, Motchy, RedSlim777, shisyow
+- t0.95 Apocalyptic Terrace - Lavabouncing Nightmare [TBV]: katze789, Motchy, shisyow
+- t0.95 Crimson Hell Coast - Red Coins [CotE:IW]: Crossbonnie, shisyow
+- t0.95 Deskented Spabdess - The Last Residency [MQ2K]: katze789, MorningStormSM64, shisyow
+- t0.95 Keqing's Real Estate - Far Flung Real Estate [WC2]: MorningStormSM64, shisyow
+- t0.95 Snowy Sand Zone - Try Cheesing This Pyramid [SMTTZEE]: katze789
+- t0.94 Bob-Omb Battlefield - You Did It !!!!! [PS]: Alemonster, katze789, Motchy, shisyow
+- t0.94 Hibanya's Final Memory - Hibanya Wallkicks [IoF]: katze789, MorningStormSM64, slint687, Unendlich
+- t0.94 Joan Joan Broscholy - Red Coins [AJBCA]: Alemonster, Coni, katze789, Motchy, RedSlim777, shisyow
+- t0.93 Melodical Hell - 100 Coins [SS]: katze789, MorningStormSM64
+- t0.93 Miku Miku Sphere - VTubers Hearts -MC- [KR2TVBA]: Alemonster, katze789, Motchy, RedSlim777, shisyow
+- t0.92 Polluted Industrial Shithole - Human Waste Collector [SAB]: katze789, MorningStormSM64, shisyow
+- t0.92 Refined Brown Paradox - Brown 5 [SB2]: katze789, MorningStormSM64, shisyow
+- t0.91 Rambi's Reverie - Navigating the Wallkick Maze [TWDE]: Ichbinback44, katze789, MorningStormSM64, Motchy, WBM
+- t0.9 An Icicle - Star that Reveals A Door [SM74E6]: katze789
+- t0.9 Crudela - Firsty Freedy [AS]: katze789
+- t0.9 Forbidden Cave - Hanging by the Spider Thread [MatFA II]: MorningStormSM64
+- t0.9 Ztar Zanctuary - Red Coins [SM74E0]: katze789
+- t0.88 Pit of Repentance - A Victim of Your Lust [CotE]: Crossbonnie, MorningStormSM64
+- t0.85 Battlefield of Doom - 100 Coins [64EE]: katze789, Motchy
+- t0.85 Haunted Building - Red Coins [36RCC]: Alemonster, katze789
+- t0.85 Merciless Sands - Cruel New Age Begins [AA]: Motchy, shisyow
+- t0.85 Remnants of Memory 2 - KoughaS [RoM]: katze789
+- t0.85 Snowrupt - Hardcore Mode [Snow]: Motchy
+- t0.83 Election Day - Red Coins [SAB]: katze789, MorningStormSM64, shisyow
+- t0.83 Nevermore Stronghold - Checkpointless Star [SR3.9]: A_Random_Player, Bellring, Iwer Sonsch, katze789, RedSlim777, shisyow
+- t0.83 Watched Pot - 100 Coins [MQ2K]: MorningStormSM64, shisyow
+- t0.8 Absolute Red Sky - Soaring At Your Own Hazard -WC-VC- [MatFA II]: MorningStormSM64
+- t0.8 Aftershock Nightmare - Star 5 [RoW]: shisyow
+- t0.8 Ascended Cosmic Eternity - Lesser Stars Within the Wormhole [FM]: Amsixx, Ichbinback44, MorningStormSM64
+- t0.8 Ayaka's Domination - You Will Pull For Ayaka [WC2]: MorningStormSM64, shisyow
+- t0.8 Furina Cauldron - Spring Forth From the Primordial Sea [WC2]: MorningStormSM64, shisyow
+- t0.8 Integration of Fragments - Lavawall [IoF]: katze789, MorningStormSM64, slint687, Unendlich
+- t0.8 Keqing's Real Estate - Primo Jail [WC2]: MorningStormSM64, shisyow
+- t0.8 Luminity - Cryo Star [WC2]: youz512
+- t0.8 Night Metal Water Land - A Funny Easy Coin Puzzle [SM76NE]: A_Random_Player, katze789, MorningStormSM64, Motchy
+- t0.79 The Golden Palace - Gotta Shell Fast! [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t0.78 Bowser in the Infernal Sky - Red Coins [SotB]: katze789, Kunert _(new)_, MorningStormSM64, Motchy, RedSlim777, shisyow, WBM
+- t0.78 Mysterious Snow Castle - Pay of the Red Rent [SR2 NoD]: Bellring, katze789, KingToad64, MorningStormSM64, RedSlim777
+- t0.78 Pluto's Challenge - Renaissance of the Beloved [PCR]: Alemonster, katze789, Motchy, shisyow
+- t0.77 Frozen Mushroom Cliffs - Santa's Coin Hunting [SR2 NoD]: Bellring, katze789, MorningStormSM64, RedSlim777, WBM
+- t0.76 Medieval Maroon Complex - Vanish Cap Star [LU2]: MorningStormSM64, nekosuke, shisyow, WBM
+- t0.75 Apocalyptic Terrace - Cage Quicksand [TBV]: katze789, Motchy, shisyow
+- t0.75 Ayaka's Domination - Return of Tic-Tac-Toe [WC2]: MorningStormSM64, shisyow
+
+## Raters the site has no player for (2)
+
+Skipped unless run with --new-players (which creates them). Number of stars each would clear.
+
+- SHING: 1
+- Kunert: 1
+
+## Stars only those raters rated (0)
+
+Still without clears unless --new-players.
+
+_None._
+
+## Not found in the sheet (0)
+
+No sheet row with this stage, star and hack.
+
+_None._
+
+## In the sheet without ratings (0)
+
+
+
+_None._

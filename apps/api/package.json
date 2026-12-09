@@ -17,7 +17,8 @@
     "import:scrape": "tsx scripts/import/scrape.ts",
     "import:load": "tsx scripts/import/load.ts",
     "import:extend": "tsx scripts/import/extend.ts",
-    "import:sheet": "tsx scripts/import/sheet.ts"
+    "import:sheet": "tsx scripts/import/sheet.ts",
+    "import:raters": "tsx scripts/import/raters.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

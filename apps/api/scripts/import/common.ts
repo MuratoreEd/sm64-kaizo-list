@@ -87,3 +87,42 @@ export function similarity(a: string, b: string): number {
  * tier go on the floor. Same mapping as migration 0012.
  */
 export const siteTier = (old: number | null) => (old == null ? 1 : Math.max(1, Math.round(2 * old) - 1));
+
+// ---------- the Google Sheet ----------
+
+const SHEET_ID = "10EB3izhiRCllYq-unhXnWqM0o70NZXyuFtZvuyGHoSQ";
+/** The monthly "sorted list" snapshot tab. */
+export const SORTED_GID = "217150270";
+
+export function parseCsv(text: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let field = "";
+  let quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]!;
+    if (quoted) {
+      if (c !== '"') field += c;
+      else if (text[i + 1] === '"') field += c, i++;
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ",") row.push(field), (field = "");
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field), rows.push(row), (row = []), (field = "");
+    } else field += c;
+  }
+  if (field || row.length) row.push(field), rows.push(row);
+  return rows;
+}
+
+/** A tab of the sheet as rows of cells: downloaded (it's shared as "anyone with the link"), or from a CSV file. */
+export async function readSheet(gid = SORTED_GID, file?: string): Promise<string[][]> {
+  if (file) return parseCsv(readFileSync(file, "utf8"));
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}`;
+  const res = await fetch(url);
+  if (!res.ok || !(res.headers.get("content-type") ?? "").includes("csv")) {
+    throw new Error(`Couldn't download the sheet (HTTP ${res.status}). Is it still shared as "anyone with the link"?`);
+  }
+  return parseCsv(await res.text());
+}
