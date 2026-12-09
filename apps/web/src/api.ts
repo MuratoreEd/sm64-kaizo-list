@@ -4,7 +4,6 @@ import type {
   BannedPlayer,
   LevelEntry,
   BackgroundSlide,
-  BackgroundSlideInput,
   AuditPage,
   ClaimForReview,
   LeaderboardEntry,
@@ -133,10 +132,6 @@ export const api = {
     levels: () => request<LevelEntry[]>("GET", "/mod/levels"),
     setStarHeader: (starId: number, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/stars/${starId}/header`, input),
     setSiteHeader: (slot: SiteHeaderSlot, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/site-headers/${slot}`, input),
-    addBackground: (input: BackgroundSlideInput) => request<{ id: number }>("POST", "/mod/backgrounds", input),
-    updateBackground: (id: number, input: BackgroundSlideInput) => request<{ ok: true }>("PUT", `/mod/backgrounds/${id}`, input),
-    moveBackground: (id: number, direction: "up" | "down") => request<{ ok: true }>("POST", `/mod/backgrounds/${id}/move`, { direction }),
-    removeBackground: (id: number) => request<{ ok: true }>("DELETE", `/mod/backgrounds/${id}`),
 
     audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
     revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),

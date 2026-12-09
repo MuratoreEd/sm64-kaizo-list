@@ -1,6 +1,6 @@
 import type { BackgroundSlide } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import { heroStyle } from "./headers";
 import { useMediaQuery } from "./rail";
@@ -9,25 +9,22 @@ const SHOW_MS = 12_000;
 const NONE: BackgroundSlide[] = [];
 
 /**
- * The background slideshow: mod-uploaded course pictures fading one into the next behind the whole
- * site. Only the current and next pictures are loaded. With reduced motion it stays on one picture.
+ * The background slideshow: the levels' header pictures fading one into the next behind the whole
+ * site, in a shuffled order. Only the current and next pictures are loaded. With reduced motion it
+ * stays on one picture.
  */
 export function Backdrop({ onShow }: { onShow: (slide: BackgroundSlide | null) => void }) {
   // On phones the content covers the whole screen, so the pictures would download unseen.
   const roomy = useMediaQuery("(min-width: 900px)");
   const query = useQuery({ queryKey: ["backgrounds"], queryFn: api.backgrounds, staleTime: 10 * 60_000, enabled: roomy });
-  const slides = roomy ? (query.data ?? NONE) : NONE;
+  // Shuffled once per load, so neighbouring levels of one hack don't always follow each other.
+  const slides = useMemo(() => (roomy && query.data ? shuffle(query.data) : NONE), [roomy, query.data]);
   const still = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [index, setIndex] = useState(0);
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set());
   const [previous, setPrevious] = useState<number | null>(null);
   const loadedRef = useRef(loaded);
   loadedRef.current = loaded;
-
-  // Start on a random picture so returning visitors don't always see the same one.
-  useEffect(() => {
-    if (slides.length) setIndex(Math.floor(Math.random() * slides.length));
-  }, [slides.length]);
 
   const current = slides.length ? index % slides.length : 0;
   const next = slides.length ? (current + 1) % slides.length : 0;
@@ -72,4 +69,13 @@ export function Backdrop({ onShow }: { onShow: (slide: BackgroundSlide | null) =
       })}
     </div>
   );
+}
+
+function shuffle<T>(items: T[]): T[] {
+  const out = [...items];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j]!, out[i]!];
+  }
+  return out;
 }

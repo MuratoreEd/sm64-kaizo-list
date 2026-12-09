@@ -360,19 +360,17 @@ export const IMAGE_UPLOAD = { maxBytes: 4 * 1024 * 1024, types: ["image/webp", "
 
 // ---------- background slideshow ----------
 
-/** One picture in the site-wide background slideshow, with an optional caption (e.g. the course it shows). */
+/** One picture in the site-wide background slideshow: a level's header picture. */
 export interface BackgroundSlide {
+  /** The image's id; a picture shared by several levels shows once. */
   id: number;
   image: HeaderImage;
-  caption: string | null;
-}
-
-/** What a mod sends to add or change a slide. */
-export interface BackgroundSlideInput {
-  imageId: number;
-  focusX?: number;
-  focusY?: number;
-  caption?: string | null;
+  /** The level's stage, e.g. "Bowser's Castle". */
+  caption: string;
+  /** Names of the level's hacks. */
+  hacks: string[];
+  /** The level's hardest star on the list, to link to. */
+  starSlug: string;
 }
 
 // ---------- recent activity ----------

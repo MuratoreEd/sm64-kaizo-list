@@ -267,7 +267,10 @@ export const levelHeaders = sqliteTable("level_headers", {
   updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
 });
 
-/** The site-wide background slideshow: uploaded pictures (usually of courses) shown one after another. */
+/**
+ * No longer used: the background slideshow now shows the level headers (routes/backgrounds.ts).
+ * Kept so old history still reads.
+ */
 export const backgroundSlides = sqliteTable("background_slides", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),

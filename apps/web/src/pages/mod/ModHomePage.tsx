@@ -44,11 +44,11 @@ function ModHome() {
         </li>
         <li className="card">
           <Link to="/mod/levels">Level headers</Link>
-          <p className="muted">One picture per level, shared by its stars’ pages and preview cards. Lists the levels still missing one.</p>
+          <p className="muted">One picture per level, shared by its stars’ pages, preview cards and the background slideshow. Lists the levels still missing one.</p>
         </li>
         <li className="card">
           <Link to="/mod/headers">Header images</Link>
-          <p className="muted">Pictures behind the list and leaderboard titles, and the background slideshow.</p>
+          <p className="muted">Pictures behind the list and leaderboard titles.</p>
         </li>
         <li className="card">
           <Link to="/mod/archived">Archived stars</Link>

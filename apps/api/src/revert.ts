@@ -3,9 +3,8 @@
 import { and, eq, sql } from "drizzle-orm";
 import { logAction } from "./audit";
 import type { Db } from "./db/client";
-import { auditLog, backgroundSlides, hacks, images, playerAliases, players, records, starHacks, stars } from "./db/schema";
+import { auditLog, hacks, images, playerAliases, players, records, starHacks, stars } from "./db/schema";
 import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
-import { loadSlide } from "./routes/backgrounds";
 import { fail, nowIso } from "./http";
 import { applyLevelHeader, loadLevelHeader } from "./levels";
 import { renumber, type Tx } from "./routes/mod/common";
@@ -33,9 +32,6 @@ export const REVERTABLE = new Set([
   "hack.update",
   "site_header.update",
   "level_header.update",
-  "background.create",
-  "background.update",
-  "background.delete",
 ]);
 
 const CHANGED_SINCE = "This has changed since. Revert the newer change first.";
@@ -183,30 +179,6 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
         if (!img) fail(409, "The earlier image no longer exists");
       }
       await applyLevelHeader(tx, level, { imageId, focusX: Number(before.focusX ?? 50), focusY: Number(before.focusY ?? 50) }, actorId);
-      return;
-    }
-    case "background.create": {
-      const deleted = await tx.delete(backgroundSlides).where(eq(backgroundSlides.id, id)).returning();
-      if (!deleted.length) fail(409, "That slide was already removed");
-      return;
-    }
-    case "background.update": {
-      const current = await loadSlide(tx, id);
-      if (!current) fail(409, "That slide no longer exists");
-      const restore = checkFields(current as unknown as Json, before, after, ["imageId", "focusX", "focusY", "caption"]);
-      if (restore.imageId != null) {
-        const [img] = await tx.select({ id: images.id }).from(images).where(eq(images.id, restore.imageId as number));
-        if (!img) fail(409, "The earlier image no longer exists");
-      }
-      await tx.update(backgroundSlides).set(restore).where(eq(backgroundSlides.id, id));
-      return;
-    }
-    case "background.delete": {
-      const row = before as typeof backgroundSlides.$inferInsert;
-      if (await loadSlide(tx, id)) fail(409, "That slide already exists");
-      const [img] = await tx.select({ id: images.id }).from(images).where(eq(images.id, row.imageId));
-      if (!img) fail(409, "Its image no longer exists");
-      await tx.insert(backgroundSlides).values(row);
       return;
     }
     default:

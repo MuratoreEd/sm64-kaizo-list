@@ -266,14 +266,14 @@
 :root .backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: #0a0b26; }
 :root .backdrop-slide {
   /* a soft blur, so the picture reads as atmosphere; the edges sit off-screen so the blur doesn't fade them */
-  position: absolute; inset: -24px; opacity: 0; transition: opacity 2.4s ease; filter: blur(7px);
+  position: absolute; inset: -24px; opacity: 0; transition: opacity 2.4s ease, filter 0.5s ease; filter: blur(4px);
   background: var(--hero-img) var(--hero-pos, center) / cover no-repeat;
 }
 :root .backdrop-slide.was { opacity: 1; }
 :root .backdrop-slide.on { opacity: 1; z-index: 1; }
 /* dimmed toward the page colour, so it reads as texture rather than a poster */
 :root .backdrop::after {
-  content: ""; position: absolute; inset: 0; z-index: 2;
+  content: ""; position: absolute; inset: 0; z-index: 2; transition: opacity 0.5s ease;
   background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
 }
 /* the content column gets a near-solid panel so text never sits straight on a photo */
@@ -281,16 +281,40 @@
   background: color-mix(in srgb, var(--bg) 80%, transparent); min-height: 100vh;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent), 0 0 60px -10px rgb(5 6 30 / 0.5);
 }
-:root .backdrop-caption { display: none; }
+:root .backdrop-info { display: none; }
 @media (min-width: 900px) {
-  :root .backdrop-caption {
-    display: block; margin: 0; padding: 0 0.6rem; font-size: 0.78rem; line-height: 1.35; color: var(--muted);
-  }
+  :root .backdrop-info { display: flex; align-items: center; gap: 0.4rem; padding: 0 0 0 0.6rem; }
+  :root .backdrop-caption { flex: 1; min-width: 0; margin: 0; font-size: 0.78rem; line-height: 1.35; color: var(--muted); }
   :root .backdrop-caption::before { content: "Background: "; }
+  :root .backdrop-caption a { color: inherit; }
+  :root .backdrop-caption a:hover { color: var(--fg); }
   :root .has-backdrop .topbar { background: color-mix(in srgb, var(--surface) 70%, transparent); }
 }
+/* the eye button: hides the page and unblurs the picture, to look at the background itself */
+:root button.peek-button {
+  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border-radius: 999px;
+  background: transparent; border: 1px solid var(--line); color: var(--muted); box-shadow: none;
+}
+:root button.peek-button:hover { color: var(--fg); background: var(--row); filter: none; }
+:root button.peek-button:active:not(:disabled) { transform: none; box-shadow: none; }
+:root .has-backdrop .topbar, :root .has-backdrop main, :root .has-backdrop .rail { transition: opacity 0.35s ease, visibility 0.35s; }
+:root .peeking .topbar, :root .peeking main, :root .peeking .rail { opacity: 0; visibility: hidden; }
+:root .peeking .backdrop-slide { filter: none; }
+:root .peeking .backdrop::after { opacity: 0; }
+:root:has(.peeking) { overflow: hidden; }
+:root .peek-bar {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
+  max-width: calc(100vw - 2.5rem); padding: 0.4rem 0.4rem 0.4rem 1rem; border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid var(--line);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px -12px rgb(5 6 30 / 0.6);
+  animation: peek-in 0.35s ease both;
+}
+:root .peek-bar .backdrop-caption { font-size: 0.9rem; }
+@keyframes peek-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) {
   :root .backdrop-slide { transition: none; }
+  :root .has-backdrop .topbar, :root .has-backdrop main, :root .has-backdrop .rail { transition: none; }
+  :root .peek-bar { animation: none; }
 }
 
 /* ---------- the right-hand column on wide screens: star preview and recent activity ---------- */
