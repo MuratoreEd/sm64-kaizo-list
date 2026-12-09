@@ -90,3 +90,21 @@ npm run import:extend -- --apply --yes
 (`--yes` is needed for Turso; a local `file:` database only needs `--apply`.) Re-running is harmless:
 stars already there are skipped. On the site the list is split by position into Main (#1–120),
 Extended (#121–240) and Ultra Extended (#241+), set in `LIST_SECTIONS` in `packages/shared`.
+
+## Adding new stars from the Google Sheet
+
+The sheet's monthly sorted tab ("sorted list format") is the most complete source. To add whatever it has
+that the site doesn't:
+
+```powershell
+npm run import:sheet
+```
+
+This downloads the sorted tab, compares it with the database, and writes the stars the site doesn't have
+yet to `sheet-new.tsv` (same columns as `top 120-360.txt`, with the sheet's rating as the tier), plus
+`sheet-report.md`. Matching ignores case, punctuation and accents. A star with the same stage and name in a
+different hack counts as a different star. Nothing on the site is changed, including tiers that differ
+from the sheet (the report lists those). Pass `--gid=<number>` to use another tab.
+
+Then run `import:scrape` (it reads `sheet-new.tsv` after the other two files and finds clears on the
+archive), and `import:extend` as above.

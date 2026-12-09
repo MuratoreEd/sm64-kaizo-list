@@ -1,6 +1,7 @@
 // Builds data/import.json (+ data/import-report.md) from:
 //   - data/top120.tsv           #1–120: order, stage/star names, hacks, tiers (the source of truth for the list)
 //   - data/top 120-360.txt      #121 onwards, same idea (extra course/star-number columns are ignored)
+//   - data/sheet-new.tsv        stars from the Google Sheet not on the site yet (from import:sheet)
 //   - the Kaizo 64 Archive site completions and descriptions, one page per star
 //   - data/overrides.json       your manual fixes; edit it and re-run until the report is clean
 //
@@ -26,6 +27,8 @@ const LIST_URL = "https://sites.google.com/view/kaizo64archive/hardest-kaizo-sta
 const LIST_FILE = dataPath("top120.tsv");
 /** #121 onwards. Columns: stage, star, course, star number, hack, tier. */
 const EXTENDED_FILE = dataPath("top 120-360.txt");
+/** Stars from the Google Sheet that aren't on the site yet, written by import:sheet. Same columns. */
+const SHEET_NEW_FILE = dataPath("sheet-new.tsv");
 const REFRESH = process.argv.includes("--refresh");
 const FUZZY_THRESHOLD = 0.8;
 
@@ -71,10 +74,13 @@ function readList(): ListRow[] {
   const seen = new Set<string>();
   const add = (stage: string, name: string, hack: string, tier: string) => {
     const label = `${stage} - ${name}`;
-    if (seen.has(label.toLowerCase())) return; // the extended file's first row repeats #120
-    seen.add(label.toLowerCase());
+    const hacks = hack.split("/").map(clean).filter(Boolean);
+    // The extended file's first row repeats #120. The same stage/name in another hack is another star.
+    const id = `${label} [${hacks.join("/")}]`.toLowerCase();
+    if (seen.has(id)) return;
+    seen.add(id);
     const t = Number.parseFloat(tier);
-    rows.push({ stage, name, hacks: hack.split("/").map(clean).filter(Boolean), tier: Number.isFinite(t) ? t : null, label });
+    rows.push({ stage, name, hacks, tier: Number.isFinite(t) ? t : null, label });
   };
   const lines = (file: string) => readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.trim());
 
@@ -83,9 +89,10 @@ function readList(): ListRow[] {
     const [stage = "", name = "", hack = "", tier = ""] = line.split("\t").map(clean);
     add(stage, name, hack, tier);
   }
-  // Extended list: no header; stage, star, course, star number, hack, tier.
-  if (existsSync(EXTENDED_FILE)) {
-    for (const line of lines(EXTENDED_FILE)) {
+  // Extended list, then new stars from the sheet: no header; stage, star, course, star number, hack, tier.
+  for (const file of [EXTENDED_FILE, SHEET_NEW_FILE]) {
+    if (!existsSync(file)) continue;
+    for (const line of lines(file)) {
       const [stage = "", name = "", , , hack = "", tier = ""] = line.split("\t").map(clean);
       add(stage, name, hack, tier);
     }
@@ -183,7 +190,13 @@ for (const row of list) {
     if (entry) usedUrls.add(entry.url);
     continue;
   }
-  const exact = siteKeys.indexOf(looseKey(row.label));
+  // A title can be on several archive pages (or list rows) when the star is in more than one hack:
+  // prefer the page whose hack matches, and never give one page to two stars.
+  const key = looseKey(row.label);
+  const free = site.filter((s, i) => siteKeys[i] === key && !usedUrls.has(s.url));
+  const rowHacks = row.hacks.map(looseKey);
+  const pick = free.find((s) => rowHacks.includes(looseKey(s.hackLabel))) ?? (free.length === 1 ? free[0] : undefined);
+  const exact = pick ? site.indexOf(pick) : -1;
   if (exact >= 0) {
     matches.set(row.position, { kind: "exact", entry: site[exact]! });
     usedUrls.add(site[exact]!.url);

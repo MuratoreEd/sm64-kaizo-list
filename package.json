@@ -17,7 +17,8 @@
     "db:seed": "npm run db:seed -w apps/api --",
     "import:scrape": "npm run import:scrape -w apps/api --",
     "import:load": "npm run import:load -w apps/api --",
-    "import:extend": "npm run import:extend -w apps/api --"
+    "import:extend": "npm run import:extend -w apps/api --",
+    "import:sheet": "npm run import:sheet -w apps/api --"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

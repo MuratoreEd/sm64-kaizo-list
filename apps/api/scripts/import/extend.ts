@@ -15,10 +15,11 @@ import { clearCache } from "../../src/cache";
 import { createDb } from "../../src/db/client";
 import { auditLog, hacks, playerAliases, players, records, starHacks, stars } from "../../src/db/schema";
 import { loadEnv } from "../../src/load-env";
+import { eq } from "drizzle-orm";
 import { renumber } from "../../src/routes/mod/common";
 import { slugify } from "../../src/slug";
 import { requireConfirmationForRemote } from "../guard";
-import { IMPORT_FILE, dataPath, type ImportFile } from "./common";
+import { IMPORT_FILE, dataPath, looseKey, type ImportFile } from "./common";
 
 const APPLY = process.argv.includes("--apply");
 const env = loadEnv();
@@ -28,7 +29,7 @@ const data = JSON.parse(readFileSync(IMPORT_FILE, "utf8")) as ImportFile;
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 const db = createDb(client);
 
-const starKey = (stage: string, name: string) => `${stage} - ${name}`.toLowerCase();
+const starKey = (stage: string, name: string) => looseKey(`${stage} - ${name}`);
 
 /** Unique-slug maker seeded with the slugs already in a table. */
 function slugger(taken: Iterable<string>, fallback: string) {
@@ -48,14 +49,33 @@ async function chunked<T>(rows: T[], fn: (chunk: T[]) => Promise<unknown>, size 
 
 try {
   const [dbStars, dbPlayers, dbAliases, dbHacks] = await Promise.all([
-    db.select({ id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name }).from(stars),
+    db.select({ id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name, sourceUrl: stars.sourceUrl }).from(stars),
     db.select({ id: players.id, slug: players.slug, displayName: players.displayName }).from(players),
     db.select().from(playerAliases),
     db.select({ id: hacks.id, abbreviation: hacks.abbreviation }).from(hacks),
   ]);
 
-  const existingStars = new Set(dbStars.map((s) => starKey(s.stage, s.name)));
-  const newStars = data.stars.filter((s) => !existingStars.has(starKey(s.stage, s.name)));
+  // A star is already there if one with its stage and name is (ignoring case and punctuation). When
+  // import.json has several stars with that stage and name (one per hack), the hacks must match too.
+  // A star whose archive page another star already uses is there too: it was renamed on the site.
+  const usedPages = new Set(dbStars.flatMap((s) => (s.sourceUrl ? [s.sourceUrl] : [])));
+  const dbStarHacks = new Map<number, Set<string>>();
+  for (const sh of await db.select({ starId: starHacks.starId, abbreviation: hacks.abbreviation }).from(starHacks).innerJoin(hacks, eq(hacks.id, starHacks.hackId))) {
+    const set = dbStarHacks.get(sh.starId) ?? new Set();
+    set.add(sh.abbreviation.toLowerCase());
+    dbStarHacks.set(sh.starId, set);
+  }
+  const dbByKey = new Map<string, number[]>();
+  for (const s of dbStars) dbByKey.set(starKey(s.stage, s.name), [...(dbByKey.get(starKey(s.stage, s.name)) ?? []), s.id]);
+  const importCount = new Map<string, number>();
+  for (const s of data.stars) importCount.set(starKey(s.stage, s.name), (importCount.get(starKey(s.stage, s.name)) ?? 0) + 1);
+  const exists = (s: ImportFile["stars"][number]) => {
+    if (s.sourceUrl && usedPages.has(s.sourceUrl)) return true;
+    const ids = dbByKey.get(starKey(s.stage, s.name)) ?? [];
+    if (importCount.get(starKey(s.stage, s.name))! <= 1) return ids.length > 0;
+    return ids.some((id) => s.hacks.some((h) => dbStarHacks.get(id)?.has(h.toLowerCase())));
+  };
+  const newStars = data.stars.filter((s) => !exists(s));
 
   // Name/alias → existing player id.
   const playerByName = new Map<string, number>();
@@ -109,13 +129,15 @@ try {
 
       // Stars. sort_key keeps the file's order among equal tiers; positions are recomputed below.
       const starSlug = slugger(dbStars.map((s) => s.slug), "star");
-      const inserted: { id: number; key: string }[] = [];
+      // Keyed by the import entry, not stage/name: two new stars can share those (different hacks).
+      const slugOf = new Map(newStars.map((s) => [s, starSlug(`${s.stage} ${s.name}`)]));
+      const idBySlug = new Map<string, number>();
       await chunked(newStars, async (chunk) => {
         const rows = await tx
           .insert(stars)
           .values(
             chunk.map((s) => ({
-              slug: starSlug(`${s.stage} ${s.name}`),
+              slug: slugOf.get(s)!,
               stage: s.stage,
               name: s.name,
               tier: s.tier,
@@ -125,11 +147,11 @@ try {
               sourceUrl: s.sourceUrl,
             })),
           )
-          .returning({ id: stars.id, stage: stars.stage, name: stars.name });
-        inserted.push(...rows.map((r) => ({ id: r.id, key: starKey(r.stage, r.name) })));
+          .returning({ id: stars.id, slug: stars.slug });
+        for (const r of rows) idBySlug.set(r.slug, r.id);
       });
-      const starId = new Map(inserted.map((r) => [r.key, r.id]));
-      const links = newStars.flatMap((s) => s.hacks.map((h) => ({ starId: starId.get(starKey(s.stage, s.name))!, hackId: hackId.get(h)! })));
+      const starId = (s: (typeof newStars)[number]) => idBySlug.get(slugOf.get(s)!)!;
+      const links = newStars.flatMap((s) => s.hacks.map((h) => ({ starId: starId(s), hackId: hackId.get(h)! })));
       await chunked(links, (chunk) => tx.insert(starHacks).values(chunk));
 
       // Players
@@ -153,7 +175,7 @@ try {
       // Clears
       const recordRows = newStars.flatMap((s) =>
         s.completions.map((c, i) => ({
-          starId: starId.get(starKey(s.stage, s.name))!,
+          starId: starId(s),
           playerId: playerId.get(c.player)!,
           videoUrl: c.videoUrl,
           completionOrder: i + 1,

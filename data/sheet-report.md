@@ -1,0 +1,1018 @@
+# Sheet report
+
+Generated 2026-12-09T21:57:41.539Z. Database: file:C:/Users/arthu/AppData/Local/Temp/claude/s/545098223385/scratchpad/pull/local.db.
+
+- 1307 stars in the sheet, 363 on the site
+- **949 new stars** written to `data/sheet-new.tsv`
+- 357 sheet stars are already on the site (left alone)
+
+Next: `npm run import:scrape` (finds their clears on the archive), then `npm run import:extend`.
+
+## New stars (949)
+
+In sheet order, with the sheet's rating as the tier.
+
+- #19 Create New Hack - Course 4 Star [CNH] 8.5
+- #44 Keqing's Real Estate - Stellar Restoration [WC2] 7.33
+- #170 Create New Hack - Course 3 Star [CNH] 5.5
+- #361 Twilight Sanctuary - Red Coins [SMEJ] 3.81
+- #362 Ninja's Hiding Place - The Path to Advanced Ninja [TED] 3.8
+- #363 Bowzer in De Zanctuary - Red Coins [SM74E6] 3.8
+- #364 Edils Ylppus Dlo - Red Coins [SM74E4] 3.8
+- #365 Dark Obelisk (by Lincrash) - Star At the End [KT2] 3.8
+- #366 Lost Dark World - 100 Coins [SM76NE] 3.8
+- #367 Ashen Misery - Miserable Troupe [TtR] 3.79
+- #368 Mario of Heaven - Complete Frame and 6 Pieces of Material [MoH] 3.75
+- #369 Radioactive Realm - 32 Coins of Devistation [SM128 2] 3.75
+- #370 Infinite Spite - A Million Hateful Memories [UT] 3.74
+- #371 Oblivion Ashes - Precipitous Cliff [SMEJ] 3.73
+- #372 Magical Girl Lyrical Nanoha Cauldron - Starlight Breaker [WC] 3.73
+- #373 Trickier Sand Land - 12 Sinking Red Coins [TAIC TR] 3.72
+- #374 Rainbow Cauldron - The Final Red Coin Adventure [IC] 3.72
+- #375 Joy or Sorrow - 120 Coins [TWDE] 3.71
+- #376 Hotty Hot Land - Who Painted These Coins Red? DansGame [SM74E6] 3.7
+- #377 Victory Cave - I Use Arch btw [VQ] 3.7
+- #378 Hell - 50 Coins [TSMBSS64] 3.7
+- #379 After the Starstorm - The Last Raindrops [VA] 3.7
+- #380 Unprecedented Aerial Fortress - The Secret of Floating Castle [SMEJ] 3.69
+- #381 Ancient Night Flourish - Fragments of Stardust [TtR] 3.69
+- #382 Lost Segments of a Distant Creation - Trials of Unremarkable Difficulties -VC- [FM] 3.68
+- #383 Columbina's Lunar Hideout - Massive Moon Tower [WC2] 3.67
+- #384 Melting Snowy Level - Melting Red Coins [TAIC TR] 3.66
+- #385 Vanished Wastelanders - Needle Kick [SNR] 3.66
+- #386 Victory Kingdom - Precise Wallkicks Introduction [VK] 3.65
+- #387 The Lava Hell Reloaded - Explore the Lava Underground [LHR] 3.65
+- #388 Obsolete Observatory - Journey to the Stars [SNR] 3.64
+- #389 Bonds Toward the Future - A Star of Hope in the Blue Sky [TWDE] 3.63
+- #390 Sanctum of the Ovni - Floaty Reds in the Space [SS] 3.63
+- #391 Lana's Dream - Souvenirs from a Distant Past [CotE] 3.62
+- #392 Bullets Over the Past - Radical Changes are Needed Sometimes [SS] 3.61
+- #393 Variety Dimension - Red Coins [KBR2] 3.61
+- #394 Devilistic Mansion - Red Coins [LU1.5] 3.61
+- #395 Tokyo - Mandatory Retirement [IoC] 3.6
+- #396 Tree Trunk Trickery - 100 Coins [FM] 3.6
+- #397 Bowser's Lost Ruin - Tricky Wallkicks [TWDE] 3.58
+- #398 Remnants of Memory 2 - Visible Future [RoM] 3.55
+- #399 Desolate Wilderness - The Mission of A Hero [KTSSRM2024] 3.55
+- #400 Sub to Dar Gos - - [MTA] 3.55
+- #401 Bowser's Loquacious Promenande - Red Coins [DQP] 3.55
+- #402 Bowser's Pingas Pit - Red Coins [SM74E4] 3.55
+- #403 Headache Desert - 28 Things Who Will Kill You [SM76NE] 3.53
+- #404 Hu Tao Funeral Realm - Afterlife Constellation [WC2] 3.53
+- #405 Vanilla Milkshake - The Star [FM] 3.53
+- #406 Quotidian Quadrivium - Cubic Chamber [SNR] 3.52
+- #407 Polluted Snow Mountain - Absolutely Merciless Crystal [AA] 3.52
+- #408 Bowser's Lost Ruin - The Worst of Both Worlds [TWDE] 3.51
+- #409 Heaven of Faith - 100 Coins [SotB2] 3.51
+- #410 Super Nightmare 64 - Nightmarish Journey [SN64] 3.51
+- #411 Bonds Toward the Future - Huge Satellite in Closed Garden [TWDE] 3.51
+- #412 A New Love - BLJ Path [WC2] 3.5
+- #413 Sandronic Bureau - Pole Tower [WC2] 3.5
+- #414 Grand Scorched Ruins - Deshret's Treasure [TtR] 3.49
+- #415 Mario of Heaven - Five Secrets and Five Green Devils [MoH] 3.48
+- #416 Orange Soda Pits - Cherry Soda Coins [SotB2] 3.47
+- #417 Super Mario Can't Stop - Course 14 Star [SMCS] 3.46
+- #418 Pure Devastation - Sail the Seas of Torment [VQ] 3.45
+- #419 The Beast in the Sweet World - Red Coins [SotB2] 3.44
+- #420 Final Destination - Skies Above and Wide [LLT] 3.44
+- #421 Bowser's No Promenade - Red Coins [VA] 3.43
+- #422 Bowser's Lost Ruin - Top of the Eccentric Room [TWDE] 3.42
+- #423 Yuuka's Flower Garden - Yuuka's Treasures [LU2] 3.41
+- #424 Sky Pillars - Floating Red Coins [TAIC TR] 3.4
+- #425 Koopa's Desert - Koopa's Sandy Red Coins [TAIC TR] 3.4
+- #426 Whomp's Obelisks - 100 Coins [SM128] 3.4
+- #427 Green Stratosphere - Borders With Heaven [TED] 3.4
+- #428 Snowy Stairway Trudge - Inhabitants of the Snowy Bridge [VA] 3.4
+- #429 Shoutouts to Scam Likely - Period Currency -From Rev- [SM74EEMR] 3.4
+- #430 After the Starstorm - Legendary Magic [VA] 3.4
+- #431 Formidable Factory - Manufactured Red Coins [74FF] 3.4
+- #432 Renaissance Lair - Treasures of a Renaissance [CotE] 3.4
+- #433 Refined Crudelo Paradox Sphere - Red-Hot Scream of the Paradox [AG74EEE] 3.39
+- #434 Uranium-Tainted Cave - The Last Survivor in the Cave [AA] 3.38
+- #435 Invasion of Chaos - The Yellow Tower's Torture [IoC] 3.38
+- #436 Joy or Sorrow - Discolored Cotton Cape [TWDE] 3.36
+- #437 Cubic Phobic - Tops of the Thunder Fortress [TWDE] 3.36
+- #438 Trials of Faith - Object Shenanigans [LU1.5] 3.35
+- #439 Old Scheisshaus Slide - Red Coins [SM74EEMR] 3.35
+- #440 ...Hell - Star At the End [PS] 3.35
+- #441 Deadly Horror - Comprehensive Red Coins Challenge [SBK64KBS] 3.35
+- #442 Mare Tranquillitatis - 100 Coins [SMEJ] 3.35
+- #443 Traveling in the Dark - Grab the Spider's Thread [IoF] 3.33
+- #444 Ztarded Zanctuary - Red Coins [SM74E6 2] 3.33
+- #445 Blind Night - Hyper Speed Walljumping? [TBV] 3.33
+- #446 Convenient Conceit Coffin - Frigid Wallkick Labyrinth [CoCoCo] 3.32
+- #447 Journey to Deep Space II - Flying for Red Coins [TAIC TR] 3.31
+- #448 Empyrean Redoubt - Hand-Curved Pain Over the Firmament [FM] 3.3
+- #449 Crudely - My Strategy Verks! [SM74E4] 3.3
+- #450 Stevie Wonder Experience - Top Star [SM74EEMR] 3.3
+- #451 Danger Glow - 12 Objects of Manipulation -WC MC- [RoW] 3.3
+- #452 Luminity - Anemo Star [WC2] 3.3
+- #453 Sandronic Bureau - Metal Ball Tower [WC2] 3.3
+- #454 Cubic Phobic - 120 Coins [TWDE] 3.28
+- #455 Charlotte Cauldron - Red Coins [WC2] 3.26
+- #456 Death Valley - Incredibly Shitty Desert Coins [SAB] 3.26
+- #457 Beginning the Tragedy - 120 Coins [TWDE] 3.26
+- #458 Half Life - 30 Coins 1 Life [HL64] 3.25
+- #459 The Cauldron Server - Really Bad Wallkicks [SM74EEMR] 3.25
+- #460 Eternal Tortuous Viciosity - Red Coins [LU1.5] 3.25
+- #461 The Fischl Fortress - The Prinzessin De Fertilizer [WC2] 3.24
+- #462 Ancient Ash - Round Around [SNR] 3.24
+- #463 Infernal Complex - Burning Red Hot Coins [TtR] 3.24
+- #464 Devil's Abandoned Factory - Red Coins [SMEJ] 3.23
+- #465 Quotidian Quadrivium - Clumsy Cubes [SNR] 3.21
+- #466 Lost Segments of a Distant Creation - Cosmic Square Reincarnation [FM] 3.21
+- #467 Shattered Sky - Star At the End [SMXF] 3.2
+- #468 Stevie Wonder Experience - Red Coins [SM74EEMR] 3.2
+- #469 Aberrant Abrasive Ability - The Perfect Box Jumping [SMEJ] 3.18
+- #470 Ultra Lava Soils - WTF Parkout on the Sky [TBV] 3.18
+- #471 Laundry Sphere - Please Wash the Dishes [VA] 3.18
+- #472 Project Viper - You Did It !!!!! [PV] 3.18
+- #473 Dreams of Sakura - Coni's Coins [TtR] 3.17
+- #474 Ayaka's Domination - Ayakannihiliation [WC2] 3.17
+- #475 Es Phero - Figment of Depression [LU1.5] 3.16
+- #476 The Plate Panic - Test of Luck [CW] 3.15
+- #477 Time Star Shrine - Red Coins [FE] 3.15
+- #478 Slaughter Sphere - 8 Dumb Ways to Die [SM74TYAEE] 3.15
+- #479 Ultra Sky - An Extremely Small Road [SM76NE] 3.15
+- #480 Lost Hopes - Metal Mario Returns Briefly [UT] 3.13
+- #481 Subterranean City Flame - Bottomless Cradle [TWDE] 3.13
+- #482 Periligion's Dream - Sum of Yoshi's Lost Tax Fraud [IC] 3.12
+- #483 Inside the Dead Tree - Deteriorated Seeds of Cruelty [BSvol1] 3.1
+- #484 Mario of Heaven - Perfect Controluck Wallkick [MoH] 3.1
+- #485 Remnants of Memory 2 - Mokkyun Request [RoM] 3.1
+- #486 Holy Escape - Holy Escape [UT] 3.1
+- #487 Deteriorated Astral Plane - Return to Castle Nostalgie [CotE] 3.1
+- #488 Vast Valley - Nicolas Cage [SNR] 3.08
+- #489 Invasion of Chaos - Red Tower [IoC] 3.07
+- #490 Cubic Phobic - March on Burnt Quicksand [TWDE] 3.07
+- #491 My First Determination - The Grill Construction [TWDE] 3.04
+- #492 Convenient Conceit Coffin - Course 3 Star [CoCoCo] 3.03
+- #493 Cubic Phobic - Cubic Castle Collapse [TWDE] 3.02
+- #494 Divine Sentence - Tremendous Tower [SNR] 3.02
+- #495 Sanctum of the Ovni - 100 Coins [SS] 3.01
+- #496 Ultra Lava Soils - 130 Coins [TBV] 3
+- #497 Aftershock Nightmare - Star 6 [RoW] 3
+- #498 Final Destination - The Peace Inside of You [LLT] 2.98
+- #499 Turquo-Ice Land - 41 Extreme Hard Red Coins [SM76NE] 2.98
+- #500 Brave Man Last Path - Secrets [IoC] 2.98
+- #501 Perpetual Megacity - Perpetual Megatomb's Secrets [LU2] 2.96
+- #502 Snowbird Challenge - The Star [FM] 2.95
+- #503 Ruined Relics of Time - King of the Dead [CotE] 2.95
+- #504 Dream on Fire - Dreaming Box Star [UT] 2.95
+- #505 Cold Depression Valley - Miserable Red Coins [GSoM] 2.94
+- #506 Ancient Sand Valley - Not as Sadistic as Djonk's Junk But Still Sadistic Currency of the Sands [BSvol1] 2.93
+- #507 Unprecedented Aerial Fortress - Go Around, Go Around [SMEJ] 2.93
+- #508 Fort Maladie - Zig Zag It Up [LU2] 2.93
+- #509 Peaceful Silent Snow - Impossible Reds [KBR] 2.92
+- #510 Bleak and Blank - The Burn Before Oblivion [UT] 2.92
+- #511 Sacred Blue Kingdom - Forgotten Limits of a Lost Reality -MC-VC- [LU1.5] 2.91
+- #512 Purple Switch Palace - Red Coins [VQ] 2.9
+- #513 Yoimer's Firework Switch - Secrets [WC2] 2.9
+- #514 The Gate of the Good - Spell to Seal Away All Evil [TGotG] 2.9
+- #515 Wings of Icarus - Extremely Precise Parkour [SMEJ] 2.89
+- #516 Toxic Shroomland - Maximum Toxicity Coins -MC-WC- [KBR2] 2.89
+- #517 Kaze DE - Soda Steak [VA] 2.88
+- #518 Cosmic Square Garden - Invisible Sensation [SNR] 2.87
+- #519 Perpetual Megacity - Perpetual Kicking in the Sky [LU2] 2.87
+- #520 Crypt of Acceptance - Red Coins [UT] 2.86
+- #521 Dark Shrine - Great Sum of a Darkness World [LU1.5] 2.86
+- #522 Yths Flamey Fuccbox - Red Coins [SM74EEE] 2.85
+- #523 Feels MonkaGiga Man - Red Coins [SM74E6 2] 2.85
+- #524 Sky Gate Valley - Please Give Up This Reds [MTiC] 2.85
+- #525 Rainbow Shadows - 130 Coins [TBV] 2.85
+- #526 Everlastincheese - Cessna 172 Mission for Expert Developer Soft [WTFCA] 2.85
+- #527 Alluring Diadem - Red Coins [KBR2] 2.83
+- #528 New Subterranean Base - Cherry Coins Here??? [SotB2.5] 2.83
+- #529 Heaven of Faith - Miracle Secrets [SotB2] 2.83
+- #530 Land of the Rising Sun - Wallkick Road of Exotic Grounds [LLT] 2.83
+- #531 Infinite Spite - Cog in an Ant Farm [UT] 2.82
+- #532 The Final Challenge - Red Coins [KBR] 2.82
+- #533 Constellation Canopy - Master Quest 2 [DQT] 2.82
+- #534 Medieval Maroon Complex - Wing Cap Star [LU2] 2.81
+- #535 Dust Cap of Torment - Red Coins [Sm128 2] 2.8
+- #536 Spectral Shadows - The Beginning of Wrath [RoW v0.5] 2.8
+- #537 Medieval Maroon Complex - Precise Long Jump [LU2] 2.8
+- #538 Luminity - Hydro Star [WC2] 2.8
+- #539 Prisma Parallel Universe - Radiant King Bob-omb Showdown [PPU] 2.8
+- #540 Symmetrical Mossy Ruins - Gauntlet of Hope and Despair [SSoW] 2.79
+- #541 Mysterious Cliff Village - Inherited Red Treasures [SMEJ] 2.78
+- #542 Untiltomorrow.exe - Matrices of Tomorrow [UT] 2.77
+- #543 Violet Apexi - Are We Its Friend? [UT] 2.77
+- #544 Bleak and Blank - Reddish Infernal Room [UT] 2.77
+- #545 Wall Wall Melancholy - Detour to Traumatic Tragedy [TWDE] 2.76
+- #546 Dark Shrine - Sum of the Infinite Horizon [SM64 LU] 2.75
+- #547 Perpetual Megacity - Perpetual Floating Megahouse [LU2] 2.75
+- #548 Strange Sands - The Past Less Travelled [DJ] 2.75
+- #549 Medieval Maroon Complex - Metal Cap Star [LU2] 2.75
+- #550 Tampering Distortion - Eyeball 2.0 [IoC] 2.74
+- #551 Joy or Sorrow - TsucnenT Brothers [TWDE] 2.74
+- #552 Night Attack on Periligion's Base - Red Coins [WC2] 2.73
+- #553 Aberrant Abrasive Ability - Double Jet Lavabounce [SMEJ] 2.73
+- #554 Remnants of Memory - A Collection of Triangular Pyramids [RoM] 2.72
+- #555 Infinite Exosphere - Everlasting Exotraverse [LU2] 2.71
+- #556 Wall Wall Melancholy - Magnitude Obsession [TWDE] 2.71
+- #557 Wings of Icarus - Crossover Arch Wallkick [SMEJ] 2.71
+- #558 The Darkness Nova - 100 Coins [SNR] 2.71
+- #559 Ass Punishment - Brown 5-Way Too Brown for C7? [SB2] 2.7
+- #560 Sacred Sky - Red Coins [SNR] 2.7
+- #561 Curry Desert - Red Coins [SMXF] 2.7
+- #562 Green Stratosphere - Leopalace in the Sky [TED] 2.7
+- #563 Color-Blind Age - Alcove Star [TBV] 2.7
+- #564 Dum Letters - 100 Coins [NoDum] 2.7
+- #565 System of an Inferno - Hellfire Red Coins [74FF] 2.7
+- #566 Acid Terrace - 1 in Every 1 Trillion Survive This [RoW] 2.7
+- #567 Keqing's Real Estate - Gathering Electro Particles [WC2] 2.7
+- #568 Maroon Wasteland - Red Coins (Demo Version) [LU2] 2.7
+- #569 Secret Stars - Impossible Boxes [ZotZ] 2.7
+- #570 Perpetual Megacity - Perpetual Bounce Precision [LU2] 2.7
+- #571 Columbina's Lunar Hideout - Metal Cap Star [WC2] 2.7
+- #572 IoF Residential Areas - Be a Thief [IoF] 2.69
+- #573 Bowser's Japanese Fortress - Red Coins [IoC] 2.69
+- #574 Skylong Fortress - The Roundabout Fortress [MQ2K] 2.68
+- #575 Hu Tao Funeral Realm - Coffin Watcher [WC2] 2.68
+- #576 Pit of Panga - P-Break [KTSSRM2024] 2.68
+- #577 Bad End Chuckya World - Marine Dropped Pearl [IoC] 2.67
+- #578 Dream on Fire - Dangerous Flame Thrower [UT] 2.67
+- #579 Bullets Over the Past - 100 Coins [SS] 2.67
+- #580 Remnants of Memory 2 - Wall Kick High Challenge [RoM] 2.67
+- #581 Queen Spider Nests - Dancing Muffet Puppet [IoC] 2.67
+- #582 Medieval Maroon Complex - Shell Star [LU2] 2.66
+- #583 Mare Tranquillitatis - Trembling and Freezing Star [SMEJ] 2.66
+- #584 Bruh Branctuary - Red Coins [AG74EEE] 2.65
+- #585 Vipers Last Memories - Red Coins [VK] 2.65
+- #586 Ultra Sky - Transparent Box Behind The Rhombus [SM76NE] 2.65
+- #587 Torture Nexus - Vengeful Spirit's Revenge [TtR] 2.64
+- #588 Fort Maladie - Slope Slope Slope [LU2] 2.63
+- #589 Frozen Hopes - Northwest Structures [UT] 2.63
+- #590 Domination - Insanely Hard Secrets [SM74E6 2] 2.63
+- #591 Unnerfed Normal - Star at the End [UN] 2.63
+- #592 Gloomy Heart - Divine Worth [RtD] 2.62
+- #593 Acidic Arsenic Swamp - Acidic Journey in the Arsenic Swamp [LU2] 2.61
+- #594 Bovine Sentence - Heights Bovine [WC2] 2.61
+- #595 Lost Segments of a Distant Creation - Outerspace Flash Dash [FM] 2.61
+- #596 Forgotten Mausoleum - Glowing Hourglass [TED] 2.6
+- #597 Burning Radiant Peaks - Search for the Burning Pink Buddies [BSvol1] 2.6
+- #598 Super 8 Final Galaxy - First Torture to the Castle [LZJGT] 2.6
+- #599 Mini Castle Bleck - Red Coins [SRMCD] 2.6
+- #600 Rainbow Shadows - Platform Ride Jump [TBV] 2.6
+- #601 Rainbow Shadows - A Hole on the Wall [TBV] 2.6
+- #602 System of A Slidey Town - The Town Inside Me [SM74EEMR] 2.6
+- #603 Transparent Obscure Ruins - The Shiny Objects [SM76NE] 2.6
+- #604 Forbidden Cave - Nonsensical Walljumps -VC- [MatFA II] 2.6
+- #605 Katze Please Precipitous Distress - The Impossible Path Beyond the Boxes [VA] 2.6
+- #606 Cubic Phobic - Whomp's Lost Article [TWDE] 2.59
+- #607 Furina Cauldron - Death Floor Theatrics [WC2] 2.58
+- #608 Bowser's Final Promenade - Quicksand Ledgegrabs [SMTW] 2.57
+- #609 Wall Wall Melancholy - Contrasting Complex [TWDE] 2.56
+- #610 Phantasmagoria of Eastern Night - Red Coins [SMTMR] 2.56
+- #611 Wings of Icarus - Vanishing Wings Soar the Valley [SMEJ] 2.55
+- #612 Blue Wistful Sky - Shrine of the Endless Storm [VQ] 2.55
+- #613 Ultra Sky - Walljumping And The Small Boxes [SM76NE] 2.55
+- #614 Bowser's Lost Ruin - Perilous Pipe Platforming [TWDE] 2.55
+- #615 Feigned Cruelty Sanctum - Red Coins in Space [KBR2] 2.55
+- #616 Bowser's Battle Tower - Red Coins [IoF] 2.54
+- #617 Infinite Spite - Altitude Sickness [UT] 2.54
+- #618 Remnants of Memory - Thin Wall Kick Again [RoM] 2.54
+- #619 Fort Maladie - Janitorial Duty [LU2] 2.53
+- #620 Mare Tranquillitatis - Thin Wallkicks in Lunar Mare [SMEJ] 2.53
+- #621 Lost Ghetto Town - Ghetto 12 Red Coins [NoDum] 2.53
+- #622 Soulless Mountain - Red Cover in White Mist [MatFA II] 2.53
+- #623 Snowy Heavens - Heavenly Snow Algae [SMEJ] 2.52
+- #624 Geometrical Glacier - Red Coins [SNR] 2.5
+- #625 Mysterious Cliff Village - Secrets Under the Village [SMEJ] 2.5
+- #626 Color-Blind Age - Box in the Nowhere [TBV] 2.5
+- #627 Violet Apexi - For once, I am not to blame [UT] 2.5
+- #628 Volcanic Diamond Cave - Reds in the Depths of the Cave -MC-VC- [MatFA] 2.5
+- #629 Bowser's Red Fortaleza - Red Coins [RoW] 2.5
+- #630 Surreal Ascended Devotion - Secrets [CotE] 2.5
+- #631 Prisma Parallel Universe - Thins DX [PPU] 2.5
+- #632 Perpetual Megacity - 100 Coins [LU2] 2.49
+- #633 Vanished Wastelanders - Launcher's Fuse [SNR] 2.49
+- #634 Snow Icy Galaxy - 100 Coins [LZJGT] 2.48
+- #635 Weegee Hut Jr's - 15 Bullshit ! Boxes [NoDum] 2.48
+- #636 Lost Hopes - Buildings Swallowed Up [UT] 2.47
+- #637 Yellow Cauldron - 18 Coins for your Insanity [IC] 2.47
+- #638 Joy or Sorrow - Invitation of the Ancient Castle [TWDE] 2.47
+- #639 Oogly Fake Balls Boo - Hemorrhoids [SB2] 2.46
+- #640 Ruby Rose Cauldron - Ruby Rose-Red Coins of RWBY [WC] 2.46
+- #641 An Icicle - 100 Coins [SM74E6] 2.45
+- #642 Spectral Harbor - Free-Spirited Red Coins [SRMCD] 2.45
+- #643 Rainbow Shadows - The Crossing of Pain [TBV] 2.45
+- #644 Rainbow Capitalism - 100 Coins [NoDum] 2.45
+- #645 Pain Sphere - Boxes of Failure [SM74TYAEE] 2.45
+- #646 Pure Snow Zone - 12 Precarious Coins of the Pure [SMTTZEE] 2.45
+- #647 Transparent Obscure Ruins - 100 Coins [SM76NE] 2.45
+- #648 A New Love - Polekick Quartet [WC2] 2.45
+- #649 Mare Tranquillitatis - The Castle Where the Rabbit Lives [SMEJ] 2.45
+- #650 Perpetual Megacity - Perpetual Sacrifice Ritual [LU2] 2.44
+- #651 Violet Apexi - The Purple Tide Lures [UT] 2.43
+- #652 Hu Tao Funeral Realm - The Funeral Parlor's Secret [WC2] 2.43
+- #653 Infinite Exosphere - Extinct Instinct [LU2] 2.43
+- #654 Cosmic Square Garden - Shoot Down Shooting Star [SNR] 2.43
+- #655 Bowser's Final Promenade - Red Coins [SMTW] 2.4
+- #656 Chimera Ocean - Gay SS Rank 2.0 [SS'] 2.4
+- #657 Mare Tranquillitatis - Bridge of Purifications [SMEJ] 2.4
+- #658 Super 8 Final Galaxy - TAS of Flying and Field [LZJGT] 2.4
+- #659 Green Stratosphere - Lonely Turret [TED] 2.4
+- #660 Color-Blind Age - Actual Top of the Level [TBV] 2.4
+- #661 Bleck's Bodacious Bayou - Top Star [SRMCD] 2.4
+- #662 Bowser's Rainbow Realm - Secrets [SM74TYAEE] 2.4
+- #663 Transparent Obscure Ruins - Transparent Floors [SM76NE] 2.4
+- #664 Acid Terrace - Journey to the Death [RoW] 2.4
+- #665 Quotidian Quadrivium - Cubic Wasteland [SNR] 2.4
+- #666 Exotic Danger - Spicy Red Coins [KBR] 2.39
+- #667 Devastation Destination - Bloodred Devastation -VC- [GG] 2.39
+- #668 Ozzie's Silly Adventure - Overworld Star (Viper Edition) [OSA] 2.39
+- #669 Broken Crystal Land - Search for the Burning Red Coins [TAIC] 2.38
+- #670 Quotidian Quadrivium - Burning Cube Climb [SNR] 2.38
+- #671 Ope Hell - Find the 42 Red Coins [SS64] 2.38
+- #672 Rushing Destiny - Red Coin Rush Marathon -MC- [FM] 2.37
+- #673 Corrupted Dark Limbo - Red Amulets in the Darkness [GG] 2.36
+- #674 Dream on Fire - Heptagon Wallkicks [UT] 2.35
+- #675 It Is Currently Snowing - Box Party [TWWW] 2.35
+- #676 Pluto's Challenge - Renaissance of the Beloved [PC] 2.35
+- #677 Eternal Lethality - Star 4 [RoW] 2.35
+- #678 Columbina's Lunar Hideout - Invisible Fire Spewer [WC2] 2.35
+- #679 Ninja's Hiding Place - Eccentrics are good at Adjusting [TED] 2.33
+- #680 Eternal Tortuous Viciosity - Crossover Canyon [LU1.5] 2.33
+- #681 Cloudy Sometimes Sunny - Cliffhanger Dimension Dive [TED] 2.33
+- #682 Cloudy Sometimes Sunny - Not Very Gentle Mountain Roads [TED] 2.33
+- #683 Sandsky for Koenigsegg - Red Coins [WTFCA] 2.33
+- #684 Nilou Cauldron - Blooming Red Coins [WC2] 2.33
+- #685 Luminium Memories - Remnant of SM74 Reds [BSvol1] 2.32
+- #686 Frozen Hopes - Northeast Rooftops [UT] 2.3
+- #687 Strange Sands - Pleasure Test [DJ] 2.3
+- #688 Red Dead Redepthtion - Red is Dead Coins [SM74EEMR] 2.3
+- #689 Spectral Shadows - Top of the Central Tower [RoW v0.5] 2.3
+- #690 Ministry of Satan - Mind Breaker [CotE] 2.3
+- #691 Lost Segments of a Distant Creation - Greyscale Roundabout -MC- [FM] 2.3
+- #692 Mualani Cauldron - Secrets [WC2] 2.28
+- #693 Floating Sky Beach Island - Red Coins [RtD] 2.28
+- #694 Imitate One's Founder - Star 6 [SMEJ] 2.27
+- #695 Bowser's Lost Ruin - The Perfect Lavabounce [TWDE] 2.26
+- #696 Machinationsville - 9 Patterns of Eternal Pain [VR] 2.26
+- #697 Infinite Spite - Breach the Joy Wall [UT] 2.25
+- #698 Stem Major - Are You Kidding Me, 39 Reds? [VA] 2.25
+- #699 Color-Blind Age - Top of the Level [TBV] 2.25
+- #700 Bowser's Goon Cave - Red Coins [NoDum] 2.25
+- #701 Literally Celeste - 100 Coins [SM74EEMR] 2.25
+- #702 Gauntlet of the Gods - Wing Cap Star [SM74TYAEE] 2.25
+- #703 Ultra Sky - 100 Coins [SM76NE] 2.25
+- #704 Overworld 3 - Red Coins [TWDE] 2.24
+- #705 Pillars of Pain - Red Pain Rain [LU2] 2.24
+- #706 Infinite Exosphere - Altitude Aptitude [LU2] 2.24
+- #707 Vanish Cap Lava Maze - Red Coins [ZotZ] 2.23
+- #708 A Donderful Happy Dream - Discolored ADHD Castles [JCBH3] 2.23
+- #709 Fragments of Treasure - Top of the Fragments [IoF] 2.23
+- #710 Ninja's Hiding Place - Shobon's Melancholy [TED] 2.23
+- #711 Infinite Exosphere - Unethical Exotrickery Spawn [LU2] 2.22
+- #712 Stupid Death at Agy's House - 100 Coins [SM74E4] 2.2
+- #713 Edils Ytsud Dlo - Metal Boxes [SM74E6] 2.2
+- #714 Alien City Galaxy - 100 Coins [LZJGT] 2.2
+- #715 Eccentric Excavation - Arenaceous Red Coins [74FF] 2.2
+- #716 Pure Aggravation - Hopeless Insanity [VQ] 2.2
+- #717 Ambience of Destination - Carpet.mp5 [VB] 2.2
+- #718 Yellow Switch Palace - Red Coins [VQ] 2.2
+- #719 Color-Blind Age - Random Star in the Middle [TBV] 2.2
+- #720 Color-Blind Age - Metal Box Star [TBV] 2.2
+- #721 Ninja's Hiding Place - Clear Walls may not be parallel [TED] 2.2
+- #722 Bleak and Blank - Greenish Polygons [UT] 2.2
+- #723 Solemn Judgment - Red Coins [RtD] 2.2
+- #724 Finally, the Third Sphere - The True Final Nightmare... [KR3] 2.2
+- #725 Transparent Obscure Ruins - Hidden on a Wall [SM76NE] 2.2
+- #726 Absolute Red Sky - Thinly-Sliced Walljumps [MatFA II] 2.2
+- #727 Bowser's Grey Fortaleza - Red Coins [RoW] 2.2
+- #728 Acid Terrace - Game of the Lava Road Part 99999 [RoW] 2.2
+- #729 Infrared Paradise - Star 4 [RoW] 2.2
+- #730 Violet Apexi - This Event's Apex [UT] 2.2
+- #731 Stardust Constipation - Interstellar Infinity [KTSSRM2024] 2.19
+- #732 MongLee - - [M2] 2.19
+- #733 Boo's Private Jails - Free the Red Coins! [KBR] 2.19
+- #734 Watched Pot - The Worst of All Worlds [MQ2K] 2.18
+- #735 Convenient Conceit Coffin - Course 2 Star [CoCoCo] 2.18
+- #736 Along Changjiang River - Appreciate Water at Dujiangyan [MtIC] 2.18
+- #737 Blue Switch Palace - Red Coins [VQ] 2.18
+- #738 Lost Hopes - Abandoned City Clouds [UT] 2.17
+- #739 Quotidian Quadrivium - Ridiculous Ramps [SNR] 2.17
+- #740 Mare Tranquillitatis - Craters and Burning Cylinders [SMEJ] 2.17
+- #741 The Darkness Nova - Formation C [SNR] 2.16
+- #742 Bowser's Babylon - Star 3 [SNR] 2.15
+- #743 Delusional Abyss - Curved Wallkicks [LU1.5] 2.15
+- #744 Castle of Darkness - Depressing Coin Hunt [SoR] 2.15
+- #745 Into The Underworld - Secrets of Satan's Cradle [GG] 2.15
+- #746 Acidic Arsenic Swamp - Acidic Secrets of the Storm [LU2] 2.15
+- #747 Gauntlet of the Gods - Tower Star [SM74TYAEE] 2.15
+- #748 Transparent Obscure Ruins - The Black Way [SM76NE] 2.15
+- #749 Eternal Lethality - Star 1 [RoW] 2.15
+- #750 Fake Fate Fragment - Frozen Hourglass [FM] 2.13
+- #751 Bowser's Land of Tragedy - Balance of Motion and Stillness 1.5 [TW1.5] 2.13
+- #752 Bowser's Babylon - Star 5 [SNR] 2.12
+- #753 Bleak and Blank - Hidden Sight at the Top [UT] 2.12
+- #754 Roseate Permafrost - Frozen Roseate Despair [CotE] 2.12
+- #755 Infinite Spite - Haunted Heave Ho [UT] 2.11
+- #756 Cap Rush - Vanish Cap Star [TAIC2U] 2.1
+- #757 Remnants of Memory 2 - Visible or Invisible [RoM] 2.1
+- #758 Remnants of Memory 2 - Eternal Spiral [RoM] 2.1
+- #759 The Roof of the World - Summit of Qomolangma [MTiC] 2.1
+- #760 Bleck's Bodacious Bayou - Red Coins [SRMCD] 2.1
+- #761 Global Apocalypse - Star 3 [RoW] 2.1
+- #762 Columbina's Lunar Hideout - Secret [WC2] 2.1
+- #763 Corrupted Dream - The Star [FM] 2.08
+- #764 Land of the Boo's - Rare Commitment [KBR] 2.08
+- #765 Aberrant Abrasive Ability - Secrets [SMEJ] 2.08
+- #766 Medieval Maroon Complex - Secrets [LU2] 2.08
+- #767 Swirling Tsurreal Doom - Pillars [MQ2K] 2.07
+- #768 Strange Sands - Calamitous Cavern [DJ] 2.06
+- #769 Lost Hopes - Comforting Grove [UT] 2.06
+- #770 The Perfect Nightmare - The Perfect Run [SHB] 2.06
+- #771 Bright and Early OJ - Slap [SM74EEE] 2.05
+- #772 Rainbow Shadows - Very Fire [TBV] 2.05
+- #773 Lost Ghetto Town - 100 Coins [NoDum] 2.05
+- #774 Dum Letters - What is Red And Spherrical? [NoDum] 2.05
+- #775 Cliff of Cliffs - Extreme Red And Single Coin Hunt [SM74E6] 2.05
+- #776 Bowser's Bodacious Botany - Box Star [SM74EEMR] 2.05
+- #777 Skycastle 64 - 100 Coins [SC64] 2.05
+- #778 Forbidden Cave - From One Side to Another -MC- [MatFA II] 2.05
+- #779 Remnants of Memory - Frustrated Yoshi Circuit [RoM] 2.03
+- #780 Violet Apexi - Quotes from a Friend [UT] 2.03
+- #781 Bleak and Blank - Yellowish Adventure [UT] 2.03
+- #782 Trigonophobia - Star At the ENd [SNRR] 2.03
+- #783 Bullies Sportzplatz - Firsty Star [RITE] 2.02
+- #784 God Sky Field - Eternal Sky Travel [IoC] 2.01
+- #785 Frozen Hopes - Clouds of a Frozen City [UT] 2.01
+- #786 Mystic Infernal Sky - The Triple Wallkick Spiral of Death [LLT] 2
+- #787 Tall, Tall, Melancholy - Frightful Wallkick Coins [SS0] 2
+- #788 Journey to Deep Space - 100 Coins [TAIC] 2
+- #789 Green Stratosphere - Serpentine Lavabounce [TED] 2
+- #790 Oblivion Ashes - Spider's Ballooning Cave [SMEJ] 2
+- #791 Drug Nightmare - Resort of Final Resorts [UT] 2
+- #792 Mario's Mysterious Multitask - Level 2 Star [MMM] 2
+- #793 Rainbow Shadows - The Anti-Social Hexagon [TBV] 2
+- #794 Ultra Sky - Show Me Your Skills [SM76NE] 2
+- #795 Spectral Shadows - 130 Coins [RoW] 2
+- #796 Global Apocalypse - Star 4 [RoW] 2
+- #797 Renaissance Lair - At the Speed of Light [CotE] 2
+- #798 Akuro's Nightmare - Red Coins [IoF] 1.99
+- #799 Toasted Coast - Collecting the Legacy Flags [SMTW] 1.98
+- #800 Swirling Tsurreal Doom - Secrets [MQ2K] 1.98
+- #801 Reason or Absurd - 100 Coins [IoF] 1.98
+- #802 Purple Grass Checkered Shitland idk - WE LOVE TEDIOUS SEARCHES, KATZUH!!! [SHB] 1.98
+- #803 Cosmic Square Garden - Buster Cube Misery [SNR] 1.98
+- #804 Acidic Ascension - Confluenced Congression [FE] 1.98
+- #805 Discolored Madness - A Mass Amount of Coins [SR2 NoD] 1.97
+- #806 Isles of Isolation - Red Coins [LU1.5] 1.97
+- #807 Crudelo Sphere - Morbid Deadly Puzzle [SM74EE] 1.97
+- #808 Shin3 - Colored Sky Castles [VA] 1.97
+- #809 Journey to Deep Space - Top of the Galaxy [TAIC] 1.96
+- #810 Es Phero - Figment of Desperation [LU1.5] 1.96
+- #811 Hatsune Miku Cauldron - 39 Music! [WC] 1.95
+- #812 Bowser's Torturous Desert - Red Coins [Sm128 2] 1.95
+- #813 Galaxy Road - Star 1 [MTiC] 1.95
+- #814 Edils Ytsud Dlo - Metal Box Star [SM74E6] 1.95
+- #815 Bowser's Land of Fantasy But Green - Curse of Dream And Reality But Green [SMTC] 1.95
+- #816 Lost Dark World - Koopa Shell Ride Minigame [SM76NE] 1.95
+- #817 Brainrot Kaizo - Star [BKD] 1.95
+- #818 Eclipse of a Greater Moon - Red Coins [KBR2] 1.94
+- #819 A Donderful Happy Dream - Mr Leopalace [JCBH3] 1.93
+- #820 Sudden Death Cave - The Top of the Cave [TAIC] 1.93
+- #821 Swirling Tsurreal Doom - Ice Cube Sliding [MQ2K] 1.9
+- #822 Bowser in the Backyard - Red Coins [SM74E6] 1.9
+- #823 Bowser in the Backyard - Top Star [SM74E6] 1.9
+- #824 Green Stratosphere - Crossing The Pillar [TED] 1.9
+- #825 Mysterious Cave Galaxy - 100 Coins [LZJGT] 1.9
+- #826 Mystic Forest - Obscure Scavenger Hunt -MC- [SRMCD] 1.9
+- #827 Shoutouts to Scam Likely - 100 Coins [SM74EEMR] 1.9
+- #828 Spruce Stem But Green - 10 Spinning Fruits in Forest Town But Green [SMTC] 1.9
+- #829 Sandy Pure Zone - 100 Coins [SMTTZEE] 1.9
+- #830 Sandronic Bureau - Imprisoned Star [WC2] 1.9
+- #831 Pit of Repentance - 100 Coins [CotE] 1.9
+- #832 Embodiment of the Corrupted Plantation - Tunnel of Precise Horrors [FM] 1.89
+- #833 Yuuka's Flower Garden - 100 Coins [LU2] 1.89
+- #834 Plaguing Planets - Bon Lumps Voyage! [TWDE] 1.88
+- #835 Trials of Faith - Beeg Slope [LU1.5] 1.87
+- #836 Dream on Fire - Fake Red Coin [UT] 1.87
+- #837 Lost Segments of a Distant Creation - Absolute Velocity [FM] 1.86
+- #838 Vanish Cap Lava Maze - Secrets [ZotZ] 1.85
+- #839 Dark Rainbow Hell - Fallen Angelic Blood [VT] 1.85
+- #840 Constellation Crisis - Storm Towards the Morning Light [CC] 1.85
+- #841 Quotidian Quadrivium - Simple Slopes [SNR] 1.85
+- #842 Melting - 100 Coins [SM74E4] 1.85
+- #843 Sky Gate Valley - 64 Coins [MTiC] 1.85
+- #844 I Was Born in the River - Shell Star [SM74EEMR] 1.85
+- #845 I Was Born in the River - Top Star [SM74EEMR] 1.85
+- #846 Pain Sphere - 8 Shades of Reds [SM74TYAEE] 1.85
+- #847 Pain Sphere - 100 Coins [SM74TYAEE] 1.85
+- #848 Global Apocalypse - Star 7 [RoW] 1.85
+- #849 Elemental Sanctum - Lava Star [MQ2K] 1.85
+- #850 Mystic Ruins - Lost in the Ruins [LU2] 1.85
+- #851 Everett's Interpretation - Secrets [IoFA] 1.84
+- #852 Boogers - Bloody Nose of Rage [SB2] 1.83
+- #853 Sacred Elysium - Red Coins [FM] 1.82
+- #854 Mona Cauldron - Barely Any Mora [WC2] 1.81
+- #855 Sparking Resolve - Release Resolution [TtR] 1.8
+- #856 Undefined Final Ocean - Past the Pipe [SMTMR] 1.8
+- #857 Fort Maladie - Contiguous Climb [LU2] 1.8
+- #858 The Academy - First Floor - Eight Red Rewards [MatFA] 1.8
+- #859 Biggie Sands - 100 Coins [NoDum] 1.8
+- #860 I Was Born in the River - Red Coins [SM74EEMR] 1.8
+- #861 Danger Bridge - Encounter With Snufits [RoW v0.5] 1.8
+- #862 Global Apocalypse - Star 5 [RoW] 1.8
+- #863 Sandronic Bureau - QSLG Tower [WC2] 1.8
+- #864 Katze Please Precipitous Distress - The Grueling Road to the Summit [VA] 1.8
+- #865 Trials of Faith - Ravioli [LU1.5] 1.79
+- #866 Central Underground Station - The Root of Bienvenue's Evil -MC- [MatFA II] 1.79
+- #867 Lost Hopes - Stretching Over City Skylines [UT] 1.78
+- #868 Final Step - To Triumph Above All Else [TtR] 1.78
+- #869 Absolute Red Sky - Withering Green House -VC- [MatFA II] 1.78
+- #870 The Gate of the Evil - Crossover Challenge [IoF] 1.77
+- #871 Coni Crusher - Coni Crushing Coins [CD] 1.77
+- #872 Refined Brown Paradox - 100 Coins [SB2] 1.77
+- #873 Cosmic Square Garden - Deep Deep Endroll [SNR] 1.77
+- #874 Bowser's Land of Fantasy - Curse of Dreams and Reality [SMTW] 1.76
+- #875 Sky Gate Valley - Top of the Sky Gate Waterfall [MTiC] 1.75
+- #876 System of a Glacier - Chilling Labyrinth [74FF] 1.75
+- #877 Luminity - Geo Star [WC2] 1.75
+- #878 Rainbow of the Damned - Red Coins of the Beast [SotB] 1.74
+- #879 Battlefield of Doom - King Bob-omb's Revenge [64EE] 1.73
+- #880 Remnants of A Town - 100 Coins [MatFA II] 1.71
+- #881 After the Rain - Flurry Traveller [TBBT] 1.71
+- #882 Bowser's Babylon - Star 4 [SNR] 1.7
+- #883 Xishuangbanna Rainforest - Inside the Huge Trunk [MTiC] 1.7
+- #884 Pit of the Metal Cap Trials - Red Coins [SRMCD] 1.7
+- #885 Bowser's Bodacious Botany - Red Coins [SM74EEMR] 1.7
+- #886 Bowser's Bodacious Botany - Top Star [SM74EEMR] 1.7
+- #887 Stevie Wonder Experience - Secrets [SM74EEMR] 1.7
+- #888 Slaughter Sphere - Mostly Lively Puzzle [SM74TYAEE] 1.7
+- #889 Tampering Distortion - Top of the Level [IoC] 1.69
+- #890 Robotnik Land - Top of the Sign [LU2] 1.69
+- #891 Explosion Evolution - 100 Coins [SNR] 1.69
+- #892 Remnants of Memory - Polygonal Tower [RoM] 1.69
+- #893 Baratrok Sphere - 100 Coins [LTT] 1.69
+- #894 Die Bullyfestung - 100 Coins [TBF] 1.69
+- #895 Mysterious Cliff Village - 100 Coins [SMEJ] 1.69
+- #896 Columbina's Lunar Hideout - Thin Diagonals [WC2] 1.68
+- #897 Remnants of A Town - A Cold Architect -MC- [MatFA II] 1.68
+- #898 Ninja's Hiding Place - Letter of Challenge from an Elder [TED] 1.67
+- #899 Remnants of A Town - Eight Glimmers of Hope -MC- [MatFA II] 1.65
+- #900 Slaughter Sphere - 100 Coins [SM74TYAEE] 1.65
+- #901 Hibanya's Final Memory - Eternal Spiral [IoF] 1.64
+- #902 Corrupted Corridors - Boo Star [MQ2K] 1.63
+- #903 Desolated Inn-Time - A Mass Made of Dried Coins [SS] 1.63
+- #904 Cloudy Sometimes Sunny - Intersecting Harassment [TED] 1.63
+- #905 The Eternal Space - Ultimate Memory Trial [FM] 1.62
+- #906 Forgotten Industrial Area - Industrial Exploration For Red Coins [SoR] 1.62
+- #907 Absolute Red Sky - A Rocky Roundabout [MatFA II] 1.62
+- #908 Destroyed Star Boulevard - Red Coins [SR2 NoD] 1.61
+- #909 Hi - 4 Coins [asta64ee] 1.61
+- #910 Rainbow Drugs - 15 Red Colored Coins [SR2 NoD] 1.61
+- #911 A Donderful Happy Dream - Iraira Stick [JCBH3] 1.6
+- #912 Bowser's Youthday Promenade But Green - Red Coins But Green [SMTC] 1.6
+- #913 Snowy Sand Zone - 12 Dangerous Coins of the Snow [SMTTZEE] 1.6
+- #914 Remnants of A Town - Frozen in Time -MC- -VC- [MatFA II] 1.59
+- #915 Eternal Quicksand Hell - You have overcome your final ordeal [SQ64RW] 1.58
+- #916 Floating Fall Mountains - King Bob-Omb's Sandy Challenge [TAIC2U] 1.58
+- #917 Renaissance Lair - Spiritual Awakening [CotE] 1.58
+- #918 The Devil’s Abrasive Design Choices - Red Evils of the Devil’s Stronghold [AG74E] 1.57
+- #919 Malice in the Darkness - You Know How To Use A Shell, Right? [IoF] 1.57
+- #920 Overgrowth Garden - Bull Economy Amirite Fellas [DQT] 1.57
+- #921 TsucnenT's Dream - Thin Wallkicks [SMTW] 1.56
+- #922 Warp Zone - 8 Red Batteries -MC- [SMTMR] 1.56
+- #923 Starship Voyagers - Future Treasury [TtR] 1.56
+- #924 Overworld 3 - Red Coins [DQP] 1.55
+- #925 Cloud Mountain Galaxy - 100 Coins [LZJGT] 1.55
+- #926 Dream on Fire - Ancient Tree on the Fire [UT] 1.55
+- #927 Red Dead Redepthtion - 100 Coins [SM74EEMR] 1.55
+- #928 Gauntlet of the Gods - Ending Star [SM74TYAEE] 1.55
+- #929 Gauntlet of the Gods - Roof Star [SM74TYAEE] 1.55
+- #930 Zebra - Spicy Remarks [CCC] 1.55
+- #931 The Math Formula - The Secrets of SNR [SNRR] 1.55
+- #932 Global Apocalypse - Star 2 [RoW] 1.55
+- #933 Katze Please Precipitous Distress - Magnitude Obsession [VA] 1.55
+- #934 Katze Please Precipitous Distress - A Further Obsession with 72 [VA] 1.55
+- #935 Drug Nightmare - Lotus Eater [UT] 1.54
+- #936 Astounding Ocean - Undersea Adventure [KTSSRM2024] 1.53
+- #937 Mario's Mysterious Multitask - Level 1 Star [MMM] 1.53
+- #938 The Big Sky Awaits You - The Big Sky Teams of Doom [TFD] 1.53
+- #939 Stories of Monster - Staple Graveyard [JCBH3] 1.51
+- #940 Rainbow Drugs - The Perfect Run [NoDTPRL] 1.5
+- #941 Victory Kingdom - Green Castle's Treasure [VK] 1.5
+- #942 Bowser in the Quicksand - Secrets [SM74E6] 1.5
+- #943 Cyan Switch Palace - All Switches [VQ] 1.5
+- #944 Sky Gate Valley - A Leaned Hill [MTiC] 1.5
+- #945 Acidic Ascension - 100 Coins [FE] 1.5
+- #947 Impossible Mode - Star [IWCCSICGTPTCSCSICGTSP64] 1.5
+- #948 Interdimensional Rainbow Realm - Invis AND Slopes? [74FF] 1.5
+- #949 Bowser's Palace - Red Coins [SM64LWRNE] 1.5
+- #950 Global Apocalypse - Star 1 [RoW] 1.5
+- #951 Hu Tao Funeral Realm - Journey Beyond Mortality [WC2] 1.5
+- #952 Lost Shrine - The Yellow Fort's Basement [LU2] 1.49
+- #953 Invasion of Chaos - 2nd Green Tower Star [IoC] 1.49
+- #954 Integration of Fragments - Fragile Fate [IoFA] 1.48
+- #955 Hiei - Galaxy Red Coins [SMS] 1.48
+- #956 Molten Mesa - Red Coins [74FF] 1.48
+- #957 Spectral Shadows - Jumps to the Side [RoW v0.5] 1.48
+- #958 Divine Sentence - Various Pillars Madness [SNR] 1.46
+- #959 Swirling Tsurreal Doom - Thicks [MQ2K] 1.45
+- #960 Constellation Crisis - Just Some Up and Down -WC- [CC] 1.45
+- #961 Ruined Peaks - 15 Aggravating Red Coins [SSE] 1.45
+- #962 Floating Volcanic Galaxy - Lava Bounce Platform [LZJGT] 1.45
+- #963 Acid Underground - Red Coins [MatFA] 1.45
+- #964 Skydoesminecraft - KBR1 Throwback [TWWW] 1.45
+- #965 Illustrious Peril - Storm The Big Red Building [SSoW] 1.45
+- #966 Forgotten Mausoleum - Guardian of Pure Fire [TED] 1.44
+- #967 Serene Yellow Blur - Between Closely Tightened Walls [UT] 1.44
+- #968 Swirling Tsurreal Doom - Bowling but different [MQ2K] 1.43
+- #969 Deteriorated Astral Plane - Physics-Defying Stronghold [CotE] 1.43
+- #970 Deteriorated Astral Plane - 100 Coins [CotE] 1.43
+- #971 Ashender Alpine - Sorry Keyboard Users [DQT] 1.43
+- #972 Midnight Miscolored Plagues - The Plague's Desirement [FE] 1.43
+- #973 Bowser's Mirror Castle - 100 Coins [SM65 TRS] 1.41
+- #974 Rainbow of the Damned - 100 Coins [SotB] 1.41
+- #975 Insane Inferno - 100 Coins [SM64 MC] 1.4
+- #976 Biggie Sands - The Secrets Are A Canon Event [NoDum] 1.4
+- #977 Trials of Death - Incredibly Gassy [NoDum] 1.4
+- #978 Trials of Death - 100 Coins [NoDum] 1.4
+- #979 Wing Cap - Cap Switch Star [TWWW] 1.4
+- #980 Transparent Obscure Ruins - Invisible Box, Outside The Black Walls [SM76NE] 1.4
+- #981 Bowser's Cathedral - Red Coins [MatFA II] 1.4
+- #982 Aftershock Nightmare - Star 4 [RoW] 1.4
+- #983 Legendary Utopia - Red Coins Area 2 [SMEJ] 1.39
+- #984 Interstellar Asteroid - A Galactic Catastrophe That Starts Suddenly [RtD] 1.39
+- #985 Yuuka's Flower Garden - Encircle the Wall [LU2] 1.38
+- #986 My First Determination - The Entrance to Land of Fantasy [TWDE] 1.38
+- #987 Ascended Cosmic Eternity - Death Over the Towers of Precariousness [FM] 1.37
+- #988 Dreadful Gloomy Land - Teamwork with the Enemy [KBRX] 1.36
+- #989 Dark Labyrinth Galaxy - All Roads Lead of Death [LZJGT] 1.35
+- #990 Abandoned Sky City - Cube Land [TAIC2U] 1.35
+- #991 5AM Hangover - Star at the End [MQ-4] 1.35
+- #992 It Is Currently Snowing - Poverty Poverty Thins [TWWW] 1.35
+- #993 Devour Realm (by sizz and bloody) - Devour Realm [KT2] 1.35
+- #994 Spectral Shadows - Top of the Central Tower [RoW] 1.35
+- #995 Temporal Blackout - More Red Lights [MatFA II] 1.35
+- #996 Grand Dimensions Gate - Cosmic Cube Garden [SoR] 1.34
+- #997 Mesmerizing Metropolis - Red Coin City Tour [SoR] 1.33
+- #998 Trials of Faith - Fake Floors [LU1.5] 1.33
+- #999 The Academy - Second Floor - Eight Red Rewards [MatFA] 1.32
+- #1000 Infinite Exosphere - Slimy Exobunker [LU2] 1.32
+- #1001 Anti-Weegee - 15 Boxes [SR2 NoD] 1.31
+- #1002 Mystical Mist Madness - Misty Red Coins of Doom [KBR2] 1.31
+- #1003 Serene Yellow Blur - Strangely Shaped Slopes [UT] 1.3
+- #1004 Vanish Cap Switch - Red Coins [TAIC TR] 1.3
+- #1005 FeelsBlindMan - Secrets [SM74E6] 1.3
+- #1006 Green Island Galaxy - Treasure Inside the Big Tree [LZJGT] 1.3
+- #1007 Abyss of Darkness - Red Coins [VB] 1.3
+- #1008 Cloudy Sometimes Sunny - To A Lonely Floating Island [TED] 1.3
+- #1009 Ultra Lava Soils - Coin Puzzle Time!!! [TBV] 1.3
+- #1010 Magic Mushroom Cliffs - Acidclaus's Coin Hunting [NoDum] 1.3
+- #1011 Night Out With Skull Kid - Scarry [NoDum] 1.3
+- #1012 Old Sus Slide - Red Coins [NoDum] 1.3
+- #1013 The Cauldron Server - Red Coins That Died For Your Sins [SM74EEMR] 1.3
+- #1014 The Cauldron Server - 100 Coins [SM74EEMR] 1.3
+- #1015 Gauntlet of the Gods - Secrets [SM74TYAEE] 1.3
+- #1016 Crumb Climb But Green - Magic Space "Astered" Belt But Green [SMTC] 1.3
+- #1017 Aftershock Nightmare - Star 3 [RoW] 1.3
+- #1018 Embodiment of the Corrupted Plantation - Snuffit Bouncing [FM] 1.3
+- #1019 Bonds Toward the Future - Sky High Castle of Koopa [TWDE] 1.29
+- #1020 Tampering Distortion - Scary Cube Slopes [IoC] 1.29
+- #1021 Dried Out Valley - Reds Above the Sand [SM64 MC] 1.29
+- #1022 Bowser's Ultimate Finale - Switch Star [TAIC] 1.28
+- #1023 Mystic Ruins - 100 Coins [LU2] 1.28
+- #1024 ??? - Red Coin Journey In The Blue World [SoR] 1.28
+- #1025 Invasion of Chaos - 1st Green Tower Star [IoC] 1.28
+- #1026 Tsucnentree's Dream - Wind Star [DQT] 1.28
+- #1027 Delusional Abyss - The Windy Path [LU1.5] 1.27
+- #1028 Ascended Cosmic Eternity - Ethereal Shredding [FM] 1.27
+- #1029 Grand Dimensions Gate - The Final Red Coin Collectathon [SoR] 1.26
+- #1030 Dark Obelisk - Star at the End [SMA (og)] 1.26
+- #1031 Fantastic Scenery - Enjoy the Scenery to the End -WC- [SMTMR] 1.26
+- #1032 TsucnenT's Dream - Quicksand Ledgegrabs [SMTW] 1.26
+- #1033 Crystal Abyss - Blooming Crystal Roses [IoC] 1.25
+- #1034 Victory Kingdom - Sky High Yellow Castle Victory Edition [VK] 1.25
+- #1035 FeelsBlindMan - Top Star [SM74E6] 1.25
+- #1036 Sky Gate Valley - Can You See the Mountain Side? [MTiC] 1.25
+- #1037 Tsucnentree's Dream - Bob-Omb Star [DQT] 1.25
+- #1038 Rambi's Reverie - A-Maze-Ing Emergency Exit [TWDE] 1.25
+- #1039 120 Coin Comet - Red Coins [NoDum] 1.25
+- #1040 Dark Dimension - Secrets [SM74TYAEE] 1.25
+- #1041 Wall Wall Mountain But Green - Red Coins But Green [SMTC] 1.25
+- #1042 Katze Please Precipitous Distress - Detour to Traumatic Tragedy [VA] 1.25
+- #1043 Nagisa Shiota Cauldron - Ass Class Graduation Exam [WC] 1.25
+- #1044 Mualani Cauldron - Wiggler Star [WC2] 1.23
+- #1045 Palace of Power - Red Coins [LLT] 1.23
+- #1046 Dark Zirkon City - Dark Castle Red Coins [SBK64KBS] 1.23
+- #1047 Toasted Coast But Green - Collecting the Legacy Flags But Green [SMTC] 1.23
+- #1048 Infrared Paradise - Further back on the Roof [RoW] 1.23
+- #1049 Challenges - Second Challenge [LU2] 1.23
+- #1050 Brave Man Last Path - Death Floor Tower [IoC] 1.23
+- #1051 Corrupted Dark Limbo - 100 Coins [GG] 1.22
+- #1052 Illustrious Peril - Purple Path's Perilous Parkour [SSoW] 1.22
+- #1053 Interstellar Asteroid - Secret Mission to Oumuamua [RtD] 1.22
+- #1054 Bloodlust - 100 Coins [LU1.5] 1.21
+- #1055 Veneno Sphere - Bloodred Coins of Ruination [SM74EE] 1.2
+- #1056 Tsucnentree's Dream - "GWK" Star [DQT] 1.2
+- #1057 Nascent Cave - Red Coins [LU1.5] 1.2
+- #1058 Ascended Cosmic Eternity - Trials of a Wicked Nymph [FM] 1.2
+- #1059 Forgotten Mausoleum - Sanctuary Shining in the Sunset [TED] 1.2
+- #1060 Abyss of Darkness - Crossover Star [VB] 1.2
+- #1061 Blue Wistful Sky - Scars of Neverending Pain [VQ] 1.2
+- #1062 Cruhelo Sphere - Hi [SM74E0] 1.2
+- #1063 Overcast Skyline - Anxiety Work [RoW v0.5] 1.2
+- #1064 Moon Garden Galaxy - 100 Coins [LZJGT] 1.2
+- #1065 Mystic Forest - 100 Coins [SRMCD] 1.2
+- #1066 Night Out With Skull Kid - Hookup at the Castle [NoDum] 1.2
+- #1067 Malicious Snow Castle - Red Rent Control Laws [NoDum] 1.2
+- #1068 Bowser's Skibidi Palace - Red Coins [NoDum] 1.2
+- #1069 Forbidden Cave - Another Waltz With the Heave-Hos [MatFA II] 1.2
+- #1070 Spectral Shadows - The Beginning of Wrath [RoW] 1.2
+- #1071 Spectral Shadows - Battle With Eyerok Again! [RoW] 1.2
+- #1072 Frozen Hopes - Multiple Leaps of Faith [UT] 1.19
+- #1073 Crystal Cave - Preparation for Overwintering [IoF] 1.19
+- #1074 Grand Dimensions Core - Red Coins [SoR] 1.19
+- #1075 Absolute Red Sky - The Conquest of the Right Angle [MatFA II] 1.18
+- #1076 nnnnnNNN - Red Coins [LLT] 1.18
+- #1077 Bowser's Blood - Full Climb [SNR] 1.16
+- #1078 Devastation Destination - 100 Coins [GG] 1.16
+- #1079 Eternal Envoy - Red Coins [GG] 1.16
+- #1080 Demonic Sky Suffering - Red Coin [GG] 1.16
+- #1081 Lost Segments of a Distant Creation - Star 7 [FM] 1.16
+- #1082 Infinite Exosphere - The Invisible Arch Wallkick [LU2] 1.15
+- #1083 Abandoned Sky City - 100 Coins [TAIC2U] 1.15
+- #1084 Bright and Early OJ - Tippy [SM74EEE] 1.15
+- #1085 Golden Twilight - Red Coin Star [VB] 1.15
+- #1086 Corrupted Corridors - Red Coins [MQ2K] 1.15
+- #1087 Remnants of A Town - An Infernal Hell -MC- [MatFA II] 1.15
+- #1088 Aftershock Nightmare - Star 2 [RoW] 1.15
+- #1089 Old Amber Cauldron - Bit of an Unflattering Angle for Poor Amber Here [WC2.1:TSL] 1.15
+- #1090 Katze Please Precipitous Distress - Contrasting Complex [VA] 1.15
+- #1091 Kingdom of Eternity - Wall Kick Accuracy Test [CotE:IW] 1.15
+- #1092 Serium's Delirium - Through Spikes of Freezing Ice [TtR] 1.14
+- #1093 Bovine Sentence - Hurry Up, Varesa! [WC2] 1.14
+- #1094 Eyebrow Cauldron - In Celebration of How Sexy That Bitch's Eyebrows are [WC] 1.14
+- #1095 Oilspill City - Half Price Red Coins [MQ2K] 1.13
+- #1096 Deteriorated Astral Plane - Spirit of the Stars [CotE] 1.13
+- #1097 Snowy Heavens - 100 Coins [SMEJ] 1.13
+- #1098 Songs Beyond the Storm - Thunderstruck Fright [FE] 1.13
+- #1099 Infrared Paradise - Hidden Slopes Along the Way [RoW] 1.13
+- #1100 Swamp Forest - Long and Ridiculous Path [KBR] 1.12
+- #1101 Lost Bay Town - Ghosty 12 Red Coins [SR2 NoD] 1.12
+- #1102 Orange Soda Pits - 100 Coins [SotB2] 1.12
+- #1103 Icy Peaks of Sorrow - Red Coins, Because Tree! -MC- [LU1.5] 1.12
+- #1104 Land of the Rising Sun - Red Coins [LLT] 1.12
+- #1105 Journey to Deep Space - Red Coins of the Galaxy [TAIC] 1.12
+- #1106 Serium's Delirium - Through a Barrage of Vibrating Bullets [TtR] 1.11
+- #1107 The Gate of the Evil - Fragments of Corroded Stardust [IoF] 1.11
+- #1108 An Icicle - Votenay Coins [SM74E6] 1.1
+- #1109 Trickier Sand Land - 100 Coins [TAIC] 1.1
+- #1110 I Wanna See! Hello! - Secrets [SM74E4] 1.1
+- #1111 Tsucnentree's Dream - Lavabounce Star [DQT] 1.1
+- #1112 Magic Mushroom Cliffs - 100 Coins [NoDum] 1.1
+- #1113 Forbidden Cave - Down to the Cauldron -MC-WC- [MatFA II] 1.1
+- #1114 Frigid Mountains - Freezing 12 Red Coins [TAIC] 1.1
+- #1115 The Horror Quicksand Towers - Collect 16 Horror Coins [SM78CPS] 1.1
+- #1116 Kick a Sky - Uncontrollable Feelings [SMTC] 1.1
+- #1117 Remnants of A Town - A Magnificient View from Above -MC- [MatFA II] 1.1
+- #1118 Weeping Mansions - Red Coins [KBR2] 1.09
+- #1119 Corroded Charklet City - Funnel Plinko Tower [CoChCi] 1.09
+- #1120 Shadow Realm - Colour-Contrast Red Coins -VC- [SM64 MC] 1.09
+- #1121 Mystic Infernal Sky - Soulless Flyer [LLT] 1.08
+- #1122 Skylong Fortress - The Elevating Horror [MQ2K] 1.08
+- #1123 Corroded Charklet City - Great Wall [CoChCi] 1.08
+- #1124 Cloudy Sometimes Sunny - Shrine on the Way to School [TED] 1.08
+- #1125 Bowser's Solemn Ruin - Red Coins [TWDE] 1.07
+- #1126 Bowser Secret World - Red Coins [KBR] 1.07
+- #1127 Forgotten Sandful Fortress - 16 Forgotten Reds [SS] 1.06
+- #1128 Ancient Gate of the Devil - 12 Red Evils [AG74E] 1.06
+- #1129 Corroded Charklet City - "Red Coin" [CoChCi] 1.06
+- #1130 The Gate of the Evil - Cap Combination Crisis [IoF] 1.05
+- #1131 The End - Ending Star [ASAEE] 1.05
+- #1132 Desolated Outlet - Whomp Star [ASAEE] 1.05
+- #1133 Shoutouts to Sample Text - Triple Jumperino off A Box [SM74E6] 1.05
+- #1134 Floating Fall Mountains - Wooden Structure Adventure [TAIC2U] 1.05
+- #1135 Dream on Fire - Fire Paradise [UT] 1.05
+- #1136 Ancient Aqua Palace - Red Treasures of the Lagoon [IW] 1.05
+- #1137 The Gate of the Evil - Shell Star [IoF] 1.04
+- #1138 Embodiment of the Corrupted Plantation - Red Coins [FM] 1.04
+- #1139 Joy or Sorrow - Plocked School Route [TWDE] 1.04
+- #1140 Rainbow Ravage - Incredibly Gay Red Coins [SoR] 1.03
+- #1141 Drug Nightmare - Tabs of Torture [UT] 1.03
+- #1142 Secret Swamp - Secret [ZotB] 1.03
+- #1143 TsucnenT's Dream - Invisible Wallkicks [SMTW] 1.02
+- #1144 Grand Dimensions Core - KBR2 Stage [SoR] 1.02
+- #1145 Crimson Hell Cliffs - TsucnenT's Lava Road -MC- [LU1.5] 1.01
+- #1146 Obsolete Observatory - Observatory Shell Race [SNR] 1
+- #1147 Strange Sands - Brain Collection Chamber [DJ] 1
+- #1148 Snufit Caves - Red Coins [ZotZ] 1
+- #1149 The End - Red Coins [LU1.5] 1
+- #1150 Ultra Sky - 2 Suspicious Floating Pillars [SM76NE] 1
+- #1151 Windy Fortress - Battle With the Wind [RoW] 1
+- #1152 Spectral Shadows - Jumps to the Side [RoW] 1
+- #1153 Crispy Crazy Canyon - Red Jewels of the Oasis [CotE] 1
+- #1154 Sanguine Agony - Agonizing Remorse [SwBg] 1
+- #1155 Frigid Fragile Fate - 100 Coins [IoF] 1
+- #1156 Wallkick Challenge 2 - Star [WkC2] 1
+- #1157 Bovine Sentence - Secret Fat Wife Shrine [WC2] 0.99
+- #1158 Everlasting Joancore - Red Coins [SJB641.5OKA] 0.99
+- #1159 Bowser's Dreamy Promenade - QSLG Torture [TWDE] 0.99
+- #1160 Playing - Star 1 [24HHGC] 0.99
+- #1161 Desolated Land - Hexagram Secrets [SotB2] 0.99
+- #1162 BALLZ BALLZ Melancholy - Hemorrhoids [SB2] 0.98
+- #1163 Fate of Dust - Red Coins [LU1.5] 0.98
+- #1164 Deep Shell Hell - Neverending Pain [DQP] 0.98
+- #1165 Infrared Paradise - Descent from the Inferno [RoW] 0.98
+- #1166 Frostbite Sanctum - Red Coins [CotE] 0.98
+- #1167 Dipid Ballzence - Akuroids [SB3] 0.97
+- #1168 Submissive Waifu - Waifu Hearts [AG74EEE] 0.96
+- #1169 The Darkness Supernova - Red Coins [KR2TVBA] 0.96
+- #1170 Snowstorm Avalanche - Cold-Blooded Collect [SA] 0.96
+- #1171 Secret Challenge - Course 15 Stage [SoR] 0.95
+- #1172 Diarrhea Vault - Red Coins [SB2] 0.95
+- #1173 Danxia of China - Star Locked on the Cliffs [MTiC] 0.95
+- #1174 Snowy Sand Zone - Try Cheesing This Pyramid [SMTTZEE] 0.95
+- #1175 Keqing's Real Estate - Far Flung Real Estate [WC2] 0.95
+- #1176 Crimson Hell Coast - Red Coins [CotE:IW] 0.95
+- #1177 Apocalyptic Terrace - Lavabouncing Nightmare [TBV] 0.95
+- #1178 Deskented Spabdess - The Last Residency [MQ2K] 0.95
+- #1179 Boiled Pot of Hell - Red Coins [IoC] 0.94
+- #1180 Joan Joan Broscholy - Red Coins [AJBCA] 0.94
+- #1181 Ad Infinium - No Escape from Reality [TtR] 0.94
+- #1182 Hibanya's Final Memory - Hibanya Wallkicks [IoF] 0.94
+- #1183 Bob-Omb Battlefield - You Did It !!!!! [PS] 0.94
+- #1184 Melodical Hell - Lost Reds in Hell [SS] 0.93
+- #1185 Miku Miku Sphere - VTubers Hearts -MC- [KR2TVBA] 0.93
+- #1186 Serene Yellow Blur - Precise Wallkicks [UT] 0.93
+- #1187 Melodical Hell - 100 Coins [SS] 0.93
+- #1188 Polluted Industrial Shithole - Human Waste Collector [SAB] 0.92
+- #1189 My First Determination - Toxic Tennis Stadium [TWDE] 0.92
+- #1190 Refined Brown Paradox - Brown 5 [SB2] 0.92
+- #1191 Rambi's Reverie - Navigating the Wallkick Maze [TWDE] 0.91
+- #1192 Aberrant Abrasive Ability - Glitched Room [SMEJ] 0.9
+- #1193 Ztar Zanctuary - Red Coin [SM74E0] 0.9
+- #1194 Bowser's Square Base - Epic Invisible Puzzle [LWR] 0.9
+- #1195 An Icicle - Star that Reveals A Door [SM74E6] 0.9
+- #1196 Ztar Zanctuary - Red Coins [SM74E0] 0.9
+- #1197 Crudela - Firsty Freedy [AS] 0.9
+- #1198 Forbidden Cave - Hanging by the Spider Thread [MatFA II] 0.9
+- #1199 Stupid Death at Baseballs House - 100 Coins [SM74E6 2] 0.9
+- #1200 The Darkness Nova - Barren Blossom [SNR] 0.9
+- #1201 Ancient Lake Town - Aces High [SotB] 0.88
+- #1202 Bowser's New Sky Palace - Red Coins [SR2 NoD] 0.88
+- #1203 Fort Maladie - Back of The Basement [LU2] 0.88
+- #1204 Pit of Repentance - A Victim of Your Lust [CotE] 0.88
+- #1205 Broken Crystal Land - Secrets of the Crystal Tops [TAIC] 0.87
+- #1206 Malice in the Darkness - Do You Like Hectic Roads? [IoF] 0.86
+- #1207 Illyasviel Cauldron - Don't Think, Imagine! [WC] 0.85
+- #1208 Serene Yellow Blur - A Big Fall [UT] 0.85
+- #1209 Sudden Death Cave - Inside the High Tower [TAIC] 0.85
+- #1210 Haunted Building - Red Coins [36RCC] 0.85
+- #1211 Battlefield of Doom - 100 Coins [64EE] 0.85
+- #1212 Merciless Sands - Cruel New Age Begins [AA] 0.85
+- #1213 Bully Sphere Mountain - Idk, 46 Red Coins or Something [VA] 0.85
+- #1214 Darkbuilt Barracks - Flipping Out LMAO [DQT] 0.85
+- #1215 Deadwood Lake - 60 Coins [DQT] 0.85
+- #1216 Deep Shell Hell - 120 Coins [DQP] 0.85
+- #1217 Boo Nightmare Zone - 100 Coins [MAA] 0.85
+- #1218 Remnants of Memory 2 - KoughaS [RoM] 0.85
+- #1219 Snowrupt - Hardcore Mode [Snow] 0.85
+- #1220 Swamp Forest - Red Coins [KBR] 0.85
+- #1221 Brilliant Scene - 120 Coins [UT] 0.84
+- #1222 Bowser's Ultimate Finale - Wing Cap Star [TAIC] 0.83
+- #1223 Election Day - Red Coins [SAB] 0.83
+- #1224 IP Location - Star [IPL] 0.83
+- #1225 The Darkness Nova - Over The Gate [SNR] 0.83
+- #1226 Nevermore Stronghold - Checkpointless Star [SR3.9] 0.83
+- #1227 Mystic Infernal Sky - Red Coins [LLT] 0.83
+- #1228 Watched Pot - 100 Coins [MQ2K] 0.83
+- #1229 Crudelo Sphere 2 - Bloody Faiting of Death [CS2] 0.82
+- #1230 Frozen Falls Cavern - Freezing Secrets [LU2] 0.81
+- #1231 Undefined Final Ocean - Bow and Arrow [SMTMR] 0.81
+- #1232 Overcast Skyline - The Box of Jumps [RoW v0.5] 0.8
+- #1233 Red-Metric Desert - 10 Reds Mission [RoW v0.5] 0.8
+- #1234 Night Metal Water Land - A Funny Easy Coin Puzzle [SM76NE] 0.8
+- #1235 Integration of Fragments - Lavawall [IoF] 0.8
+- #1236 Absolute Red Sky - Soaring At Your Own Hazard -WC-VC- [MatFA II] 0.8
+- #1237 Aftershock Nightmare - Star 5 [RoW] 0.8
+- #1238 Furina Cauldron - Spring Forth From the Primordial Sea [WC2] 0.8
+- #1239 Ayaka's Domination - You Will Pull For Ayaka [WC2] 0.8
+- #1240 Keqing's Real Estate - Primo Jail [WC2] 0.8
+- #1241 Luminity - Cryo Star [WC2] 0.8
+- #1242 Frozen Falls Cavern - Soft Bank Shell [LU2] 0.8
+- #1243 Ascended Cosmic Eternity - Lesser Stars Within the Wormhole [FM] 0.8
+- #1244 The Golden Palace - Gotta Shell Fast! [LU2] 0.79
+- #1245 Serene Yellow Blur - Side Slopes Past the Warp [UT] 0.79
+- #1246 Mysterious Snow Castle - Pay of the Red Rent [SR2 NoD] 0.78
+- #1247 Tampering Distortion - Precise Long Jump [IoC] 0.78
+- #1248 Boo Nightmare Zone - Twelve Difficult Coins [MAA] 0.78
+- #1249 Bowser in the Infernal Sky - Red Coins [SotB] 0.78
+- #1250 Pluto's Challenge - Renaissance of the Beloved [PCR] 0.78
+- #1251 Pillars of Pain - Thin Wallkicks, Except Even Worse [LU2] 0.77
+- #1252 Frozen Mushroom Cliffs - Santa's Coin Hunting [SR2 NoD] 0.77
+- #1253 Glass Punishment - Tedious Search for Lost Amps [KBR2] 0.77
+- #1254 Drug Nightmare - Kaleidoscopic Mistake [UT] 0.77
+- #1255 Medieval Maroon Complex - Vanish Cap Star [LU2] 0.76
+- #1256 Rainbow of the Damned - Last Wood Supplies [SotB] 0.76
+- #1257 Land of the Boo's - Woodplanks in the Goop [KBR] 0.75
+- #1258 Rainbow of the Damned - Crazy Secrets [SotB] 0.75
+- #1259 Apocalyptic Terrace - Cage Quicksand [TBV] 0.75
+- #1260 Ayaka's Domination - Return of Tic-Tac-Toe [WC2] 0.75
+- #1261 Bowser's Dreamy Promenade - End of the Promenade [TWDE] 0.75
+- #1262 Serene Yellow Blur - Journey Through the Tranquil Desert [UT] 0.74
+- #1263 Quicksand Challenge - Star At the End [QC] 0.74
+- #1264 Ztar Zanctuary - Red Coins [SM74EE] 0.73
+- #1265 Legendary Utopia - Area 1 Red Coins [SMEJ] 0.73
+- #1266 Serium's Delirium - Through Turrets of Thunder [TtR] 0.73
+- #1267 Light - Find the 16 Red Coins [LoD] 0.73
+- #1268 Cliff of Bubby - Can-You-Guess-Which-Coins [SM74E6 2] 0.73
+- #1269 Forgotten Mausoleum - Icicles and White Spears [TED] 0.72
+- #1270 Incredible Inferno - Red Coins [SNR] 0.72
+- #1271 Rainbow of the Damned - The Little House in the Sky [SotB] 0.71
+- #1272 Cubic Phobic - Closed Sky Cage [TWDE] 0.7
+- #1273 Infrared Paradise - Infernal Encore [RoW] 0.7
+- #1274 Tree Trunk Trickery - Hard Hanging Vine [FM] 0.7
+- #1275 Collei Cauldron - Forest Ranger's Patrol Route [WC2] 0.69
+- #1276 Little Malice at Dusk - Another Mountain Peak [JCBH3] 0.68
+- #1277 Spiritual Ascension - Red Coins [KBR2] 0.67
+- #1278 Crimson Hell Cliffs - Another Caged Star [LU1.5] 0.67
+- #1279 Bramble Castle - Red Rose Ramble [SMTW] 0.66
+- #1280 Combination Madness - Star [CM] 0.66
+- #1281 Tampering Distortion - Secrets [IoC] 0.66
+- #1282 Canyon Memories - Red Coins [TWDE] 0.66
+- #1283 Yep - Reds [ID2] 0.65
+- #1284 Optimized No Dust Trails - Red Coins [AG74EEE] 0.65
+- #1285 Kids' Playground Slide - Red Coins [ZotB] 0.65
+- #1286 Below Zero - Conquer the Cold [TtR] 0.64
+- #1287 Everlastincheese - Stupid Acer Keyboard You Are Trash Garbage [WTFCA] 0.63
+- #1288 Deserted Cave Marsh - Shiny Shards Inside the March [FE/MTD:IE] 0.63
+- #1289 Deserted Cave Marsh - 100 Coins [FE/MTD:IE] 0.63
+- #1290 Eternal Purple Void - 15 Painful Red Coins [VoI] 0.62
+- #1291 Dark Rainbow Hell - Lost Secret Stars [VT] 0.6
+- #1292 Red Cauldron - Even More Thins [IC] 0.6
+- #1293 Rotation Eternal Hotdog - Heaven of Faith [VR] 0.6
+- #1294 Luminity - Pyro Star [WC2] 0.6
+- #1295 Ceful Desolation - Red Coins [LLT] 0.59
+- #1296 Corroded Charklet City - Goombas Lava House [CoChCi] 0.59
+- #1297 Dimension of Realms - Glitchy Wallkick Party [FM] 0.58
+- #1298 Akuro in the Dark Dimension - Devil's Currency [SHB] 0.58
+- #1299 Everlastincheese - 100 Coins [WTFCA] 0.58
+- #1300 Furina Cauldron - Ass Cancer Shell Ride [WC2] 0.55
+- #1301 Ayaka's Domination - Ayaka Supremacy Begins [WC2] 0.55
+- #1302 Glass Punishment - Way Too Hard For C7? [KBR2] 0.51
+- #1303 Puke - Hemorrhoids [SB2] 0.5
+- #1304 Dreary Ambience - The Ambience's Truth [KBR2] 0.49
+- #1305 Waters of Tranquility - Strawberry Hunt [TtR] 0.48
+- #1306 Whomp's Residential Castle - IoF 2 [CotE:IW] 0.3
+- #1307 Spectral Shadows - Dangerous Ceiling [RoW] 0.28
+
+## Close to a star already on the site (10)
+
+Added as new stars. If one is really the same star spelled differently, remove it from sheet-new.tsv.
+
+- #401 `Bowser's Loquacious Promenande - Red Coins` [DQP] vs site #262 `Bowser's Loquacious Promenande - Buffed Red Coins` [DQP] (85%)
+- #417 `Super Mario Can't Stop - Course 14 Star` [SMCS] vs site #134 `Super Mario Can't Stop - Course 4 Star` [SMCS] (97%)
+- #492 `Convenient Conceit Coffin - Course 3 Star` [CoCoCo] vs site #206 `Convenient Conceit Coffin - Course 4 Star` [CoCoCo] (97%)
+- #677 `Eternal Lethality - Star 4` [RoW] vs site #300 `Eternal Lethality - Star 7` [RoW] (95%)
+- #704 `Overworld 3 - Red Coins` [TWDE] vs site #188 `Overworld 2 - Red Coins` [TW1.5] (94%)
+- #735 `Convenient Conceit Coffin - Course 2 Star` [CoCoCo] vs site #206 `Convenient Conceit Coffin - Course 4 Star` [CoCoCo] (97%)
+- #749 `Eternal Lethality - Star 1` [RoW] vs site #300 `Eternal Lethality - Star 7` [RoW] (95%)
+- #912 `Bowser's Youthday Promenade But Green - Red Coins But Green` [SMTC] vs site #186 `Bowser's Final Promenade But Green - Red Coins But Green` [SMTC] (85%)
+- #924 `Overworld 3 - Red Coins` [DQP] vs site #188 `Overworld 2 - Red Coins` [TW1.5] (94%)
+- #1158 `Everlasting Joancore - Red Coins` [SJB641.5OKA] vs site #4 `Everlasting Encore - Red Coins` [TWDE] (89%)
+
+## Spelled differently on the site (1)
+
+Treated as the same star.
+
+- sheet `Bonds Towards the Future - Discolored Sky Castles`, site `Bonds Toward the Future - Discolored Sky Castles`
+
+## Listed twice in the sheet (1)
+
+Same stage, star and hack. Only the first is used.
+
+- #946 Bowser in the Quicksand - Secrets [SM74E6]
+
+## On the site but not in the sheet (6)
+
+Left as they are.
+
+- #17 Wuthering Heights - The Ruby Shards [PR]
+- #20 CNH c4 - Star [CNH]
+- #33 Hu Tao Funeral Realm - Enhancement Material for Staff of Homa [WC2]
+- #87 Plate Panic - Red Coins [CW]
+- #173 CNH c3 - Star [CNH]
+- #110 HibaNYAN's Final Memory - The Perfect Run [IoFTPR]
+
+## Tier differs from the sheet's rating (12)
+
+Not changed. Edit them on the site if the sheet is right.
+
+- Bowser's Lost Ruin - Red Coins: site 8.26, sheet 8.23
+- Wall Wall Melancholy - Encouragement from My Best Friend: site 8.02, sheet 8.05
+- Holy Escape - Ballad of Many Gorgeous People: site 7.75, sheet 7.6
+- The Gate of the Evil - Red Coins: site 7.25, sheet 7.26
+- Mualani Cauldron - Red Coins: site 7.25, sheet 7.32
+- Aberrant Abrasive Ability - Red Coins: site 7.07, sheet 7.08
+- Ayaka's Domination - The True Coni Destroyer: site 6.95, sheet 6.63
+- Lost Hopes - Thousand Mile Pain Campaign: site 6.87, sheet 6.85
+- Surreal Ascended Devotion - Red Coins: site 6.6, sheet 6.68
+- Wall Wall Melancholy - 120 Coins: site 6.48, sheet 6.5
+- Integration of Fragments - Red Coins: site 6.37, sheet 6.39
+- Bowser's Babylon - Red Coins: site 6.31, sheet 6.3

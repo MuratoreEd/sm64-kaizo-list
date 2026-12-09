@@ -1,364 +1,1098 @@
 # Extend report
 
-Database: remote (Turso). Preview only: nothing was written. Re-run with `--apply` to add these.
+Database: remote (Turso). **Applied.**
 
-- 242 new stars (120 in import.json are already in the database and were left alone)
-- 1776 clears
-- 73 existing players get clears; 106 new players
-- 57 new hacks: 64EE, 74FF, ADS, AS, BRM2, CC, CD, CWF, CoCoCo, DGM, DL, DQP, GG, ID64, KBR2, KTSSRM2024, LZJGT, MQ2K, MTiC, MatFA II, NoDum, OM, OSA, OST, PNZPNZ64, RoD, SB2, SM64 IE, SM64 LU, SM64 MC, SM64CS, SM74E6, SM74E6 2, SM74EE, SM74EEE, SMCS, SMTMR, SMTTZEE, SMTW, SMXF, SQ64:SE, SRPM, SS, SS1.5DS, SS64, SoR, TAIC, TAIC2U, VA, VB, VH, VI, VK, VQ, WC, WWW, ZotZ
+- 947 new stars (362 in import.json are already in the database and were left alone)
+- 6014 clears
+- 166 existing players get clears; 135 new players
+- 96 new hacks: 24HHGC, 36RCC, AA, AG74E, AG74EEE, AJBCA, ASAEE, BKD, CCC, CM, CS2, CoChCi, CotE:IW, FE, HL64, IC, ID2, IPL, IW, IWCCSICGTPTCSCSICGTSP64, JCBH3, KBR, KBRX, KR2TVBA, KR3, KT2, LHR, LTT, LWR, LoD, M2, MAA, MMM, MQ-4, MTA, MTD:IE, MatFA, MtIC, NoDTPRL, PC, PCR, PPU, PS, PV, QC, RITE, RoM, RoW v0.5, RtD, SA, SAB, SB3, SBK64KBS, SC64, SHB, SJB641.5OKA, SM128, SM128 2, SM64LWRNE, SM65 TRS, SM74E0, SM74EEMR, SM74TYAEE, SM78CPS, SMA (og), SMS, SN64, SNRR, SQ64RW, SR2 NoD, SR3.9, SRMCD, SS', SS0, SSE, SSoW, Sm128 2, Snow, SotB, SotB2.5, SwBg, TBBT, TBF, TFD, TGotG, TSMBSS64, TWWW, UN, VR, VT, VoI, WC2.1:TSL, WTFCA, WkC2, ZotB, asta64ee
 
-## New stars (242)
+## New stars (947)
 
-- #121 Super Kaizo - Star At the End [ADS] tier 6.05: 0 clears
-- #122 Pseudo Space - Interdimensional Matter Transporter [KTSSRM2024] tier 6.05: 0 clears
-- #123 TsucnenT's Dream - Red Coins [SMTW] tier 6: 85 clears
-- #124 Robotnik Land - Red Coins [LU2] tier 6: 7 clears
-- #125 Domination - Very Slippery Reds KappaPride [SM74E6 2] tier 6: 2 clears
-- #126 Land of Waifu Fantasy - 48 Hours of Sex [VA] tier 6: 2 clears
-- #127 Forbidden Cave - Imprisoned Red Coins -MC-VC-WC (Hard Version) [MatFA II] tier 6: 0 clears
-- #128 Swirling Tsurreal Doom - Red Coins [MQ2K] tier 5.95: 3 clears
-- #129 Wall Wall Misery - Red Coins [TW1.5] tier 5.95: 3 clears
-- #130 Sky Gate Valley - Kick These Floating Pillars [MTiC] tier 5.95: 2 clears
-- #131 Holy Escape - Heights Divine [UT] tier 5.95: 4 clears
-- #132 After the Starstorm - Goodbye Forsaken World [VA] tier 5.93: 0 clears
-- #133 Super Mario Can't Stop - Course 4 Star [SMCS] tier 5.9: 0 clears
-- #134 Strange Sands - Transcending the Fever Dream [DJ] tier 5.88: 13 clears
-- #135 HibaNYAN's Final Memory - Remnants of a Purple Dream [IoF] tier 5.86: 15 clears
-- #136 Sandy Quicksand Desert - Delicious Bloody Goodness [ID64] tier 5.85: 1 clears
-- #137 Strange Sands - The Beginning is A New End [DJ] tier 5.85: 0 clears
-- #138 Crudela - Red Coin Cory [AS] tier 5.85: 0 clears
-- #139 Oblivion Ashes - Apex Legend [SMEJ] tier 5.83: 3 clears
-- #140 TsucnenT's Dawn - Cubic's Territories [TWDE] tier 5.82: 18 clears
-- #141 Wondering Wallkick World - The Road of the Poison Swamp [WWW] tier 5.81: 4 clears
-- #142 Dark Distant Tragedy - Star At the End [LLT] tier 5.8: 5 clears
-- #143 Tranquility - The Ninth Circle [VH] tier 5.8: 1 clears
-- #144 Bowser in the Quicksand - Red Coins [SM74E6] tier 5.8: 2 clears
-- #145 Everett's Interpretation - Red Coins [IoFA] tier 5.78: 17 clears
-- #146 Refined Brown Paradox - Red-Brown Paradoxical BALLZ [SB2] tier 5.77: 9 clears
-- #147 The Ascended Symphony - Vol 02 Rettouzyoutou [SNR] tier 5.77: 10 clears
-- #148 TsucnenT's Dawn - Eternal Melancholy [TWDE] tier 5.76: 17 clears
-- #149 Victory Kingdom - Flap Towards the Hope [VK] tier 5.75: 1 clears
-- #150 Lost Hopes - 120 Coins [UT] tier 5.75: 4 clears
-- #151 Faruzan Cauldron - Puzzle of the Century [WC2] tier 5.75: 5 clears
-- #152 Lost Dark World - Normalx71 Loses 45 Reds [SM76NE] tier 5.75: 0 clears
-- #153 Insane Inferno - 20 Crazy Red Coins [SM64 MC] tier 5.74: 16 clears
-- #154 Crudely - Name Crudelo Reds AgyW [SM74E4] tier 5.73: 6 clears
-- #155 Everlasting Encore - Beyond Sorrow And Suffering [SQ64:SE] tier 5.7: 0 clears
-- #156 Frozen Hopes - City of Lies [UT] tier 5.69: 4 clears
-- #157 Merciless Desert - Mortal Blood Enveloped by the Sands of Excruciation [GSoM] tier 5.66: 3 clears
-- #158 Hyper-Ultra Sky - Small Purple Area [TBV] tier 5.65: 0 clears
-- #159 Deformed Emptiness - Consolation from My Friend [SS] tier 5.64: 6 clears
-- #160 Bloodlust - Quest for All or Nothing -WC-MC-VC- [LU1.5] tier 5.63: 7 clears
-- #161 Wall Wall Polandcholy - Red Coins [CotE] tier 5.63: 0 clears
-- #162 Imitate One's Founder - Red Coins [SMEJ] tier 5.61: 3 clears
-- #163 Final Tragedy - Shine Star in the Paradise [TWDE] tier 5.61: 15 clears
-- #164 Bad End Chuckya World - End of the World With Bloody Nails [IoC] tier 5.59: 11 clears
-- #165 Along Changjiang River - Sanxia's Past and Future [MTiC] tier 5.58: 0 clears
-- #166 Constellation Crisis - Scarlet Shining Objects [CC] tier 5.55: 3 clears
-- #167 Freeze Flame Galaxy - Koopa Star [LZJGT] tier 5.55: 1 clears
-- #168 Strange Sands - Strenuous Sand Spires [DJ] tier 5.55: 0 clears
-- #169 Secret Stars - Secrets [ZotZ] tier 5.53: 2 clears
-- #170 Super Mario Can't Stop - Course 3 Star [SMCS] tier 5.53: 5 clears
-- #171 One-Star Tour - Red Coins [OST] tier 5.51: 8 clears
-- #172 Create New Hack - Course 3 Star [CNH] tier 5.5: 3 clears
-- #173 Infrared Paradise - Red Coins [RoW] tier 5.5: 0 clears
-- #174 Sandronic Bureau - Death Floor Basement [WC2] tier 5.5: 0 clears
-- #175 Mario of Heaven - A Game of Luck at the End of Heaven of Faith [MoH] tier 5.46: 4 clears
-- #176 Deep Shell Hell - Secrets of the Rectangles [DQP] tier 5.45: 1 clears
-- #177 Cloudy Claustrophobic Caverns - Spooky Spelunking [KTSSRM2024] tier 5.45: 0 clears
-- #178 Sudden Death Cave - 100 Coins [TAIC TR] tier 5.45: 7 clears
-- #179 Bowser in the Dark World - Red Coins [BRM2] tier 5.4: 1 clears
-- #180 Crimson Hell Cliffs - Dawn of a Forsaken Reality [LU1.5] tier 5.4: 9 clears
-- #181 Starlight Runway - Shutdown the Handroid [SRPM] tier 5.4: 0 clears
-- #182 Oblivion Ashes - Hunting Forest [SMEJ] tier 5.38: 3 clears
-- #183 Subterranean City Flame - Vengeful Red Spirit's Erratic Step [TWDE] tier 5.37: 24 clears
-- #184 Lost Shrine - Beginning of the Lost Saga [LU2] tier 5.37: 6 clears
-- #185 Bowser's Final Promenade But Green - Red Coins But Green [SMTC] tier 5.35: 0 clears
-- #186 Secret Swamp - Red Coins [ZotZ] tier 5.33: 2 clears
-- #187 Overworld 2 - Red Coins [TW1.5] tier 5.3: 2 clears
-- #188 Interdimensional Rainbow Realm - The Great Ascension [74FF] tier 5.3: 0 clears
-- #189 Unprecedented Aerial Fortress - Inazuma Challenger [SMEJ] tier 5.25: 7 clears
-- #190 Bowser's Blood - Red Coins [SNR] tier 5.24: 26 clears
-- #191 Stalin Sphere - The Leningrad Variation [VI] tier 5.23: 2 clears
-- #192 Vanished Wastelanders - 100 Coins [SNR] tier 5.21: 8 clears
-- #193 Tree Trunk Trickery - Pure Desperation [FM] tier 5.21: 7 clears
-- #194 Ministry of Satan - Bloody Tears of Heresy [CotE] tier 5.2: 0 clears
-- #195 Cursed Winter Forest - Tedious Search for Lost Buddies [CWF/BSvol1] tier 5.18: 4 clears
-- #196 Into The Underworld - Sacrificial Red Coins of Treachery [GG] tier 5.18: 6 clears
-- #197 After the Tempest - The Red Coin of Hell Stained with Blood Rain [TW1.5] tier 5.15: 2 clears
-- #198 Color-Blind Age - Red Coins [TBV] tier 5.15: 1 clears
-- #199 Perpetual Megacity - Perpetual Plasma of Endurance [LU2] tier 5.15: 8 clears
-- #200 Lost Shrine - 4 Corners [LU2] tier 5.14: 6 clears
-- #201 TsucnenT's Dawn - Beginning of the End [TWDE] tier 5.13: 20 clears
-- #202 Sacrilegious Peaks - Dark Red Flare [LLT] tier 5.1: 7 clears
-- #203 Serene Yellow Blur - Red Coins [UT] tier 5.1: 2 clears
-- #204 Secret Stars - Red Coins [ZotZ] tier 5.1: 1 clears
-- #205 Convenient Conceit Coffin - Course 4 Star [CoCoCo] tier 5.1: 0 clears
-- #206 Bonds Toward the Future - Sky High Yellow Castle Dream Edition [TWDE] tier 5.09: 18 clears
-- #207 Slippery Toxic Castle - 100 Coins [TAIC] tier 5.07: 18 clears
-- #208 Aberrant Abrasive Ability - Wallkick Exam [SMEJ] tier 5.07: 4 clears
-- #209 Divine Sentence - Gorgeous Gaps [SNR] tier 5.05: 9 clears
-- #210 Toxic Furnace - Red Coins [SM74E6] tier 5.05: 3 clears
-- #211 Absolute Red Sky - 100 Coins [MatFA II] tier 5.05: 0 clears
-- #212 Dimension of Realms - Speedy Water Techniques [FM] tier 5: 2 clears
-- #213 Absolute Red Sky - Red Coins in the Sky -VC- [MatFA II] tier 5: 0 clears
-- #214 My First Determination - 120 Coins [TWDE] tier 4.99: 10 clears
-- #215 Lucid Nightmare - Nightmarish Red Swarm [TW1.5] tier 4.99: 6 clears
-- #216 Unprecedented Aerial Fortress - Twisted Ruins [SMEJ] tier 4.98: 7 clears
-- #217 Polarena City - Path to the Buried Tower [VB] tier 4.95: 3 clears
-- #218 Land of Fiction - Awoken in this Painted World [TtR] tier 4.93: 14 clears
-- #219 Slippery Toxic Castle - Slippery Red Fun [TAIC] tier 4.92: 18 clears
-- #220 Bonds Toward the Future - Sky High Red Glory Goal [TWDE] tier 4.92: 21 clears
-- #221 Hotty Hot Land - 100 Coins [SM74E6] tier 4.9: 2 clears
-- #222 Pit of Repentance - Living With the Reprocussions [CotE] tier 4.9: 0 clears
-- #223 Unprecedented Aerial Fortress - 100 Coins [SMEJ] tier 4.88: 7 clears
-- #224 Cliff of Cliffs - 100 Coins [SM74E6] tier 4.88: 2 clears
-- #225 Deterioration - Goop You Shithead!!!! [SM74E6 2] tier 4.88: 2 clears
-- #226 Divine Sentence - Angelic Aside [SNR] tier 4.87: 10 clears
-- #227 Invasion of Chaos - Crazy Box Star [IoC] tier 4.87: 8 clears
-- #228 Final Tragedy - Hexagons Madness [TWDE] tier 4.85: 17 clears
-- #229 Expert's Memories - Red Coins [TW1.5] tier 4.85: 3 clears
-- #230 Sacred Blue Kingdom - Absolute Limit of Reality [SM64 LU] tier 4.84: 12 clears
-- #231 Refined Glimpse Paradox - Red-Hot Paradoxical Coins -MC- [KBR2] tier 4.84: 43 clears
-- #232 Empyrean Redoubt - Star 8 [FM] tier 4.83: 2 clears
-- #233 Bowser's Trickier Castle - Red Coins [TAIC] tier 4.81: 0 clears
-- #234 Edils Ytsud Dlo - Red Coins [SM74E6] tier 4.8: 2 clears
-- #235 Forbidden Cave - 100 Coins (Hard Version) [MatFA II] tier 4.8: 0 clears
-- #236 Midnight Cove - Red Hot Log Rolling [SS1.5DS] tier 4.75: 2 clears
-- #237 Land of Pnzpnz - The Road to Slope Master [PNZPNZ64] tier 4.75: 4 clears
-- #238 Golden Fort of the Meadow - Ephemeral Adventure in the Meadow [BSvol1] tier 4.75: 3 clears
-- #239 Periligion's Grass - Red Coins [WC] tier 4.75: 10 clears
-- #240 The Ascended Symphony - Darekanosinzouninaretanara [SNR] tier 4.73: 11 clears
-- #241 Crudely - Eyeball [SM74E4] tier 4.73: 9 clears
-- #242 Infinite Spite - 120 Coins [UT] tier 4.73: 3 clears
-- #243 Holy Escape - Disregarded Maelstrom [UT] tier 4.73: 3 clears
-- #244 Mario's Marathon - Red Coins [SMCS] tier 4.71: 10 clears
-- #245 Fake Fate Fragment - Frozen Cake with Scattered Strawberries [FM] tier 4.71: 8 clears
-- #246 Realm of Lost Existence - Sore Determination [LU1.5] tier 4.71: 10 clears
-- #247 The Ascended Symphony - Feat Gumi Reason to Live [SNR] tier 4.7: 11 clears
-- #248 Dust Drop - Red Coins [SS1.5DS] tier 4.7: 3 clears
-- #249 Nahida Cauldron - Journey of Enlightenment [WC2] tier 4.7: 6 clears
-- #250 Canyon of Yeenis - Please Just Do Better [VA] tier 4.68: 0 clears
-- #251 Dimension of Realms - Boxes Were Never This Hard [FM] tier 4.67: 2 clears
-- #252 Ozzie's Silly Adventure - Overworld Star (Unedited Version) [OSA] tier 4.63: 2 clears
-- #253 Drug Nightmare - Everlasting Trip [UT] tier 4.62: 7 clears
-- #254 Aberrant Abrasive Ability - Irregular Angled Wallkicks [SMEJ] tier 4.6: 5 clears
-- #255 Elemental Sanctum - Red Coins [MQ2K] tier 4.6: 1 clears
-- #256 Techno Techbase - Red Coins [CotE] tier 4.6: 0 clears
-- #257 Accursed Rose - Lost Roses of Faith [TtR] tier 4.59: 14 clears
-- #258 Reason or Absurd - Make the Impossible Possible [IoF] tier 4.56: 21 clears
-- #259 Hu Tao Funeral Realm - Path of Faded Torches [WC2] tier 4.53: 0 clears
-- #260 Frozen Hopes - 120 Coins [UT] tier 4.51: 4 clears
-- #261 Bowser's Loquacious Promenande - Buffed Red Coins [DQP] tier 4.5: 1 clears
-- #262 Toad Toad Toad - 100 Coins [SM64CS] tier 4.5: 1 clears
-- #263 Crystal City - Through Skyscrapers And Stars [KTSSRM2024] tier 4.5: 0 clears
-- #264 The Golden Palace - A Rich Plumber's Reward [LU2] tier 4.48: 4 clears
-- #265 Oblivion Ashes - 100 Coins [SMEJ] tier 4.43: 2 clears
-- #266 Invasion of Chaos - Outside the Blue Tower [IoC] tier 4.42: 9 clears
-- #267 Coni Crippling Colosseum - Get Wrecked, Coni [CD] tier 4.42: 2 clears
-- #268 Deadly Gas Mines - A Month in the Toxic Mines [BSvol1/DGM] tier 4.42: 7 clears
-- #269 Lost Memories - Remnant of TT Reds [TWDE] tier 4.41: 43 clears
-- #270 Layla in the Dream Sphere - No Rest Till Red Coins [WC2] tier 4.41: 6 clears
-- #271 Malice in the Darkness - Grief Gimmick [IoF] tier 4.41: 20 clears
-- #272 Die Lavahölle - Finde die 8 Roten Muenzen [DL] tier 4.4: 1 clears
-- #273 Shadow Void - Red Coins [SMXF] tier 4.4: 3 clears
-- #274 Ascended Cosmic Eternity - 100 Coins [FM] tier 4.4: 2 clears
-- #275 Brave Man Last Path - Red Coins [IoC] tier 4.38: 8 clears
-- #276 Extra Course - Cherry Coins of Impurity [SotB2] tier 4.37: 21 clears
-- #277 My First Determination - Second Invisible Graphite [TWDE] tier 4.37: 19 clears
-- #278 Lost Shrine - 100 Coins [LU2] tier 4.36: 5 clears
-- #279 Crudely - Cheese Toast And OJ [SM74E4] tier 4.35: 4 clears
-- #280 Ashender Alpine - Really Good Placement (Of Red Coins) [DQT] tier 4.35: 1 clears
-- #281 Realm of Torment - Dawn of the Black Hearts [CotE] tier 4.35: 0 clears
-- #282 Vanished Wastelanders - Collapse Castle [SNR] tier 4.34: 12 clears
-- #283 Frigid Fragile Fate - Red Evils Over the Ruin -MC,VC- [IoF] tier 4.34: 33 clears
-- #284 Navia Cauldron - From the Spina With Love! [WC2] tier 4.32: 7 clears
-- #285 Explosion Evolution - Darwin's Game [SNR] tier 4.31: 21 clears
-- #286 Lost Shrine - Unsuspecting Hideout [LU2] tier 4.31: 5 clears
-- #287 Chemistry Laboratory - Contamination Lab Survival [IoC] tier 4.31: 9 clears
-- #288 Total Coni Destruction - Total Coni Annihilation [CD] tier 4.3: 2 clears
-- #289 Dark and Muddy Cocktail - Hardest Star of EEE [SM74EEE] tier 4.3: 1 clears
-- #290 Sandy Pure Zone - 12 Daring Coins of the Sand [SMTTZEE] tier 4.3: 0 clears
-- #291 Global Apocalypse - Red Coins [RoW] tier 4.3: 0 clears
-- #292 Bowser's Ultimate Finale - Red Coins [TAIC TR] tier 4.29: 7 clears
-- #293 Vanished Wastelanders - Tri-Dive High Jumper [SNR] tier 4.29: 10 clears
-- #294 Shrine to Nao Tomori - True Love [WC] tier 4.28: 13 clears
-- #295 Oblivion Ashes - Reinforced Path [SMEJ] tier 4.27: 3 clears
-- #296 Snake Zone - Snake Favorites [IoF] tier 4.25: 24 clears
-- #297 Deskented Spabdess - Painful Infection [MQ2K] tier 4.25: 3 clears
-- #298 Bleak and Blank - Frozen Orbit [UT] tier 4.25: 3 clears
-- #299 Eternal Lethality - Star 7 [RoW] tier 4.25: 0 clears
-- #300 Rambi's Reverie - QSLG Trial ft. Double Fire [TWDE] tier 4.22: 25 clears
-- #301 Sandy Quicksandy Desert - 100 Coins [ID64] tier 4.2: 1 clears
-- #302 Pure Devastation - Floatation in A Twisted Form [VQ] tier 4.2: 1 clears
-- #303 Cloudy Sometimes Sunny - Between Sunny And Cloudy [TED] tier 4.2: 1 clears
-- #304 Periligion's Delusion Factory - Red Coins [WC2] tier 4.18: 0 clears
-- #305 Rambi's Reverie - Pillar in the Endless Sky [TWDE] tier 4.18: 23 clears
-- #306 Bloody Towerplains - The First 24 Nightmares [TBV] tier 4.15: 5 clears
-- #307 Dark and Muddy Cocktail - 100 Coins [SM74EEE] tier 4.15: 0 clears
-- #308 Strange Sands - Speed Sliding in the Cavern [DJ] tier 4.15: 0 clears
-- #309 Rainbow Capitalism - 15 Zesty Gyatts From Ohio [NoDum] tier 4.15: 0 clears
-- #310 My First Determination - First Meeting with Invisible Wallkicks [TWDE] tier 4.15: 22 clears
-- #311 Koopa's Desert - 100 Coins [TAIC TR] tier 4.14: 7 clears
-- #312 Crypt of Perseverance - Red Coins [UT] tier 4.13: 3 clears
-- #313 Cosmic Square Garden - 100 Coins [SNR] tier 4.12: 7 clears
-- #314 Lunatic Legacy - Sky Trip -MC- [SMTMR] tier 4.1: 7 clears
-- #315 Enchanted Fortress of Torture - Lovely Red Coins [SM64 IE] tier 4.1: 5 clears
-- #316 Enchanted Fortress of Torture - 100 Coins [SM64 IE] tier 4.1: 5 clears
-- #317 Inside The Nightmare - Red Coins [TBV] tier 4.1: 0 clears
-- #318 Biggie Sands - 12 Coins With A Twist [NoDum] tier 4.1: 0 clears
-- #319 Luminity - Electro Star [WC2] tier 4.1: 0 clears
-- #320 Bowser's Dreamy Promenade - Red Coins [TWDE] tier 4.09: 60 clears
-- #321 Undefined Final Ocean - Red Coins [SMTMR] tier 4.09: 6 clears
-- #322 Madnight Memories - Warp from Wall Wall Melancholy [TWDE] tier 4.09: 26 clears
-- #323 Imitate One's Founder - Secrets [SMEJ] tier 4.08: 4 clears
-- #324 Final Destination - What Can Night For You Mean? [LLT] tier 4.07: 1 clears
-- #325 Empyrean Redoubt - Rare Plateau Floating on the Air [FM] tier 4.07: 2 clears
-- #326 Bowser's Abandoned Memory - Red Coins [IoF] tier 4.06: 18 clears
-- #327 Wall Wall Melancholy - Jealousy of 91 [TWDE] tier 4.06: 28 clears
-- #328 Golden Garder - You Shall Ascent to Tomorrow [VA] tier 4.05: 1 clears
-- #329 Forlorn Crucible - Huge Tower [OM] tier 4.05: 0 clears
-- #330 Crudelo Sphere - Bloody Scream of Rage [SM74EE] tier 4.03: 82 clears
-- #331 Dimension of Realms - Thin Offsets [FM] tier 4.03: 2 clears
-- #332 Get Lost Mario in City Mall - Red Coins [IoC] tier 4.03: 11 clears
-- #333 A New Love - Invisible Holes [WC2] tier 4.03: 0 clears
-- #334 Wall Wall Melancholy - Precipitous Distress [TWDE] tier 4.02: 29 clears
-- #335 Drug Nightmare - 120 Coins [UT] tier 4.02: 7 clears
-- #336 Lost Shrine - Mysterious Gray Building [LU2] tier 4.01: 5 clears
-- #337 Memories of a Lucid Dream - Fantasy Transformed Into Pieces [TtR] tier 4.01: 16 clears
-- #338 Pit of Grief - Lost Gems of a Dreadful Semi-Hell [LU2] tier 4.01: 11 clears
-- #339 Xishuangbanna Rainforest - 64 Coins [MTiC] tier 4: 2 clears
-- #340 Ninja's Hiding Place - 100 Coins [TED] tier 4: 1 clears
-- #341 Desolate Dystopia - Don't Forget Me... [TtR] tier 4: 12 clears
-- #342 Unprecedented Aerial Fortress - Securing of Command of the Air [SMEJ] tier 3.99: 7 clears
-- #343 Realm of Dimensions - SomeBro's Lost Ruby Rings [RoD] tier 3.96: 29 clears
-- #344 Venina - There's No Vay that This is Reality! [SM74E4] tier 3.95: 4 clears
-- #345 Raging Punk Hazard - The Ending of Victory [IoC] tier 3.94: 10 clears
-- #346 Delusional Abyss - Red Coins [LU1.5] tier 3.93: 5 clears
-- #347 Thunder Wall Canyon - God Enel's Judgement [IoC] tier 3.9: 10 clears
-- #348 Wallkick Lesson - Red Coins [CW] tier 3.9: 1 clears
-- #349 Vanished Wastelanders - Railgun [SNR] tier 3.9: 10 clears
-- #350 Floating Fall Mountains - Red Coin Search in the Fall [TAIC2U] tier 3.9: 0 clears
-- #351 Colorful Core - Red Coins [DQT] tier 3.9: 1 clears
-- #352 Destruction - Notice Me Senpai [SM74E6] tier 3.9: 0 clears
-- #353 Madoka Magica Cauldron - Kill Witches, Get Bitches [WC] tier 3.89: 13 clears
-- #354 Bowser's Lost Ruin - Blue Switch Red Block [TWDE] tier 3.89: 19 clears
-- #355 Lost Shrine - ! Box to the Lost Symbol [LU2] tier 3.89: 9 clears
-- #356 Ope Hell - The Slope Returns [SS64] tier 3.88: 1 clears
-- #357 Deformed Emptiness - 100 Coins [SS] tier 3.86: 5 clears
-- #358 Grand Dimensions Tower - The Star [SoR] tier 3.85: 15 clears
-- #359 Galaxy Road - Penguin Race [MTiC] tier 3.85: 1 clears
-- #360 Domination - 100 Coins [SM74E6 2] tier 3.83: 2 clears
-- #361 Battlefield of Doom - 15 Scattered Red Coins [64EE] tier 3.83: 0 clears
-- #362 Violet Apexi - Finding Yourself Obsolete [UT] tier 3.82: 2 clears
+- #363 Keqing's Real Estate - Stellar Restoration [WC2] tier 7.33: 0 clears
+- #364 Twilight Sanctuary - Red Coins [SMEJ] tier 3.81: 9 clears
+- #365 Ninja's Hiding Place - The Path to Advanced Ninja [TED] tier 3.8: 3 clears
+- #366 Bowzer in De Zanctuary - Red Coins [SM74E6] tier 3.8: 1 clears
+- #367 Edils Ylppus Dlo - Red Coins [SM74E4] tier 3.8: 3 clears
+- #368 Dark Obelisk (by Lincrash) - Star At the End [KT2] tier 3.8: 0 clears
+- #369 Lost Dark World - 100 Coins [SM76NE] tier 3.8: 0 clears
+- #370 Ashen Misery - Miserable Troupe [TtR] tier 3.79: 14 clears
+- #371 Mario of Heaven - Complete Frame and 6 Pieces of Material [MoH] tier 3.75: 5 clears
+- #372 Radioactive Realm - 32 Coins of Devistation [SM128 2] tier 3.75: 2 clears
+- #373 Infinite Spite - A Million Hateful Memories [UT] tier 3.74: 5 clears
+- #374 Oblivion Ashes - Precipitous Cliff [SMEJ] tier 3.73: 3 clears
+- #375 Magical Girl Lyrical Nanoha Cauldron - Starlight Breaker [WC] tier 3.73: 14 clears
+- #376 Trickier Sand Land - 12 Sinking Red Coins [TAIC TR] tier 3.72: 5 clears
+- #377 Rainbow Cauldron - The Final Red Coin Adventure [IC] tier 3.72: 8 clears
+- #378 Joy or Sorrow - 120 Coins [TWDE] tier 3.71: 25 clears
+- #379 Hotty Hot Land - Who Painted These Coins Red? DansGame [SM74E6] tier 3.7: 2 clears
+- #380 Victory Cave - I Use Arch btw [VQ] tier 3.7: 1 clears
+- #381 Hell - 50 Coins [TSMBSS64] tier 3.7: 0 clears
+- #382 After the Starstorm - The Last Raindrops [VA] tier 3.7: 0 clears
+- #383 Unprecedented Aerial Fortress - The Secret of Floating Castle [SMEJ] tier 3.69: 7 clears
+- #384 Ancient Night Flourish - Fragments of Stardust [TtR] tier 3.69: 14 clears
+- #385 Lost Segments of a Distant Creation - Trials of Unremarkable Difficulties -VC- [FM] tier 3.68: 4 clears
+- #386 Columbina's Lunar Hideout - Massive Moon Tower [WC2] tier 3.67: 0 clears
+- #387 Melting Snowy Level - Melting Red Coins [TAIC TR] tier 3.66: 6 clears
+- #388 Vanished Wastelanders - Needle Kick [SNR] tier 3.66: 9 clears
+- #389 Victory Kingdom - Precise Wallkicks Introduction [VK] tier 3.65: 2 clears
+- #390 The Lava Hell Reloaded - Explore the Lava Underground [LHR] tier 3.65: 0 clears
+- #391 Obsolete Observatory - Journey to the Stars [SNR] tier 3.64: 23 clears
+- #392 Bonds Toward the Future - A Star of Hope in the Blue Sky [TWDE] tier 3.63: 0 clears
+- #393 Sanctum of the Ovni - Floaty Reds in the Space [SS] tier 3.63: 5 clears
+- #394 Lana's Dream - Souvenirs from a Distant Past [CotE] tier 3.62: 0 clears
+- #395 Bullets Over the Past - Radical Changes are Needed Sometimes [SS] tier 3.61: 4 clears
+- #396 Variety Dimension - Red Coins [KBR2] tier 3.61: 39 clears
+- #397 Devilistic Mansion - Red Coins [LU1.5] tier 3.61: 6 clears
+- #398 Tokyo - Mandatory Retirement [IoC] tier 3.6: 12 clears
+- #399 Tree Trunk Trickery - 100 Coins [FM] tier 3.6: 6 clears
+- #400 Bowser's Lost Ruin - Tricky Wallkicks [TWDE] tier 3.58: 16 clears
+- #401 Remnants of Memory 2 - Visible Future [RoM] tier 3.55: 5 clears
+- #402 Desolate Wilderness - The Mission of A Hero [KTSSRM2024] tier 3.55: 0 clears
+- #403 Sub to Dar Gos - - [MTA] tier 3.55: 0 clears
+- #404 Bowser's Loquacious Promenande - Red Coins [DQP] tier 3.55: 1 clears
+- #405 Bowser's Pingas Pit - Red Coins [SM74E4] tier 3.55: 3 clears
+- #406 Headache Desert - 28 Things Who Will Kill You [SM76NE] tier 3.53: 4 clears
+- #407 Hu Tao Funeral Realm - Afterlife Constellation [WC2] tier 3.53: 0 clears
+- #408 Vanilla Milkshake - The Star [FM] tier 3.53: 7 clears
+- #409 Quotidian Quadrivium - Cubic Chamber [SNR] tier 3.52: 12 clears
+- #410 Polluted Snow Mountain - Absolutely Merciless Crystal [AA] tier 3.52: 0 clears
+- #411 Bowser's Lost Ruin - The Worst of Both Worlds [TWDE] tier 3.51: 17 clears
+- #412 Heaven of Faith - 100 Coins [SotB2] tier 3.51: 20 clears
+- #413 Super Nightmare 64 - Nightmarish Journey [SN64] tier 3.51: 8 clears
+- #414 Bonds Toward the Future - Huge Satellite in Closed Garden [TWDE] tier 3.51: 24 clears
+- #415 A New Love - BLJ Path [WC2] tier 3.5: 0 clears
+- #416 Sandronic Bureau - Pole Tower [WC2] tier 3.5: 0 clears
+- #417 Grand Scorched Ruins - Deshret's Treasure [TtR] tier 3.49: 15 clears
+- #418 Mario of Heaven - Five Secrets and Five Green Devils [MoH] tier 3.48: 6 clears
+- #419 Orange Soda Pits - Cherry Soda Coins [SotB2] tier 3.47: 25 clears
+- #420 Super Mario Can't Stop - Course 14 Star [SMCS] tier 3.46: 5 clears
+- #421 Pure Devastation - Sail the Seas of Torment [VQ] tier 3.45: 1 clears
+- #422 The Beast in the Sweet World - Red Coins [SotB2] tier 3.44: 20 clears
+- #423 Final Destination - Skies Above and Wide [LLT] tier 3.44: 7 clears
+- #424 Bowser's No Promenade - Red Coins [VA] tier 3.43: 2 clears
+- #425 Bowser's Lost Ruin - Top of the Eccentric Room [TWDE] tier 3.42: 17 clears
+- #426 Yuuka's Flower Garden - Yuuka's Treasures [LU2] tier 3.41: 11 clears
+- #427 Sky Pillars - Floating Red Coins [TAIC TR] tier 3.4: 6 clears
+- #428 Koopa's Desert - Koopa's Sandy Red Coins [TAIC TR] tier 3.4: 7 clears
+- #429 Whomp's Obelisks - 100 Coins [SM128] tier 3.4: 1 clears
+- #430 Green Stratosphere - Borders With Heaven [TED] tier 3.4: 3 clears
+- #431 Snowy Stairway Trudge - Inhabitants of the Snowy Bridge [VA] tier 3.4: 1 clears
+- #432 Shoutouts to Scam Likely - Period Currency -From Rev- [SM74EEMR] tier 3.4: 0 clears
+- #433 After the Starstorm - Legendary Magic [VA] tier 3.4: 0 clears
+- #434 Formidable Factory - Manufactured Red Coins [74FF] tier 3.4: 0 clears
+- #435 Renaissance Lair - Treasures of a Renaissance [CotE] tier 3.4: 0 clears
+- #436 Refined Crudelo Paradox Sphere - Red-Hot Scream of the Paradox [AG74EEE] tier 3.39: 7 clears
+- #437 Uranium-Tainted Cave - The Last Survivor in the Cave [AA] tier 3.38: 0 clears
+- #438 Invasion of Chaos - The Yellow Tower's Torture [IoC] tier 3.38: 12 clears
+- #439 Joy or Sorrow - Discolored Cotton Cape [TWDE] tier 3.36: 31 clears
+- #440 Cubic Phobic - Tops of the Thunder Fortress [TWDE] tier 3.36: 25 clears
+- #441 Trials of Faith - Object Shenanigans [LU1.5] tier 3.35: 6 clears
+- #442 Old Scheisshaus Slide - Red Coins [SM74EEMR] tier 3.35: 0 clears
+- #443 ...Hell - Star At the End [PS] tier 3.35: 0 clears
+- #444 Deadly Horror - Comprehensive Red Coins Challenge [SBK64KBS] tier 3.35: 0 clears
+- #445 Mare Tranquillitatis - 100 Coins [SMEJ] tier 3.35: 0 clears
+- #446 Traveling in the Dark - Grab the Spider's Thread [IoF] tier 3.33: 22 clears
+- #447 Ztarded Zanctuary - Red Coins [SM74E6 2] tier 3.33: 2 clears
+- #448 Blind Night - Hyper Speed Walljumping? [TBV] tier 3.33: 2 clears
+- #449 Convenient Conceit Coffin - Frigid Wallkick Labyrinth [CoCoCo] tier 3.32: 20 clears
+- #450 Journey to Deep Space II - Flying for Red Coins [TAIC TR] tier 3.31: 6 clears
+- #451 Empyrean Redoubt - Hand-Curved Pain Over the Firmament [FM] tier 3.3: 2 clears
+- #452 Crudely - My Strategy Verks! [SM74E4] tier 3.3: 5 clears
+- #453 Stevie Wonder Experience - Top Star [SM74EEMR] tier 3.3: 0 clears
+- #454 Danger Glow - 12 Objects of Manipulation -WC MC- [RoW] tier 3.3: 0 clears
+- #455 Luminity - Anemo Star [WC2] tier 3.3: 0 clears
+- #456 Sandronic Bureau - Metal Ball Tower [WC2] tier 3.3: 0 clears
+- #457 Cubic Phobic - 120 Coins [TWDE] tier 3.28: 24 clears
+- #458 Charlotte Cauldron - Red Coins [WC2] tier 3.26: 9 clears
+- #459 Death Valley - Incredibly Shitty Desert Coins [SAB] tier 3.26: 0 clears
+- #460 Beginning the Tragedy - 120 Coins [TWDE] tier 3.26: 24 clears
+- #461 Half Life - 30 Coins 1 Life [HL64] tier 3.25: 4 clears
+- #462 The Cauldron Server - Really Bad Wallkicks [SM74EEMR] tier 3.25: 0 clears
+- #463 Eternal Tortuous Viciosity - Red Coins [LU1.5] tier 3.25: 9 clears
+- #464 The Fischl Fortress - The Prinzessin De Fertilizer [WC2] tier 3.24: 9 clears
+- #465 Ancient Ash - Round Around [SNR] tier 3.24: 25 clears
+- #466 Infernal Complex - Burning Red Hot Coins [TtR] tier 3.24: 14 clears
+- #467 Devil's Abandoned Factory - Red Coins [SMEJ] tier 3.23: 8 clears
+- #468 Quotidian Quadrivium - Clumsy Cubes [SNR] tier 3.21: 12 clears
+- #469 Lost Segments of a Distant Creation - Cosmic Square Reincarnation [FM] tier 3.21: 4 clears
+- #470 Shattered Sky - Star At the End [SMXF] tier 3.2: 1 clears
+- #471 Stevie Wonder Experience - Red Coins [SM74EEMR] tier 3.2: 0 clears
+- #472 Aberrant Abrasive Ability - The Perfect Box Jumping [SMEJ] tier 3.18: 4 clears
+- #473 Ultra Lava Soils - WTF Parkout on the Sky [TBV] tier 3.18: 2 clears
+- #474 Laundry Sphere - Please Wash the Dishes [VA] tier 3.18: 0 clears
+- #475 Project Viper - You Did It !!!!! [PV] tier 3.18: 0 clears
+- #476 Dreams of Sakura - Coni's Coins [TtR] tier 3.17: 15 clears
+- #477 Ayaka's Domination - Ayakannihiliation [WC2] tier 3.17: 0 clears
+- #478 Es Phero - Figment of Depression [LU1.5] tier 3.16: 6 clears
+- #479 The Plate Panic - Test of Luck [CW] tier 3.15: 2 clears
+- #480 Time Star Shrine - Red Coins [FE] tier 3.15: 0 clears
+- #481 Slaughter Sphere - 8 Dumb Ways to Die [SM74TYAEE] tier 3.15: 0 clears
+- #482 Ultra Sky - An Extremely Small Road [SM76NE] tier 3.15: 0 clears
+- #483 Lost Hopes - Metal Mario Returns Briefly [UT] tier 3.13: 4 clears
+- #484 Subterranean City Flame - Bottomless Cradle [TWDE] tier 3.13: 26 clears
+- #485 Periligion's Dream - Sum of Yoshi's Lost Tax Fraud [IC] tier 3.12: 6 clears
+- #486 Inside the Dead Tree - Deteriorated Seeds of Cruelty [BSvol1] tier 3.1: 3 clears
+- #487 Mario of Heaven - Perfect Controluck Wallkick [MoH] tier 3.1: 10 clears
+- #488 Remnants of Memory 2 - Mokkyun Request [RoM] tier 3.1: 4 clears
+- #489 Holy Escape - Holy Escape [UT] tier 3.1: 1 clears
+- #490 Deteriorated Astral Plane - Return to Castle Nostalgie [CotE] tier 3.1: 0 clears
+- #491 Vast Valley - Nicolas Cage [SNR] tier 3.08: 22 clears
+- #492 Invasion of Chaos - Red Tower [IoC] tier 3.07: 12 clears
+- #493 Cubic Phobic - March on Burnt Quicksand [TWDE] tier 3.07: 24 clears
+- #494 My First Determination - The Grill Construction [TWDE] tier 3.04: 24 clears
+- #495 Convenient Conceit Coffin - Course 3 Star [CoCoCo] tier 3.03: 9 clears
+- #496 Cubic Phobic - Cubic Castle Collapse [TWDE] tier 3.02: 26 clears
+- #497 Divine Sentence - Tremendous Tower [SNR] tier 3.02: 13 clears
+- #498 Sanctum of the Ovni - 100 Coins [SS] tier 3.01: 5 clears
+- #499 Ultra Lava Soils - 130 Coins [TBV] tier 3: 2 clears
+- #500 Aftershock Nightmare - Star 6 [RoW] tier 3: 0 clears
+- #501 Final Destination - The Peace Inside of You [LLT] tier 2.98: 1 clears
+- #502 Turquo-Ice Land - 41 Extreme Hard Red Coins [SM76NE] tier 2.98: 6 clears
+- #503 Brave Man Last Path - Secrets [IoC] tier 2.98: 8 clears
+- #504 Perpetual Megacity - Perpetual Megatomb's Secrets [LU2] tier 2.96: 7 clears
+- #505 Snowbird Challenge - The Star [FM] tier 2.95: 5 clears
+- #506 Ruined Relics of Time - King of the Dead [CotE] tier 2.95: 0 clears
+- #507 Dream on Fire - Dreaming Box Star [UT] tier 2.95: 4 clears
+- #508 Cold Depression Valley - Miserable Red Coins [GSoM] tier 2.94: 6 clears
+- #509 Ancient Sand Valley - Not as Sadistic as Djonk's Junk But Still Sadistic Currency of the Sands [BSvol1] tier 2.93: 6 clears
+- #510 Unprecedented Aerial Fortress - Go Around, Go Around [SMEJ] tier 2.93: 7 clears
+- #511 Fort Maladie - Zig Zag It Up [LU2] tier 2.93: 2 clears
+- #512 Peaceful Silent Snow - Impossible Reds [KBR] tier 2.92: 28 clears
+- #513 Bleak and Blank - The Burn Before Oblivion [UT] tier 2.92: 3 clears
+- #514 Sacred Blue Kingdom - Forgotten Limits of a Lost Reality -MC-VC- [LU1.5] tier 2.91: 15 clears
+- #515 Purple Switch Palace - Red Coins [VQ] tier 2.9: 1 clears
+- #516 Yoimer's Firework Switch - Secrets [WC2] tier 2.9: 8 clears
+- #517 The Gate of the Good - Spell to Seal Away All Evil [TGotG] tier 2.9: 6 clears
+- #518 Wings of Icarus - Extremely Precise Parkour [SMEJ] tier 2.89: 8 clears
+- #519 Toxic Shroomland - Maximum Toxicity Coins -MC-WC- [KBR2] tier 2.89: 42 clears
+- #520 Kaze DE - Soda Steak [VA] tier 2.88: 3 clears
+- #521 Cosmic Square Garden - Invisible Sensation [SNR] tier 2.87: 12 clears
+- #522 Perpetual Megacity - Perpetual Kicking in the Sky [LU2] tier 2.87: 7 clears
+- #523 Crypt of Acceptance - Red Coins [UT] tier 2.86: 8 clears
+- #524 Dark Shrine - Great Sum of a Darkness World [LU1.5] tier 2.86: 6 clears
+- #525 Yths Flamey Fuccbox - Red Coins [SM74EEE] tier 2.85: 1 clears
+- #526 Feels MonkaGiga Man - Red Coins [SM74E6 2] tier 2.85: 3 clears
+- #527 Sky Gate Valley - Please Give Up This Reds [MTiC] tier 2.85: 1 clears
+- #528 Rainbow Shadows - 130 Coins [TBV] tier 2.85: 0 clears
+- #529 Everlastincheese - Cessna 172 Mission for Expert Developer Soft [WTFCA] tier 2.85: 1 clears
+- #530 Alluring Diadem - Red Coins [KBR2] tier 2.83: 37 clears
+- #531 New Subterranean Base - Cherry Coins Here??? [SotB2.5] tier 2.83: 20 clears
+- #532 Heaven of Faith - Miracle Secrets [SotB2] tier 2.83: 20 clears
+- #533 Land of the Rising Sun - Wallkick Road of Exotic Grounds [LLT] tier 2.83: 10 clears
+- #534 Infinite Spite - Cog in an Ant Farm [UT] tier 2.82: 5 clears
+- #535 The Final Challenge - Red Coins [KBR] tier 2.82: 31 clears
+- #536 Constellation Canopy - Master Quest 2 [DQT] tier 2.82: 2 clears
+- #537 Medieval Maroon Complex - Wing Cap Star [LU2] tier 2.81: 0 clears
+- #538 Dust Cap of Torment - Red Coins [Sm128 2] tier 2.8: 1 clears
+- #539 Spectral Shadows - The Beginning of Wrath [RoW v0.5] tier 2.8: 0 clears
+- #540 Medieval Maroon Complex - Precise Long Jump [LU2] tier 2.8: 0 clears
+- #541 Luminity - Hydro Star [WC2] tier 2.8: 0 clears
+- #542 Prisma Parallel Universe - Radiant King Bob-omb Showdown [PPU] tier 2.8: 0 clears
+- #543 Symmetrical Mossy Ruins - Gauntlet of Hope and Despair [SSoW] tier 2.79: 22 clears
+- #544 Mysterious Cliff Village - Inherited Red Treasures [SMEJ] tier 2.78: 11 clears
+- #545 Untiltomorrow.exe - Matrices of Tomorrow [UT] tier 2.77: 9 clears
+- #546 Violet Apexi - Are We Its Friend? [UT] tier 2.77: 2 clears
+- #547 Bleak and Blank - Reddish Infernal Room [UT] tier 2.77: 0 clears
+- #548 Wall Wall Melancholy - Detour to Traumatic Tragedy [TWDE] tier 2.76: 31 clears
+- #549 Dark Shrine - Sum of the Infinite Horizon [SM64 LU] tier 2.75: 13 clears
+- #550 Perpetual Megacity - Perpetual Floating Megahouse [LU2] tier 2.75: 2 clears
+- #551 Strange Sands - The Past Less Travelled [DJ] tier 2.75: 0 clears
+- #552 Medieval Maroon Complex - Metal Cap Star [LU2] tier 2.75: 0 clears
+- #553 Tampering Distortion - Eyeball 2.0 [IoC] tier 2.74: 9 clears
+- #554 Joy or Sorrow - TsucnenT Brothers [TWDE] tier 2.74: 30 clears
+- #555 Night Attack on Periligion's Base - Red Coins [WC2] tier 2.73: 7 clears
+- #556 Aberrant Abrasive Ability - Double Jet Lavabounce [SMEJ] tier 2.73: 5 clears
+- #557 Remnants of Memory - A Collection of Triangular Pyramids [RoM] tier 2.72: 3 clears
+- #558 Infinite Exosphere - Everlasting Exotraverse [LU2] tier 2.71: 9 clears
+- #559 Wall Wall Melancholy - Magnitude Obsession [TWDE] tier 2.71: 33 clears
+- #560 Wings of Icarus - Crossover Arch Wallkick [SMEJ] tier 2.71: 7 clears
+- #561 The Darkness Nova - 100 Coins [SNR] tier 2.71: 10 clears
+- #562 Ass Punishment - Brown 5-Way Too Brown for C7? [SB2] tier 2.7: 9 clears
+- #563 Sacred Sky - Red Coins [SNR] tier 2.7: 10 clears
+- #564 Curry Desert - Red Coins [SMXF] tier 2.7: 2 clears
+- #565 Green Stratosphere - Leopalace in the Sky [TED] tier 2.7: 3 clears
+- #566 Color-Blind Age - Alcove Star [TBV] tier 2.7: 3 clears
+- #567 Dum Letters - 100 Coins [NoDum] tier 2.7: 0 clears
+- #568 System of an Inferno - Hellfire Red Coins [74FF] tier 2.7: 0 clears
+- #569 Acid Terrace - 1 in Every 1 Trillion Survive This [RoW] tier 2.7: 0 clears
+- #570 Keqing's Real Estate - Gathering Electro Particles [WC2] tier 2.7: 0 clears
+- #571 Maroon Wasteland - Red Coins (Demo Version) [LU2] tier 2.7: 0 clears
+- #572 Secret Stars - Impossible Boxes [ZotZ] tier 2.7: 2 clears
+- #573 Perpetual Megacity - Perpetual Bounce Precision [LU2] tier 2.7: 3 clears
+- #574 Columbina's Lunar Hideout - Metal Cap Star [WC2] tier 2.7: 0 clears
+- #575 IoF Residential Areas - Be a Thief [IoF] tier 2.69: 32 clears
+- #576 Bowser's Japanese Fortress - Red Coins [IoC] tier 2.69: 8 clears
+- #577 Skylong Fortress - The Roundabout Fortress [MQ2K] tier 2.68: 1 clears
+- #578 Hu Tao Funeral Realm - Coffin Watcher [WC2] tier 2.68: 0 clears
+- #579 Pit of Panga - P-Break [KTSSRM2024] tier 2.68: 0 clears
+- #580 Bad End Chuckya World - Marine Dropped Pearl [IoC] tier 2.67: 10 clears
+- #581 Dream on Fire - Dangerous Flame Thrower [UT] tier 2.67: 4 clears
+- #582 Bullets Over the Past - 100 Coins [SS] tier 2.67: 4 clears
+- #583 Remnants of Memory 2 - Wall Kick High Challenge [RoM] tier 2.67: 4 clears
+- #584 Queen Spider Nests - Dancing Muffet Puppet [IoC] tier 2.67: 10 clears
+- #585 Medieval Maroon Complex - Shell Star [LU2] tier 2.66: 0 clears
+- #586 Mare Tranquillitatis - Trembling and Freezing Star [SMEJ] tier 2.66: 9 clears
+- #587 Bruh Branctuary - Red Coins [AG74EEE] tier 2.65: 6 clears
+- #588 Vipers Last Memories - Red Coins [VK] tier 2.65: 0 clears
+- #589 Ultra Sky - Transparent Box Behind The Rhombus [SM76NE] tier 2.65: 0 clears
+- #590 Torture Nexus - Vengeful Spirit's Revenge [TtR] tier 2.64: 14 clears
+- #591 Fort Maladie - Slope Slope Slope [LU2] tier 2.63: 2 clears
+- #592 Frozen Hopes - Northwest Structures [UT] tier 2.63: 5 clears
+- #593 Domination - Insanely Hard Secrets [SM74E6 2] tier 2.63: 2 clears
+- #594 Unnerfed Normal - Star at the End [UN] tier 2.63: 5 clears
+- #595 Gloomy Heart - Divine Worth [RtD] tier 2.62: 0 clears
+- #596 Acidic Arsenic Swamp - Acidic Journey in the Arsenic Swamp [LU2] tier 2.61: 11 clears
+- #597 Bovine Sentence - Heights Bovine [WC2] tier 2.61: 6 clears
+- #598 Lost Segments of a Distant Creation - Outerspace Flash Dash [FM] tier 2.61: 4 clears
+- #599 Forgotten Mausoleum - Glowing Hourglass [TED] tier 2.6: 4 clears
+- #600 Burning Radiant Peaks - Search for the Burning Pink Buddies [BSvol1] tier 2.6: 6 clears
+- #601 Super 8 Final Galaxy - First Torture to the Castle [LZJGT] tier 2.6: 1 clears
+- #602 Mini Castle Bleck - Red Coins [SRMCD] tier 2.6: 3 clears
+- #603 Rainbow Shadows - Platform Ride Jump [TBV] tier 2.6: 0 clears
+- #604 Rainbow Shadows - A Hole on the Wall [TBV] tier 2.6: 0 clears
+- #605 System of A Slidey Town - The Town Inside Me [SM74EEMR] tier 2.6: 0 clears
+- #606 Transparent Obscure Ruins - The Shiny Objects [SM76NE] tier 2.6: 0 clears
+- #607 Forbidden Cave - Nonsensical Walljumps -VC- [MatFA II] tier 2.6: 0 clears
+- #608 Katze Please Precipitous Distress - The Impossible Path Beyond the Boxes [VA] tier 2.6: 0 clears
+- #609 Cubic Phobic - Whomp's Lost Article [TWDE] tier 2.59: 34 clears
+- #610 Furina Cauldron - Death Floor Theatrics [WC2] tier 2.58: 0 clears
+- #611 Bowser's Final Promenade - Quicksand Ledgegrabs [SMTW] tier 2.57: 91 clears
+- #612 Wall Wall Melancholy - Contrasting Complex [TWDE] tier 2.56: 41 clears
+- #613 Phantasmagoria of Eastern Night - Red Coins [SMTMR] tier 2.56: 11 clears
+- #614 Wings of Icarus - Vanishing Wings Soar the Valley [SMEJ] tier 2.55: 7 clears
+- #615 Blue Wistful Sky - Shrine of the Endless Storm [VQ] tier 2.55: 1 clears
+- #616 Ultra Sky - Walljumping And The Small Boxes [SM76NE] tier 2.55: 0 clears
+- #617 Bowser's Lost Ruin - Perilous Pipe Platforming [TWDE] tier 2.55: 20 clears
+- #618 Feigned Cruelty Sanctum - Red Coins in Space [KBR2] tier 2.55: 45 clears
+- #619 Bowser's Battle Tower - Red Coins [IoF] tier 2.54: 25 clears
+- #620 Infinite Spite - Altitude Sickness [UT] tier 2.54: 5 clears
+- #621 Remnants of Memory - Thin Wall Kick Again [RoM] tier 2.54: 4 clears
+- #622 Fort Maladie - Janitorial Duty [LU2] tier 2.53: 2 clears
+- #623 Mare Tranquillitatis - Thin Wallkicks in Lunar Mare [SMEJ] tier 2.53: 9 clears
+- #624 Lost Ghetto Town - Ghetto 12 Red Coins [NoDum] tier 2.53: 0 clears
+- #625 Soulless Mountain - Red Cover in White Mist [MatFA II] tier 2.53: 0 clears
+- #626 Snowy Heavens - Heavenly Snow Algae [SMEJ] tier 2.52: 15 clears
+- #627 Geometrical Glacier - Red Coins [SNR] tier 2.5: 26 clears
+- #628 Mysterious Cliff Village - Secrets Under the Village [SMEJ] tier 2.5: 12 clears
+- #629 Color-Blind Age - Box in the Nowhere [TBV] tier 2.5: 2 clears
+- #630 Violet Apexi - For once, I am not to blame [UT] tier 2.5: 2 clears
+- #631 Volcanic Diamond Cave - Reds in the Depths of the Cave -MC-VC- [MatFA] tier 2.5: 0 clears
+- #632 Bowser's Red Fortaleza - Red Coins [RoW] tier 2.5: 0 clears
+- #633 Surreal Ascended Devotion - Secrets [CotE] tier 2.5: 0 clears
+- #634 Prisma Parallel Universe - Thins DX [PPU] tier 2.5: 0 clears
+- #635 Perpetual Megacity - 100 Coins [LU2] tier 2.49: 8 clears
+- #636 Vanished Wastelanders - Launcher's Fuse [SNR] tier 2.49: 10 clears
+- #637 Snow Icy Galaxy - 100 Coins [LZJGT] tier 2.48: 2 clears
+- #638 Weegee Hut Jr's - 15 Bullshit ! Boxes [NoDum] tier 2.48: 0 clears
+- #639 Lost Hopes - Buildings Swallowed Up [UT] tier 2.47: 4 clears
+- #640 Yellow Cauldron - 18 Coins for your Insanity [IC] tier 2.47: 6 clears
+- #641 Joy or Sorrow - Invitation of the Ancient Castle [TWDE] tier 2.47: 34 clears
+- #642 Oogly Fake Balls Boo - Hemorrhoids [SB2] tier 2.46: 7 clears
+- #643 Ruby Rose Cauldron - Ruby Rose-Red Coins of RWBY [WC] tier 2.46: 10 clears
+- #644 An Icicle - 100 Coins [SM74E6] tier 2.45: 1 clears
+- #645 Spectral Harbor - Free-Spirited Red Coins [SRMCD] tier 2.45: 3 clears
+- #646 Rainbow Shadows - The Crossing of Pain [TBV] tier 2.45: 0 clears
+- #647 Rainbow Capitalism - 100 Coins [NoDum] tier 2.45: 0 clears
+- #648 Pain Sphere - Boxes of Failure [SM74TYAEE] tier 2.45: 0 clears
+- #649 Pure Snow Zone - 12 Precarious Coins of the Pure [SMTTZEE] tier 2.45: 0 clears
+- #650 Transparent Obscure Ruins - 100 Coins [SM76NE] tier 2.45: 0 clears
+- #651 A New Love - Polekick Quartet [WC2] tier 2.45: 0 clears
+- #652 Mare Tranquillitatis - The Castle Where the Rabbit Lives [SMEJ] tier 2.45: 10 clears
+- #653 Perpetual Megacity - Perpetual Sacrifice Ritual [LU2] tier 2.44: 8 clears
+- #654 Violet Apexi - The Purple Tide Lures [UT] tier 2.43: 2 clears
+- #655 Hu Tao Funeral Realm - The Funeral Parlor's Secret [WC2] tier 2.43: 0 clears
+- #656 Infinite Exosphere - Extinct Instinct [LU2] tier 2.43: 8 clears
+- #657 Cosmic Square Garden - Shoot Down Shooting Star [SNR] tier 2.43: 11 clears
+- #658 Bowser's Final Promenade - Red Coins [SMTW] tier 2.4: 90 clears
+- #659 Chimera Ocean - Gay SS Rank 2.0 [SS'] tier 2.4: 0 clears
+- #660 Mare Tranquillitatis - Bridge of Purifications [SMEJ] tier 2.4: 10 clears
+- #661 Super 8 Final Galaxy - TAS of Flying and Field [LZJGT] tier 2.4: 1 clears
+- #662 Green Stratosphere - Lonely Turret [TED] tier 2.4: 3 clears
+- #663 Color-Blind Age - Actual Top of the Level [TBV] tier 2.4: 2 clears
+- #664 Bleck's Bodacious Bayou - Top Star [SRMCD] tier 2.4: 3 clears
+- #665 Bowser's Rainbow Realm - Secrets [SM74TYAEE] tier 2.4: 0 clears
+- #666 Transparent Obscure Ruins - Transparent Floors [SM76NE] tier 2.4: 0 clears
+- #667 Acid Terrace - Journey to the Death [RoW] tier 2.4: 0 clears
+- #668 Quotidian Quadrivium - Cubic Wasteland [SNR] tier 2.4: 13 clears
+- #669 Exotic Danger - Spicy Red Coins [KBR] tier 2.39: 29 clears
+- #670 Devastation Destination - Bloodred Devastation -VC- [GG] tier 2.39: 5 clears
+- #671 Ozzie's Silly Adventure - Overworld Star (Viper Edition) [OSA] tier 2.39: 4 clears
+- #672 Broken Crystal Land - Search for the Burning Red Coins [TAIC] tier 2.38: 4 clears
+- #673 Quotidian Quadrivium - Burning Cube Climb [SNR] tier 2.38: 13 clears
+- #674 Ope Hell - Find the 42 Red Coins [SS64] tier 2.38: 1 clears
+- #675 Rushing Destiny - Red Coin Rush Marathon -MC- [FM] tier 2.37: 2 clears
+- #676 Corrupted Dark Limbo - Red Amulets in the Darkness [GG] tier 2.36: 5 clears
+- #677 Dream on Fire - Heptagon Wallkicks [UT] tier 2.35: 3 clears
+- #678 It Is Currently Snowing - Box Party [TWWW] tier 2.35: 0 clears
+- #679 Pluto's Challenge - Renaissance of the Beloved [PC] tier 2.35: 0 clears
+- #680 Eternal Lethality - Star 4 [RoW] tier 2.35: 0 clears
+- #681 Columbina's Lunar Hideout - Invisible Fire Spewer [WC2] tier 2.35: 0 clears
+- #682 Ninja's Hiding Place - Eccentrics are good at Adjusting [TED] tier 2.33: 5 clears
+- #683 Eternal Tortuous Viciosity - Crossover Canyon [LU1.5] tier 2.33: 8 clears
+- #684 Cloudy Sometimes Sunny - Cliffhanger Dimension Dive [TED] tier 2.33: 2 clears
+- #685 Cloudy Sometimes Sunny - Not Very Gentle Mountain Roads [TED] tier 2.33: 2 clears
+- #686 Sandsky for Koenigsegg - Red Coins [WTFCA] tier 2.33: 1 clears
+- #687 Nilou Cauldron - Blooming Red Coins [WC2] tier 2.33: 9 clears
+- #688 Luminium Memories - Remnant of SM74 Reds [BSvol1] tier 2.32: 8 clears
+- #689 Frozen Hopes - Northeast Rooftops [UT] tier 2.3: 5 clears
+- #690 Strange Sands - Pleasure Test [DJ] tier 2.3: 0 clears
+- #691 Red Dead Redepthtion - Red is Dead Coins [SM74EEMR] tier 2.3: 0 clears
+- #692 Spectral Shadows - Top of the Central Tower [RoW v0.5] tier 2.3: 0 clears
+- #693 Ministry of Satan - Mind Breaker [CotE] tier 2.3: 0 clears
+- #694 Lost Segments of a Distant Creation - Greyscale Roundabout -MC- [FM] tier 2.3: 4 clears
+- #695 Mualani Cauldron - Secrets [WC2] tier 2.28: 0 clears
+- #696 Floating Sky Beach Island - Red Coins [RtD] tier 2.28: 0 clears
+- #697 Imitate One's Founder - Star 6 [SMEJ] tier 2.27: 4 clears
+- #698 Bowser's Lost Ruin - The Perfect Lavabounce [TWDE] tier 2.26: 20 clears
+- #699 Machinationsville - 9 Patterns of Eternal Pain [VR] tier 2.26: 7 clears
+- #700 Infinite Spite - Breach the Joy Wall [UT] tier 2.25: 5 clears
+- #701 Stem Major - Are You Kidding Me, 39 Reds? [VA] tier 2.25: 2 clears
+- #702 Color-Blind Age - Top of the Level [TBV] tier 2.25: 3 clears
+- #703 Bowser's Goon Cave - Red Coins [NoDum] tier 2.25: 0 clears
+- #704 Literally Celeste - 100 Coins [SM74EEMR] tier 2.25: 0 clears
+- #705 Gauntlet of the Gods - Wing Cap Star [SM74TYAEE] tier 2.25: 0 clears
+- #706 Ultra Sky - 100 Coins [SM76NE] tier 2.25: 0 clears
+- #707 Overworld 3 - Red Coins [TWDE] tier 2.24: 11 clears
+- #708 Pillars of Pain - Red Pain Rain [LU2] tier 2.24: 15 clears
+- #709 Infinite Exosphere - Altitude Aptitude [LU2] tier 2.24: 10 clears
+- #710 Vanish Cap Lava Maze - Red Coins [ZotZ] tier 2.23: 3 clears
+- #711 A Donderful Happy Dream - Discolored ADHD Castles [JCBH3] tier 2.23: 0 clears
+- #712 Fragments of Treasure - Top of the Fragments [IoF] tier 2.23: 18 clears
+- #713 Ninja's Hiding Place - Shobon's Melancholy [TED] tier 2.23: 5 clears
+- #714 Infinite Exosphere - Unethical Exotrickery Spawn [LU2] tier 2.22: 8 clears
+- #715 Stupid Death at Agy's House - 100 Coins [SM74E4] tier 2.2: 3 clears
+- #716 Edils Ytsud Dlo - Metal Boxes [SM74E6] tier 2.2: 1 clears
+- #717 Alien City Galaxy - 100 Coins [LZJGT] tier 2.2: 1 clears
+- #718 Eccentric Excavation - Arenaceous Red Coins [74FF] tier 2.2: 2 clears
+- #719 Pure Aggravation - Hopeless Insanity [VQ] tier 2.2: 2 clears
+- #720 Ambience of Destination - Carpet.mp5 [VB] tier 2.2: 1 clears
+- #721 Yellow Switch Palace - Red Coins [VQ] tier 2.2: 2 clears
+- #722 Color-Blind Age - Random Star in the Middle [TBV] tier 2.2: 2 clears
+- #723 Color-Blind Age - Metal Box Star [TBV] tier 2.2: 3 clears
+- #724 Ninja's Hiding Place - Clear Walls may not be parallel [TED] tier 2.2: 5 clears
+- #725 Bleak and Blank - Greenish Polygons [UT] tier 2.2: 3 clears
+- #726 Solemn Judgment - Red Coins [RtD] tier 2.2: 0 clears
+- #727 Finally, the Third Sphere - The True Final Nightmare... [KR3] tier 2.2: 0 clears
+- #728 Transparent Obscure Ruins - Hidden on a Wall [SM76NE] tier 2.2: 0 clears
+- #729 Absolute Red Sky - Thinly-Sliced Walljumps [MatFA II] tier 2.2: 0 clears
+- #730 Bowser's Grey Fortaleza - Red Coins [RoW] tier 2.2: 0 clears
+- #731 Acid Terrace - Game of the Lava Road Part 99999 [RoW] tier 2.2: 0 clears
+- #732 Infrared Paradise - Star 4 [RoW] tier 2.2: 0 clears
+- #733 Violet Apexi - This Event's Apex [UT] tier 2.2: 2 clears
+- #734 Stardust Constipation - Interstellar Infinity [KTSSRM2024] tier 2.19: 0 clears
+- #735 MongLee - - [M2] tier 2.19: 0 clears
+- #736 Boo's Private Jails - Free the Red Coins! [KBR] tier 2.19: 27 clears
+- #737 Watched Pot - The Worst of All Worlds [MQ2K] tier 2.18: 2 clears
+- #738 Convenient Conceit Coffin - Course 2 Star [CoCoCo] tier 2.18: 14 clears
+- #739 Along Changjiang River - Appreciate Water at Dujiangyan [MtIC] tier 2.18: 2 clears
+- #740 Blue Switch Palace - Red Coins [VQ] tier 2.18: 2 clears
+- #741 Lost Hopes - Abandoned City Clouds [UT] tier 2.17: 4 clears
+- #742 Quotidian Quadrivium - Ridiculous Ramps [SNR] tier 2.17: 12 clears
+- #743 Mare Tranquillitatis - Craters and Burning Cylinders [SMEJ] tier 2.17: 9 clears
+- #744 The Darkness Nova - Formation C [SNR] tier 2.16: 12 clears
+- #745 Bowser's Babylon - Star 3 [SNR] tier 2.15: 12 clears
+- #746 Delusional Abyss - Curved Wallkicks [LU1.5] tier 2.15: 4 clears
+- #747 Castle of Darkness - Depressing Coin Hunt [SoR] tier 2.15: 11 clears
+- #748 Into The Underworld - Secrets of Satan's Cradle [GG] tier 2.15: 5 clears
+- #749 Acidic Arsenic Swamp - Acidic Secrets of the Storm [LU2] tier 2.15: 12 clears
+- #750 Gauntlet of the Gods - Tower Star [SM74TYAEE] tier 2.15: 0 clears
+- #751 Transparent Obscure Ruins - The Black Way [SM76NE] tier 2.15: 0 clears
+- #752 Eternal Lethality - Star 1 [RoW] tier 2.15: 0 clears
+- #753 Fake Fate Fragment - Frozen Hourglass [FM] tier 2.13: 6 clears
+- #754 Bowser's Land of Tragedy - Balance of Motion and Stillness 1.5 [TW1.5] tier 2.13: 2 clears
+- #755 Bowser's Babylon - Star 5 [SNR] tier 2.12: 13 clears
+- #756 Bleak and Blank - Hidden Sight at the Top [UT] tier 2.12: 3 clears
+- #757 Roseate Permafrost - Frozen Roseate Despair [CotE] tier 2.12: 0 clears
+- #758 Infinite Spite - Haunted Heave Ho [UT] tier 2.11: 5 clears
+- #759 Cap Rush - Vanish Cap Star [TAIC2U] tier 2.1: 1 clears
+- #760 Remnants of Memory 2 - Visible or Invisible [RoM] tier 2.1: 4 clears
+- #761 Remnants of Memory 2 - Eternal Spiral [RoM] tier 2.1: 4 clears
+- #762 The Roof of the World - Summit of Qomolangma [MTiC] tier 2.1: 1 clears
+- #763 Bleck's Bodacious Bayou - Red Coins [SRMCD] tier 2.1: 3 clears
+- #764 Global Apocalypse - Star 3 [RoW] tier 2.1: 0 clears
+- #765 Columbina's Lunar Hideout - Secret [WC2] tier 2.1: 0 clears
+- #766 Corrupted Dream - The Star [FM] tier 2.08: 3 clears
+- #767 Land of the Boo's - Rare Commitment [KBR] tier 2.08: 27 clears
+- #768 Aberrant Abrasive Ability - Secrets [SMEJ] tier 2.08: 8 clears
+- #769 Medieval Maroon Complex - Secrets [LU2] tier 2.08: 0 clears
+- #770 Swirling Tsurreal Doom - Pillars [MQ2K] tier 2.07: 2 clears
+- #771 Strange Sands - Calamitous Cavern [DJ] tier 2.06: 24 clears
+- #772 Lost Hopes - Comforting Grove [UT] tier 2.06: 4 clears
+- #773 The Perfect Nightmare - The Perfect Run [SHB] tier 2.06: 6 clears
+- #774 Bright and Early OJ - Slap [SM74EEE] tier 2.05: 1 clears
+- #775 Rainbow Shadows - Very Fire [TBV] tier 2.05: 0 clears
+- #776 Lost Ghetto Town - 100 Coins [NoDum] tier 2.05: 0 clears
+- #777 Dum Letters - What is Red And Spherrical? [NoDum] tier 2.05: 0 clears
+- #778 Cliff of Cliffs - Extreme Red And Single Coin Hunt [SM74E6] tier 2.05: 0 clears
+- #779 Bowser's Bodacious Botany - Box Star [SM74EEMR] tier 2.05: 0 clears
+- #780 Skycastle 64 - 100 Coins [SC64] tier 2.05: 0 clears
+- #781 Forbidden Cave - From One Side to Another -MC- [MatFA II] tier 2.05: 0 clears
+- #782 Remnants of Memory - Frustrated Yoshi Circuit [RoM] tier 2.03: 3 clears
+- #783 Violet Apexi - Quotes from a Friend [UT] tier 2.03: 2 clears
+- #784 Bleak and Blank - Yellowish Adventure [UT] tier 2.03: 3 clears
+- #785 Trigonophobia - Star At the ENd [SNRR] tier 2.03: 0 clears
+- #786 Bullies Sportzplatz - Firsty Star [RITE] tier 2.02: 8 clears
+- #787 God Sky Field - Eternal Sky Travel [IoC] tier 2.01: 12 clears
+- #788 Frozen Hopes - Clouds of a Frozen City [UT] tier 2.01: 5 clears
+- #789 Mystic Infernal Sky - The Triple Wallkick Spiral of Death [LLT] tier 2: 2 clears
+- #790 Tall, Tall, Melancholy - Frightful Wallkick Coins [SS0] tier 2: 2 clears
+- #791 Journey to Deep Space - 100 Coins [TAIC] tier 2: 4 clears
+- #792 Green Stratosphere - Serpentine Lavabounce [TED] tier 2: 3 clears
+- #793 Oblivion Ashes - Spider's Ballooning Cave [SMEJ] tier 2: 3 clears
+- #794 Drug Nightmare - Resort of Final Resorts [UT] tier 2: 7 clears
+- #795 Mario's Mysterious Multitask - Level 2 Star [MMM] tier 2: 0 clears
+- #796 Rainbow Shadows - The Anti-Social Hexagon [TBV] tier 2: 0 clears
+- #797 Ultra Sky - Show Me Your Skills [SM76NE] tier 2: 0 clears
+- #798 Spectral Shadows - 130 Coins [RoW] tier 2: 0 clears
+- #799 Global Apocalypse - Star 4 [RoW] tier 2: 0 clears
+- #800 Renaissance Lair - At the Speed of Light [CotE] tier 2: 0 clears
+- #801 Akuro's Nightmare - Red Coins [IoF] tier 1.99: 35 clears
+- #802 Toasted Coast - Collecting the Legacy Flags [SMTW] tier 1.98: 120 clears
+- #803 Swirling Tsurreal Doom - Secrets [MQ2K] tier 1.98: 1 clears
+- #804 Reason or Absurd - 100 Coins [IoF] tier 1.98: 17 clears
+- #805 Purple Grass Checkered Shitland idk - WE LOVE TEDIOUS SEARCHES, KATZUH!!! [SHB] tier 1.98: 6 clears
+- #806 Cosmic Square Garden - Buster Cube Misery [SNR] tier 1.98: 11 clears
+- #807 Acidic Ascension - Confluenced Congression [FE] tier 1.98: 0 clears
+- #808 Discolored Madness - A Mass Amount of Coins [SR2 NoD] tier 1.97: 39 clears
+- #809 Isles of Isolation - Red Coins [LU1.5] tier 1.97: 14 clears
+- #810 Crudelo Sphere - Morbid Deadly Puzzle [SM74EE] tier 1.97: 72 clears
+- #811 Shin3 - Colored Sky Castles [VA] tier 1.97: 3 clears
+- #812 Journey to Deep Space - Top of the Galaxy [TAIC] tier 1.96: 4 clears
+- #813 Es Phero - Figment of Desperation [LU1.5] tier 1.96: 7 clears
+- #814 Hatsune Miku Cauldron - 39 Music! [WC] tier 1.95: 15 clears
+- #815 Bowser's Torturous Desert - Red Coins [Sm128 2] tier 1.95: 1 clears
+- #816 Galaxy Road - Star 1 [MTiC] tier 1.95: 3 clears
+- #817 Edils Ytsud Dlo - Metal Box Star [SM74E6] tier 1.95: 0 clears
+- #818 Bowser's Land of Fantasy But Green - Curse of Dream And Reality But Green [SMTC] tier 1.95: 0 clears
+- #819 Lost Dark World - Koopa Shell Ride Minigame [SM76NE] tier 1.95: 0 clears
+- #820 Brainrot Kaizo - Star [BKD] tier 1.95: 0 clears
+- #821 Eclipse of a Greater Moon - Red Coins [KBR2] tier 1.94: 50 clears
+- #822 A Donderful Happy Dream - Mr Leopalace [JCBH3] tier 1.93: 0 clears
+- #823 Sudden Death Cave - The Top of the Cave [TAIC] tier 1.93: 4 clears
+- #824 Swirling Tsurreal Doom - Ice Cube Sliding [MQ2K] tier 1.9: 1 clears
+- #825 Bowser in the Backyard - Red Coins [SM74E6] tier 1.9: 3 clears
+- #826 Bowser in the Backyard - Top Star [SM74E6] tier 1.9: 1 clears
+- #827 Green Stratosphere - Crossing The Pillar [TED] tier 1.9: 3 clears
+- #828 Mysterious Cave Galaxy - 100 Coins [LZJGT] tier 1.9: 1 clears
+- #829 Mystic Forest - Obscure Scavenger Hunt -MC- [SRMCD] tier 1.9: 3 clears
+- #830 Shoutouts to Scam Likely - 100 Coins [SM74EEMR] tier 1.9: 0 clears
+- #831 Spruce Stem But Green - 10 Spinning Fruits in Forest Town But Green [SMTC] tier 1.9: 0 clears
+- #832 Sandy Pure Zone - 100 Coins [SMTTZEE] tier 1.9: 0 clears
+- #833 Sandronic Bureau - Imprisoned Star [WC2] tier 1.9: 0 clears
+- #834 Pit of Repentance - 100 Coins [CotE] tier 1.9: 0 clears
+- #835 Embodiment of the Corrupted Plantation - Tunnel of Precise Horrors [FM] tier 1.89: 3 clears
+- #836 Yuuka's Flower Garden - 100 Coins [LU2] tier 1.89: 10 clears
+- #837 Plaguing Planets - Bon Lumps Voyage! [TWDE] tier 1.88: 61 clears
+- #838 Trials of Faith - Beeg Slope [LU1.5] tier 1.87: 7 clears
+- #839 Dream on Fire - Fake Red Coin [UT] tier 1.87: 4 clears
+- #840 Lost Segments of a Distant Creation - Absolute Velocity [FM] tier 1.86: 5 clears
+- #841 Vanish Cap Lava Maze - Secrets [ZotZ] tier 1.85: 3 clears
+- #842 Dark Rainbow Hell - Fallen Angelic Blood [VT] tier 1.85: 2 clears
+- #843 Constellation Crisis - Storm Towards the Morning Light [CC] tier 1.85: 2 clears
+- #844 Quotidian Quadrivium - Simple Slopes [SNR] tier 1.85: 13 clears
+- #845 Melting - 100 Coins [SM74E4] tier 1.85: 1 clears
+- #846 Sky Gate Valley - 64 Coins [MTiC] tier 1.85: 1 clears
+- #847 I Was Born in the River - Shell Star [SM74EEMR] tier 1.85: 0 clears
+- #848 I Was Born in the River - Top Star [SM74EEMR] tier 1.85: 0 clears
+- #849 Pain Sphere - 8 Shades of Reds [SM74TYAEE] tier 1.85: 0 clears
+- #850 Pain Sphere - 100 Coins [SM74TYAEE] tier 1.85: 0 clears
+- #851 Global Apocalypse - Star 7 [RoW] tier 1.85: 0 clears
+- #852 Elemental Sanctum - Lava Star [MQ2K] tier 1.85: 1 clears
+- #853 Mystic Ruins - Lost in the Ruins [LU2] tier 1.85: 15 clears
+- #854 Everett's Interpretation - Secrets [IoFA] tier 1.84: 15 clears
+- #855 Boogers - Bloody Nose of Rage [SB2] tier 1.83: 6 clears
+- #856 Sacred Elysium - Red Coins [FM] tier 1.82: 9 clears
+- #857 Mona Cauldron - Barely Any Mora [WC2] tier 1.81: 7 clears
+- #858 Sparking Resolve - Release Resolution [TtR] tier 1.8: 16 clears
+- #859 Undefined Final Ocean - Past the Pipe [SMTMR] tier 1.8: 4 clears
+- #860 Fort Maladie - Contiguous Climb [LU2] tier 1.8: 2 clears
+- #861 The Academy - First Floor - Eight Red Rewards [MatFA] tier 1.8: 0 clears
+- #862 Biggie Sands - 100 Coins [NoDum] tier 1.8: 0 clears
+- #863 I Was Born in the River - Red Coins [SM74EEMR] tier 1.8: 0 clears
+- #864 Danger Bridge - Encounter With Snufits [RoW v0.5] tier 1.8: 0 clears
+- #865 Global Apocalypse - Star 5 [RoW] tier 1.8: 0 clears
+- #866 Sandronic Bureau - QSLG Tower [WC2] tier 1.8: 0 clears
+- #867 Katze Please Precipitous Distress - The Grueling Road to the Summit [VA] tier 1.8: 0 clears
+- #868 Trials of Faith - Ravioli [LU1.5] tier 1.79: 9 clears
+- #869 Central Underground Station - The Root of Bienvenue's Evil -MC- [MatFA II] tier 1.79: 0 clears
+- #870 Lost Hopes - Stretching Over City Skylines [UT] tier 1.78: 4 clears
+- #871 Final Step - To Triumph Above All Else [TtR] tier 1.78: 15 clears
+- #872 Absolute Red Sky - Withering Green House -VC- [MatFA II] tier 1.78: 0 clears
+- #873 The Gate of the Evil - Crossover Challenge [IoF] tier 1.77: 16 clears
+- #874 Coni Crusher - Coni Crushing Coins [CD] tier 1.77: 2 clears
+- #875 Refined Brown Paradox - 100 Coins [SB2] tier 1.77: 6 clears
+- #876 Cosmic Square Garden - Deep Deep Endroll [SNR] tier 1.77: 11 clears
+- #877 Bowser's Land of Fantasy - Curse of Dreams and Reality [SMTW] tier 1.76: 96 clears
+- #878 Sky Gate Valley - Top of the Sky Gate Waterfall [MTiC] tier 1.75: 4 clears
+- #879 System of a Glacier - Chilling Labyrinth [74FF] tier 1.75: 1 clears
+- #880 Luminity - Geo Star [WC2] tier 1.75: 0 clears
+- #881 Rainbow of the Damned - Red Coins of the Beast [SotB] tier 1.74: 33 clears
+- #882 Battlefield of Doom - King Bob-omb's Revenge [64EE] tier 1.73: 0 clears
+- #883 Remnants of A Town - 100 Coins [MatFA II] tier 1.71: 0 clears
+- #884 After the Rain - Flurry Traveller [TBBT] tier 1.71: 28 clears
+- #885 Bowser's Babylon - Star 4 [SNR] tier 1.7: 12 clears
+- #886 Xishuangbanna Rainforest - Inside the Huge Trunk [MTiC] tier 1.7: 1 clears
+- #887 Pit of the Metal Cap Trials - Red Coins [SRMCD] tier 1.7: 3 clears
+- #888 Bowser's Bodacious Botany - Red Coins [SM74EEMR] tier 1.7: 0 clears
+- #889 Bowser's Bodacious Botany - Top Star [SM74EEMR] tier 1.7: 0 clears
+- #890 Stevie Wonder Experience - Secrets [SM74EEMR] tier 1.7: 0 clears
+- #891 Slaughter Sphere - Mostly Lively Puzzle [SM74TYAEE] tier 1.7: 0 clears
+- #892 Tampering Distortion - Top of the Level [IoC] tier 1.69: 8 clears
+- #893 Robotnik Land - Top of the Sign [LU2] tier 1.69: 9 clears
+- #894 Explosion Evolution - 100 Coins [SNR] tier 1.69: 13 clears
+- #895 Remnants of Memory - Polygonal Tower [RoM] tier 1.69: 5 clears
+- #896 Baratrok Sphere - 100 Coins [LTT] tier 1.69: 23 clears
+- #897 Die Bullyfestung - 100 Coins [TBF] tier 1.69: 5 clears
+- #898 Mysterious Cliff Village - 100 Coins [SMEJ] tier 1.69: 11 clears
+- #899 Columbina's Lunar Hideout - Thin Diagonals [WC2] tier 1.68: 0 clears
+- #900 Remnants of A Town - A Cold Architect -MC- [MatFA II] tier 1.68: 0 clears
+- #901 Ninja's Hiding Place - Letter of Challenge from an Elder [TED] tier 1.67: 4 clears
+- #902 Remnants of A Town - Eight Glimmers of Hope -MC- [MatFA II] tier 1.65: 0 clears
+- #903 Slaughter Sphere - 100 Coins [SM74TYAEE] tier 1.65: 0 clears
+- #904 Hibanya's Final Memory - Eternal Spiral [IoF] tier 1.64: 0 clears
+- #905 Corrupted Corridors - Boo Star [MQ2K] tier 1.63: 0 clears
+- #906 Desolated Inn-Time - A Mass Made of Dried Coins [SS] tier 1.63: 8 clears
+- #907 Cloudy Sometimes Sunny - Intersecting Harassment [TED] tier 1.63: 2 clears
+- #908 The Eternal Space - Ultimate Memory Trial [FM] tier 1.62: 9 clears
+- #909 Forgotten Industrial Area - Industrial Exploration For Red Coins [SoR] tier 1.62: 10 clears
+- #910 Absolute Red Sky - A Rocky Roundabout [MatFA II] tier 1.62: 0 clears
+- #911 Destroyed Star Boulevard - Red Coins [SR2 NoD] tier 1.61: 36 clears
+- #912 Hi - 4 Coins [asta64ee] tier 1.61: 4 clears
+- #913 Rainbow Drugs - 15 Red Colored Coins [SR2 NoD] tier 1.61: 36 clears
+- #914 A Donderful Happy Dream - Iraira Stick [JCBH3] tier 1.6: 0 clears
+- #915 Bowser's Youthday Promenade But Green - Red Coins But Green [SMTC] tier 1.6: 0 clears
+- #916 Snowy Sand Zone - 12 Dangerous Coins of the Snow [SMTTZEE] tier 1.6: 0 clears
+- #917 Remnants of A Town - Frozen in Time -MC- -VC- [MatFA II] tier 1.59: 0 clears
+- #918 Eternal Quicksand Hell - You have overcome your final ordeal [SQ64RW] tier 1.58: 2 clears
+- #919 Floating Fall Mountains - King Bob-Omb's Sandy Challenge [TAIC2U] tier 1.58: 1 clears
+- #920 Renaissance Lair - Spiritual Awakening [CotE] tier 1.58: 0 clears
+- #921 The Devil’s Abrasive Design Choices - Red Evils of the Devil’s Stronghold [AG74E] tier 1.57: 3 clears
+- #922 Malice in the Darkness - You Know How To Use A Shell, Right? [IoF] tier 1.57: 16 clears
+- #923 Overgrowth Garden - Bull Economy Amirite Fellas [DQT] tier 1.57: 2 clears
+- #924 TsucnenT's Dream - Thin Wallkicks [SMTW] tier 1.56: 83 clears
+- #925 Warp Zone - 8 Red Batteries -MC- [SMTMR] tier 1.56: 11 clears
+- #926 Starship Voyagers - Future Treasury [TtR] tier 1.56: 16 clears
+- #927 Overworld 3 - Red Coins [DQP] tier 1.55: 1 clears
+- #928 Cloud Mountain Galaxy - 100 Coins [LZJGT] tier 1.55: 1 clears
+- #929 Dream on Fire - Ancient Tree on the Fire [UT] tier 1.55: 3 clears
+- #930 Red Dead Redepthtion - 100 Coins [SM74EEMR] tier 1.55: 0 clears
+- #931 Gauntlet of the Gods - Ending Star [SM74TYAEE] tier 1.55: 0 clears
+- #932 Gauntlet of the Gods - Roof Star [SM74TYAEE] tier 1.55: 0 clears
+- #933 Zebra - Spicy Remarks [CCC] tier 1.55: 0 clears
+- #934 The Math Formula - The Secrets of SNR [SNRR] tier 1.55: 0 clears
+- #935 Global Apocalypse - Star 2 [RoW] tier 1.55: 0 clears
+- #936 Katze Please Precipitous Distress - Magnitude Obsession [VA] tier 1.55: 0 clears
+- #937 Katze Please Precipitous Distress - A Further Obsession with 72 [VA] tier 1.55: 0 clears
+- #938 Drug Nightmare - Lotus Eater [UT] tier 1.54: 7 clears
+- #939 Astounding Ocean - Undersea Adventure [KTSSRM2024] tier 1.53: 0 clears
+- #940 Mario's Mysterious Multitask - Level 1 Star [MMM] tier 1.53: 0 clears
+- #941 The Big Sky Awaits You - The Big Sky Teams of Doom [TFD] tier 1.53: 0 clears
+- #942 Stories of Monster - Staple Graveyard [JCBH3] tier 1.51: 0 clears
+- #943 Rainbow Drugs - The Perfect Run [NoDTPRL] tier 1.5: 2 clears
+- #944 Victory Kingdom - Green Castle's Treasure [VK] tier 1.5: 1 clears
+- #945 Bowser in the Quicksand - Secrets [SM74E6] tier 1.5: 1 clears
+- #946 Cyan Switch Palace - All Switches [VQ] tier 1.5: 1 clears
+- #947 Sky Gate Valley - A Leaned Hill [MTiC] tier 1.5: 3 clears
+- #948 Acidic Ascension - 100 Coins [FE] tier 1.5: 0 clears
+- #949 Impossible Mode - Star [IWCCSICGTPTCSCSICGTSP64] tier 1.5: 0 clears
+- #950 Interdimensional Rainbow Realm - Invis AND Slopes? [74FF] tier 1.5: 0 clears
+- #951 Bowser's Palace - Red Coins [SM64LWRNE] tier 1.5: 0 clears
+- #952 Global Apocalypse - Star 1 [RoW] tier 1.5: 0 clears
+- #953 Hu Tao Funeral Realm - Journey Beyond Mortality [WC2] tier 1.5: 0 clears
+- #954 Lost Shrine - The Yellow Fort's Basement [LU2] tier 1.49: 11 clears
+- #955 Invasion of Chaos - 2nd Green Tower Star [IoC] tier 1.49: 10 clears
+- #956 Integration of Fragments - Fragile Fate [IoFA] tier 1.48: 10 clears
+- #957 Hiei - Galaxy Red Coins [SMS] tier 1.48: 6 clears
+- #958 Molten Mesa - Red Coins [74FF] tier 1.48: 2 clears
+- #959 Spectral Shadows - Jumps to the Side [RoW v0.5] tier 1.48: 0 clears
+- #960 Divine Sentence - Various Pillars Madness [SNR] tier 1.46: 13 clears
+- #961 Swirling Tsurreal Doom - Thicks [MQ2K] tier 1.45: 1 clears
+- #962 Constellation Crisis - Just Some Up and Down -WC- [CC] tier 1.45: 2 clears
+- #963 Ruined Peaks - 15 Aggravating Red Coins [SSE] tier 1.45: 2 clears
+- #964 Floating Volcanic Galaxy - Lava Bounce Platform [LZJGT] tier 1.45: 1 clears
+- #965 Acid Underground - Red Coins [MatFA] tier 1.45: 0 clears
+- #966 Skydoesminecraft - KBR1 Throwback [TWWW] tier 1.45: 0 clears
+- #967 Illustrious Peril - Storm The Big Red Building [SSoW] tier 1.45: 16 clears
+- #968 Forgotten Mausoleum - Guardian of Pure Fire [TED] tier 1.44: 3 clears
+- #969 Serene Yellow Blur - Between Closely Tightened Walls [UT] tier 1.44: 3 clears
+- #970 Swirling Tsurreal Doom - Bowling but different [MQ2K] tier 1.43: 1 clears
+- #971 Deteriorated Astral Plane - Physics-Defying Stronghold [CotE] tier 1.43: 0 clears
+- #972 Deteriorated Astral Plane - 100 Coins [CotE] tier 1.43: 0 clears
+- #973 Ashender Alpine - Sorry Keyboard Users [DQT] tier 1.43: 2 clears
+- #974 Midnight Miscolored Plagues - The Plague's Desirement [FE] tier 1.43: 0 clears
+- #975 Bowser's Mirror Castle - 100 Coins [SM65 TRS] tier 1.41: 5 clears
+- #976 Rainbow of the Damned - 100 Coins [SotB] tier 1.41: 31 clears
+- #977 Insane Inferno - 100 Coins [SM64 MC] tier 1.4: 10 clears
+- #978 Biggie Sands - The Secrets Are A Canon Event [NoDum] tier 1.4: 0 clears
+- #979 Trials of Death - Incredibly Gassy [NoDum] tier 1.4: 0 clears
+- #980 Trials of Death - 100 Coins [NoDum] tier 1.4: 0 clears
+- #981 Wing Cap - Cap Switch Star [TWWW] tier 1.4: 0 clears
+- #982 Transparent Obscure Ruins - Invisible Box, Outside The Black Walls [SM76NE] tier 1.4: 0 clears
+- #983 Bowser's Cathedral - Red Coins [MatFA II] tier 1.4: 0 clears
+- #984 Aftershock Nightmare - Star 4 [RoW] tier 1.4: 0 clears
+- #985 Legendary Utopia - Red Coins Area 2 [SMEJ] tier 1.39: 0 clears
+- #986 Interstellar Asteroid - A Galactic Catastrophe That Starts Suddenly [RtD] tier 1.39: 0 clears
+- #987 Yuuka's Flower Garden - Encircle the Wall [LU2] tier 1.38: 11 clears
+- #988 My First Determination - The Entrance to Land of Fantasy [TWDE] tier 1.38: 19 clears
+- #989 Ascended Cosmic Eternity - Death Over the Towers of Precariousness [FM] tier 1.37: 3 clears
+- #990 Dreadful Gloomy Land - Teamwork with the Enemy [KBRX] tier 1.36: 38 clears
+- #991 Dark Labyrinth Galaxy - All Roads Lead of Death [LZJGT] tier 1.35: 1 clears
+- #992 Abandoned Sky City - Cube Land [TAIC2U] tier 1.35: 1 clears
+- #993 5AM Hangover - Star at the End [MQ-4] tier 1.35: 0 clears
+- #994 It Is Currently Snowing - Poverty Poverty Thins [TWWW] tier 1.35: 0 clears
+- #995 Devour Realm (by sizz and bloody) - Devour Realm [KT2] tier 1.35: 0 clears
+- #996 Spectral Shadows - Top of the Central Tower [RoW] tier 1.35: 0 clears
+- #997 Temporal Blackout - More Red Lights [MatFA II] tier 1.35: 0 clears
+- #998 Grand Dimensions Gate - Cosmic Cube Garden [SoR] tier 1.34: 8 clears
+- #999 Mesmerizing Metropolis - Red Coin City Tour [SoR] tier 1.33: 10 clears
+- #1000 Trials of Faith - Fake Floors [LU1.5] tier 1.33: 11 clears
+- #1001 The Academy - Second Floor - Eight Red Rewards [MatFA] tier 1.32: 0 clears
+- #1002 Infinite Exosphere - Slimy Exobunker [LU2] tier 1.32: 12 clears
+- #1003 Anti-Weegee - 15 Boxes [SR2 NoD] tier 1.31: 36 clears
+- #1004 Mystical Mist Madness - Misty Red Coins of Doom [KBR2] tier 1.31: 26 clears
+- #1005 Serene Yellow Blur - Strangely Shaped Slopes [UT] tier 1.3: 2 clears
+- #1006 Vanish Cap Switch - Red Coins [TAIC TR] tier 1.3: 3 clears
+- #1007 FeelsBlindMan - Secrets [SM74E6] tier 1.3: 1 clears
+- #1008 Green Island Galaxy - Treasure Inside the Big Tree [LZJGT] tier 1.3: 1 clears
+- #1009 Abyss of Darkness - Red Coins [VB] tier 1.3: 1 clears
+- #1010 Cloudy Sometimes Sunny - To A Lonely Floating Island [TED] tier 1.3: 1 clears
+- #1011 Ultra Lava Soils - Coin Puzzle Time!!! [TBV] tier 1.3: 0 clears
+- #1012 Magic Mushroom Cliffs - Acidclaus's Coin Hunting [NoDum] tier 1.3: 0 clears
+- #1013 Night Out With Skull Kid - Scarry [NoDum] tier 1.3: 0 clears
+- #1014 Old Sus Slide - Red Coins [NoDum] tier 1.3: 0 clears
+- #1015 The Cauldron Server - Red Coins That Died For Your Sins [SM74EEMR] tier 1.3: 0 clears
+- #1016 The Cauldron Server - 100 Coins [SM74EEMR] tier 1.3: 0 clears
+- #1017 Gauntlet of the Gods - Secrets [SM74TYAEE] tier 1.3: 0 clears
+- #1018 Crumb Climb But Green - Magic Space "Astered" Belt But Green [SMTC] tier 1.3: 0 clears
+- #1019 Aftershock Nightmare - Star 3 [RoW] tier 1.3: 0 clears
+- #1020 Embodiment of the Corrupted Plantation - Snuffit Bouncing [FM] tier 1.3: 3 clears
+- #1021 Bonds Toward the Future - Sky High Castle of Koopa [TWDE] tier 1.29: 32 clears
+- #1022 Tampering Distortion - Scary Cube Slopes [IoC] tier 1.29: 8 clears
+- #1023 Dried Out Valley - Reds Above the Sand [SM64 MC] tier 1.29: 6 clears
+- #1024 Bowser's Ultimate Finale - Switch Star [TAIC] tier 1.28: 5 clears
+- #1025 Mystic Ruins - 100 Coins [LU2] tier 1.28: 15 clears
+- #1026 ??? - Red Coin Journey In The Blue World [SoR] tier 1.28: 9 clears
+- #1027 Invasion of Chaos - 1st Green Tower Star [IoC] tier 1.28: 10 clears
+- #1028 Tsucnentree's Dream - Wind Star [DQT] tier 1.28: 1 clears
+- #1029 Delusional Abyss - The Windy Path [LU1.5] tier 1.27: 4 clears
+- #1030 Ascended Cosmic Eternity - Ethereal Shredding [FM] tier 1.27: 3 clears
+- #1031 Grand Dimensions Gate - The Final Red Coin Collectathon [SoR] tier 1.26: 8 clears
+- #1032 Dark Obelisk - Star at the End [SMA (og)] tier 1.26: 2 clears
+- #1033 Fantastic Scenery - Enjoy the Scenery to the End -WC- [SMTMR] tier 1.26: 9 clears
+- #1034 TsucnenT's Dream - Quicksand Ledgegrabs [SMTW] tier 1.26: 79 clears
+- #1035 Crystal Abyss - Blooming Crystal Roses [IoC] tier 1.25: 9 clears
+- #1036 Victory Kingdom - Sky High Yellow Castle Victory Edition [VK] tier 1.25: 1 clears
+- #1037 FeelsBlindMan - Top Star [SM74E6] tier 1.25: 1 clears
+- #1038 Sky Gate Valley - Can You See the Mountain Side? [MTiC] tier 1.25: 1 clears
+- #1039 Tsucnentree's Dream - Bob-Omb Star [DQT] tier 1.25: 1 clears
+- #1040 Rambi's Reverie - A-Maze-Ing Emergency Exit [TWDE] tier 1.25: 0 clears
+- #1041 120 Coin Comet - Red Coins [NoDum] tier 1.25: 0 clears
+- #1042 Dark Dimension - Secrets [SM74TYAEE] tier 1.25: 0 clears
+- #1043 Wall Wall Mountain But Green - Red Coins But Green [SMTC] tier 1.25: 0 clears
+- #1044 Katze Please Precipitous Distress - Detour to Traumatic Tragedy [VA] tier 1.25: 0 clears
+- #1045 Nagisa Shiota Cauldron - Ass Class Graduation Exam [WC] tier 1.25: 14 clears
+- #1046 Mualani Cauldron - Wiggler Star [WC2] tier 1.23: 0 clears
+- #1047 Palace of Power - Red Coins [LLT] tier 1.23: 4 clears
+- #1048 Dark Zirkon City - Dark Castle Red Coins [SBK64KBS] tier 1.23: 0 clears
+- #1049 Toasted Coast But Green - Collecting the Legacy Flags But Green [SMTC] tier 1.23: 0 clears
+- #1050 Infrared Paradise - Further back on the Roof [RoW] tier 1.23: 0 clears
+- #1051 Challenges - Second Challenge [LU2] tier 1.23: 9 clears
+- #1052 Brave Man Last Path - Death Floor Tower [IoC] tier 1.23: 0 clears
+- #1053 Corrupted Dark Limbo - 100 Coins [GG] tier 1.22: 5 clears
+- #1054 Illustrious Peril - Purple Path's Perilous Parkour [SSoW] tier 1.22: 16 clears
+- #1055 Interstellar Asteroid - Secret Mission to Oumuamua [RtD] tier 1.22: 0 clears
+- #1056 Bloodlust - 100 Coins [LU1.5] tier 1.21: 5 clears
+- #1057 Veneno Sphere - Bloodred Coins of Ruination [SM74EE] tier 1.2: 80 clears
+- #1058 Tsucnentree's Dream - "GWK" Star [DQT] tier 1.2: 1 clears
+- #1059 Nascent Cave - Red Coins [LU1.5] tier 1.2: 0 clears
+- #1060 Ascended Cosmic Eternity - Trials of a Wicked Nymph [FM] tier 1.2: 3 clears
+- #1061 Forgotten Mausoleum - Sanctuary Shining in the Sunset [TED] tier 1.2: 3 clears
+- #1062 Abyss of Darkness - Crossover Star [VB] tier 1.2: 1 clears
+- #1063 Blue Wistful Sky - Scars of Neverending Pain [VQ] tier 1.2: 1 clears
+- #1064 Cruhelo Sphere - Hi [SM74E0] tier 1.2: 1 clears
+- #1065 Overcast Skyline - Anxiety Work [RoW v0.5] tier 1.2: 1 clears
+- #1066 Moon Garden Galaxy - 100 Coins [LZJGT] tier 1.2: 1 clears
+- #1067 Mystic Forest - 100 Coins [SRMCD] tier 1.2: 3 clears
+- #1068 Night Out With Skull Kid - Hookup at the Castle [NoDum] tier 1.2: 0 clears
+- #1069 Malicious Snow Castle - Red Rent Control Laws [NoDum] tier 1.2: 0 clears
+- #1070 Bowser's Skibidi Palace - Red Coins [NoDum] tier 1.2: 0 clears
+- #1071 Forbidden Cave - Another Waltz With the Heave-Hos [MatFA II] tier 1.2: 0 clears
+- #1072 Spectral Shadows - The Beginning of Wrath [RoW] tier 1.2: 0 clears
+- #1073 Spectral Shadows - Battle With Eyerok Again! [RoW] tier 1.2: 0 clears
+- #1074 Frozen Hopes - Multiple Leaps of Faith [UT] tier 1.19: 5 clears
+- #1075 Crystal Cave - Preparation for Overwintering [IoF] tier 1.19: 28 clears
+- #1076 Grand Dimensions Core - Red Coins [SoR] tier 1.19: 8 clears
+- #1077 Absolute Red Sky - The Conquest of the Right Angle [MatFA II] tier 1.18: 0 clears
+- #1078 nnnnnNNN - Red Coins [LLT] tier 1.18: 9 clears
+- #1079 Bowser's Blood - Full Climb [SNR] tier 1.16: 12 clears
+- #1080 Devastation Destination - 100 Coins [GG] tier 1.16: 5 clears
+- #1081 Eternal Envoy - Red Coins [GG] tier 1.16: 5 clears
+- #1082 Demonic Sky Suffering - Red Coin [GG] tier 1.16: 5 clears
+- #1083 Lost Segments of a Distant Creation - Star 7 [FM] tier 1.16: 5 clears
+- #1084 Infinite Exosphere - The Invisible Arch Wallkick [LU2] tier 1.15: 16 clears
+- #1085 Abandoned Sky City - 100 Coins [TAIC2U] tier 1.15: 1 clears
+- #1086 Bright and Early OJ - Tippy [SM74EEE] tier 1.15: 1 clears
+- #1087 Golden Twilight - Red Coin Star [VB] tier 1.15: 1 clears
+- #1088 Corrupted Corridors - Red Coins [MQ2K] tier 1.15: 0 clears
+- #1089 Remnants of A Town - An Infernal Hell -MC- [MatFA II] tier 1.15: 0 clears
+- #1090 Aftershock Nightmare - Star 2 [RoW] tier 1.15: 0 clears
+- #1091 Old Amber Cauldron - Bit of an Unflattering Angle for Poor Amber Here [WC2.1:TSL] tier 1.15: 0 clears
+- #1092 Katze Please Precipitous Distress - Contrasting Complex [VA] tier 1.15: 0 clears
+- #1093 Kingdom of Eternity - Wall Kick Accuracy Test [CotE:IW] tier 1.15: 0 clears
+- #1094 Serium's Delirium - Through Spikes of Freezing Ice [TtR] tier 1.14: 9 clears
+- #1095 Bovine Sentence - Hurry Up, Varesa! [WC2] tier 1.14: 6 clears
+- #1096 Eyebrow Cauldron - In Celebration of How Sexy That Bitch's Eyebrows are [WC] tier 1.14: 14 clears
+- #1097 Oilspill City - Half Price Red Coins [MQ2K] tier 1.13: 2 clears
+- #1098 Deteriorated Astral Plane - Spirit of the Stars [CotE] tier 1.13: 0 clears
+- #1099 Snowy Heavens - 100 Coins [SMEJ] tier 1.13: 12 clears
+- #1100 Songs Beyond the Storm - Thunderstruck Fright [FE] tier 1.13: 0 clears
+- #1101 Infrared Paradise - Hidden Slopes Along the Way [RoW] tier 1.13: 0 clears
+- #1102 Swamp Forest - Long and Ridiculous Path [KBR] tier 1.12: 17 clears
+- #1103 Lost Bay Town - Ghosty 12 Red Coins [SR2 NoD] tier 1.12: 46 clears
+- #1104 Orange Soda Pits - 100 Coins [SotB2] tier 1.12: 15 clears
+- #1105 Icy Peaks of Sorrow - Red Coins, Because Tree! -MC- [LU1.5] tier 1.12: 6 clears
+- #1106 Land of the Rising Sun - Red Coins [LLT] tier 1.12: 5 clears
+- #1107 Journey to Deep Space - Red Coins of the Galaxy [TAIC] tier 1.12: 3 clears
+- #1108 Serium's Delirium - Through a Barrage of Vibrating Bullets [TtR] tier 1.11: 9 clears
+- #1109 The Gate of the Evil - Fragments of Corroded Stardust [IoF] tier 1.11: 17 clears
+- #1110 An Icicle - Votenay Coins [SM74E6] tier 1.1: 1 clears
+- #1111 Trickier Sand Land - 100 Coins [TAIC] tier 1.1: 5 clears
+- #1112 I Wanna See! Hello! - Secrets [SM74E4] tier 1.1: 1 clears
+- #1113 Tsucnentree's Dream - Lavabounce Star [DQT] tier 1.1: 1 clears
+- #1114 Magic Mushroom Cliffs - 100 Coins [NoDum] tier 1.1: 0 clears
+- #1115 Forbidden Cave - Down to the Cauldron -MC-WC- [MatFA II] tier 1.1: 0 clears
+- #1116 Frigid Mountains - Freezing 12 Red Coins [TAIC] tier 1.1: 6 clears
+- #1117 The Horror Quicksand Towers - Collect 16 Horror Coins [SM78CPS] tier 1.1: 0 clears
+- #1118 Kick a Sky - Uncontrollable Feelings [SMTC] tier 1.1: 0 clears
+- #1119 Remnants of A Town - A Magnificient View from Above -MC- [MatFA II] tier 1.1: 0 clears
+- #1120 Weeping Mansions - Red Coins [KBR2] tier 1.09: 29 clears
+- #1121 Corroded Charklet City - Funnel Plinko Tower [CoChCi] tier 1.09: 12 clears
+- #1122 Shadow Realm - Colour-Contrast Red Coins -VC- [SM64 MC] tier 1.09: 17 clears
+- #1123 Mystic Infernal Sky - Soulless Flyer [LLT] tier 1.08: 5 clears
+- #1124 Skylong Fortress - The Elevating Horror [MQ2K] tier 1.08: 1 clears
+- #1125 Corroded Charklet City - Great Wall [CoChCi] tier 1.08: 12 clears
+- #1126 Cloudy Sometimes Sunny - Shrine on the Way to School [TED] tier 1.08: 2 clears
+- #1127 Bowser's Solemn Ruin - Red Coins [TWDE] tier 1.07: 27 clears
+- #1128 Bowser Secret World - Red Coins [KBR] tier 1.07: 14 clears
+- #1129 Forgotten Sandful Fortress - 16 Forgotten Reds [SS] tier 1.06: 5 clears
+- #1130 Ancient Gate of the Devil - 12 Red Evils [AG74E] tier 1.06: 3 clears
+- #1131 Corroded Charklet City - "Red Coin" [CoChCi] tier 1.06: 12 clears
+- #1132 The Gate of the Evil - Cap Combination Crisis [IoF] tier 1.05: 18 clears
+- #1133 The End - Ending Star [ASAEE] tier 1.05: 4 clears
+- #1134 Desolated Outlet - Whomp Star [ASAEE] tier 1.05: 4 clears
+- #1135 Shoutouts to Sample Text - Triple Jumperino off A Box [SM74E6] tier 1.05: 1 clears
+- #1136 Floating Fall Mountains - Wooden Structure Adventure [TAIC2U] tier 1.05: 1 clears
+- #1137 Dream on Fire - Fire Paradise [UT] tier 1.05: 3 clears
+- #1138 Ancient Aqua Palace - Red Treasures of the Lagoon [IW] tier 1.05: 0 clears
+- #1139 The Gate of the Evil - Shell Star [IoF] tier 1.04: 17 clears
+- #1140 Embodiment of the Corrupted Plantation - Red Coins [FM] tier 1.04: 3 clears
+- #1141 Joy or Sorrow - Plocked School Route [TWDE] tier 1.04: 23 clears
+- #1142 Rainbow Ravage - Incredibly Gay Red Coins [SoR] tier 1.03: 13 clears
+- #1143 Drug Nightmare - Tabs of Torture [UT] tier 1.03: 7 clears
+- #1144 Secret Swamp - Secret [ZotB] tier 1.03: 2 clears
+- #1145 TsucnenT's Dream - Invisible Wallkicks [SMTW] tier 1.02: 55 clears
+- #1146 Grand Dimensions Core - KBR2 Stage [SoR] tier 1.02: 8 clears
+- #1147 Crimson Hell Cliffs - TsucnenT's Lava Road -MC- [LU1.5] tier 1.01: 5 clears
+- #1148 Obsolete Observatory - Observatory Shell Race [SNR] tier 1: 14 clears
+- #1149 Strange Sands - Brain Collection Chamber [DJ] tier 1: 27 clears
+- #1150 Snufit Caves - Red Coins [ZotZ] tier 1: 3 clears
+- #1151 The End - Red Coins [LU1.5] tier 1: 3 clears
+- #1152 Ultra Sky - 2 Suspicious Floating Pillars [SM76NE] tier 1: 0 clears
+- #1153 Windy Fortress - Battle With the Wind [RoW] tier 1: 0 clears
+- #1154 Spectral Shadows - Jumps to the Side [RoW] tier 1: 0 clears
+- #1155 Crispy Crazy Canyon - Red Jewels of the Oasis [CotE] tier 1: 0 clears
+- #1156 Sanguine Agony - Agonizing Remorse [SwBg] tier 1: 0 clears
+- #1157 Frigid Fragile Fate - 100 Coins [IoF] tier 1: 30 clears
+- #1158 Wallkick Challenge 2 - Star [WkC2] tier 1: 8 clears
+- #1159 Bovine Sentence - Secret Fat Wife Shrine [WC2] tier 0.99: 6 clears
+- #1160 Everlasting Joancore - Red Coins [SJB641.5OKA] tier 0.99: 0 clears
+- #1161 Bowser's Dreamy Promenade - QSLG Torture [TWDE] tier 0.99: 21 clears
+- #1162 Playing - Star 1 [24HHGC] tier 0.99: 0 clears
+- #1163 Desolated Land - Hexagram Secrets [SotB2] tier 0.99: 21 clears
+- #1164 BALLZ BALLZ Melancholy - Hemorrhoids [SB2] tier 0.98: 0 clears
+- #1165 Fate of Dust - Red Coins [LU1.5] tier 0.98: 0 clears
+- #1166 Deep Shell Hell - Neverending Pain [DQP] tier 0.98: 2 clears
+- #1167 Infrared Paradise - Descent from the Inferno [RoW] tier 0.98: 0 clears
+- #1168 Frostbite Sanctum - Red Coins [CotE] tier 0.98: 0 clears
+- #1169 Dipid Ballzence - Akuroids [SB3] tier 0.97: 0 clears
+- #1170 Submissive Waifu - Waifu Hearts [AG74EEE] tier 0.96: 6 clears
+- #1171 The Darkness Supernova - Red Coins [KR2TVBA] tier 0.96: 0 clears
+- #1172 Snowstorm Avalanche - Cold-Blooded Collect [SA] tier 0.96: 6 clears
+- #1173 Secret Challenge - Course 15 Stage [SoR] tier 0.95: 10 clears
+- #1174 Diarrhea Vault - Red Coins [SB2] tier 0.95: 5 clears
+- #1175 Danxia of China - Star Locked on the Cliffs [MTiC] tier 0.95: 1 clears
+- #1176 Snowy Sand Zone - Try Cheesing This Pyramid [SMTTZEE] tier 0.95: 0 clears
+- #1177 Keqing's Real Estate - Far Flung Real Estate [WC2] tier 0.95: 0 clears
+- #1178 Crimson Hell Coast - Red Coins [CotE:IW] tier 0.95: 0 clears
+- #1179 Apocalyptic Terrace - Lavabouncing Nightmare [TBV] tier 0.95: 0 clears
+- #1180 Deskented Spabdess - The Last Residency [MQ2K] tier 0.95: 0 clears
+- #1181 Boiled Pot of Hell - Red Coins [IoC] tier 0.94: 11 clears
+- #1182 Joan Joan Broscholy - Red Coins [AJBCA] tier 0.94: 0 clears
+- #1183 Ad Infinium - No Escape from Reality [TtR] tier 0.94: 14 clears
+- #1184 Hibanya's Final Memory - Hibanya Wallkicks [IoF] tier 0.94: 0 clears
+- #1185 Bob-Omb Battlefield - You Did It !!!!! [PS] tier 0.94: 0 clears
+- #1186 Melodical Hell - Lost Reds in Hell [SS] tier 0.93: 5 clears
+- #1187 Miku Miku Sphere - VTubers Hearts -MC- [KR2TVBA] tier 0.93: 0 clears
+- #1188 Serene Yellow Blur - Precise Wallkicks [UT] tier 0.93: 2 clears
+- #1189 Melodical Hell - 100 Coins [SS] tier 0.93: 0 clears
+- #1190 Polluted Industrial Shithole - Human Waste Collector [SAB] tier 0.92: 0 clears
+- #1191 My First Determination - Toxic Tennis Stadium [TWDE] tier 0.92: 19 clears
+- #1192 Refined Brown Paradox - Brown 5 [SB2] tier 0.92: 0 clears
+- #1193 Rambi's Reverie - Navigating the Wallkick Maze [TWDE] tier 0.91: 0 clears
+- #1194 Aberrant Abrasive Ability - Glitched Room [SMEJ] tier 0.9: 7 clears
+- #1195 Ztar Zanctuary - Red Coin [SM74E0] tier 0.9: 1 clears
+- #1196 Bowser's Square Base - Epic Invisible Puzzle [LWR] tier 0.9: 3 clears
+- #1197 An Icicle - Star that Reveals A Door [SM74E6] tier 0.9: 0 clears
+- #1198 Ztar Zanctuary - Red Coins [SM74E0] tier 0.9: 0 clears
+- #1199 Crudela - Firsty Freedy [AS] tier 0.9: 0 clears
+- #1200 Forbidden Cave - Hanging by the Spider Thread [MatFA II] tier 0.9: 0 clears
+- #1201 Stupid Death at Baseballs House - 100 Coins [SM74E6 2] tier 0.9: 3 clears
+- #1202 The Darkness Nova - Barren Blossom [SNR] tier 0.9: 13 clears
+- #1203 Ancient Lake Town - Aces High [SotB] tier 0.88: 7 clears
+- #1204 Bowser's New Sky Palace - Red Coins [SR2 NoD] tier 0.88: 36 clears
+- #1205 Fort Maladie - Back of The Basement [LU2] tier 0.88: 2 clears
+- #1206 Pit of Repentance - A Victim of Your Lust [CotE] tier 0.88: 0 clears
+- #1207 Broken Crystal Land - Secrets of the Crystal Tops [TAIC] tier 0.87: 4 clears
+- #1208 Malice in the Darkness - Do You Like Hectic Roads? [IoF] tier 0.86: 14 clears
+- #1209 Illyasviel Cauldron - Don't Think, Imagine! [WC] tier 0.85: 12 clears
+- #1210 Serene Yellow Blur - A Big Fall [UT] tier 0.85: 2 clears
+- #1211 Sudden Death Cave - Inside the High Tower [TAIC] tier 0.85: 3 clears
+- #1212 Haunted Building - Red Coins [36RCC] tier 0.85: 0 clears
+- #1213 Battlefield of Doom - 100 Coins [64EE] tier 0.85: 0 clears
+- #1214 Merciless Sands - Cruel New Age Begins [AA] tier 0.85: 0 clears
+- #1215 Bully Sphere Mountain - Idk, 46 Red Coins or Something [VA] tier 0.85: 2 clears
+- #1216 Darkbuilt Barracks - Flipping Out LMAO [DQT] tier 0.85: 2 clears
+- #1217 Deadwood Lake - 60 Coins [DQT] tier 0.85: 2 clears
+- #1218 Deep Shell Hell - 120 Coins [DQP] tier 0.85: 1 clears
+- #1219 Boo Nightmare Zone - 100 Coins [MAA] tier 0.85: 8 clears
+- #1220 Remnants of Memory 2 - KoughaS [RoM] tier 0.85: 0 clears
+- #1221 Snowrupt - Hardcore Mode [Snow] tier 0.85: 0 clears
+- #1222 Swamp Forest - Red Coins [KBR] tier 0.85: 18 clears
+- #1223 Brilliant Scene - 120 Coins [UT] tier 0.84: 9 clears
+- #1224 Bowser's Ultimate Finale - Wing Cap Star [TAIC] tier 0.83: 5 clears
+- #1225 Election Day - Red Coins [SAB] tier 0.83: 0 clears
+- #1226 IP Location - Star [IPL] tier 0.83: 6 clears
+- #1227 The Darkness Nova - Over The Gate [SNR] tier 0.83: 13 clears
+- #1228 Nevermore Stronghold - Checkpointless Star [SR3.9] tier 0.83: 0 clears
+- #1229 Mystic Infernal Sky - Red Coins [LLT] tier 0.83: 1 clears
+- #1230 Watched Pot - 100 Coins [MQ2K] tier 0.83: 0 clears
+- #1231 Crudelo Sphere 2 - Bloody Faiting of Death [CS2] tier 0.82: 6 clears
+- #1232 Frozen Falls Cavern - Freezing Secrets [LU2] tier 0.81: 8 clears
+- #1233 Undefined Final Ocean - Bow and Arrow [SMTMR] tier 0.81: 5 clears
+- #1234 Overcast Skyline - The Box of Jumps [RoW v0.5] tier 0.8: 1 clears
+- #1235 Red-Metric Desert - 10 Reds Mission [RoW v0.5] tier 0.8: 1 clears
+- #1236 Night Metal Water Land - A Funny Easy Coin Puzzle [SM76NE] tier 0.8: 0 clears
+- #1237 Integration of Fragments - Lavawall [IoF] tier 0.8: 0 clears
+- #1238 Absolute Red Sky - Soaring At Your Own Hazard -WC-VC- [MatFA II] tier 0.8: 0 clears
+- #1239 Aftershock Nightmare - Star 5 [RoW] tier 0.8: 0 clears
+- #1240 Furina Cauldron - Spring Forth From the Primordial Sea [WC2] tier 0.8: 0 clears
+- #1241 Ayaka's Domination - You Will Pull For Ayaka [WC2] tier 0.8: 0 clears
+- #1242 Keqing's Real Estate - Primo Jail [WC2] tier 0.8: 0 clears
+- #1243 Luminity - Cryo Star [WC2] tier 0.8: 0 clears
+- #1244 Frozen Falls Cavern - Soft Bank Shell [LU2] tier 0.8: 8 clears
+- #1245 Ascended Cosmic Eternity - Lesser Stars Within the Wormhole [FM] tier 0.8: 0 clears
+- #1246 The Golden Palace - Gotta Shell Fast! [LU2] tier 0.79: 0 clears
+- #1247 Serene Yellow Blur - Side Slopes Past the Warp [UT] tier 0.79: 2 clears
+- #1248 Mysterious Snow Castle - Pay of the Red Rent [SR2 NoD] tier 0.78: 0 clears
+- #1249 Tampering Distortion - Precise Long Jump [IoC] tier 0.78: 6 clears
+- #1250 Boo Nightmare Zone - Twelve Difficult Coins [MAA] tier 0.78: 8 clears
+- #1251 Bowser in the Infernal Sky - Red Coins [SotB] tier 0.78: 0 clears
+- #1252 Pluto's Challenge - Renaissance of the Beloved [PCR] tier 0.78: 0 clears
+- #1253 Pillars of Pain - Thin Wallkicks, Except Even Worse [LU2] tier 0.77: 16 clears
+- #1254 Frozen Mushroom Cliffs - Santa's Coin Hunting [SR2 NoD] tier 0.77: 0 clears
+- #1255 Glass Punishment - Tedious Search for Lost Amps [KBR2] tier 0.77: 25 clears
+- #1256 Drug Nightmare - Kaleidoscopic Mistake [UT] tier 0.77: 7 clears
+- #1257 Medieval Maroon Complex - Vanish Cap Star [LU2] tier 0.76: 0 clears
+- #1258 Rainbow of the Damned - Last Wood Supplies [SotB] tier 0.76: 30 clears
+- #1259 Land of the Boo's - Woodplanks in the Goop [KBR] tier 0.75: 12 clears
+- #1260 Rainbow of the Damned - Crazy Secrets [SotB] tier 0.75: 30 clears
+- #1261 Apocalyptic Terrace - Cage Quicksand [TBV] tier 0.75: 0 clears
+- #1262 Ayaka's Domination - Return of Tic-Tac-Toe [WC2] tier 0.75: 0 clears
+- #1263 Bowser's Dreamy Promenade - End of the Promenade [TWDE] tier 0.75: 21 clears
+- #1264 Serene Yellow Blur - Journey Through the Tranquil Desert [UT] tier 0.74: 2 clears
+- #1265 Quicksand Challenge - Star At the End [QC] tier 0.74: 0 clears
+- #1266 Ztar Zanctuary - Red Coins [SM74EE] tier 0.73: 0 clears
+- #1267 Legendary Utopia - Area 1 Red Coins [SMEJ] tier 0.73: 8 clears
+- #1268 Serium's Delirium - Through Turrets of Thunder [TtR] tier 0.73: 0 clears
+- #1269 Light - Find the 16 Red Coins [LoD] tier 0.73: 8 clears
+- #1270 Cliff of Bubby - Can-You-Guess-Which-Coins [SM74E6 2] tier 0.73: 1 clears
+- #1271 Forgotten Mausoleum - Icicles and White Spears [TED] tier 0.72: 0 clears
+- #1272 Incredible Inferno - Red Coins [SNR] tier 0.72: 0 clears
+- #1273 Rainbow of the Damned - The Little House in the Sky [SotB] tier 0.71: 30 clears
+- #1274 Cubic Phobic - Closed Sky Cage [TWDE] tier 0.7: 0 clears
+- #1275 Infrared Paradise - Infernal Encore [RoW] tier 0.7: 0 clears
+- #1276 Tree Trunk Trickery - Hard Hanging Vine [FM] tier 0.7: 0 clears
+- #1277 Collei Cauldron - Forest Ranger's Patrol Route [WC2] tier 0.69: 7 clears
+- #1278 Little Malice at Dusk - Another Mountain Peak [JCBH3] tier 0.68: 0 clears
+- #1279 Spiritual Ascension - Red Coins [KBR2] tier 0.67: 23 clears
+- #1280 Crimson Hell Cliffs - Another Caged Star [LU1.5] tier 0.67: 5 clears
+- #1281 Bramble Castle - Red Rose Ramble [SMTW] tier 0.66: 0 clears
+- #1282 Combination Madness - Star [CM] tier 0.66: 4 clears
+- #1283 Tampering Distortion - Secrets [IoC] tier 0.66: 6 clears
+- #1284 Canyon Memories - Red Coins [TWDE] tier 0.66: 28 clears
+- #1285 Yep - Reds [ID2] tier 0.65: 0 clears
+- #1286 Optimized No Dust Trails - Red Coins [AG74EEE] tier 0.65: 0 clears
+- #1287 Kids' Playground Slide - Red Coins [ZotB] tier 0.65: 0 clears
+- #1288 Below Zero - Conquer the Cold [TtR] tier 0.64: 17 clears
+- #1289 Everlastincheese - Stupid Acer Keyboard You Are Trash Garbage [WTFCA] tier 0.63: 1 clears
+- #1290 Deserted Cave Marsh - Shiny Shards Inside the March [FE/MTD:IE] tier 0.63: 0 clears
+- #1291 Deserted Cave Marsh - 100 Coins [FE/MTD:IE] tier 0.63: 0 clears
+- #1292 Eternal Purple Void - 15 Painful Red Coins [VoI] tier 0.62: 15 clears
+- #1293 Dark Rainbow Hell - Lost Secret Stars [VT] tier 0.6: 4 clears
+- #1294 Red Cauldron - Even More Thins [IC] tier 0.6: 0 clears
+- #1295 Rotation Eternal Hotdog - Heaven of Faith [VR] tier 0.6: 0 clears
+- #1296 Luminity - Pyro Star [WC2] tier 0.6: 0 clears
+- #1297 Ceful Desolation - Red Coins [LLT] tier 0.59: 4 clears
+- #1298 Corroded Charklet City - Goombas Lava House [CoChCi] tier 0.59: 0 clears
+- #1299 Dimension of Realms - Glitchy Wallkick Party [FM] tier 0.58: 4 clears
+- #1300 Akuro in the Dark Dimension - Devil's Currency [SHB] tier 0.58: 0 clears
+- #1301 Everlastincheese - 100 Coins [WTFCA] tier 0.58: 0 clears
+- #1302 Furina Cauldron - Ass Cancer Shell Ride [WC2] tier 0.55: 0 clears
+- #1303 Ayaka's Domination - Ayaka Supremacy Begins [WC2] tier 0.55: 0 clears
+- #1304 Glass Punishment - Way Too Hard For C7? [KBR2] tier 0.51: 0 clears
+- #1305 Puke - Hemorrhoids [SB2] tier 0.5: 0 clears
+- #1306 Dreary Ambience - The Ambience's Truth [KBR2] tier 0.49: 0 clears
+- #1307 Waters of Tranquility - Strawberry Hunt [TtR] tier 0.48: 0 clears
+- #1308 Whomp's Residential Castle - IoF 2 [CotE:IW] tier 0.3: 0 clears
+- #1309 Spectral Shadows - Dangerous Ceiling [RoW] tier 0.28: 0 clears
 
-## New players (106)
+## New players (135)
 
 Not found by name or old name. If any of these are already on the list under another name, merge them on the site afterwards.
 
-- 7th
-- Altaria26
-- andrew1167
-- Ap616
-- Asbeth4567
-- Astaroth
-- Benjamslikestrains
-- BigfootTouchedMe
-- Caasje
-- CAS
-- Cavin856
-- ChrisLink
-- Clash
-- Confluence
-- Coni
-- Cosmic Long Boi
-- Crossbonnie
-- dada129
-- dieser_uwu_nils
-- dj0nk
-- Dretchen
-- Duck
-- Edge1123
-- evolus65537
-- Focus_SR
-- FramePerfection
-- fritfrat
-- Galaxtic
-- gatopumuky
-- GmdDoesDMG
-- Hax
-- HectorGamer64
-- IAmDolphino
-- Icy Skid
-- InfiniteVoid316
-- Irfanziaulla
-- its_mattybuhh
-- Iwer Sonsch
-- JARP
-- jedharend
-- JerodT
-- jUSTREEF
-- Kowasawa
-- Lakatria
-- leo
-- LinCrash
-- Litoks
-- Luvbaseball
-- Luvbaseball58
-- Malex
-- MattyBuhh
-- MBCollector672
-- meronkun5959
-- MintyNate
-- Motchy
-- nekosuke
-- Normal_
-- oneeyeddeacon
-- PedMin
-- Pika
-- Puccho
-- ReCo
-- Samperson
-- Sampserson
-- Sampsuli
-- ScrubRTA
-- SheepSquared
-- ShiN3
-- SigotuSR
-- SM64 jUSTREEF
-- SpaceMan64
-- StanFuzz
-- StarrlightSims
-- Swyws
-- taihou 64
-- TheCipher
-- TheNextGenPlayer
-- TheReverserOfTime
-- Tomatobird8
-- TriforceTK
-- Trueballer21
-- TsucnenT
-- uncountablyInfinite
-- VitaBlue
-- WBM SM64
-- Winter
-- Xalince
-- YuKa
-- yunoa64
-- Zaol
-- Zaoldieck
-- うらしま(urashima)
-- シュニー(Schnee)
-- スノクラ(snoclo)
-- とまる(drant57)
-- にとうしんえるも(Nitoushin_Elmo)
-- ネイクア(Neikua)
-- バトラすこすこ動画館(Batora)
-- ハワイアン(Hawaiian)
-- ぱんずぽんず(pnzpnz)
-- メロンくん(Melon)
-- もっきゅん(mokkyun)
-- やーべ(ya-be)
-- ゆうし(Yuushi)
-- 木刀(Bokken)
-- 鳥取(tottori)
+- aime777
+- alter
+- Angry
+- Asbeth
+- augmented
+- Blazedy
+- Bubby
+- bulbasaur_64
+- CelestStella
+- chonkass
+- costarino
+- Dackage
+- daveyjones
+- Dimedime
+- DLizard
+- Dr. Doom
+- Draconical
+- Draconical879
+- DuckSM64
+- endycj
+- enzo_ve
+- Fokoro
+- Forever Park
+- GabrielSM64Games
+- Geiser147
+- gian
+- GigachadGaming11
+- gnavidude
+- Goop
+- Groink
+- HaxQL
+- HIbaNYA君(HIbaNYAkun)
+- iamarmen
+- IR
+- Javier Neitor 7
+- KAPBA
+- KindToad64
+- Klart
+- knots
+- knots vidya
+- Kowasawa_YT
+- Kozue
+- LucianoSG
+- LUMLTPM
+- Makironi
+- mashjhmh
+- Memphis
+- mintcheep
+- Neikua
+- OAO
+- OcarinaOfTimeFan05
+- oneeyedeacon
+- Patata
+- Patatacocida
+- Person name
+- Phanton404
+- pikashy
+- PixelSM64
+- PlutoTheThing
+- Prakxo
+- Prakxoelpatatita
+- Primarina
+- R/あーる
+- RapitorLP _
+- Redmat527
+- RedSlim
+- ReverserOfTime
+- RickyelPortu
+- Rikkukun
+- Rogergm
+- RoptobX
+- Schnee
+- Shiniji
+- ShinyyyRelaxo
+- Shmyaklya
+- sizzlingmario4
+- skittyfan75
+- Snicholas289
+- SnowLily
+- Sodium_Chloride
+- Solodude15
+- StanFuzzSM64
+- StarrlightSims Speedruns
+- Stella
+- Superdavo0001
+- Sywys
+- TheRevereserOfTime
+- TheSecondTry
+- thiran
+- Tiny Tigr
+- Toasterketchup
+- Tomaru
+- Torishi
+- vandust
+- viper
+- wintergreen
+- wintergreen729
+- YoshiMarioFan711
+- Yutti
+- Yuu
+- YuyaSM64
+- Zhilkan
+- 개학날
+- アクロ＿かなめ(Akuro)
+- いろはす(Irohas)
+- うらしま(urarashima)
+- ウロス(urosu)
+- おChar*
+- おChar*(おちゃちゃ)
+- キャス(CAS)
+- ごま団子(Gomadango)
+- こわさわ(Kowasawa)
+- シキT(ShiKiT)
+- しんじ(shinjijijijiji)
+- すこーる(squall_marisa)
+- すこーる(Squall)
+- とまる(Tomaru)
+- にとうしんえるも
+- ぬいっち
+- バトラ(Batora)
+- ハワイアン
+- ふぇど
+- ふぇど(Fad)
+- ぷちお
+- ぷっちょ
+- フラリオ(Frario)
+- メロンくん
+- もっちー(Motchy)
+- やーべ
+- やーべ(Yabbe)
+- わかじょん
+- 七瀬ゆうひ(Nanase)
+- 後方のサックア
+- 後方のサックア(sakku_saku)
+- 華扇(Bangiras)
