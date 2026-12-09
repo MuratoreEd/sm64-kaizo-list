@@ -2,12 +2,17 @@ name = "sm64-kaizo-api"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-# Serve at https://sm64-kaizo-api.<your-subdomain>.workers.dev (no domain needed).
+# Also keep serving at https://sm64-kaizo-api.<your-subdomain>.workers.dev, so the old address
+# still works while the site moves to api.kaizo64.org. Can be turned off once nothing uses it.
 workers_dev = true
+
+# The API's real address. kaizo64.org's DNS is on Cloudflare, which creates this record on deploy.
+routes = [{ pattern = "api.kaizo64.org", custom_domain = true }]
 
 [vars]
 # Comma-separated list of site origins allowed to call the API. Must match the site URL exactly.
-CORS_ORIGINS = "https://kaizo.charafest.com"
+# kaizo.charafest.com is the old test address: remove it once it no longer serves the site.
+CORS_ORIGINS = "https://kaizo64.org,https://www.kaizo64.org,https://kaizo.charafest.com"
 
 # Uploaded images (header backgrounds). Create the bucket once with:
 #   npx wrangler r2 bucket create sm64-kaizo-images
@@ -26,6 +31,3 @@ simple = { limit = 300, period = 60 }
 # Secrets (set with `npx wrangler secret put <NAME>`, or in .dev.vars for `wrangler dev`):
 #   TURSO_DATABASE_URL  e.g. libsql://<db>-<org>.turso.io
 #   TURSO_AUTH_TOKEN
-
-# Custom domain for the API. Only works once the domain's DNS is on Cloudflare:
-# routes = [{ pattern = "api.example.com", custom_domain = true }]

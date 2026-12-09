@@ -1,4 +1,4 @@
-# SM64 Kaizo List
+# Kaizo64
 
 | Part | Where | Tech |
 |---|---|---|
@@ -31,5 +31,5 @@ Auth itself is not built yet.
 
 ## Deploying
 
-See [docs/DEPLOYING.md](docs/DEPLOYING.md) for the full step-by-step guide. The test deployment uses
-`kaizo.charafest.com` for the site and a free `workers.dev` address for the API.
+See [docs/DEPLOYING.md](docs/DEPLOYING.md) for the full step-by-step guide. The site lives at
+`kaizo64.org` and the API at `api.kaizo64.org`.

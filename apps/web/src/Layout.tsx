@@ -29,7 +29,7 @@ export function Layout() {
       <Backdrop onShow={onShow} />
       <header className="topbar">
         <NavLink to="/" className="brand">
-          SM64 Kaizo List
+          Kaizo64
         </NavLink>
         <nav>
           <NavLink to="/" end>
