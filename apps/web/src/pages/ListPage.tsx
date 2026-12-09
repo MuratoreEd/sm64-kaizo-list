@@ -260,10 +260,7 @@ export function ListPage() {
                         </td>
                         <td className="hack hide-narrow">{formatHacks(s.hacks)}</td>
                         <td className="num tier" title={`Tier ${s.tier}`}>
-                          <span className="tier-cell">
-                            <span className="tier-meter hide-narrow" aria-hidden />
-                            <span className="tier-num">{s.tier}</span>
-                          </span>
+                          <span className="tier-num">{s.tier}</span>
                         </td>
                         <td className="num muted hide-narrow">{s.points === null ? "—" : formatPoints(s.points)}</td>
                         <td className="num">{s.clearCount}</td>

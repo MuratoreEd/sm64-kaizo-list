@@ -186,11 +186,26 @@
   width: calc(var(--d) * var(--grow) * 100%);
   background: linear-gradient(90deg, color-mix(in srgb, var(--bar) calc(var(--bar-alpha) * 0.4), transparent), color-mix(in srgb, var(--bar) var(--bar-alpha), transparent));
 }
-/* star rows: a faint wash in the tier colour on hover (and on the previewed star) instead of a bar */
+/*
+ * Star rows carry a bar in the tier spectrum, as long as the tier is high: the top tier fills the row,
+ * a tier half as high half of it. The colours are pinned to the whole row's width (background-size is
+ * the row, since the bar is --t of it), so every bar runs through the same greens, blues and so on and
+ * ends on its own tier's colour, then fades out rather than stopping sharp.
+ */
 :root .star-row > td:first-child::before {
+  content: ""; position: absolute; z-index: -1; left: 0; top: 0; bottom: 0; pointer-events: none;
+  width: calc(var(--t) * var(--grow) * 100%);
+  background: var(--tier-gradient); background-size: calc(100% / max(var(--t), 0.01)) 100%;
+  -webkit-mask: linear-gradient(90deg, rgb(0 0 0 / 0.7), #000 72%, transparent);
+  mask: linear-gradient(90deg, rgb(0 0 0 / 0.7), #000 72%, transparent);
+  opacity: 0.5; transition: opacity 0.15s;
+}
+:root .star-row:hover > td:first-child::before { opacity: 0.7; }
+/* and a faint wash in the tier colour on hover (and on the previewed star) */
+:root .star-row > td:first-child::after {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
 }
-:root .star-row:hover > td:first-child::before { background: color-mix(in srgb, var(--tc) 9%, transparent); }
+:root .star-row:hover > td:first-child::after { background: color-mix(in srgb, var(--tc) 7%, transparent); }
 :root .star-row td { vertical-align: middle; }
 /* each tier starts with a header row: its numeral, sized by difficulty, in the tier colour */
 :root table.list tr.tier-row td { padding: 1.1rem 0.6rem 0.35rem; border-bottom: 2px solid color-mix(in srgb, var(--tc) 55%, transparent); background: transparent; scroll-margin-top: 1rem; }
@@ -213,29 +228,10 @@
       0 0 calc(var(--d) * var(--d) * var(--d) * 2.6rem + var(--d) * var(--d) * 1.4rem) color-mix(in srgb, var(--tc) 85%, transparent);
   }
 }
-/*
- * The tier meter: one block per tier, 1 up to the list's top tier (--blocks, set from tiers.ts), each
- * block in its tier's colour (--tier-spectrum, also from tiers.ts), lit up to the star's tier. Every
- * four blocks is about twice as hard, so the meter reads like a power gauge climbing the colours.
- */
 :root {
-  --meter-w: 9rem;
-  --blocks: 22;
-  /* fallback only: tiers.ts sets the real one, a block per tier, as soon as the page loads */
-  --tier-spectrum: linear-gradient(90deg, oklch(0.7 0.045 150), oklch(0.77 0.12 190), oklch(0.66 0.17 262), oklch(0.63 0.26 330), oklch(0.63 0.23 30), oklch(0.83 0.17 85));
+  /* fallback only: tiers.ts sets the real one, through every tier's colour, as soon as the page loads */
+  --tier-gradient: linear-gradient(90deg, oklch(0.7 0.045 150), oklch(0.77 0.12 190), oklch(0.66 0.17 262), oklch(0.63 0.26 330), oklch(0.63 0.23 30), oklch(0.83 0.17 85));
 }
-:root .tier-meter {
-  position: relative; display: inline-block; flex: none; width: var(--meter-w); height: 0.85rem; vertical-align: middle;
-  background: color-mix(in srgb, var(--fg) 13%, transparent);
-  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--blocks) - 1px), transparent 0 calc(100% / var(--blocks)));
-  mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--blocks) - 1px), transparent 0 calc(100% / var(--blocks)));
-}
-:root .tier-meter::before {
-  content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--t) * var(--grow) * 100%);
-  background: linear-gradient(rgb(255 255 255 / 0.35), transparent 55%, rgb(0 0 0 / 0.18)), var(--tier-spectrum);
-  background-size: var(--meter-w) 100%;
-}
-:root .tier-cell { display: inline-flex; align-items: center; gap: 0.7rem; }
 /* the number sits on a chip in its tier colour */
 :root .tier-num {
   display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center;
@@ -344,7 +340,7 @@
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-left: 1px solid var(--line);
   }
-  :root .has-rail .star-row.previewed > td:first-child::before {
+  :root .has-rail .star-row.previewed > td:first-child::after {
     background: color-mix(in srgb, var(--tc) 12%, transparent);
     box-shadow: inset 3px 0 0 var(--tc);
   }
@@ -423,9 +419,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root table.stars tbody,
   :root table.board tbody { animation: none; }
-}
-@media (max-width: 700px) {
-  :root .tier-cell .tier-meter { display: none; }
 }
 
 /* ---------- tiers: jump bar, sub-pages, anchors ---------- */

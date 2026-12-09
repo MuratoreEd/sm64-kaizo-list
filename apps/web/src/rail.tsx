@@ -65,7 +65,6 @@ export function StarPreview({ star }: { star: StarSummary }) {
         </h2>
         <p className="preview-facts">
           <span className="tier-chip">Tier {formatTier(star.tier)}</span>
-          <span className="tier-meter" aria-hidden />
           <span>{formatHacks(star.hacks)}</span>
           {star.anchor && <span className="anchor-badge">anchor</span>}
           {star.points !== null && <span>{formatPoints(star.points)} pts</span>}

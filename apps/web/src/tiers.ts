@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
 /**
- * Tier of the hardest star on the list; the meter and the difficulty scale are measured against it.
+ * Tier of the hardest star on the list; the row bars and the difficulty scale are measured against it.
  * The scale has no fixed top, so this follows the loaded list (setTopTier); 22 until then.
  */
 let topTier = 22;
@@ -58,30 +58,29 @@ export const tierBand = (tier: number | null) => {
   return { color: `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`, ink: l > 0.69 ? "#15112b" : "#fff" };
 };
 
-/** How much of the tier meter is lit: one block per tier, up to the top tier. */
-export const meterFill = (tier: number | null) => (tier == null ? 0 : Math.min(1, Math.max(0, tier / topTier)));
+/** How far a star's row bar reaches: its tier over the top tier, so the top tier fills the row. */
+export const barLength = (tier: number | null) => (tier == null ? 0 : Math.min(1, Math.max(0, tier / topTier)));
 
-/** A star's difficulty (--d, sizes tier numerals), meter fill (--t) and tier colours (--tc, --tink). */
+/** A star's difficulty (--d, sizes tier numerals), row bar length (--t) and tier colours (--tc, --tink). */
 export const tierStyle = (tier: number | null) => {
   const band = tierBand(tier);
-  return { "--d": difficulty(tier).toFixed(4), "--t": meterFill(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
+  return { "--d": difficulty(tier).toFixed(4), "--t": barLength(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
 };
 
-/** The meter's colour strip: each block in its tier's colour. */
-function spectrum(top: number) {
+/** The row bars' gradient: through every tier's colour, each at its tier's place along the row. */
+function gradient(top: number) {
   const stops: string[] = [];
-  for (let t = 1; t <= top; t++) stops.push(`${tierBand(t).color} ${(((t - 1) / top) * 100).toFixed(3)}% ${((t / top) * 100).toFixed(3)}%`);
+  for (let t = 1; t <= top; t++) stops.push(`${tierBand(t).color} ${(((t - 0.5) / top) * 100).toFixed(2)}%`);
   return `linear-gradient(90deg, ${stops.join(", ")})`;
 }
 
 function applyTop() {
   const root = document.documentElement.style;
-  root.setProperty("--blocks", String(topTier));
-  root.setProperty("--tier-spectrum", spectrum(topTier));
+  root.setProperty("--tier-gradient", gradient(topTier));
 }
 applyTop();
 
-/** Call with the loaded list's top tier, so meters and numerals scale to it. */
+/** Call with the loaded list's top tier, so row bars and numerals scale to it. */
 export function setTopTier(top: number) {
   if (!Number.isInteger(top) || top < 1 || top === topTier) return;
   topTier = top;
