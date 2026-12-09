@@ -100,6 +100,9 @@ button.link-button { background: none; border: none; padding: 0; color: var(--ac
 .mod-bar .badge { margin-left: 0; }
 .banner { border: 1px solid #c58a00; color: #c58a00; border-radius: 6px; padding: 0.5rem 0.8rem; }
 .edit-form label { display: flex; flex-direction: column; gap: 0.25rem; }
+/* a checkbox sits before its text, on the same line */
+.edit-form label.check, label.check { display: flex; flex-direction: row; align-items: baseline; gap: 0.5rem; }
+label.check input[type="checkbox"] { width: auto; flex: none; margin: 0; }
 .edit-form input:not([type="date"]) { width: 100%; }
 .edit-form .row input { width: auto; flex: 1 1 12rem; }
 .chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }

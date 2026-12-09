@@ -361,7 +361,7 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
         <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
         <span className="muted small-inline">A full clear of the star, start to finish.</span>
       </label>
-      <label className="row">
+      <label className="check">
         <input type="checkbox" checked={ownClear} onChange={(e) => setOwnClear(e.target.checked)} />
         <span>This is my own clear: add it to my clears when the star is approved.</span>
       </label>
