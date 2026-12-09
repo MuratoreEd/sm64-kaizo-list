@@ -1,11 +1,11 @@
-import { formatPoints, groupPages, LIST_PAGE, pageLabel, type StarSummary, type TierPage } from "@kaizo/shared";
+import { formatPoints, groupPages, LIST_PAGE, pageHeaderSlot, pageLabel, pageTab, type StarSummary, type TierPage } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
-import { formatHacks } from "../format";
+import { formatHacks, plural } from "../format";
 import { HackFilter } from "../HackFilter";
 import { heroStyle } from "../headers";
 import { StarEditForm } from "../mod/StarEditForm";
@@ -75,7 +75,10 @@ export function ListPage() {
     );
   const goTo = (tier: number, p?: number) => setParams(p && p > 1 ? { tier: String(tier), p: String(p) } : { tier: String(tier) });
 
-  const header = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders }).data?.list;
+  // The open page's own picture (set on one of its tiers), else the list's.
+  const headers = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders }).data;
+  const pageSlot = headers && page && !filtering ? pageHeaderSlot(headers, page) : null;
+  const header = (pageSlot && headers?.[pageSlot]) || headers?.list;
   // Your own clears, only when you're logged in with a claimed player.
   const { me } = useAuth();
   const mySlug = me?.player?.slug;
@@ -122,6 +125,11 @@ export function ListPage() {
           <h1>{filtering ? "Search" : page ? pageLabel(page) : "The list"}</h1>
           {isMod && !adding && (
             <span className="row">
+              {page && !filtering && (
+                <Link to={`/mod/headers#page-${page.to}`} className="muted">
+                  Page header
+                </Link>
+              )}
               <Link to="/mod/votes" className="muted">
                 Tier votes
               </Link>
@@ -141,8 +149,7 @@ export function ListPage() {
               className={p === page && !filtering ? "tab active" : "tab"}
               onClick={() => (filtering ? setParams({ tier: String(p.to) }) : goTo(p.to))}
             >
-              {pageLabel(p).replace("Tiers ", "").replace("Tier ", "")}{" "}
-              <span className="muted">{filtering ? `${countIn(counts, p)} found` : p.count}</span>
+              {pageTab(p)} <span className="tab-count">({filtering ? `${countIn(counts, p)} found` : p.count})</span>
             </button>
           ))}
         </div>
@@ -301,7 +308,6 @@ function nearestPage(pages: TierPage[], tier: number) {
   return best;
 }
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const countIn = (counts: Map<number, number>, p: TierPage) => {
   let n = 0;

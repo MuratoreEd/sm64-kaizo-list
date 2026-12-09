@@ -200,3 +200,8 @@ table.list th.check, table.list td.check { text-align: center; width: 3rem; }
 .usage-icon.is-ok { color: #0aac23; }
 .usage-icon.is-warning { color: #c98a00; }
 .usage-icon.is-critical { color: #dc3c3d; }
+
+/* mod: picking a level's picture for a list page */
+.level-pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem; }
+.level-picture { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; padding: 0.35rem; text-align: left; font-weight: 400; }
+.level-picture .preview { display: block; }

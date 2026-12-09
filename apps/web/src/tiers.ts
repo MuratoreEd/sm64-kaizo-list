@@ -13,32 +13,38 @@ let topTier = 22;
 export const difficulty = (tier: number | null) => (tier == null ? 0 : Math.min(1, 2 ** ((tier - topTier) / 4)));
 
 /**
- * Each tier's colour comes from one continuous ramp (after the GD Demon Ladder's): pale lavender at
- * the floor, warming through lilac and pink to red, then deepening through brick and crimson to wine
- * and plum. Points are [tier, lightness, chroma, hue] in OKLCH, so neighbouring tiers are evenly
- * spaced to the eye. Tiers between points are interpolated; past the last point the hue keeps turning
- * (plum, violet, indigo…) at a steady depth, so every new top tier gets a colour of its own. The
- * hardest tiers stay rich rather than near-black, so they read on the dark background.
+ * Each tier's colour: a sweep right round the colour wheel that heats up as it climbs. The easy tiers
+ * are quiet (dusty sage, then green, teal, sky); the middle turns electric (blue, violet, magenta);
+ * the hard tiers burn (crimson, red, orange) up to gold, and the hardest go white-hot. Chroma rises
+ * with the tier too, so easy stars look calm and hard ones loud. Points are [tier, lightness,
+ * chroma, hue] in OKLCH; tiers between points are interpolated, about 15–20° of hue apart, so
+ * neighbours are easy to tell apart.
+ *
+ * Past the last point the scale goes "beyond white-hot": pale, glowing colours whose hue jumps on
+ * by 47° a tier, so whatever new top tier appears gets a colour no other tier has.
  */
 const RAMP: [tier: number, l: number, c: number, h: number][] = [
-  [1, 0.93, 0.025, 285],
-  [4, 0.86, 0.065, 305],
-  [8, 0.78, 0.12, 335],
-  [12, 0.68, 0.18, 10],
-  [16, 0.6, 0.21, 28],
-  [20, 0.52, 0.19, 35],
-  [24, 0.45, 0.16, 20],
-  [28, 0.41, 0.15, 350],
-  [32, 0.38, 0.14, 320],
+  [1, 0.7, 0.045, 150],
+  [3, 0.74, 0.11, 158],
+  [5, 0.77, 0.12, 190],
+  [7, 0.74, 0.13, 228],
+  [9, 0.66, 0.17, 262],
+  [11, 0.6, 0.22, 295],
+  [13, 0.63, 0.26, 330],
+  [15, 0.6, 0.24, 8],
+  [17, 0.63, 0.23, 30],
+  [19, 0.72, 0.19, 55],
+  [21, 0.83, 0.17, 85],
+  [23, 0.95, 0.07, 100],
 ];
-/** Hue turn per tier past the end of the ramp. */
-const BEYOND_STEP = -7;
+const BEYOND = { l: 0.9, c: 0.13, step: 47 };
 
 function tierLch(tier: number): [number, number, number] {
   const t = Math.max(RAMP[0]![0], tier);
   const last = RAMP[RAMP.length - 1]!;
-  if (t >= last[0]) return [last[1], last[2], (((last[3] + BEYOND_STEP * (t - last[0])) % 360) + 360) % 360];
-  const i = RAMP.findIndex((p) => p[0] > t);
+  if (t > last[0]) return [BEYOND.l, BEYOND.c, (last[3] + BEYOND.step * (t - last[0])) % 360];
+  const i = RAMP.findIndex((p) => p[0] >= t);
+  if (RAMP[i]![0] === t) return [RAMP[i]![1], RAMP[i]![2], RAMP[i]![3]];
   const [t0, l0, c0, h0] = RAMP[i - 1]!;
   const [t1, l1, c1, h1] = RAMP[i]!;
   const f = (t - t0) / (t1 - t0);
@@ -49,7 +55,7 @@ function tierLch(tier: number): [number, number, number] {
 /** A tier's colour, and the text colour that reads on it. */
 export const tierBand = (tier: number | null) => {
   const [l, c, h] = tierLch(tier ?? 1);
-  return { color: `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`, ink: l > 0.7 ? "#1d1233" : "#fff" };
+  return { color: `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`, ink: l > 0.69 ? "#15112b" : "#fff" };
 };
 
 /** How much of the tier meter is lit: one block per tier, up to the top tier. */

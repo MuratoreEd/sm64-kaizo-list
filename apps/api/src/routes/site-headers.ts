@@ -1,4 +1,4 @@
-import { SITE_HEADER_SLOTS, type SiteHeaders, type SiteHeaderSlot } from "@kaizo/shared";
+import { isSiteHeaderSlot, type SiteHeaders, type SiteHeaderSlot } from "@kaizo/shared";
 import { eq } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
@@ -6,7 +6,7 @@ import { images, siteHeaders } from "../db/schema";
 import { headerImage } from "../images/headers";
 import type { Tx } from "./mod/common";
 
-export const isSlot = (s: string): s is SiteHeaderSlot => SITE_HEADER_SLOTS.some((x) => x.key === s);
+export const isSlot = isSiteHeaderSlot;
 
 /** A slot's placement as stored in the audit log (imageId null = no image). */
 export async function loadSlot(tx: Tx, slot: SiteHeaderSlot) {

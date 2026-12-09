@@ -486,8 +486,25 @@ export const SITE_HEADER_SLOTS = [
   { key: "list", label: "List" },
   { key: "leaderboard", label: "Leaderboard" },
 ] as const;
-export type SiteHeaderSlot = (typeof SITE_HEADER_SLOTS)[number]["key"];
+/**
+ * List pages' headers are set per tier ("tier-12"), not per page, because the pages regroup as votes
+ * move stars: a page shows the picture on its hardest tier that has one (pageHeaderSlot), else the
+ * list's.
+ */
+export type TierHeaderSlot = `tier-${number}`;
+export type SiteHeaderSlot = (typeof SITE_HEADER_SLOTS)[number]["key"] | TierHeaderSlot;
 export type SiteHeaders = Partial<Record<SiteHeaderSlot, HeaderImage>>;
+export const tierHeaderSlot = (tier: number): TierHeaderSlot => `tier-${tier}`;
+export const isSiteHeaderSlot = (s: string): s is SiteHeaderSlot => SITE_HEADER_SLOTS.some((x) => x.key === s) || /^tier-[1-9]\d?$/.test(s);
+export const siteHeaderLabel = (slot: string) =>
+  SITE_HEADER_SLOTS.find((s) => s.key === slot)?.label ?? (slot.startsWith("tier-") ? `tier ${slot.slice(5)} list page` : slot);
+/** The slot holding a list page's own header: the hardest tier in the page that has one. */
+export function pageHeaderSlot(headers: SiteHeaders, page: Pick<TierPage, "from" | "to">): TierHeaderSlot | null {
+  for (let t = page.to; t >= page.from; t--) if (headers[tierHeaderSlot(t)]) return tierHeaderSlot(t);
+  return null;
+}
+/** A list page's tab: "t12-22" or "t7". */
+export const pageTab = (p: Pick<TierPage, "from" | "to">) => (p.from === p.to ? `t${p.from}` : `t${p.from}-${p.to}`);
 
 /** Image uploads: what the API accepts. The site converts pictures to WebP before uploading. */
 export const IMAGE_UPLOAD = { maxBytes: 4 * 1024 * 1024, types: ["image/webp", "image/jpeg", "image/png"] } as const;

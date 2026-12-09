@@ -156,6 +156,7 @@
   text-transform: none; font-weight: 400; box-shadow: none;
 }
 :root .tab .muted { color: rgb(255 255 255 / 0.55); }
+:root .tab .tab-count { font-size: 0.72em; font-weight: 500; opacity: 0.7; }
 :root .tab:hover:not(.active) { background: rgb(255 255 255 / 0.1); filter: none; }
 :root .tab.active { background: var(--gold); color: #161a46; font-weight: 700; }
 :root .tab.active .muted { color: rgb(22 26 70 / 0.7); }
@@ -200,7 +201,17 @@
   font-family: "Big Shoulders Display", sans-serif; font-weight: 900; line-height: 0.95; margin-right: 0.6rem;
   font-size: calc(1.6rem + var(--d) * 3rem);
   color: color-mix(in oklch, var(--tc), var(--rank-mix) var(--rank-amount));
-  text-shadow: 0 0.05em 0 color-mix(in srgb, var(--tc) 45%, black);
+  text-shadow: 0 0.05em 0 color-mix(in srgb, var(--tc) 45%, black), 0 0 calc(var(--d) * var(--d) * 1.4rem) color-mix(in srgb, var(--tc) 70%, transparent);
+}
+/* the hardest tiers' numerals smoulder: the pulse grows with difficulty (--d is 1 at the top tier, ½ four below) */
+@media (prefers-reduced-motion: no-preference) {
+  :root .tier-numeral { animation: tier-smoulder 2.6s ease-in-out infinite alternate; }
+}
+@keyframes tier-smoulder {
+  to {
+    text-shadow: 0 0.05em 0 color-mix(in srgb, var(--tc) 45%, black),
+      0 0 calc(var(--d) * var(--d) * var(--d) * 2.6rem + var(--d) * var(--d) * 1.4rem) color-mix(in srgb, var(--tc) 85%, transparent);
+  }
 }
 /*
  * The tier meter: one block per tier, 1 up to the list's top tier (--blocks, set from tiers.ts), each
@@ -211,7 +222,7 @@
   --meter-w: 9rem;
   --blocks: 22;
   /* fallback only: tiers.ts sets the real one, a block per tier, as soon as the page loads */
-  --tier-spectrum: linear-gradient(90deg, oklch(0.93 0.025 285), oklch(0.78 0.12 335), oklch(0.6 0.21 28), oklch(0.52 0.19 35));
+  --tier-spectrum: linear-gradient(90deg, oklch(0.7 0.045 150), oklch(0.77 0.12 190), oklch(0.66 0.17 262), oklch(0.63 0.26 330), oklch(0.63 0.23 30), oklch(0.83 0.17 85));
 }
 :root .tier-meter {
   position: relative; display: inline-block; flex: none; width: var(--meter-w); height: 0.85rem; vertical-align: middle;
@@ -229,7 +240,8 @@
 :root .tier-num {
   display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center;
   font-weight: 700; color: var(--tink); background: var(--tc);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); /* keeps the palest tiers visible on light backgrounds */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), /* keeps pale tiers visible on light backgrounds */
+    0 0 calc(var(--d) * var(--d) * var(--d) * 14px) color-mix(in srgb, var(--tc) 75%, transparent); /* hard tiers glow */
 }
 :root .star-row td:nth-last-child(-n + 2) { color: var(--muted); }
 

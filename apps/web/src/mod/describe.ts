@@ -1,4 +1,4 @@
-import { SITE_HEADER_SLOTS, type AuditEntry } from "@kaizo/shared";
+import { siteHeaderLabel, type AuditEntry } from "@kaizo/shared";
 
 const FIELD: Record<string, string> = {
   stage: "stage",
@@ -101,7 +101,7 @@ export function describe(e: AuditEntry): string {
     case "level_header.update":
       return e.after?.imageId === null ? "Removed the level header image" : "Changed the level header image (shared by the level's stars)";
     case "site_header.update": {
-      const label = SITE_HEADER_SLOTS.find((s) => s.key === (e.after?.slot ?? e.before?.slot))?.label ?? "a";
+      const label = siteHeaderLabel(String(e.after?.slot ?? e.before?.slot ?? "a"));
       return e.after?.imageId === null ? `Removed the ${label} header image` : `Changed the ${label} header image`;
     }
     case "background.update":
