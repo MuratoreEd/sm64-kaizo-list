@@ -1,14 +1,17 @@
-import { LIST_SECTIONS, type StarSummary } from "@kaizo/shared";
+import { type StarSummary, type TierVoteInput } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { api } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { QueryView } from "../components";
-import { formatTier } from "../format";
+import { formatHacks, formatTier } from "../format";
+import { HackFilter } from "../HackFilter";
 import { HackPicker } from "../mod/HackPicker";
 import { useEdit } from "../mod/useEdit";
-import { allHacks, hackLabel, starMatcher } from "../starFilter";
+import { allHacks, starMatcher } from "../starFilter";
+import { TierVoteForm, type Clear } from "../TierVote";
+import { tierStyle } from "../tiers";
 
 export function SubmitPage() {
   return (
@@ -90,6 +93,15 @@ function Submit() {
   );
 }
 
+/** Your clears, to compare stars with in the tier vote (none when you're not on the list yet). */
+function useMyClears(): Clear[] | undefined {
+  const { me } = useAuth();
+  const slug = me?.player?.slug;
+  const query = useQuery({ queryKey: ["player", slug], queryFn: () => api.player(slug!), enabled: !!slug });
+  if (!slug) return [];
+  return query.data?.records.map((r) => r.star);
+}
+
 /** Player name field, for accounts that aren't linked to a player yet. */
 function NewPlayerName({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
@@ -113,9 +125,12 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   const [achievedAt, setAchievedAt] = useState("");
   const [note, setNote] = useState("");
   const [newPlayerName, setNewPlayerName] = useState(me!.displayName);
+  const [vote, setVote] = useState<TierVoteInput | null>(null);
+  const clears = useMyClears();
 
   const preselected = stars.data?.find((s) => s.slug === params.get("star"))?.id ?? null;
   const chosen = starId ?? preselected;
+  const chosenStar = stars.data?.find((s) => s.id === chosen);
   const submit = useEdit(
     () =>
       api.submit({
@@ -124,14 +139,15 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
         achievedAt: achievedAt || null,
         note: note.trim() || null,
         newPlayerName: me!.player ? null : newPlayerName.trim(),
+        vote,
       }),
     () => {
-      const star = stars.data?.find((s) => s.id === chosen);
-      onSent(star ? `${star.stage} – ${star.name}` : "your clear");
+      onSent(chosenStar ? `${chosenStar.stage} – ${chosenStar.name}` : "your clear");
       setVideoUrl("");
       setAchievedAt("");
       setNote("");
       setStarId(null);
+      setVote(null);
     },
   );
 
@@ -145,7 +161,14 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
             submit.mutate(undefined);
           }}
         >
-          <StarChooser list={list} chosen={chosen} onChoose={setStarId} />
+          <StarChooser
+            list={list}
+            chosen={chosen}
+            onChoose={(id) => {
+              setStarId(id);
+              setVote(null);
+            }}
+          />
           <label>
             Video link
             <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
@@ -158,6 +181,16 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
             <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} />
           </label>
           {!me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
+          {chosenStar && clears && (
+            <TierVoteForm
+              key={chosenStar.id}
+              clears={clears}
+              starId={chosenStar.id}
+              currentTier={chosenStar.tier}
+              topTier={list[0]?.tier ?? chosenStar.tier}
+              onChange={setVote}
+            />
+          )}
           <label>
             <span>
               Note for the mods <span className="muted small-inline">(optional)</span>
@@ -176,19 +209,37 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   );
 }
 
-/** The star dropdown, narrowed by a search box and a hack filter. Runs on the loaded list: no requests. */
+/** Most search results listed at once; type more to narrow it down. */
+const PICKER_RESULTS = 20;
+
+/**
+ * Picks a star by searching (stage, name or hack) and an optional hack filter, never one long
+ * dropdown. Runs on the loaded list: no requests.
+ */
 function StarChooser({ list, chosen, onChoose }: { list: StarSummary[]; chosen: number | null; onChoose: (id: number | null) => void }) {
   const [search, setSearch] = useState("");
   const [hack, setHack] = useState("");
   const hackOptions = useMemo(() => allHacks(list), [list]);
   const filtering = search.trim() !== "" || hack !== "";
-  const shown = useMemo(() => {
-    if (!filtering) return list;
-    const match = starMatcher(search, hack);
-    // The picked star stays in the dropdown even when it no longer matches, so the choice isn't lost.
-    return list.filter((s) => s.id === chosen || match(s));
-  }, [list, filtering, search, hack, chosen]);
-  const matchCount = useMemo(() => list.filter(starMatcher(search, hack)).length, [list, search, hack]);
+  const matches = useMemo(() => (filtering ? list.filter(starMatcher(search, hack)) : []), [list, filtering, search, hack]);
+  const picked = list.find((s) => s.id === chosen);
+
+  if (picked)
+    return (
+      <div className="stack star-chooser">
+        <span>Star</span>
+        <div className="row chosen-star" style={tierStyle(picked.tier)}>
+          <span className="tier-num">{formatTier(picked.tier)}</span>
+          <strong>
+            {picked.stage} – {picked.name}
+          </strong>
+          <span className="muted">{formatHacks(picked.hacks)}</span>
+          <button type="button" className="secondary tiny" onClick={() => onChoose(null)}>
+            Change
+          </button>
+        </div>
+      </div>
+    );
 
   return (
     <div className="stack star-chooser">
@@ -197,45 +248,38 @@ function StarChooser({ list, chosen, onChoose }: { list: StarSummary[]; chosen: 
         <input
           type="search"
           className="star-search"
-          placeholder="Search stars…"
-          aria-label="Search stars by stage or name"
+          placeholder="Search stars or hacks…"
+          aria-label="Search stars by stage, name or hack"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          // Enter picks the only match instead of submitting the form.
+          // Enter picks the first match instead of submitting the form.
           onKeyDown={(e) => {
             if (e.key !== "Enter") return;
             e.preventDefault();
-            const matches = list.filter(starMatcher(search, hack));
-            if (matches.length === 1) onChoose(matches[0]!.id);
+            if (matches[0]) onChoose(matches[0].id);
           }}
         />
-        <select aria-label="Filter by hack" value={hack} onChange={(e) => setHack(e.target.value)}>
-          <option value="">All hacks</option>
-          {hackOptions.map((h) => (
-            <option key={h.id} value={h.abbreviation}>
-              {hackLabel(h)}
-            </option>
-          ))}
-        </select>
+        <HackFilter hacks={hackOptions} value={hack} onChange={setHack} />
       </div>
-      <select aria-label="Star" value={chosen ?? ""} onChange={(e) => onChoose(Number(e.target.value) || null)} required>
-        <option value="">{filtering ? `${matchCount} matching star${matchCount === 1 ? "" : "s"}…` : "Pick a star…"}</option>
-        {LIST_SECTIONS.map((section) => {
-          const inSection = shown.filter((s) => s.position >= section.from && s.position <= section.to);
-          if (!inSection.length) return null;
-          return (
-            <optgroup key={section.key} label={section.label}>
-              {inSection.map((s) => (
-                <option key={s.id} value={s.id}>
-                  #{s.position} {s.stage} – {s.name} ({formatTier(s.tier)})
-                </option>
-              ))}
-            </optgroup>
-          );
-        })}
-      </select>
-      {filtering && matchCount === 0 && (
+      {!filtering ? (
+        <span className="muted small-inline">Type part of the stage, star or hack name, e.g. “strange sands sm74”.</span>
+      ) : matches.length === 0 ? (
         <span className="muted small-inline">No star on the list matches. If it isn’t on the list yet, submit it as a new star.</span>
+      ) : (
+        <ul className="plain picker-results">
+          {matches.slice(0, PICKER_RESULTS).map((s) => (
+            <li key={s.id} style={tierStyle(s.tier)}>
+              <button type="button" className="picker-result" onClick={() => onChoose(s.id)}>
+                <span className="tier-num">{formatTier(s.tier)}</span> {s.stage} – {s.name} <span className="muted">{formatHacks(s.hacks)}</span>
+              </button>
+            </li>
+          ))}
+          {matches.length > PICKER_RESULTS && (
+            <li className="muted small-inline">
+              {matches.length - PICKER_RESULTS} more match. Type more to narrow it down.
+            </li>
+          )}
+        </ul>
       )}
     </div>
   );
@@ -243,9 +287,12 @@ function StarChooser({ list, chosen, onChoose }: { list: StarSummary[]; chosen: 
 
 function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
   const { me } = useAuth();
+  const clears = useMyClears();
+  const stars = useQuery({ queryKey: ["stars"], queryFn: api.stars });
   const [stage, setStage] = useState("");
   const [name, setName] = useState("");
-  const [tier, setTier] = useState("");
+  const [vote, setVote] = useState<TierVoteInput | null>(null);
+  const [voteKey, setVoteKey] = useState(0);
   const [hacks, setHacks] = useState<string[]>([]);
   const [videoUrl, setVideoUrl] = useState("");
   const [ownClear, setOwnClear] = useState(true);
@@ -256,7 +303,8 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
   const submit = useEdit(
     () =>
       api.submit({
-        newStar: { stage: stage.trim(), name: name.trim(), tier: Number(tier), hacks, ownClear },
+        newStar: { stage: stage.trim(), name: name.trim(), tier: vote!.pickedTier, hacks, ownClear },
+        vote,
         videoUrl: videoUrl.trim(),
         achievedAt: ownClear ? achievedAt || null : null,
         note: note.trim() || null,
@@ -266,7 +314,8 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
       onSent(`${stage.trim()} – ${name.trim()}`);
       setStage("");
       setName("");
-      setTier("");
+      setVote(null);
+      setVoteKey((k) => k + 1);
       setHacks([]);
       setVideoUrl("");
       setAchievedAt("");
@@ -294,11 +343,19 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
         Hack
         <HackPicker value={hacks} onChange={setHacks} />
       </div>
-      <label>
-        Tier
-        <input type="number" step="0.01" min={0} max={20} value={tier} onChange={(e) => setTier(e.target.value)} required placeholder="e.g. 6.5" />
-        <span className="muted small-inline">Your best guess. A mod sets the final tier, which decides where it goes on the list.</span>
-      </label>
+      {clears && stars.data ? (
+        <TierVoteForm
+          key={voteKey}
+          clears={clears}
+          starId={null}
+          currentTier={null}
+          topTier={stars.data[0]?.tier ?? 1}
+          onChange={setVote}
+          required
+        />
+      ) : (
+        <p className="muted">Loading your clears…</p>
+      )}
       <label>
         Video link
         <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
@@ -325,7 +382,11 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
       </label>
       {submit.isError && <p className="error">{submit.error.message}</p>}
       <div>
-        <button type="submit" disabled={submit.isPending || hacks.length === 0} title={hacks.length === 0 ? "Add the star's hack first" : undefined}>
+        <button
+          type="submit"
+          disabled={submit.isPending || hacks.length === 0 || !vote}
+          title={hacks.length === 0 ? "Add the star's hack first" : !vote ? "Place the star with the tier vote first" : undefined}
+        >
           Submit star
         </button>
       </div>

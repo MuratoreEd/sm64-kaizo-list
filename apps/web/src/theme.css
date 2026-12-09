@@ -101,7 +101,7 @@
   padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1rem, 3vw, 2rem) 0;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 40px -18px rgb(5 6 30 / 0.7);
 }
-/* each list section has its own header image (public/headers/<section>.webp) and accent */
+/* the list's header image (public/headers/main.webp, or a mod-uploaded one) and accent */
 :root .hero-list {
   --hero-img: url("/headers/main.webp");
   --section: var(--gold);
@@ -110,8 +110,6 @@
     linear-gradient(180deg, rgb(8 9 36 / 0.1) 0%, rgb(8 9 36 / 0.45) 50%, rgb(8 9 36 / 0.92) 100%),
     var(--hero-img) var(--hero-pos, center 38%) / cover, #0a0b26;
 }
-:root .hero-extended { --hero-img: url("/headers/extended.webp"); --section: #ff6a4d; --section-ink: #2a0700; }
-:root .hero-ultra { --hero-img: url("/headers/ultra.webp"); --section: #ffa630; --section-ink: #2a1400; }
 :root .hero-list .tab.active { background: var(--section); color: var(--section-ink); }
 :root .hero-list .tab.active .muted { color: color-mix(in srgb, var(--section-ink) 70%, transparent); }
 :root .hero-list .tabs { box-shadow: inset 0 2px 0 color-mix(in srgb, var(--section) 55%, transparent); }
@@ -193,28 +191,33 @@
 }
 :root .star-row:hover > td:first-child::before { background: color-mix(in srgb, var(--tc) 9%, transparent); }
 :root .star-row td { vertical-align: middle; }
-:root .star-row .rank {
-  font-family: "Big Shoulders Display", sans-serif; font-weight: 900; line-height: 0.95; padding-right: 0.9rem;
-  font-size: calc(1.15rem + var(--d) * 3.8rem);
+/* each tier starts with a header row: its numeral, sized by difficulty, in the tier colour */
+:root table.list tr.tier-row td { padding: 1.1rem 0.6rem 0.35rem; border-bottom: 2px solid color-mix(in srgb, var(--tc) 55%, transparent); background: transparent; scroll-margin-top: 1rem; }
+:root table.list tbody tr.tier-row:hover { background: transparent; }
+:root tr.tier-row td { font-weight: 700; }
+:root tr.tier-row td > * { vertical-align: baseline; }
+:root .tier-numeral {
+  font-family: "Big Shoulders Display", sans-serif; font-weight: 900; line-height: 0.95; margin-right: 0.6rem;
+  font-size: calc(1.6rem + var(--d) * 3rem);
   color: color-mix(in oklch, var(--tc), var(--rank-mix) var(--rank-amount));
   text-shadow: 0 0.05em 0 color-mix(in srgb, var(--tc) 45%, black);
 }
 /*
- * The tier meter: one block per tier, 1 to 12, each block in that tier's archive colour, lit up to the
- * star's tier (tier n runs from n−0.5 to n+0.49). Every two blocks is twice as hard, so the meter reads
- * like a power gauge climbing the archive's colours, and it sits in its own column, clear of the names.
+ * The tier meter: one block per tier, 1 up to the list's top tier (--blocks, set from tiers.ts), each
+ * block in its tier's colour (--tier-spectrum, also from tiers.ts), lit up to the star's tier. Every
+ * four blocks is about twice as hard, so the meter reads like a power gauge climbing the colours.
  */
 :root {
-  --meter-w: 8rem;
-  --tier-spectrum: linear-gradient(90deg,
-    #00cf00 0 25%, #cfcf00 0 33.33%, #ff9900 0 41.67%, #ff2a1a 0 50%, #c02040 0 58.33%,
-    #e000e0 0 66.67%, #a020ff 0 75%, #c8a2c8 0 83.33%, #3737fa 0 91.67%, #00c8e8 0);
+  --meter-w: 9rem;
+  --blocks: 22;
+  /* fallback only: tiers.ts sets the real one, a block per tier, as soon as the page loads */
+  --tier-spectrum: linear-gradient(90deg, oklch(0.93 0.025 285), oklch(0.78 0.12 335), oklch(0.6 0.21 28), oklch(0.52 0.19 35));
 }
 :root .tier-meter {
   position: relative; display: inline-block; flex: none; width: var(--meter-w); height: 0.85rem; vertical-align: middle;
   background: color-mix(in srgb, var(--fg) 13%, transparent);
-  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 12 - 2px), transparent 0 calc(100% / 12));
-  mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 12 - 2px), transparent 0 calc(100% / 12));
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--blocks) - 1px), transparent 0 calc(100% / var(--blocks)));
+  mask: repeating-linear-gradient(90deg, #000 0 calc(100% / var(--blocks) - 1px), transparent 0 calc(100% / var(--blocks)));
 }
 :root .tier-meter::before {
   content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--t) * var(--grow) * 100%);
@@ -224,8 +227,9 @@
 :root .tier-cell { display: inline-flex; align-items: center; gap: 0.7rem; }
 /* the number sits on a chip in its tier colour */
 :root .tier-num {
-  display: inline-block; min-width: 3.3em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center;
+  display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center;
   font-weight: 700; color: var(--tink); background: var(--tc);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent); /* keeps the palest tiers visible on light backgrounds */
 }
 :root .star-row td:nth-last-child(-n + 2) { color: var(--muted); }
 
@@ -402,10 +406,7 @@
 :root :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
 @media (max-width: 600px) {
-  :root .star-row .rank { font-size: calc(1rem + var(--d) * 2.2rem); padding-right: 0.5rem; }
   :root table.list td, :root table.list th { padding-left: 0.35rem; padding-right: 0.35rem; }
-  :root .move-buttons { flex-direction: column; }
-  :root table.stars:has(.move-buttons) tr > :last-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root table.stars tbody,
@@ -414,3 +415,54 @@
 @media (max-width: 700px) {
   :root .tier-cell .tier-meter { display: none; }
 }
+
+/* ---------- tiers: jump bar, sub-pages, anchors ---------- */
+:root .tier-jump { flex-wrap: wrap; gap: 0.3rem; margin: 0 0 0.5rem; }
+:root .tier-jump-chip { border: 0; box-shadow: none; cursor: pointer; font-size: 0.85rem; }
+:root .tier-jump-chip:hover { filter: brightness(1.1); }
+:root .subpages { gap: 0.3rem; margin: 0.5rem 0; flex-wrap: wrap; }
+:root .anchor-badge {
+  display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+  vertical-align: middle; color: var(--tink, var(--fg)); background: color-mix(in srgb, var(--tc, var(--line)) 80%, transparent);
+}
+:root .star-facts .tier-chip { margin-left: 0.25rem; }
+.show-narrow { display: none; }
+@media (max-width: 700px) {
+  .show-narrow { display: block; }
+  :root .hack-inline { font-size: 0.8rem; color: var(--muted); }
+}
+
+/* ---------- hack combobox ---------- */
+.combobox { position: relative; min-width: 14rem; }
+.combobox input { width: 100%; padding-right: 1.8rem; }
+.combobox-clear {
+  position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); padding: 0 0.4rem; line-height: 1.3;
+  background: transparent !important; color: var(--muted) !important; border: 0 !important; box-shadow: none !important;
+}
+.combobox-list {
+  position: absolute; z-index: 20; right: 0; top: calc(100% + 4px); max-height: 20rem; max-width: min(28rem, 90vw); overflow-y: auto; margin: 0; padding: 0.25rem;
+  list-style: none; background: var(--surface, var(--bg)); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.35);
+  min-width: 20rem;
+}
+.combobox-list li { padding: 0.3rem 0.5rem; border-radius: 5px; cursor: pointer; }
+.combobox-list li.active { background: var(--row); }
+
+/* ---------- tier vote and star picker (submit form, star page) ---------- */
+.tier-vote { border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.9rem 0.8rem; margin: 0; }
+.tier-vote legend { font-weight: 600; padding: 0 0.3rem; }
+.vote-question { margin: 0; font-size: 1.05rem; }
+.vote-star { font-weight: 600; }
+.tier-picks { flex-wrap: wrap; gap: 0.3rem; }
+:root button.tier-pick {
+  min-width: 2.4rem; background: color-mix(in srgb, var(--tc) 22%, var(--surface)); color: var(--fg);
+  border: 2px solid color-mix(in srgb, var(--tc) 60%, transparent); box-shadow: none;
+}
+:root button.tier-pick.picked { background: var(--tc); color: var(--tink); border-color: var(--fg); }
+.picker-results { display: flex; flex-direction: column; gap: 0.15rem; max-height: 24rem; overflow-y: auto; }
+:root button.picker-result {
+  width: 100%; text-align: left; background: transparent; color: var(--fg); border: 0; box-shadow: none; font-weight: 400; padding: 0.3rem 0.4rem;
+}
+:root button.picker-result:hover { background: var(--row); filter: none; }
+.chosen-star { flex-wrap: wrap; gap: 0.5rem; }
+.vote-panel h2 { margin-top: 0; }
+table.votes tr.muted td { opacity: 0.65; }

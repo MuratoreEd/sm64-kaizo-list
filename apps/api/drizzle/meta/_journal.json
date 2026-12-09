@@ -85,6 +85,13 @@
       "when": 1796742185379,
       "tag": "0011_level_headers",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796855763238,
+      "tag": "0012_tier_votes",
+      "breakpoints": true
     }
   ]
 }

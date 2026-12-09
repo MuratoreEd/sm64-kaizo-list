@@ -1,19 +1,15 @@
-import { formatPoints, LIST_SECTIONS, POINTS, pointsAtPosition, sectionRange } from "@kaizo/shared";
+import { formatPoints, POINTS, starValue } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useSearchParams } from "react-router";
+import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { QueryView } from "../components";
-import { shareStyle } from "../tiers";
+import { shareStyle, tierStyle } from "../tiers";
 import { heroStyle } from "../headers";
 
-const BOARDS = [{ key: "all", label: "Overall", range: "" }, ...LIST_SECTIONS.map((s) => ({ key: s.key, label: s.label.replace(" List", ""), range: sectionRange(s) }))];
-
 export function LeaderboardsPage() {
-  const [params, setParams] = useSearchParams();
-  const board = BOARDS.find((b) => b.key === params.get("list")) ?? BOARDS[0]!;
-  const query = useQuery({ queryKey: ["leaderboard", board.key], queryFn: () => api.leaderboard(board.key) });
+  const query = useQuery({ queryKey: ["leaderboard"], queryFn: api.leaderboard });
   const [search, setSearch] = useState("");
   const { me } = useAuth();
   const header = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders }).data?.leaderboard;
@@ -22,13 +18,6 @@ export function LeaderboardsPage() {
     <>
       <header className={header ? "hero hero-board has-image" : "hero hero-board"} style={heroStyle(header)}>
       <h1>Leaderboard</h1>
-      <div className="tabs">
-        {BOARDS.map((b) => (
-          <button key={b.key} className={b.key === board.key ? "tab active" : "tab"} onClick={() => setParams(b.key === "all" ? {} : { list: b.key })}>
-            {b.label} {b.range && <span className="muted">{b.range}</span>}
-          </button>
-        ))}
-      </div>
       </header>
       <input className="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Find a player…" />
       <QueryView query={query}>
@@ -61,7 +50,10 @@ export function LeaderboardsPage() {
                     <td className="num">{e.clears}</td>
                     <td className="hack hide-narrow">
                       <Link to={`/stars/${e.hardest.slug}`}>
-                        #{e.hardest.position} {e.hardest.stage} – {e.hardest.name}
+                        <span className="tier-num" style={tierStyle(e.hardest.tier)}>
+                          {e.hardest.tier}
+                        </span>{" "}
+                        {e.hardest.stage} – {e.hardest.name}
                       </Link>
                     </td>
                   </tr>
@@ -81,23 +73,32 @@ function HowPointsWork() {
     <details className="card how-points">
       <summary>How points work</summary>
       <p>
-        Every star is worth points based on its position on the list: {POINTS.first} for #1, {POINTS.second} for #2, falling
-        quickly near the top and more slowly further down, to {POINTS.refPoints} at #{POINTS.refPosition}. Stars with the same
-        tier share the average of their positions’ points, since their order among themselves is arbitrary. A player’s score is
-        the sum of the points of every star they’ve cleared.
+        Every star is worth points by its tier: {formatPoints(POINTS.base)} for tier 1, and {POINTS.multiplier}× more for each tier up, so about
+        2.4× every four tiers. Stars in the same tier are worth the same.
       </p>
-      <p>Points follow the list: when a star moves up or down, everyone who cleared it gains or loses points with it.</p>
+      <p>
+        A player’s score takes their clears from the most valuable down. The first counts in full, the next {POINTS.decay}× as much, the next{" "}
+        {POINTS.decay}² and so on. Your hardest clears decide most of your score; every other clear still adds a little.
+      </p>
+      <p>Points follow the tiers: when votes move a star up or down, everyone who cleared it gains or loses points with it.</p>
       <table className="list compact">
+        <thead>
+          <tr>
+            <th className="num">Tier</th>
+            <th className="num">Points</th>
+          </tr>
+        </thead>
         <tbody>
-          {[1, 2, 5, 10, 25, 50, 100, 120, 200, 240, 300, 360].map((n) => (
-            <tr key={n}>
-              <td className="num">#{n}</td>
-              <td className="num">{formatPoints(pointsAtPosition(n))}</td>
+          {[1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25].map((t) => (
+            <tr key={t} style={tierStyle(t)}>
+              <td className="num">
+                <span className="tier-num">{t}</span>
+              </td>
+              <td className="num">{formatPoints(starValue(t))}</td>
             </tr>
           ))}
         </tbody>
       </table>
-      <p className="muted small-inline">(Before tie averaging.)</p>
     </details>
   );
 }

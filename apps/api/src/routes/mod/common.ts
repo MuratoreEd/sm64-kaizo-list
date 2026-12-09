@@ -1,6 +1,5 @@
-import { asc, desc, inArray, isNull, sql } from "drizzle-orm";
+import { MIN_TIER } from "@kaizo/shared";
 import type { Db } from "../../db/client";
-import { stars } from "../../db/schema";
 import { fail } from "../../http";
 
 /** A transaction or the db itself. */
@@ -35,12 +34,18 @@ export function url(body: Body, key: string): string | null {
   return u.toString();
 }
 
-export function tier(body: Body, key = "tier"): number | null {
+/** A tier: a whole number from 1 up. The top is open, but not unlimited. */
+export function tier(body: Body, key = "tier"): number {
   const v = body[key];
-  if (v === undefined || v === null || v === "") return null;
-  const n = typeof v === "number" ? v : Number(v);
-  if (!Number.isFinite(n) || n < 0 || n > 20) fail(400, "Tier must be a number from 0 to 20");
-  return Math.round(n * 100) / 100;
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  if (!Number.isInteger(n) || n < MIN_TIER || n > 99) fail(400, "Tier must be a whole number from 1 up");
+  return n;
+}
+
+export function bool(body: Body, key: string): boolean {
+  const v = body[key];
+  if (typeof v !== "boolean") fail(400, `${key} must be true or false`);
+  return v;
 }
 
 export function date(body: Body, key: string): string | null {
@@ -68,25 +73,4 @@ export function diff<T extends Record<string, unknown>>(current: T, patch: Parti
     }
   }
   return { before, after, changed: Object.keys(after).length > 0 };
-}
-
-// ---------- list order ----------
-
-/** Recomputes `position` 1..n for active stars: tier high→low (no tier last), then sort_key, then id. */
-export async function renumber(tx: Tx) {
-  const rows = await tx
-    .select({ id: stars.id, position: stars.position })
-    .from(stars)
-    .where(isNull(stars.archivedAt))
-    .orderBy(desc(stars.tier), asc(stars.sortKey), asc(stars.id));
-  const changed = rows.map((r, i) => ({ id: r.id, position: i + 1, old: r.position })).filter((r) => r.position !== r.old);
-  if (!changed.length) return;
-  const cases = sql.join(
-    changed.map((r) => sql`when ${r.id} then ${r.position}`),
-    sql` `,
-  );
-  await tx
-    .update(stars)
-    .set({ position: sql`case ${stars.id} ${cases} end`, updatedAt: sql`(CURRENT_TIMESTAMP)` })
-    .where(inArray(stars.id, changed.map((r) => r.id)));
 }

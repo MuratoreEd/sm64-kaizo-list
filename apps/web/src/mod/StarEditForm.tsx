@@ -2,9 +2,9 @@ import type { StarInput } from "@kaizo/shared";
 import { useState } from "react";
 import { HackPicker } from "./HackPicker";
 
-const EMPTY: StarInput = { stage: "", name: "", tier: null, hacks: [], description: null, videoUrl: null };
+const EMPTY: StarInput = { stage: "", name: "", tier: 1, hacks: [], description: null, videoUrl: null };
 
-/** Create/edit form for a star's fields. Position isn't editable: it follows the tier. */
+/** Create/edit form for a star's fields. */
 export function StarEditForm({
   initial = EMPTY,
   submitLabel,
@@ -22,7 +22,7 @@ export function StarEditForm({
 }) {
   const [stage, setStage] = useState(initial.stage);
   const [name, setName] = useState(initial.name);
-  const [tier, setTier] = useState(initial.tier === null ? "" : String(initial.tier));
+  const [tier, setTier] = useState(String(initial.tier));
   const [hacks, setHacks] = useState(initial.hacks);
   const [videoUrl, setVideoUrl] = useState(initial.videoUrl ?? "");
   const [description, setDescription] = useState(initial.description ?? "");
@@ -35,7 +35,7 @@ export function StarEditForm({
         onSubmit({
           stage: stage.trim(),
           name: name.trim(),
-          tier: tier.trim() === "" ? null : Number(tier),
+          tier: Number(tier),
           hacks,
           videoUrl: videoUrl.trim() || null,
           description: description.trim() || null,
@@ -52,8 +52,10 @@ export function StarEditForm({
       </label>
       <label>
         Tier
-        <input type="number" step="0.01" min={0} max={20} value={tier} onChange={(e) => setTier(e.target.value)} placeholder="e.g. 8.95" />
-        <span className="muted small-inline">The list position follows the tier automatically.</span>
+        <input type="number" step={1} min={1} value={tier} onChange={(e) => setTier(e.target.value)} required />
+        <span className="muted small-inline">
+          A whole number from 1 up. Tier votes move unlocked stars once enough people vote; lock the tier on the star page to keep it.
+        </span>
       </label>
       <div>
         Hack(s)

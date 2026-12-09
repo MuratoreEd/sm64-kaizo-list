@@ -1,34 +1,39 @@
-import { hasRole, type HackSummary, type StarDetail, type StarSummary } from "@kaizo/shared";
-import { and, asc, count, eq, inArray, isNull } from "drizzle-orm";
+import { compareStars, hasRole, starValue, type HackSummary, type StarDetail, type StarSummary, type TierVote } from "@kaizo/shared";
+import { and, count, eq, inArray, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
-import type { Db } from "../db/client";
-import { hacks, images, levelHeaders, players, records, starHacks, stars } from "../db/schema";
-import { headerImage } from "../images/headers";
+import { logAction } from "../audit";
+import { requireUser } from "../auth/session";
 import { cached } from "../cache";
+import type { Db } from "../db/client";
+import { hacks, images, levelHeaders, players, records, starHacks, stars, tierVotes, users } from "../db/schema";
+import { fail, intParam, jsonBody } from "../http";
+import { headerImage } from "../images/headers";
 import { levelKey } from "../levels";
-import { loadStarPoints } from "../points";
+import { applyConsensus, describeVote, parseVote, saveVote, voteSummaries } from "../votes";
 
 type StarRow = typeof stars.$inferSelect;
 
-/** Adds hacks and approved clear counts to a set of star rows. */
-async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
+/**
+ * Adds hacks, approved clear counts and points to star rows. With `whole`, the rows are the whole
+ * list, so hacks and counts are read without an id filter (cheaper than 1,000+ bound parameters).
+ */
+async function summarize(db: Db, rows: StarRow[], whole = false): Promise<StarSummary[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
-  const [hackRows, clearRows, points] = await Promise.all([
+  const [hackRows, clearRows] = await Promise.all([
     db
       .select({ starId: starHacks.starId, id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name })
       .from(starHacks)
       .innerJoin(hacks, eq(starHacks.hackId, hacks.id))
-      .where(inArray(starHacks.starId, ids)),
+      .where(whole ? undefined : inArray(starHacks.starId, ids)),
     db
       .select({ starId: records.starId, n: count() })
       .from(records)
       .innerJoin(players, eq(records.playerId, players.id))
-      .where(and(inArray(records.starId, ids), eq(records.status, "approved"), isNull(players.bannedAt)))
+      .where(and(whole ? undefined : inArray(records.starId, ids), eq(records.status, "approved"), isNull(players.bannedAt)))
       .groupBy(records.starId),
-    loadStarPoints(db),
   ]);
 
   const hacksByStar = new Map<number, HackSummary[]>();
@@ -42,27 +47,94 @@ async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
     slug: s.slug,
     stage: s.stage,
     name: s.name,
-    position: s.position,
     tier: s.tier,
     hacks: hacksByStar.get(s.id) ?? [],
     clearCount: clears.get(s.id) ?? 0,
-    points: points.has(s.id) ? Math.round(points.get(s.id)! * 100) / 100 : null,
+    points: s.archivedAt ? null : starValue(s.tier),
+    tierLocked: s.tierLocked,
+    anchor: s.isAnchor,
   }));
 }
 
-/** Every star on the list, in order, with hacks, clear counts and points. Stored; see src/cache.ts. */
+/**
+ * Every star on the list, hardest tier first and most-cleared first inside a tier (then by
+ * stage and name), with hacks, clear counts and points. Stored; see src/cache.ts.
+ */
 export function activeStars(c: Context<AppEnv>): Promise<StarSummary[]> {
   return cached(c, "stars", async () => {
     const db = c.var.db;
-    const rows = await db.select().from(stars).where(isNull(stars.archivedAt)).orderBy(asc(stars.position));
-    return summarize(db, rows);
+    const rows = await db.select().from(stars).where(isNull(stars.archivedAt));
+    return (await summarize(db, rows, true)).sort(compareStars);
   });
+}
+
+/** The logged-in user's linked player, if they have one and aren't banned. */
+async function votingPlayer(c: Context<AppEnv>) {
+  const user = requireUser(c.var.user);
+  const [row] = await c.var.db
+    .select({ playerId: users.playerId, bannedAt: players.bannedAt })
+    .from(users)
+    .leftJoin(players, eq(users.playerId, players.id))
+    .where(eq(users.id, user.id));
+  if (row?.bannedAt) fail(403, "You're banned from the list.");
+  return { user, playerId: row?.playerId ?? null };
 }
 
 export const starsRoute = new Hono<AppEnv>()
   .get("/", async (c) => {
     return c.json(await activeStars(c));
   })
+
+  /** Your tier vote on a star, or null for no opinion. */
+  .get("/:id{[0-9]+}/my-vote", async (c) => {
+    const user = requireUser(c.var.user);
+    const starId = intParam(c, "id");
+    const [v] = await c.var.db
+      .select()
+      .from(tierVotes)
+      .where(and(eq(tierVotes.userId, user.id), eq(tierVotes.starId, starId)));
+    return c.json((v ? await describeVote(c.var.db, v) : null) satisfies TierVote | null);
+  })
+
+  /** Set (or replace) your tier vote on a star you've cleared. */
+  .put("/:id{[0-9]+}/my-vote", async (c) => {
+    const { user, playerId } = await votingPlayer(c);
+    const starId = intParam(c, "id");
+    const db = c.var.db;
+    const [star] = await db.select({ archivedAt: stars.archivedAt }).from(stars).where(eq(stars.id, starId));
+    if (!star || star.archivedAt) fail(404, "Star not found");
+    const [clear] = playerId
+      ? await db
+          .select({ id: records.id })
+          .from(records)
+          .where(and(eq(records.starId, starId), eq(records.playerId, playerId), eq(records.status, "approved")))
+      : [];
+    if (!clear) fail(403, "You can vote on a star's tier once your clear of it is on the list.");
+    const vote = await parseVote(db, await jsonBody(c), { starId, playerId });
+    await db.transaction(async (tx) => {
+      await saveVote(tx, user.id, starId, vote);
+      await logAction(tx, user.id, "vote.set", { type: "star", id: starId }, undefined, vote);
+      await applyConsensus(tx, [starId], user.id);
+    });
+    return c.json({ ok: true });
+  })
+
+  /** Withdraw your tier vote ("no opinion"). */
+  .delete("/:id{[0-9]+}/my-vote", async (c) => {
+    const user = requireUser(c.var.user);
+    const starId = intParam(c, "id");
+    await c.var.db.transaction(async (tx) => {
+      const gone = await tx
+        .delete(tierVotes)
+        .where(and(eq(tierVotes.userId, user.id), eq(tierVotes.starId, starId)))
+        .returning();
+      if (!gone.length) return;
+      await logAction(tx, user.id, "vote.clear", { type: "star", id: starId }, gone[0], undefined);
+      await applyConsensus(tx, [starId], user.id);
+    });
+    return c.body(null, 204);
+  })
+
   .get("/:slug", async (c) => {
     const db = c.var.db;
     // Mods also get banned players' clears (marked), so they can still order and edit them.
@@ -70,14 +142,15 @@ export const starsRoute = new Hono<AppEnv>()
     const [star] = await db.select().from(stars).where(eq(stars.slug, c.req.param("slug"))).limit(1);
     if (!star) return c.json({ error: "Star not found" }, 404);
 
-    const [list, recs] = await Promise.all([
+    const [list, recs, votes] = await Promise.all([
       activeStars(c),
       db
         .select({ record: records, player: players })
         .from(records)
         .innerJoin(players, eq(records.playerId, players.id))
         .where(and(eq(records.starId, star.id), eq(records.status, "approved"), isMod ? undefined : isNull(players.bannedAt)))
-        .orderBy(asc(records.completionOrder), asc(records.id)),
+        .orderBy(records.completionOrder, records.id),
+      voteSummaries(c),
     ]);
     // Active stars come from the stored list (2 rows); archived ones aren't in it, so build theirs.
     const summary = (star.archivedAt === null ? list.find((s) => s.id === star.id) : undefined) ?? (await summarize(db, [star]))[0]!;
@@ -97,6 +170,7 @@ export const starsRoute = new Hono<AppEnv>()
       sourceUrl: star.sourceUrl,
       headerImage: header ? headerImage(c, header.imageId, header.key, header.focusX, header.focusY) : null,
       levelStarCount: list.filter((s) => levelKey(s.stage, s.hacks.map((h) => h.id)) === level).length,
+      votes: votes[star.id] ?? { count: 0, consensus: null },
       records: recs.map(({ record, player }) => ({
         id: record.id,
         videoUrl: record.videoUrl,

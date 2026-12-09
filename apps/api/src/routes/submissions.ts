@@ -1,4 +1,4 @@
-import { hasRole, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus } from "@kaizo/shared";
+import { hasRole, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus, type TierVote, type TierVoteInput } from "@kaizo/shared";
 import { and, count, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
@@ -11,17 +11,16 @@ import { fail, intParam, jsonBody, nowIso } from "../http";
 import { date, text, tier, url } from "./mod/common";
 import { createPlayer } from "./mod/players";
 import { createStar, parseHacks } from "./mod/stars";
+import { applyConsensus, parseVote, recountForPlayers, saveVote } from "../votes";
 
 /** Stage, name, tier and hacks of a star, from a request body. */
-function parseStar(v: unknown, tierRequired: boolean) {
+function parseStar(v: unknown) {
   if (!v || typeof v !== "object" || Array.isArray(v)) fail(400, "Expected the new star's details");
   const body = v as Record<string, unknown>;
-  const starTier = tier(body);
-  if (tierRequired && starTier === null) fail(400, "Give a tier for the new star");
   return {
     stage: text(body, "stage", { max: 100, required: true })!,
     name: text(body, "name", { max: 150, required: true })!,
-    tier: starTier,
+    tier: tier(body),
     hacks: parseHacks(body.hacks) ?? fail(400, "A star needs at least one hack"),
   };
 }
@@ -53,12 +52,28 @@ async function findPlayerByName(db: Db, name: string) {
 }
 
 type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect | null };
+type StarRef = NonNullable<TierVote["lower"]>;
 
-function toSubmission({ sub, star }: Row): Submission {
+/** The bracket stars of the given submissions' votes, by id. */
+async function voteStars(db: Db, rows: Row[]): Promise<Map<number, StarRef>> {
+  const ids = [...new Set(rows.flatMap((r) => [r.sub.vote?.lowerStarId, r.sub.vote?.upperStarId]).filter((x): x is number => typeof x === "number"))];
+  if (!ids.length) return new Map();
+  const found = await db.select({ id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name, tier: stars.tier }).from(stars).where(inArray(stars.id, ids));
+  return new Map(found.map((s) => [s.id, s]));
+}
+
+function toVote(v: TierVoteInput | null, starMap: Map<number, StarRef>, at: string): TierVote | null {
+  if (!v) return null;
+  const ref = (id: number | null) => (id === null ? null : (starMap.get(id) ?? null));
+  return { lower: ref(v.lowerStarId), upper: ref(v.upperStarId), pickedTier: v.pickedTier, updatedAt: at };
+}
+
+function toSubmission({ sub, star }: Row, starMap: Map<number, StarRef>): Submission {
   return {
     id: sub.id,
     status: sub.status,
-    star: star && { id: star.id, slug: star.slug, stage: star.stage, name: star.name, position: star.position, tier: star.tier },
+    star: star && { id: star.id, slug: star.slug, stage: star.stage, name: star.name, tier: star.tier },
+    vote: toVote(sub.vote ?? null, starMap, sub.createdAt),
     newStar: sub.newStar ?? null,
     newPlayerName: sub.newPlayerName,
     videoUrl: sub.videoUrl,
@@ -90,8 +105,10 @@ export const submissionsRoute = new Hono<AppEnv>()
     let newStar: NewStarProposal | null = null;
     if (body.newStar) {
       const ownClear = (body.newStar as Record<string, unknown>).ownClear !== false;
-      const parsed = parseStar(body.newStar, true);
-      newStar = { ...parsed, tier: parsed.tier!, ownClear };
+      // A new star has to be placed: its tier is the one picked in the vote.
+      if (!body.vote) fail(400, "Place the new star: compare it with your clears and pick a tier");
+      const parsed = parseStar({ ...(body.newStar as object), tier: (body.vote as Record<string, unknown>).pickedTier });
+      newStar = { ...parsed, ownClear };
       const listed = await db
         .select({ stage: stars.stage, name: stars.name })
         .from(stars)
@@ -127,6 +144,9 @@ export const submissionsRoute = new Hono<AppEnv>()
       }
     }
 
+    // The tier vote: null is "no opinion" (not allowed for a new star, checked above).
+    const vote: TierVoteInput | null = body.vote ? await parseVote(db, body.vote, { starId, playerId }) : null;
+
     const [{ n: pendingCount }] = (await db
       .select({ n: count() })
       .from(submissions)
@@ -148,7 +168,7 @@ export const submissionsRoute = new Hono<AppEnv>()
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, achievedAt, note })
+      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, achievedAt, note, vote })
       .returning({ id: submissions.id });
     await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, {
       starId,
@@ -156,6 +176,7 @@ export const submissionsRoute = new Hono<AppEnv>()
       playerId,
       newPlayerName,
       videoUrl,
+      vote,
     });
     return c.json({ id: sub!.id }, 201);
   })
@@ -170,7 +191,8 @@ export const submissionsRoute = new Hono<AppEnv>()
       .where(eq(submissions.userId, user.id))
       .orderBy(desc(submissions.id))
       .limit(200);
-    return c.json(rows.map(toSubmission));
+    const starMap = await voteStars(c.var.db, rows);
+    return c.json(rows.map((r) => toSubmission(r, starMap)));
   })
 
   /** Withdraw your own pending submission. */
@@ -203,9 +225,10 @@ export const submissionsRoute = new Hono<AppEnv>()
       .limit(100);
     const userIds = [...new Set(rows.map((r) => r.user.id))];
     const identities = userIds.length ? await db.select().from(userIdentities).where(inArray(userIdentities.userId, userIds)) : [];
+    const starMap = await voteStars(db, rows);
 
     const body: SubmissionForReview[] = rows.map((r) => ({
-      ...toSubmission(r),
+      ...toSubmission(r, starMap),
       user: {
         id: r.user.id,
         displayName: r.user.displayName,
@@ -251,10 +274,13 @@ export const submissionsRoute = new Hono<AppEnv>()
       let starId = sub.starId;
       if (starId === null) {
         const proposal = sub.newStar ?? fail(500, "Submission has no star");
-        const fields = parseStar(body?.star ?? proposal, false);
+        const fields = parseStar(body?.star ?? proposal);
         const star = await createStar(tx, mod.id, { ...fields, description: null, videoUrl: sub.videoUrl });
         starId = star.id;
         if (!proposal.ownClear) {
+          // The submitter's vote is kept, but only counts once they have a clear of the star.
+          if (sub.vote) await saveVote(tx, sub.userId, starId, sub.vote);
+          await applyConsensus(tx, [starId], mod.id);
           await tx.update(submissions).set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso() }).where(eq(submissions.id, id));
           await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, recordId: null });
           return null;
@@ -303,6 +329,10 @@ export const submissionsRoute = new Hono<AppEnv>()
         .set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso(), recordId: record!.id })
         .where(eq(submissions.id, id));
       await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, playerId, recordId: record!.id });
+      // The vote counts now that the clear is on the list. The new clear can also change the
+      // player's skill level, so every star they voted on is recounted.
+      if (sub.vote) await saveVote(tx, sub.userId, starId, sub.vote);
+      await recountForPlayers(tx, [playerId], mod.id, [starId]);
       return record!.id;
     });
     return c.json({ ok: true, recordId });

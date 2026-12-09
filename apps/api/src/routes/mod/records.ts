@@ -6,6 +6,7 @@ import { players, records, stars } from "../../db/schema";
 import { fail, intParam, jsonBody } from "../../http";
 import { date, diff, text, url, type Tx } from "./common";
 import { createPlayer } from "./players";
+import { recountForPlayers } from "../../votes";
 
 export type RecordRow = typeof records.$inferSelect;
 
@@ -67,6 +68,8 @@ export const modRecordsRoute = new Hono<AppEnv>()
         .values({ starId, playerId, videoUrl, achievedAt, completionOrder: maxOrder + 1, status: "approved", verifiedBy: actor.id })
         .returning();
       await logAction(tx, actor.id, "record.create", { type: "record", id: row!.id }, undefined, row);
+      // A new clear changes which votes count and the player's skill level.
+      await recountForPlayers(tx, [playerId], actor.id, [starId]);
       return row!;
     });
     return c.json(record, 201);
@@ -110,9 +113,13 @@ export const modRecordsRoute = new Hono<AppEnv>()
     }
     const { before, after, changed } = diff(row, patch);
     if (!changed) return c.json(row);
-    const [updated] = await db.update(records).set(after).where(eq(records.id, recordId)).returning();
-    // starId is included for history filtering; it is not an edited field.
-    await logAction(db, actor.id, "record.update", { type: "record", id: recordId }, { ...before, starId: row.starId }, { ...after, starId: row.starId });
+    const updated = await db.transaction(async (tx) => {
+      const [u] = await tx.update(records).set(after).where(eq(records.id, recordId)).returning();
+      // starId is included for history filtering; it is not an edited field.
+      await logAction(tx, actor.id, "record.update", { type: "record", id: recordId }, { ...before, starId: row.starId }, { ...after, starId: row.starId });
+      if (after.playerId) await recountForPlayers(tx, [row.playerId, after.playerId], actor.id, [row.starId]);
+      return u;
+    });
     return c.json(updated);
   })
 
@@ -125,6 +132,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
     await db.transaction(async (tx) => {
       await tx.delete(records).where(eq(records.id, recordId));
       await logAction(tx, actor.id, "record.delete", { type: "record", id: recordId }, row, undefined);
+      await recountForPlayers(tx, [row.playerId], actor.id, [row.starId]);
     });
     return c.body(null, 204);
   });

@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
-import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import type { NewStarProposal } from "@kaizo/shared";
+import { type AnySQLiteColumn, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { NewStarProposal, TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -16,8 +16,8 @@ export const hacks = sqliteTable("hacks", {
 });
 
 /**
- * One entry on the list. `position` is its rank (1 = hardest); the main list is
- * positions 1–120, and a legacy extension can use 121+ later.
+ * One entry on the list. `tier` is a whole number from 1 (the floor) up; stars in one tier are ties.
+ * Votes (tier_votes) move the tier unless a mod locked it.
  */
 export const stars = sqliteTable(
   "stars",
@@ -26,14 +26,15 @@ export const stars = sqliteTable(
     slug: text("slug").notNull().unique(),
     stage: text("stage").notNull(),
     name: text("name").notNull(),
-    position: integer("position").notNull(),
-    tier: real("tier"),
+    tier: integer("tier").notNull().default(1),
+    /** Votes are still stored for a locked star but don't move it (anchors, mod decisions). */
+    tierLocked: integer("tier_locked", { mode: "boolean" }).notNull().default(false),
+    /** A well-known star that shows voters what its tier feels like. */
+    isAnchor: integer("is_anchor", { mode: "boolean" }).notNull().default(false),
     description: text("description"),
     videoUrl: text("video_url"),
     /** Page this star was imported from (the old Google Site). */
     sourceUrl: text("source_url"),
-    /** Tie-breaker among stars with the same tier (lower = higher on the list). */
-    sortKey: integer("sort_key").notNull().default(0),
     /** Set when removed from the list; archived stars keep their clears and can be restored. */
     archivedAt: text("archived_at"),
     /** Header background for the star's page, and the point (0–100 %) kept in view when it's cropped. */
@@ -44,7 +45,7 @@ export const stars = sqliteTable(
     createdAt: createdAt(),
     updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
   },
-  (t) => [index("stars_position_idx").on(t.position)],
+  (t) => [index("stars_tier_idx").on(t.tier)],
 );
 
 /** Stars can belong to more than one hack (e.g. "BSvol1/RBP"). */
@@ -226,11 +227,33 @@ export const submissions = sqliteTable(
     reason: text("reason"),
     decidedBy: integer("decided_by").references(() => users.id, { onDelete: "set null" }),
     decidedAt: text("decided_at"),
+    /** The submitter's tier vote (bracket stars and picked tier), copied to tier_votes on approval. Null: no opinion. */
+    vote: text("vote", { mode: "json" }).$type<TierVoteInput>(),
     /** The clear created on approval. */
     recordId: integer("record_id").references(() => records.id, { onDelete: "set null" }),
     createdAt: createdAt(),
   },
   (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId)],
+);
+
+/**
+ * A player's view of a star's tier: harder than `lower_star_id`, easier than `upper_star_id` (both
+ * their own clears; null is an open end), and the tier they think fits. One per user and star; no row
+ * means no opinion. Tiers of the bracket stars are read fresh whenever votes are counted.
+ */
+export const tierVotes = sqliteTable(
+  "tier_votes",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    lowerStarId: integer("lower_star_id").references(() => stars.id, { onDelete: "set null" }),
+    upperStarId: integer("upper_star_id").references(() => stars.id, { onDelete: "set null" }),
+    pickedTier: integer("picked_tier").notNull(),
+    createdAt: createdAt(),
+    updatedAt: text("updated_at").notNull().default(sql`(CURRENT_TIMESTAMP)`),
+  },
+  (t) => [uniqueIndex("tier_votes_user_star_uq").on(t.userId, t.starId), index("tier_votes_star_idx").on(t.starId)],
 );
 
 /** An uploaded picture. The file itself lives in object storage (R2, or a folder locally) under `key`. */
@@ -243,7 +266,7 @@ export const images = sqliteTable("images", {
   createdAt: createdAt(),
 });
 
-/** Site-wide header backgrounds (the list sections, the leaderboard), keyed by slot like "list.main". */
+/** Site-wide header backgrounds (the list, the leaderboard), keyed by slot like "list". */
 export const siteHeaders = sqliteTable("site_headers", {
   slot: text("slot").primaryKey(),
   imageId: integer("image_id").notNull().references(() => images.id, { onDelete: "cascade" }),

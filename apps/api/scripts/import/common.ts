@@ -14,9 +14,11 @@ export const OVERRIDES_FILE = dataPath("overrides.json");
 export const CACHE_DIR = dataPath("cache/");
 
 export interface ImportedStar {
+  /** Order in the source list (1 = hardest). Only used to key and report stars; the site has no positions. */
   position: number;
   stage: string;
   name: string;
+  /** On the old decimal scale (e.g. 6.5). `siteTier` converts it. */
   tier: number | null;
   hacks: string[];
   sourceUrl: string | null;
@@ -78,3 +80,10 @@ export function similarity(a: string, b: string): number {
   }
   return 1 - prev[b.length]! / Math.max(a.length, b.length);
 }
+
+/**
+ * Old decimal tier (the Kaizo 64 Archive's scale, as in import.json and the sheet) to the site's
+ * whole-number tiers: each old half-step is one tier, round(2 × old) − 1, at least 1. Stars without a
+ * tier go on the floor. Same mapping as migration 0012.
+ */
+export const siteTier = (old: number | null) => (old == null ? 1 : Math.max(1, Math.round(2 * old) - 1));

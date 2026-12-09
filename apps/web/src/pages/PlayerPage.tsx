@@ -1,4 +1,4 @@
-import { formatPoints, LIST_SECTIONS, type PlayerDetail } from "@kaizo/shared";
+import { formatPoints, POINTS, type PlayerDetail } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -8,6 +8,7 @@ import { QueryView } from "../components";
 import { formatTier, starTitle } from "../format";
 import { HistoryList } from "../mod/HistoryList";
 import { PlayerEditPanel } from "../mod/PlayerEditPanel";
+import { tierStyle } from "../tiers";
 
 export function PlayerPage() {
   const { slug = "" } = useParams();
@@ -59,37 +60,43 @@ function Player({ player }: { player: PlayerDetail }) {
       )}
 
       <h2>Completions ({player.records.length})</h2>
-      {LIST_SECTIONS.map((section) => {
-        const recs = player.records.filter((r) => r.star.position >= section.from && r.star.position <= section.to);
-        if (recs.length === 0) return null;
-        return (
-          <section key={section.key}>
-            <h3>
-              {section.label} <span className="muted">({recs.length})</span>
-            </h3>
-            <table className="list">
-              <tbody>
-                {recs.map((r) => (
-                  <tr key={r.id}>
-                    <td className="num">#{r.star.position}</td>
-                    <td>
-                      <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
-                      {r.videoUrl && (
-                        <>
-                          {" "}
-                          · <a href={r.videoUrl}>video</a>
-                        </>
-                      )}
-                    </td>
-                    <td className="num">{formatTier(r.star.tier)}</td>
-                    <td className="num muted">{r.star.points === null ? "—" : formatPoints(r.star.points)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
-        );
-      })}
+      {player.records.length > 0 && (
+        <>
+          <p className="muted small-inline">
+            Hardest first. Each clear counts {POINTS.decay}× as much as the one above it, so the hardest clears make most of the score.
+          </p>
+          <table className="list player-clears">
+            <thead>
+              <tr>
+                <th className="num">Tier</th>
+                <th>Star</th>
+                <th className="num hide-narrow">Points</th>
+                <th className="num">Counts for</th>
+              </tr>
+            </thead>
+            <tbody>
+              {player.records.map((r) => (
+                <tr key={r.id} style={tierStyle(r.star.tier)}>
+                  <td className="num">
+                    <span className="tier-num">{formatTier(r.star.tier)}</span>
+                  </td>
+                  <td>
+                    <Link to={`/stars/${r.star.slug}`}>{starTitle(r.star)}</Link>
+                    {r.videoUrl && (
+                      <>
+                        {" "}
+                        · <a href={r.videoUrl}>video</a>
+                      </>
+                    )}
+                  </td>
+                  <td className="num muted hide-narrow">{r.star.points === null ? "—" : formatPoints(r.star.points)}</td>
+                  <td className="num">{formatPoints(r.counted)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
     </>
   );
 }

@@ -103,10 +103,10 @@ button.link-button { background: none; border: none; padding: 0; color: var(--ac
 .edit-form input:not([type="date"]) { width: 100%; }
 .edit-form .row input { width: auto; flex: 1 1 12rem; }
 .chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
+.move-buttons { display: inline-flex; gap: 0.15rem; }
 button.tiny { padding: 0 0.35rem; font-size: 0.7rem; line-height: 1.4; }
 button.small { padding: 0.15rem 0.6rem; font-size: 0.8rem; margin-top: 0; }
 button.danger { background: #b3261e; border-color: #b3261e; }
-.move-buttons { display: inline-flex; gap: 0.15rem; }
 .records.editing { padding-left: 1.5rem; }
 .records.editing li { padding: 0.35rem 0; }
 .inline-form { margin-top: 0.35rem; }
@@ -170,8 +170,6 @@ table.list th.check, table.list td.check { text-align: center; width: 3rem; }
 .list-filters { margin-bottom: 1rem; }
 .list-filters .star-search { flex: 1 1 14rem; min-width: 0; }
 .list-filters select { width: 14rem; max-width: 100%; text-overflow: ellipsis; }
-table.list tr.section-row td { font-weight: 600; padding-top: 1rem; background: transparent; }
-table.list tbody tr.section-row:hover { background: transparent; }
 .chip.small { font-size: 0.75rem; padding: 0 0.5rem; margin-left: 0.4rem; vertical-align: middle; }
 .new-star-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
 .new-star-fields .full { grid-column: 1 / -1; }

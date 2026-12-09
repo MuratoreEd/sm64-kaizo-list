@@ -20,7 +20,7 @@ function Archived() {
   return (
     <>
       <h1>Archived stars</h1>
-      <p className="muted">Stars removed from the list. Their clears are kept; restoring puts them back in tier order.</p>
+      <p className="muted">Stars removed from the list. Their clears are kept; restoring puts them back in their tier.</p>
       <QueryView query={query}>
         {(stars) =>
           stars.length === 0 ? (

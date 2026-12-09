@@ -30,7 +30,7 @@ export const modLevelsRoute = new Hono<AppEnv>().get("/", async (c) => {
       entry = { level, stage: s.stage, hacks: s.hacks, stars: [], header: h ? headerImage(c, h.imageId, h.key, h.focusX, h.focusY) : null };
       levels.set(level, entry);
     }
-    entry.stars.push({ id: s.id, slug: s.slug, name: s.name, position: s.position, tier: s.tier });
+    entry.stars.push({ id: s.id, slug: s.slug, name: s.name, tier: s.tier });
   }
   return c.json([...levels.values()]);
 });

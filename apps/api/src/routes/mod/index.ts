@@ -9,6 +9,7 @@ import { modSiteHeadersRoute } from "./site-headers";
 import { modPlayersRoute } from "./players";
 import { modRecordsRoute } from "./records";
 import { modStarsRoute } from "./stars";
+import { modVotesRoute } from "./votes";
 
 /** Everything under /mod requires the mod role. */
 export const modRoute = new Hono<AppEnv>()
@@ -20,4 +21,5 @@ export const modRoute = new Hono<AppEnv>()
   .route("/levels", modLevelsRoute)
   .route("/audit", modAuditRoute)
   .route("/images", modImagesRoute)
-  .route("/site-headers", modSiteHeadersRoute);
+  .route("/site-headers", modSiteHeadersRoute)
+  .route("/votes", modVotesRoute);

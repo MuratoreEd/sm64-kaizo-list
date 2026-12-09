@@ -53,12 +53,12 @@ export function StarPreview({ star }: { star: StarSummary }) {
       {/* Only stars with a picture get the picture block; the rest show their rank beside the title. */}
       {picture && (
         <Link to={`/stars/${star.slug}`} className="preview-picture" style={picture} tabIndex={-1} aria-hidden>
-          <span className="preview-rank">{star.position}</span>
+          <span className="preview-rank" title={`Tier ${star.tier}`}>{star.tier}</span>
         </Link>
       )}
       <div className="preview-body">
         <h2 className={picture ? undefined : "with-rank"}>
-          {!picture && <span className="preview-rank">{star.position}</span>}
+          {!picture && <span className="preview-rank" title={`Tier ${star.tier}`}>{star.tier}</span>}
           <Link to={`/stars/${star.slug}`}>
             <span className="stage">{star.stage}</span> {star.name}
           </Link>
@@ -67,6 +67,7 @@ export function StarPreview({ star }: { star: StarSummary }) {
           <span className="tier-chip">Tier {formatTier(star.tier)}</span>
           <span className="tier-meter" aria-hidden />
           <span>{formatHacks(star.hacks)}</span>
+          {star.anchor && <span className="anchor-badge">anchor</span>}
           {star.points !== null && <span>{formatPoints(star.points)} pts</span>}
         </p>
         <p className="preview-clears">
@@ -114,7 +115,7 @@ function timeAgo(iso: string) {
 function StarRef({ star }: { star: ActivityItem["star"] }) {
   return (
     <Link to={`/stars/${star.slug}`} className="activity-star">
-      #{star.position} {star.stage} – {star.name}
+      {star.stage} – {star.name}
     </Link>
   );
 }
@@ -138,11 +139,14 @@ function ActivityLine({ item }: { item: ActivityItem }) {
         </>
       );
     case "tier": {
-      const up = (item.to ?? 0) > (item.from ?? 0);
+      const up = item.to > item.from;
       return (
         <>
           <StarRef star={item.star} /> {up ? "moved up" : "moved down"} to tier {formatTier(item.to)}{" "}
-          <span className="muted">(was {formatTier(item.from)})</span>
+          <span className="muted">
+            (was {formatTier(item.from)}
+            {item.byVotes ? ", by votes" : ""})
+          </span>
         </>
       );
     }

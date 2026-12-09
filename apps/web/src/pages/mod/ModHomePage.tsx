@@ -26,6 +26,10 @@ function ModHome() {
           <p className="muted">Clears and new stars people submitted. Watch the video, then approve or reject.</p>
         </li>
         <li className="card">
+          <Link to="/mod/votes">Tier votes</Link>
+          <p className="muted">Every star with votes, weighed against today’s tiers. Flagged stars (strong votes that disagree) come first; lock or anchor them from the star page.</p>
+        </li>
+        <li className="card">
           <Link to="/mod/claims">Player claims</Link>
           {pending.data && pending.data.length > 0 && <span className="badge">{pending.data.length} pending</span>}
           <p className="muted">People asking to be linked to a player on the list.</p>

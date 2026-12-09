@@ -1,4 +1,4 @@
-import { hasRole, type PlayerDetail, type PlayerSummary } from "@kaizo/shared";
+import { compareStars, decayedValues, hasRole, type PlayerDetail, type PlayerSummary } from "@kaizo/shared";
 import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
@@ -56,18 +56,21 @@ export const playersRoute = new Hono<AppEnv>()
     ? await db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.id, player.bannedBy))
     : [];
 
-  const [recs, aliases, points, board] = await Promise.all([
+  const [recs, aliases, list, board] = await Promise.all([
     db
-      .select({ record: records, star: stars })
+      .select({ record: records, starId: stars.id })
       .from(records)
       .innerJoin(stars, eq(records.starId, stars.id))
-      .where(and(eq(records.playerId, player.id), eq(records.status, "approved"), isNull(stars.archivedAt)))
-      .orderBy(asc(stars.position)),
+      .where(and(eq(records.playerId, player.id), eq(records.status, "approved"), isNull(stars.archivedAt))),
     db.select({ alias: playerAliases.alias }).from(playerAliases).where(eq(playerAliases.playerId, player.id)),
-    activeStars(c).then((list) => new Map(list.flatMap((s) => (s.points === null ? [] : [[s.id, s.points] as const])))),
+    activeStars(c).then((l) => new Map(l.map((s) => [s.id, s]))),
     leaderboard(c),
   ]);
   const entry = board.find((e) => e.player.id === player.id);
+  // Hardest first, which is also the order the score decays in.
+  const cleared = recs.flatMap(({ record, starId }) => (list.has(starId) ? [{ record, star: list.get(starId)! }] : []));
+  cleared.sort((a, b) => compareStars(a.star, b.star));
+  const counted = decayedValues(cleared.map((r) => r.star.points ?? 0));
 
   const body: PlayerDetail = {
     id: player.id,
@@ -78,7 +81,7 @@ export const playersRoute = new Hono<AppEnv>()
     rank: entry?.rank ?? null,
     points: entry?.points ?? 0,
     ban: player.bannedAt ? { at: player.bannedAt, reason: player.banReason, by: bannedBy ?? null } : null,
-    records: recs.map(({ record, star }) => ({
+    records: cleared.map(({ record, star }, i) => ({
       id: record.id,
       videoUrl: record.videoUrl,
       completionOrder: record.completionOrder,
@@ -89,10 +92,11 @@ export const playersRoute = new Hono<AppEnv>()
         slug: star.slug,
         stage: star.stage,
         name: star.name,
-        position: star.position,
         tier: star.tier,
-        points: points.get(star.id) ?? null,
+        points: star.points,
+        clearCount: star.clearCount,
       },
+      counted: Math.round(counted[i]!),
     })),
   };
   return c.json(body);

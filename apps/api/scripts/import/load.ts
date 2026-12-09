@@ -11,7 +11,7 @@ import { isNotNull } from "drizzle-orm";
 import { claimRequests, hacks, playerAliases, players, records, starHacks, stars, users } from "../../src/db/schema";
 import { loadEnv } from "../../src/load-env";
 import { requireConfirmationForRemote } from "../guard";
-import { IMPORT_FILE, slugify, type ImportFile } from "./common";
+import { IMPORT_FILE, siteTier, slugify, type ImportFile } from "./common";
 
 const env = loadEnv();
 requireConfirmationForRemote(env.TURSO_DATABASE_URL, "replace all list data in");
@@ -64,14 +64,14 @@ try {
           slug: starSlug(`${s.stage} ${s.name}`),
           stage: s.stage,
           name: s.name,
-          position: s.position,
-          tier: s.tier,
+          tier: siteTier(s.tier),
           description: s.description,
           sourceUrl: s.sourceUrl,
         })),
       )
-      .returning({ id: stars.id, position: stars.position });
-    const starId = new Map(starRows.map((s) => [s.position, s.id]));
+      .returning({ id: stars.id });
+    // Rows come back in insert order, so the import file's positions key them.
+    const starId = new Map(starRows.map((s, i) => [data.stars[i]!.position, s.id]));
 
     await tx
       .insert(starHacks)

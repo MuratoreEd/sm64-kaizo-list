@@ -1,5 +1,5 @@
 import type { ArchivedStar } from "@kaizo/shared";
-import { asc, desc, eq, isNotNull, isNull, sql } from "drizzle-orm";
+import { desc, eq, isNotNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
@@ -8,16 +8,19 @@ import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { parsePlacement } from "../../images/headers";
 import { applyLevelHeader, loadLevelHeader, starLevel } from "../../levels";
 import { uniqueSlug } from "../../slug";
-import { diff, renumber, text, tier, url, type Tx } from "./common";
+import { bool, diff, text, tier, url, type Tx } from "./common";
 
 /** Editable star fields as stored in the audit log. `hacks` is a sorted list of abbreviations. */
 export type StarFields = {
   stage: string;
   name: string;
-  tier: number | null;
+  tier: number;
   description: string | null;
   videoUrl: string | null;
   hacks: string[];
+  /** Votes don't move a locked tier. */
+  tierLocked?: boolean;
+  isAnchor?: boolean;
   /** Header background (set through PUT /mod/stars/:id/header, not the main star form). */
   headerImageId?: number | null;
   headerFocusX?: number;
@@ -60,35 +63,34 @@ export async function loadStarFields(tx: Tx, starId: number): Promise<StarFields
     description: s.description,
     videoUrl: s.videoUrl,
     hacks: await starHackAbbrs(tx, starId),
+    tierLocked: s.tierLocked,
+    isAnchor: s.isAnchor,
     headerImageId: s.headerImageId,
     headerFocusX: s.headerFocusX,
     headerFocusY: s.headerFocusY,
   };
 }
 
-/** Writes star fields (any subset) and renumbers if tier changed. */
+/** Writes star fields (any subset). */
 export async function applyStarFields(tx: Tx, starId: number, fields: Partial<StarFields>, actorId: number) {
   const { hacks: hackList, ...columns } = fields;
   if (Object.keys(columns).length) {
     await tx.update(stars).set({ ...columns, updatedAt: sql`(CURRENT_TIMESTAMP)` }).where(eq(stars.id, starId));
   }
   if (hackList) await setStarHacks(tx, starId, hackList, actorId);
-  if ("tier" in columns) await renumber(tx);
 }
 
-/** Adds a star (placed by its tier) with its hacks, logged as star.create. Returns the new star row. */
+/** Adds a star with its hacks, logged as star.create. Returns the new star row. */
 export async function createStar(tx: Tx, actorId: number, fields: StarFields) {
   const slug = await uniqueSlug(`${fields.stage} ${fields.name}`, "star", async (s) =>
     (await tx.select({ id: stars.id }).from(stars).where(eq(stars.slug, s))).length > 0,
   );
-  const [{ maxKey }] = (await tx.select({ maxKey: sql<number>`coalesce(max(${stars.sortKey}), 0)` }).from(stars)) as [{ maxKey: number }];
   const { hacks: hackList, ...columns } = fields;
   const [star] = await tx
     .insert(stars)
-    .values({ ...columns, slug, position: 0, sortKey: maxKey + 1 })
+    .values({ ...columns, slug })
     .returning();
   await setStarHacks(tx, star!.id, hackList, actorId);
-  await renumber(tx);
   await logAction(tx, actorId, "star.create", { type: "star", id: star!.id }, undefined, fields);
   return star!;
 }
@@ -143,6 +145,12 @@ export const modStarsRoute = new Hono<AppEnv>()
     if ("description" in body) patch.description = text(body, "description", { max: 5000 });
     if ("videoUrl" in body) patch.videoUrl = url(body, "videoUrl");
     if ("hacks" in body) patch.hacks = parseHacks(body.hacks);
+    if ("tierLocked" in body) patch.tierLocked = bool(body, "tierLocked");
+    if ("isAnchor" in body) {
+      patch.isAnchor = bool(body, "isAnchor");
+      // An anchor's tier is agreed on, so marking one also locks it (unmarking leaves the lock).
+      if (patch.isAnchor) patch.tierLocked = true;
+    }
 
     const { before, after, changed } = diff(current, patch);
     if (!changed) return c.json({ ok: true, changed: false });
@@ -173,38 +181,6 @@ export const modStarsRoute = new Hono<AppEnv>()
     return c.json({ ok: true, changed: true });
   })
 
-  /** Swap with the neighbour above/below — only allowed when both have the same tier. */
-  .post("/:id/move", async (c) => {
-    const actor = c.var.user!;
-    const starId = intParam(c, "id");
-    const body = await jsonBody(c);
-    const direction = body.direction;
-    if (direction !== "up" && direction !== "down") fail(400, "direction must be up or down");
-    const db = c.var.db;
-    const list = await db
-      .select({ id: stars.id, tier: stars.tier, sortKey: stars.sortKey })
-      .from(stars)
-      .where(isNull(stars.archivedAt))
-      .orderBy(asc(stars.position));
-    const i = list.findIndex((s) => s.id === starId);
-    if (i < 0) fail(404, "Star not found on the list");
-    const other = list[direction === "up" ? i - 1 : i + 1];
-    const me = list[i]!;
-    if (!other || other.tier !== me.tier) fail(400, "Stars can only be reordered among stars with the same tier");
-
-    // If keys are equal, make room so the swap actually changes the order.
-    const [a, b] = me.sortKey === other.sortKey ? [me.sortKey, me.sortKey + (direction === "up" ? -1 : 1)] : [me.sortKey, other.sortKey];
-    const before = { sortKeys: { [me.id]: me.sortKey, [other.id]: other.sortKey } };
-    const after = { sortKeys: { [me.id]: b, [other.id]: a } };
-    await db.transaction(async (tx) => {
-      await tx.update(stars).set({ sortKey: b }).where(eq(stars.id, me.id));
-      await tx.update(stars).set({ sortKey: a }).where(eq(stars.id, other.id));
-      await renumber(tx);
-      await logAction(tx, actor.id, "star.move", { type: "star", id: starId }, before, { ...after, direction, otherStarId: other.id });
-    });
-    return c.json({ ok: true });
-  })
-
   .post("/:id/archive", async (c) => {
     const actor = c.var.user!;
     const starId = intParam(c, "id");
@@ -214,7 +190,7 @@ export const modStarsRoute = new Hono<AppEnv>()
     if (s.archivedAt) fail(400, "Already archived");
     await db.transaction(async (tx) => {
       await setArchived(tx, starId, true);
-      await logAction(tx, actor.id, "star.archive", { type: "star", id: starId }, { position: s.position }, { archived: true });
+      await logAction(tx, actor.id, "star.archive", { type: "star", id: starId }, { archived: false, tier: s.tier }, { archived: true });
     });
     return c.json({ ok: true });
   })
@@ -233,8 +209,7 @@ export const modStarsRoute = new Hono<AppEnv>()
     return c.json({ ok: true });
   });
 
-/** Archives or restores a star and closes/opens the gap in positions. Run inside a transaction. */
+/** Archives or restores a star. */
 export async function setArchived(tx: Tx, starId: number, archived: boolean) {
   await tx.update(stars).set({ archivedAt: archived ? nowIso() : null }).where(eq(stars.id, starId));
-  await renumber(tx);
 }

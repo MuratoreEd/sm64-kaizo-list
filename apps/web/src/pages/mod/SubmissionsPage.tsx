@@ -6,6 +6,7 @@ import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
 import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../../components";
 import { formatTier } from "../../format";
+import { VoteText } from "../../TierVote";
 import { HackPicker } from "../../mod/HackPicker";
 import { useEdit } from "../../mod/useEdit";
 import { VideoEmbed } from "../../video";
@@ -64,7 +65,7 @@ function Review({ sub }: { sub: SubmissionForReview }) {
     api.approveSubmission(
       sub.id,
       existing?.id,
-      proposal ? { stage: stage.trim(), name: name.trim(), tier: tier.trim() === "" ? null : Number(tier), hacks } : undefined,
+      proposal ? { stage: stage.trim(), name: name.trim(), tier: Number(tier), hacks } : undefined,
     ),
   );
   const reject = useEdit(() => api.rejectSubmission(sub.id, reason.trim()));
@@ -79,7 +80,7 @@ function Review({ sub }: { sub: SubmissionForReview }) {
             <>
               <Link to={`/stars/${sub.star.slug}`}>
                 <strong>
-                  #{sub.star.position} {sub.star.stage} – {sub.star.name}
+                  {sub.star.stage} – {sub.star.name}
                 </strong>
               </Link>
               <span className="muted"> · tier {formatTier(sub.star.tier)}</span>
@@ -96,6 +97,10 @@ function Review({ sub }: { sub: SubmissionForReview }) {
         </span>
         <span className="muted">{sub.createdAt.slice(0, 10)}</span>
       </div>
+      <p className="small-inline">
+        Tier vote: {sub.vote ? <VoteText vote={sub.vote} /> : <span className="muted">no opinion</span>}
+        {sub.vote && <span className="muted"> (counted once the clear is approved)</span>}
+      </p>
       <div className="row">
         <span className="with-avatar">
           <Avatar url={sub.user.avatarUrl} name={sub.user.displayName} />
@@ -138,7 +143,7 @@ function Review({ sub }: { sub: SubmissionForReview }) {
               </label>
               <label>
                 Tier
-                <input type="number" step="0.01" min={0} max={20} value={tier} onChange={(e) => setTier(e.target.value)} />
+                <input type="number" step={1} min={1} value={tier} onChange={(e) => setTier(e.target.value)} required />
               </label>
               <div className="full">
                 Hack(s)

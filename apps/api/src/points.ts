@@ -1,77 +1,67 @@
-import { LIST_SECTIONS, starPoints, type LeaderboardEntry, type ListSection } from "@kaizo/shared";
-import { and, asc, eq, isNull } from "drizzle-orm";
+import { playerScore, starValue, type LeaderboardEntry } from "@kaizo/shared";
+import { and, eq, isNull } from "drizzle-orm";
 import type { Context } from "hono";
 import type { AppEnv } from "./app";
 import { cached } from "./cache";
 import type { Db } from "./db/client";
 import { players, records, stars } from "./db/schema";
 
-/** Points for every star currently on the list (archived stars aren't worth anything). */
-export async function loadStarPoints(db: Db): Promise<Map<number, number>> {
-  const list = await db
-    .select({ id: stars.id, position: stars.position, tier: stars.tier })
-    .from(stars)
-    .where(isNull(stars.archivedAt))
-    .orderBy(asc(stars.position));
-  return starPoints(list);
-}
-
 /**
- * The leaderboard, worked out from the current list every time, so points follow the list as it
- * moves. `section` limits it to clears in one part of the list (points per star stay the same).
+ * The leaderboard, worked out from the current list every time, so points follow the tiers as they
+ * move. A star is worth starValue(tier); a player's score adds their clears from the most valuable
+ * down, each counting 0.92× the one before (playerScore).
  */
-export async function computeLeaderboard(db: Db, section?: ListSection): Promise<LeaderboardEntry[]> {
-  const [points, rows] = await Promise.all([
-    loadStarPoints(db),
-    db
-      .select({
-        playerId: players.id,
-        slug: players.slug,
-        displayName: players.displayName,
-        country: players.country,
-        starId: stars.id,
-        starSlug: stars.slug,
-        stage: stars.stage,
-        name: stars.name,
-        position: stars.position,
-      })
-      .from(records)
-      .innerJoin(stars, eq(records.starId, stars.id))
-      .innerJoin(players, eq(records.playerId, players.id))
-      .where(and(eq(records.status, "approved"), isNull(stars.archivedAt), isNull(players.bannedAt))),
-  ]);
+export async function computeLeaderboard(db: Db): Promise<LeaderboardEntry[]> {
+  const rows = await db
+    .select({
+      playerId: players.id,
+      slug: players.slug,
+      displayName: players.displayName,
+      country: players.country,
+      starId: stars.id,
+      starSlug: stars.slug,
+      stage: stars.stage,
+      name: stars.name,
+      tier: stars.tier,
+    })
+    .from(records)
+    .innerJoin(stars, eq(records.starId, stars.id))
+    .innerJoin(players, eq(records.playerId, players.id))
+    .where(and(eq(records.status, "approved"), isNull(stars.archivedAt), isNull(players.bannedAt)));
 
-  const byPlayer = new Map<number, Omit<LeaderboardEntry, "rank">>();
+  // Clear counts break ties for "hardest clear": in one tier, the star fewer people have cleared.
+  const clearCount = new Map<number, number>();
+  for (const r of rows) clearCount.set(r.starId, (clearCount.get(r.starId) ?? 0) + 1);
+
+  type Acc = Omit<LeaderboardEntry, "rank" | "points"> & { values: number[]; hardestId: number };
+  const byPlayer = new Map<number, Acc>();
   for (const r of rows) {
-    if (section && (r.position < section.from || r.position > section.to)) continue;
-    const star = { slug: r.starSlug, stage: r.stage, name: r.name, position: r.position };
+    const star = { slug: r.starSlug, stage: r.stage, name: r.name, tier: r.tier };
     let e = byPlayer.get(r.playerId);
     if (!e) {
-      e = { player: { id: r.playerId, slug: r.slug, displayName: r.displayName, country: r.country }, points: 0, clears: 0, hardest: star };
+      e = { player: { id: r.playerId, slug: r.slug, displayName: r.displayName, country: r.country }, clears: 0, hardest: star, hardestId: r.starId, values: [] };
       byPlayer.set(r.playerId, e);
     }
-    e.points += points.get(r.starId) ?? 0;
+    e.values.push(starValue(r.tier));
     e.clears += 1;
-    if (r.position < e.hardest.position) e.hardest = star;
+    if (r.tier > e.hardest.tier || (r.tier === e.hardest.tier && clearCount.get(r.starId)! < clearCount.get(e.hardestId)!)) {
+      e.hardest = star;
+      e.hardestId = r.starId;
+    }
   }
 
-  const sorted = [...byPlayer.values()].sort(
-    (a, b) => b.points - a.points || b.clears - a.clears || a.player.displayName.localeCompare(b.player.displayName),
-  );
-  // Equal points share a rank (1, 2, 2, 4…). Compare rounded, so float noise can't split a tie.
-  const key = (p: number) => Math.round(p * 100);
+  const sorted = [...byPlayer.values()]
+    .map(({ values, hardestId: _, ...e }) => ({ ...e, points: playerScore(values) }))
+    .sort((a, b) => b.points - a.points || b.clears - a.clears || a.player.displayName.localeCompare(b.player.displayName));
+  // Equal points share a rank (1, 2, 2, 4…).
   let rank = 0;
   return sorted.map((e, i) => {
-    if (i === 0 || key(e.points) !== key(sorted[i - 1]!.points)) rank = i + 1;
-    return { ...e, rank, points: Math.round(e.points * 100) / 100 };
+    if (i === 0 || e.points !== sorted[i - 1]!.points) rank = i + 1;
+    return { ...e, rank };
   });
 }
 
 /** The leaderboard, stored until the next edit (src/cache.ts). */
-export function leaderboard(c: Context<AppEnv>, section?: ListSection): Promise<LeaderboardEntry[]> {
-  return cached(c, `leaderboard:${section?.key ?? "all"}`, () => computeLeaderboard(c.var.db, section));
-}
-
-export function parseSection(value: string | undefined): ListSection | undefined {
-  return LIST_SECTIONS.find((s) => s.key === value);
+export function leaderboard(c: Context<AppEnv>): Promise<LeaderboardEntry[]> {
+  return cached(c, "leaderboard", () => computeLeaderboard(c.var.db));
 }

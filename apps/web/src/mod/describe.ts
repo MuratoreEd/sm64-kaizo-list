@@ -15,6 +15,8 @@ const FIELD: Record<string, string> = {
   creators: "creators",
   url: "link",
   role: "role",
+  tierLocked: "tier lock",
+  isAnchor: "anchor",
   headerImageId: "header image",
   headerFocusX: "header focal point",
   headerFocusY: "header focal point",
@@ -79,7 +81,13 @@ export function describe(e: AuditEntry): string {
     case "role.set":
       return `Edited: ${fieldChanges(e) || "no visible change"}`;
     case "star.move":
-      return `Moved ${String(e.after?.direction ?? "")} among stars with the same tier`;
+      return `Moved ${String(e.after?.direction ?? "")} among stars with the same tier (old manual order)`;
+    case "star.consensus":
+      return `Tier votes moved it from tier ${show(e.before?.tier)} to ${show(e.after?.tier)} (${show(e.after?.votes)} votes)`;
+    case "vote.set":
+      return `Voted tier ${show(e.after?.pickedTier)}`;
+    case "vote.clear":
+      return "Withdrew a tier vote";
     case "player.ban":
       return e.after?.reason ? `Banned player: “${show(e.after.reason)}”` : "Banned player";
     case "player.alias_add":

@@ -133,7 +133,7 @@ function LevelCard({ level }: { level: LevelEntry }) {
               <span key={s.id}>
                 {i > 0 && " · "}
                 <Link to={`/stars/${s.slug}`}>
-                  #{s.position} {s.name}
+                  T{s.tier} {s.name}
                 </Link>
               </span>
             ))}

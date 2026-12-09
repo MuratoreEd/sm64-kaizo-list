@@ -1,4 +1,4 @@
-import { formatPoints, LIST_SECTIONS, sectionFor, type StarDetail } from "@kaizo/shared";
+import { formatPoints, VOTES, type StarDetail, type TierVoteInput } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -11,6 +11,9 @@ import { HistoryList } from "../mod/HistoryList";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
 import { heroStyle } from "../headers";
+import { StarVotes } from "./mod/VotesPage";
+import { TierVoteForm } from "../TierVote";
+import { tierStyle } from "../tiers";
 
 export function StarPage() {
   const { slug = "" } = useParams();
@@ -24,17 +27,15 @@ function Star({ star }: { star: StarDetail }) {
   const myClear = me?.player && star.records.some((r) => r.player.id === me.player!.id);
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [showVotes, setShowVotes] = useState(false);
   const update = useEdit(api.mod.updateStar.bind(null, star.id), () => setEditing(false));
+  const flags = useEdit((patch: { tierLocked?: boolean; isAnchor?: boolean }) => api.mod.updateStar(star.id, patch));
   const archive = useEdit(() => (star.archived ? api.mod.restoreStar(star.id) : api.mod.archiveStar(star.id)));
 
   return (
     <>
       <p className="muted">
-        {(() => {
-          const section = star.archived ? LIST_SECTIONS[0] : sectionFor(star.position);
-          return <Link to={section.key === "main" ? "/" : `/?list=${section.key}`}>← {section.label}</Link>;
-        })()}
-        {!star.archived && <> · #{star.position}</>}
+        <Link to={star.archived ? "/" : `/?tier=${star.tier}`}>← {star.archived ? "The list" : `Tier ${star.tier}`}</Link>
       </p>
       {star.archived && <p className="banner">This star has been removed from the list.</p>}
 
@@ -58,10 +59,25 @@ function Star({ star }: { star: StarDetail }) {
         <>
           <header className={star.headerImage ? "hero hero-star" : "star-head"} style={heroStyle(star.headerImage)}>
             <h1>{starTitle(star)}</h1>
-            <p>
-              {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}
-              <span className="muted"> · Tier {formatTier(star.tier)}</span>
+            <p className="star-facts" style={tierStyle(star.tier)}>
+              {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}{" "}
+              <span className="tier-chip">Tier {formatTier(star.tier)}</span>
+              {star.anchor && (
+                <span className="anchor-badge" title="A well-known star that shows what this tier feels like">
+                  anchor
+                </span>
+              )}
               {star.points !== null && <span className="muted"> · {formatPoints(star.points)} points</span>}
+            </p>
+            <p className="muted small-inline">
+              {star.votes.count === 0
+                ? "No tier votes yet."
+                : `${star.votes.count} tier vote${star.votes.count === 1 ? "" : "s"} · consensus tier ${star.votes.consensus}`}
+              {star.tierLocked
+                ? " · tier locked by the mods"
+                : star.votes.count > 0 && star.votes.count < VOTES.minVotes
+                  ? ` · it moves with ${VOTES.minVotes} votes`
+                  : ""}
             </p>
           </header>
           {star.videoUrl && (
@@ -89,6 +105,25 @@ function Star({ star }: { star: StarDetail }) {
           >
             {star.archived ? "Restore to the list" : "Archive (remove from list)"}
           </button>
+          <button
+            className="secondary"
+            disabled={flags.isPending}
+            title="A locked tier isn't moved by votes"
+            onClick={() => flags.mutate({ tierLocked: !star.tierLocked })}
+          >
+            {star.tierLocked ? "Unlock tier" : "Lock tier"}
+          </button>
+          <button
+            className="secondary"
+            disabled={flags.isPending}
+            title="Anchors show voters what a tier feels like. Marking one also locks its tier."
+            onClick={() => flags.mutate({ isAnchor: !star.anchor })}
+          >
+            {star.anchor ? "Unmark anchor" : "Mark as anchor"}
+          </button>
+          <button className="secondary" onClick={() => setShowVotes((v) => !v)}>
+            {showVotes ? "Hide votes" : "Votes"}
+          </button>
           <Link
             className="button secondary"
             to={`/mod/levels?show=all&q=${encodeURIComponent(star.stage)}`}
@@ -99,8 +134,11 @@ function Star({ star }: { star: StarDetail }) {
             {showHistory ? "Hide history" : "History"}
           </button>
           {archive.isError && <span className="error">{archive.error.message}</span>}
+          {flags.isError && <span className="error">{flags.error.message}</span>}
         </div>
       )}
+      {isMod && showVotes && <ModVotes starId={star.id} />}
+      {!star.archived && myClear && <VotePanel star={star} />}
       {isMod && showHistory && (
         <section className="card">
           <h2>History</h2>
@@ -149,5 +187,61 @@ function Star({ star }: { star: StarDetail }) {
         </p>
       )}
     </>
+  );
+}
+
+/** Mods: every vote on this star, with its weight. */
+function ModVotes({ starId }: { starId: number }) {
+  const query = useQuery({ queryKey: ["mod-votes", starId], queryFn: () => api.mod.votes(starId) });
+  return (
+    <section className="card">
+      <h2>Tier votes</h2>
+      <QueryView query={query}>
+        {(list) => (list.length === 0 ? <p className="muted">No votes on this star.</p> : <StarVotes entry={list[0]!} heading={false} />)}
+      </QueryView>
+    </section>
+  );
+}
+
+/** Your tier vote on a star you've cleared: compare it with your other clears and pick a tier. */
+function VotePanel({ star }: { star: StarDetail }) {
+  const { me } = useAuth();
+  const mySlug = me!.player!.slug;
+  const mine = useQuery({ queryKey: ["player", mySlug], queryFn: () => api.player(mySlug) });
+  const current = useQuery({ queryKey: ["my-vote", star.id], queryFn: () => api.myVote(star.id) });
+  const list = useQuery({ queryKey: ["stars"], queryFn: api.stars });
+  const [draft, setDraft] = useState<TierVoteInput | null>(null);
+  const [saved, setSaved] = useState(false);
+  const save = useEdit(() => api.setMyVote(star.id, draft!), () => setSaved(true));
+  const remove = useEdit(() => api.clearMyVote(star.id), () => setSaved(true));
+  if (!mine.data || current.isPending || !list.data) return null;
+  return (
+    <section className="card stack vote-panel">
+      <h2>Your tier vote</h2>
+      <TierVoteForm
+        key={current.data?.updatedAt ?? "none"}
+        clears={mine.data.records.map((r) => r.star)}
+        starId={star.id}
+        currentTier={star.tier}
+        topTier={list.data[0]?.tier ?? star.tier}
+        initial={current.data}
+        onChange={(v) => {
+          setDraft(v);
+          setSaved(false);
+        }}
+      />
+      <div className="row">
+        <button disabled={!draft || save.isPending} onClick={() => save.mutate(undefined)}>
+          {current.data ? "Update vote" : "Save vote"}
+        </button>
+        {current.data && (
+          <button className="secondary" disabled={remove.isPending} onClick={() => remove.mutate(undefined)}>
+            Remove my vote
+          </button>
+        )}
+        {saved && !save.isPending && !remove.isPending && <span className="muted">Saved.</span>}
+        {(save.error ?? remove.error) && <span className="error">{(save.error ?? remove.error)!.message}</span>}
+      </div>
+    </section>
   );
 }

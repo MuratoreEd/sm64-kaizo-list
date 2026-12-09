@@ -7,7 +7,7 @@ import { auditLog, hacks, images, playerAliases, players, records, starHacks, st
 import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
 import { fail, nowIso } from "./http";
 import { applyLevelHeader, loadLevelHeader } from "./levels";
-import { renumber, type Tx } from "./routes/mod/common";
+import type { Tx } from "./routes/mod/common";
 import { applyOrder, recordOrder } from "./routes/mod/records";
 import { applyStarFields, loadStarFields, setArchived } from "./routes/mod/stars";
 
@@ -19,7 +19,6 @@ export const REVERTABLE = new Set([
   "star.update",
   "star.archive",
   "star.restore",
-  "star.move",
   "record.create",
   "record.update",
   "record.delete",
@@ -54,7 +53,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
     case "star.update": {
       const current = await loadStarFields(tx, id);
       if (!current) fail(409, "That star no longer exists");
-      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks", "headerImageId", "headerFocusX", "headerFocusY"]);
+      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks", "tierLocked", "isAnchor", "headerImageId", "headerFocusX", "headerFocusY"]);
       await applyStarFields(tx, id, restore, actorId);
       return;
     }
@@ -69,17 +68,6 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
       const [s] = await tx.select().from(stars).where(eq(stars.id, id));
       if (!s || !s.archivedAt) fail(409, CHANGED_SINCE);
       await setArchived(tx, id, false);
-      return;
-    }
-    case "star.move": {
-      const want = after.sortKeys as Record<string, number>;
-      const back = before.sortKeys as Record<string, number>;
-      for (const [starId, key] of Object.entries(want)) {
-        const [s] = await tx.select({ sortKey: stars.sortKey }).from(stars).where(eq(stars.id, Number(starId)));
-        if (!s || s.sortKey !== key) fail(409, CHANGED_SINCE);
-      }
-      for (const [starId, key] of Object.entries(back)) await tx.update(stars).set({ sortKey: key }).where(eq(stars.id, Number(starId)));
-      await renumber(tx);
       return;
     }
     case "record.create": {

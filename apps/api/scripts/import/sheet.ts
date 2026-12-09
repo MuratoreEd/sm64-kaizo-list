@@ -11,7 +11,7 @@
 import { createClient } from "@libsql/client";
 import { readFileSync, writeFileSync } from "node:fs";
 import { loadEnv } from "../../src/load-env";
-import { clean, dataPath, looseKey, similarity } from "./common";
+import { clean, dataPath, looseKey, similarity, siteTier } from "./common";
 
 const SHEET_ID = "10EB3izhiRCllYq-unhXnWqM0o70NZXyuFtZvuyGHoSQ";
 /** The monthly "sorted list" snapshot tab. */
@@ -87,14 +87,13 @@ const env = loadEnv();
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 const dbStars = (
   await client.execute(
-    `select s.stage, s.name, s.tier, s.position, s.archived_at, group_concat(h.abbreviation, '/') as hacks
+    `select s.stage, s.name, s.tier, s.archived_at, group_concat(h.abbreviation, '/') as hacks
      from stars s left join star_hacks sh on sh.star_id = s.id left join hacks h on h.id = sh.hack_id group by s.id`,
   )
 ).rows.map((r) => ({
   stage: String(r.stage),
   name: String(r.name),
   tier: r.tier == null ? null : Number(r.tier),
-  position: Number(r.position),
   archived: r.archived_at != null,
   hacks: String(r.hacks ?? ""),
 }));
@@ -127,13 +126,14 @@ for (const d of dbStars) {
   const free = group.filter((g) => !matched.has(g));
   const hit = free.find((g) => dbHacks.has(looseKey(g.hack))) ?? (group.length === 1 ? free[0] : undefined);
   if (!hit) {
-    notInSheet.push(`#${d.position} ${label(d)} [${d.hacks}]${d.archived ? " (archived)" : ""}`);
+    notInSheet.push(`t${d.tier} ${label(d)} [${d.hacks}]${d.archived ? " (archived)" : ""}`);
     continue;
   }
   matched.add(hit);
   if (label(hit).toLowerCase() !== label(d).toLowerCase()) spellingDiffers.push(`sheet \`${label(hit)}\`, site \`${label(d)}\``);
-  if (hit.rating != null && d.tier != null && Math.abs(hit.rating - d.tier) >= 0.005) {
-    tierDiffers.push(`${label(d)}: site ${d.tier}, sheet ${hit.rating}`);
+  // The sheet rates on the old decimal scale; compare after converting it.
+  if (hit.rating != null && d.tier != null && siteTier(hit.rating) !== d.tier) {
+    tierDiffers.push(`${label(d)}: site ${d.tier}, sheet ${hit.rating} (tier ${siteTier(hit.rating)})`);
   }
 }
 
@@ -147,7 +147,7 @@ const nearMisses = fresh.flatMap((s) => {
     if (score < 1 && (!best || score > best.score)) best = { d, score };
   }
   return best && best.score >= 0.85
-    ? [`#${s.rank} \`${label(s)}\` [${s.hack}] vs site #${best.d.position} \`${label(best.d)}\` [${best.d.hacks}] (${Math.round(best.score * 100)}%)`]
+    ? [`#${s.rank} \`${label(s)}\` [${s.hack}] vs site t${best.d.tier} \`${label(best.d)}\` [${best.d.hacks}] (${Math.round(best.score * 100)}%)`]
     : [];
 });
 
@@ -170,7 +170,7 @@ const report = [
   ``,
   `Next: \`npm run import:scrape\` (finds their clears on the archive), then \`npm run import:extend\`.`,
   ``,
-  list("New stars", "In sheet order, with the sheet's rating as the tier.", fresh.map((s) => `#${s.rank} ${label(s)} [${s.hack}] ${s.rating ?? "?"}`)),
+  list("New stars", "In sheet order, with the sheet's rating (old scale) and the tier it becomes.", fresh.map((s) => `#${s.rank} ${label(s)} [${s.hack}] ${s.rating ?? "?"} → tier ${siteTier(s.rating)}`)),
   list("Close to a star already on the site", "Added as new stars. If one is really the same star spelled differently, remove it from sheet-new.tsv.", nearMisses),
   list("Spelled differently on the site", "Treated as the same star.", spellingDiffers),
   list("Listed twice in the sheet", "Same stage, star and hack. Only the first is used.", sheetDuplicates),

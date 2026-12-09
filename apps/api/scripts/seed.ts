@@ -25,7 +25,7 @@ try {
 
   const starRows = await db
     .insert(stars)
-    .values([1, 2, 3, 4].map((n) => ({ slug: `placeholder-star-${n}`, stage: `Placeholder Stage ${n}`, name: "Red Coins", position: n, tier: 10 - n * 1.25 })))
+    .values([1, 2, 3, 4].map((n) => ({ slug: `placeholder-star-${n}`, stage: `Placeholder Stage ${n}`, name: "Red Coins", tier: 20 - n * 3 })))
     .returning();
   await db.insert(starHacks).values(starRows.map((s, i) => ({ starId: s.id, hackId: (i % 2 ? hackB : hackA)!.id })));
 

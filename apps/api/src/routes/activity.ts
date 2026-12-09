@@ -21,19 +21,21 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
   const entries = await db
     .select({ action: auditLog.action, entityId: auditLog.entityId, before: auditLog.before, after: auditLog.after, at: auditLog.createdAt })
     .from(auditLog)
-    .where(and(inArray(auditLog.action, ["record.create", "star.create", "star.update"]), isNull(auditLog.revertedAt)))
+    .where(and(inArray(auditLog.action, ["record.create", "star.create", "star.update", "star.consensus"]), isNull(auditLog.revertedAt)))
     .orderBy(desc(auditLog.id))
     .limit(300);
 
-  // A star.update is shown only when it changed the tier.
+  // A star.update is shown only when it changed the tier; star.consensus is votes moving it. Changes
+  // from before the whole-number tiers (decimals like 6.5) are on the old scale, so they're left out.
   const tierChange = (e: (typeof entries)[number]) => {
     const after = JSON.parse(e.after ?? "{}") as Record<string, unknown>;
-    if (!("tier" in after)) return null;
     const before = JSON.parse(e.before ?? "{}") as Record<string, unknown>;
-    return { from: (before.tier as number | null) ?? null, to: (after.tier as number | null) ?? null };
+    const from = before.tier, to = after.tier;
+    if (!Number.isInteger(from) || !Number.isInteger(to)) return null;
+    return { from: from as number, to: to as number, byVotes: e.action === "star.consensus" };
   };
   const recordIds = entries.filter((e) => e.action === "record.create" && e.entityId).map((e) => e.entityId!);
-  const starIds = entries.filter((e) => e.action === "star.create" || (e.action === "star.update" && tierChange(e))).flatMap((e) => (e.entityId ? [e.entityId] : []));
+  const starIds = entries.filter((e) => e.action === "star.create" || (e.action !== "record.create" && tierChange(e))).flatMap((e) => (e.entityId ? [e.entityId] : []));
 
   const [clearRows, starRows] = await Promise.all([
     recordIds.length
@@ -46,7 +48,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
       : [],
     starIds.length ? db.select().from(stars).where(and(inArray(stars.id, starIds), isNull(stars.archivedAt))) : [],
   ]);
-  const short = (s: typeof stars.$inferSelect) => ({ slug: s.slug, stage: s.stage, name: s.name, position: s.position, tier: s.tier });
+  const short = (s: typeof stars.$inferSelect) => ({ slug: s.slug, stage: s.stage, name: s.name, tier: s.tier });
   const clears = new Map(clearRows.map((r) => [r.id, r]));
   const starsById = new Map(starRows.map((s) => [s.id, s]));
   const at = (t: string) => (t.includes("T") ? t : `${t.replace(" ", "T")}Z`); // SQLite timestamps are UTC
@@ -63,7 +65,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
     } else {
       const t = tierChange(e);
       const s = t && starsById.get(e.entityId!);
-      if (t && s && t.from !== t.to) items.push({ kind: "tier", at: at(e.at), star: short(s), from: t.from, to: t.to });
+      if (t && s && t.from !== t.to) items.push({ kind: "tier", at: at(e.at), star: short(s), ...t });
     }
   }
   return items;

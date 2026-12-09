@@ -16,10 +16,9 @@ import { createDb } from "../../src/db/client";
 import { auditLog, hacks, playerAliases, players, records, starHacks, stars } from "../../src/db/schema";
 import { loadEnv } from "../../src/load-env";
 import { eq } from "drizzle-orm";
-import { renumber } from "../../src/routes/mod/common";
 import { slugify } from "../../src/slug";
 import { requireConfirmationForRemote } from "../guard";
-import { IMPORT_FILE, dataPath, looseKey, type ImportFile } from "./common";
+import { IMPORT_FILE, dataPath, looseKey, siteTier, type ImportFile } from "./common";
 
 const APPLY = process.argv.includes("--apply");
 const env = loadEnv();
@@ -105,7 +104,7 @@ try {
     ``,
     `## New stars (${newStars.length})`,
     ``,
-    ...newStars.map((s) => `- #${s.position} ${s.stage} - ${s.name} [${s.hacks.join("/")}] tier ${s.tier ?? "?"}: ${s.completions.length} clears`),
+    ...newStars.map((s) => `- #${s.position} ${s.stage} - ${s.name} [${s.hacks.join("/")}] tier ${siteTier(s.tier)} (was ${s.tier ?? "?"}): ${s.completions.length} clears`),
     ``,
     `## New players (${created.length})`,
     ``,
@@ -127,7 +126,7 @@ try {
       }
       const hackId = new Map((await tx.select({ id: hacks.id, abbreviation: hacks.abbreviation }).from(hacks)).map((h) => [h.abbreviation, h.id]));
 
-      // Stars. sort_key keeps the file's order among equal tiers; positions are recomputed below.
+      // Stars, with their tiers converted to the site's whole-number scale.
       const starSlug = slugger(dbStars.map((s) => s.slug), "star");
       // Keyed by the import entry, not stage/name: two new stars can share those (different hacks).
       const slugOf = new Map(newStars.map((s) => [s, starSlug(`${s.stage} ${s.name}`)]));
@@ -140,9 +139,7 @@ try {
               slug: slugOf.get(s)!,
               stage: s.stage,
               name: s.name,
-              tier: s.tier,
-              position: s.position,
-              sortKey: s.position,
+              tier: siteTier(s.tier),
               description: s.description,
               sourceUrl: s.sourceUrl,
             })),
@@ -184,7 +181,6 @@ try {
       );
       await chunked(recordRows, (chunk) => tx.insert(records).values(chunk));
 
-      await renumber(tx);
       await tx.insert(auditLog).values({
         userId: null,
         action: "import.extend",

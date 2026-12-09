@@ -14,12 +14,15 @@ export interface StarSummary {
   slug: string;
   stage: string;
   name: string;
-  position: number;
-  tier: number | null;
+  tier: number;
   hacks: HackSummary[];
   clearCount: number;
   /** Points for clearing it (null for archived stars). */
   points: number | null;
+  /** Votes don't move a locked star's tier. */
+  tierLocked: boolean;
+  /** One of the well-known stars that shows what its tier feels like. */
+  anchor: boolean;
 }
 
 export interface PlayerSummary {
@@ -46,6 +49,7 @@ export interface StarDetail extends StarSummary {
   headerImage: HeaderImage | null;
   /** Stars on the list in the same level, which share the header picture. */
   levelStarCount: number;
+  votes: VoteSummary;
   /** Banned players' clears are left out, except for mods, who get them with `banned: true`. */
   records: (RecordEntry & { player: PlayerSummary & { banned?: boolean } })[];
 }
@@ -63,7 +67,7 @@ export interface LevelEntry {
   stage: string;
   hacks: HackSummary[];
   /** The level's stars on the list, hardest first. Setting the header goes through the first one. */
-  stars: Pick<StarSummary, "id" | "slug" | "name" | "position" | "tier">[];
+  stars: Pick<StarSummary, "id" | "slug" | "name" | "tier">[];
   header: HeaderImage | null;
 }
 
@@ -82,7 +86,8 @@ export interface PlayerDetail extends PlayerSummary {
   points: number;
   /** Only mods ever see a banned player's page; for everyone else it's not found. */
   ban: PlayerBan | null;
-  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier" | "points"> })[];
+  /** Hardest first. `counted` is what the clear adds to the score after the decay. */
+  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "points" | "clearCount">; counted: number })[];
 }
 
 export interface ApiError {
@@ -161,7 +166,7 @@ export interface ArchivedStar {
   slug: string;
   stage: string;
   name: string;
-  tier: number | null;
+  tier: number;
   archivedAt: string;
 }
 
@@ -192,7 +197,7 @@ export interface AuditPage {
 export interface StarInput {
   stage: string;
   name: string;
-  tier: number | null;
+  tier: number;
   hacks: string[];
   description: string | null;
   videoUrl: string | null;
@@ -206,7 +211,7 @@ export type SubmissionStatus = "pending" | "approved" | "rejected";
 export interface NewStarProposal {
   stage: string;
   name: string;
-  /** The tier the submitter suggests; the mod sets the real one on approval. */
+  /** The tier the submitter picked in their vote; the mod sets the real one on approval. */
   tier: number;
   hacks: string[];
   /** The video is the submitter's own clear, added to the star when it's approved. */
@@ -217,7 +222,9 @@ export interface Submission {
   id: number;
   status: SubmissionStatus;
   /** The star the clear is for. Null for a new star that hasn't been approved yet. */
-  star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "position" | "tier"> | null;
+  star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier"> | null;
+  /** The submitter's tier vote, counted once the clear is approved. Null: no opinion. */
+  vote: TierVote | null;
   /** Set when this submission asks for a new star (approved ones also have `star`, the star it became). */
   newStar: NewStarProposal | null;
   /** Set when the submitter isn't on the list yet; the player is created on approval. */
@@ -247,80 +254,209 @@ export interface SubmissionInput {
   note?: string | null;
   /** Only for accounts not linked to a player yet. */
   newPlayerName?: string | null;
+  /** The tier vote. Leave out or null for "no opinion"; required for a new star. */
+  vote?: TierVoteInput | null;
 }
 
 /** What a mod can change about a proposed star when approving it. */
 export interface NewStarApproval {
   stage: string;
   name: string;
-  tier: number | null;
+  tier: number;
   hacks: string[];
 }
 
-// ---------- list sections ----------
+// ---------- tiers ----------
 
-/** The list is one ranking, shown in sections by position. */
-export const LIST_SECTIONS = [
-  { key: "main", label: "Main List", from: 1, to: 120 },
-  { key: "extended", label: "Extended List", from: 121, to: 240 },
-  { key: "ultra", label: "Ultra Extended List", from: 241, to: Number.POSITIVE_INFINITY },
-] as const;
+/**
+ * Tiers are whole numbers from 1 (the fixed floor) up, with no top: a harder star starts a new tier.
+ * Stars in one tier are ties. The list shows them most-cleared first (the best-known stars lead), then by
+ * stage and name.
+ */
+export const MIN_TIER = 1;
 
-export type ListSection = (typeof LIST_SECTIONS)[number];
-
-export function sectionFor(position: number): ListSection {
-  return LIST_SECTIONS.find((s) => position >= s.from && position <= s.to) ?? LIST_SECTIONS[LIST_SECTIONS.length - 1]!;
+export function compareStars(
+  a: { tier: number; clearCount: number; stage: string; name: string },
+  b: { tier: number; clearCount: number; stage: string; name: string },
+): number {
+  return b.tier - a.tier || b.clearCount - a.clearCount || a.stage.localeCompare(b.stage) || a.name.localeCompare(b.name);
 }
 
-export function sectionRange(s: ListSection): string {
-  return s.to === Number.POSITIVE_INFINITY ? `#${s.from}+` : `#${s.from}–${s.to}`;
+/** One page of the list: whole tiers from `from` up to `to` (from ≤ to), cut only at tier boundaries. */
+export interface TierPage {
+  from: number;
+  to: number;
+  count: number;
 }
+
+export const LIST_PAGE = { target: 100, oversize: 150, rowsPerSubpage: 100 } as const;
+
+/**
+ * Groups tiers into list pages of about `target` stars. Walks the tiers from the top down, adding
+ * whole tiers to the current page, and starts a new page when adding the next tier would take the
+ * page further from the target than stopping would. A tier over `oversize` stars gets its own page
+ * (shown in sub-pages). Pages come hardest first.
+ */
+export function groupPages(tierCounts: Map<number, number>, target: number = LIST_PAGE.target, oversize: number = LIST_PAGE.oversize): TierPage[] {
+  const tiers = [...tierCounts.entries()].filter(([, n]) => n > 0).sort((a, b) => b[0] - a[0]);
+  const pages: TierPage[] = [];
+  let cur: TierPage | null = null;
+  for (const [tier, n] of tiers) {
+    if (n > oversize) {
+      if (cur) pages.push(cur);
+      pages.push({ from: tier, to: tier, count: n });
+      cur = null;
+      continue;
+    }
+    if (cur && Math.abs(cur.count + n - target) > Math.abs(cur.count - target)) {
+      pages.push(cur);
+      cur = null;
+    }
+    if (cur) {
+      cur.from = tier;
+      cur.count += n;
+    } else cur = { from: tier, to: tier, count: n };
+  }
+  if (cur) pages.push(cur);
+  return pages;
+}
+
+export const pageLabel = (p: Pick<TierPage, "from" | "to">) => (p.from === p.to ? `Tier ${p.from}` : `Tiers ${p.from}–${p.to}`);
 
 // ---------- points ----------
 
 /**
- * Points come from a star's position, not its tier:
- *   points(n) = first · e^(−k · (n−1)^p)
- * a "stretched exponential" that drops fast near the top and slows down further down.
- * k and p are solved from three anchors: #1 = first, #2 = second, #refPosition = refPoints.
- * Change these numbers to reshape the curve; everyone's points update automatically.
+ * A star is worth base · multiplier^(tier − 1) points. A player's score adds up their clears from the
+ * most valuable down, each worth `decay` times less than the one before (osu!-style), so the hardest
+ * clears count most and easy clears add a little.
  */
-export const POINTS = { first: 500, second: 450, refPosition: 362, refPoints: 5 } as const;
+export const POINTS = { base: 2000, multiplier: 1.25, decay: 0.92 } as const;
 
-const K = Math.log(POINTS.first / POINTS.second);
-const P = Math.log(Math.log(POINTS.first / POINTS.refPoints) / K) / Math.log(POINTS.refPosition - 1);
+export const starValue = (tier: number) => Math.round(POINTS.base * POINTS.multiplier ** (tier - 1));
 
-/** Points for list position n (1 = hardest), before tie averaging. */
-export function pointsAtPosition(n: number): number {
-  return POINTS.first * Math.exp(-K * Math.pow(n - 1, P));
+/** What each clear counts for in the player's score, in the order given (most valuable first). */
+export const decayedValues = (sortedValues: number[]) => sortedValues.map((v, i) => v * POINTS.decay ** i);
+
+/** A player's score from the values of the stars they've cleared, in any order. */
+export function playerScore(values: number[]): number {
+  return Math.round(decayedValues([...values].sort((a, b) => b - a)).reduce((sum, v) => sum + v, 0));
 }
 
-/**
- * Points for each star, given the active list in position order. Neighbouring stars with the same
- * tier share the average of their positions' points, since their order among themselves is arbitrary.
- */
-export function starPoints(list: { id: number; position: number; tier: number | null }[]): Map<number, number> {
-  const out = new Map<number, number>();
-  for (let i = 0; i < list.length; ) {
-    let j = i + 1;
-    if (list[i]!.tier !== null) while (j < list.length && list[j]!.tier === list[i]!.tier) j++;
-    const group = list.slice(i, j);
-    const avg = group.reduce((sum, s) => sum + pointsAtPosition(s.position), 0) / group.length;
-    for (const s of group) out.set(s.id, avg);
-    i = j;
-  }
-  return out;
-}
-
-export const formatPoints = (p: number) => p.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const formatPoints = (p: number) => Math.round(p).toLocaleString("en-US");
 
 export interface LeaderboardEntry {
   rank: number;
   player: PlayerSummary;
   points: number;
   clears: number;
-  /** Their highest-placed clear in the board's section. */
-  hardest: Pick<StarSummary, "slug" | "stage" | "name" | "position">;
+  /** Their clear in the highest tier (ties: the one with fewest clears). */
+  hardest: Pick<StarSummary, "slug" | "stage" | "name" | "tier">;
+}
+
+// ---------- tier votes ----------
+
+/**
+ * A vote brackets a star between two of the voter's own clears ("harder than `lower`, easier than
+ * `upper`"; either end may be open) and picks a tier inside the bracket. Votes keep the bracket stars,
+ * not their tiers, so they stay meaningful as the list moves.
+ */
+export const VOTES = {
+  /** Counted votes a star needs before the consensus can move it off its current tier. */
+  minVotes: 3,
+  /** A vote at least this heavy (a span of 4 tiers or less) is strong; strong votes that can't both be right flag the star. */
+  strongWeight: 0.5,
+  /** Skill level is the average tier of this many of the voter's hardest clears. */
+  skillClears: 5,
+  /** How far below the voter's skill level the picked tier may be before the vote counts less. */
+  distance: [
+    { within: 8, factor: 1 },
+    { within: 12, factor: 0.5 },
+    { within: Number.POSITIVE_INFINITY, factor: 0.25 },
+  ],
+} as const;
+
+/** Average tier of the hardest few clears (0 with none). */
+export function skillLevel(clearTiers: number[]): number {
+  const top = [...clearTiers].sort((a, b) => b - a).slice(0, VOTES.skillClears);
+  return top.length ? top.reduce((s, t) => s + t, 0) / top.length : 0;
+}
+
+/** Strong players can't tell easy tiers apart, so a pick far below the voter's level counts less. */
+export function distanceFactor(voterSkill: number, pickedTier: number): number {
+  const below = voterSkill - pickedTier;
+  return VOTES.distance.find((d) => below <= d.within)!.factor;
+}
+
+/** Tiers a bracket covers. An open end reaches the floor or the top tier. */
+export function bracketRange(lowerTier: number | null, upperTier: number | null, topTier: number): { lo: number; hi: number } {
+  const a = lowerTier ?? MIN_TIER;
+  const b = upperTier ?? Math.max(topTier, a);
+  return { lo: Math.min(a, b), hi: Math.max(a, b) };
+}
+
+export function voteWeight(span: number, voterSkill: number, pickedTier: number): number {
+  return (1 / Math.sqrt(Math.max(1, span))) * distanceFactor(voterSkill, pickedTier);
+}
+
+/** Weighted median of the picked tiers, or null with no votes. */
+export function consensusTier(votes: { tier: number; weight: number }[]): number | null {
+  const sorted = votes.filter((v) => v.weight > 0).sort((a, b) => a.tier - b.tier);
+  const total = sorted.reduce((s, v) => s + v.weight, 0);
+  if (total === 0) return null;
+  let acc = 0;
+  for (const v of sorted) {
+    acc += v.weight;
+    if (acc >= total / 2 - 1e-9) return Math.max(MIN_TIER, Math.round(v.tier));
+  }
+  return Math.max(MIN_TIER, Math.round(sorted[sorted.length - 1]!.tier));
+}
+
+/** What the server stores for a vote, and what the submit form and star page send. */
+export interface TierVoteInput {
+  /** The voter's clear this star is harder than; null for "easier than everything I've cleared"… */
+  lowerStarId: number | null;
+  /** …and the one it is easier than; null for "harder than everything I've cleared". Same as lower for "about the same". */
+  upperStarId: number | null;
+  pickedTier: number;
+}
+
+type VoteStar = Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier">;
+
+export interface TierVote {
+  lower: VoteStar | null;
+  upper: VoteStar | null;
+  pickedTier: number;
+  updatedAt: string;
+}
+
+/** A star's votes as the public sees them. */
+export interface VoteSummary {
+  /** Votes that count (from players who have cleared it). */
+  count: number;
+  /** Weighted median of those votes; it only moves the star once there are `VOTES.minVotes` and the tier isn't locked. */
+  consensus: number | null;
+}
+
+/** One vote as mods see it, with its weight worked out from today's tiers. */
+export interface VoteForReview extends TierVote {
+  user: { id: number; displayName: string };
+  player: Pick<PlayerSummary, "slug" | "displayName"> | null;
+  /** Bracket span in tiers, counting both ends. */
+  span: number;
+  lo: number;
+  hi: number;
+  weight: number;
+  /** Whether it counts (the voter has an approved clear of the star and isn't banned). */
+  counted: boolean;
+  strong: boolean;
+}
+
+export interface StarVotesForReview {
+  star: VoteStar & { tierLocked: boolean; anchor: boolean };
+  consensus: number | null;
+  /** Strong votes whose brackets don't overlap. */
+  flagged: boolean;
+  votes: VoteForReview[];
 }
 
 // ---------- header images ----------
@@ -347,9 +483,7 @@ export interface UploadedImage {
 
 /** Site-wide headers mods can set, besides each star's own. */
 export const SITE_HEADER_SLOTS = [
-  { key: "list.main", label: "Main list" },
-  { key: "list.extended", label: "Extended list" },
-  { key: "list.ultra", label: "Ultra Extended list" },
+  { key: "list", label: "List" },
   { key: "leaderboard", label: "Leaderboard" },
 ] as const;
 export type SiteHeaderSlot = (typeof SITE_HEADER_SLOTS)[number]["key"];
@@ -375,13 +509,13 @@ export interface BackgroundSlide {
 
 // ---------- recent activity ----------
 
-type ActivityStar = Pick<StarSummary, "slug" | "stage" | "name" | "position" | "tier">;
+type ActivityStar = Pick<StarSummary, "slug" | "stage" | "name" | "tier">;
 
 /** Something that happened on the list, newest first: a clear, a new star, or a star changing tier. */
 export type ActivityItem =
   | { kind: "clear"; at: string; star: ActivityStar; player: Pick<PlayerSummary, "slug" | "displayName">; first: boolean }
   | { kind: "star"; at: string; star: ActivityStar }
-  | { kind: "tier"; at: string; star: ActivityStar; from: number | null; to: number | null };
+  | { kind: "tier"; at: string; star: ActivityStar; from: number; to: number; byVotes: boolean };
 
 // ---------- service usage (admin) ----------
 
