@@ -12,9 +12,12 @@ import { loadEnv } from "./load-env";
 const env = loadEnv();
 // `npm run dev` uses the local file, so working on the site doesn't spend the live database's reads.
 // `npm run dev:live` (no --local-db) uses whatever .env says.
+// It also keeps uploads in the local folder even when .env has R2 keys (for npm run images:pull), so
+// testing an upload never writes to the live bucket.
 if (process.argv.includes("--local-db")) {
   env.TURSO_DATABASE_URL = "file:local.db";
   env.TURSO_AUTH_TOKEN = undefined;
+  env.R2_BUCKET = undefined;
 }
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 // Keep the local file's tables up to date, so there's no separate migrate step while developing.

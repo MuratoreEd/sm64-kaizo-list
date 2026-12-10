@@ -7,6 +7,7 @@
     "dev": "tsx watch --include .env src/node.ts --local-db",
     "dev:live": "tsx watch --include .env src/node.ts",
     "db:pull": "tsx scripts/pull.ts",
+    "images:pull": "tsx scripts/pull-images.ts",
     "dev:worker": "wrangler dev",
     "start": "tsx src/node.ts",
     "deploy": "wrangler deploy",

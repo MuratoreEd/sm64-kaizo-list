@@ -17,7 +17,9 @@ npm run dev          # API on :8787 (Node entry), web on :5173
 ```
 
 No Turso account is needed locally. To point local dev at a real Turso database, copy
-`apps/api/.env.example` to `apps/api/.env` and fill in the URL and token.
+`apps/api/.env.example` to `apps/api/.env` and fill in the URL and token. To work on a copy of the live
+data instead, run `npm run db:pull` and `npm run images:pull` (see docs/DEPLOYING.md → "Copying the live
+data to your machine").
 `npm run dev:worker -w apps/api` runs the real Workers runtime (needs `apps/api/.dev.vars` with a Turso URL).
 
 Schema changes: edit `apps/api/src/db/schema.ts`, then `npm run db:generate` and `npm run db:migrate`.

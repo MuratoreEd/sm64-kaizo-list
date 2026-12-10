@@ -293,11 +293,41 @@ stores it and serves it from `/images/…`.
   migration (`npm run db:migrate`), then deploy. A Worker deployed without the bucket still runs, but
   uploads fail with a message saying storage isn't set up.
 - **Local development** keeps uploads in `apps/api/uploads/` (ignored by git). Set `IMAGES_DIR` to use
-  another folder.
+  another folder. `npm run dev` always uses this folder, even when `.env` has R2 keys, so testing an
+  upload never touches the live bucket. (`npm run dev:live` uses the live database, and the live bucket
+  too if the R2 keys are set.)
 - **Docker/Koyeb fallback** has no Worker binding, so it reaches the same bucket through R2's S3 API.
   In the Cloudflare dashboard, go to R2 → Manage API tokens and create a token with Object Read & Write
   on `sm64-kaizo-images`, then set these on the container:
   `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET=sm64-kaizo-images`.
+
+### Copying the live data to your machine
+
+A pulled database refers to pictures that live in R2, so after `npm run db:pull` every header and
+background picture 404s locally until you copy the bucket down too:
+
+1. In the Cloudflare dashboard, go to **R2 → Manage API tokens → Create API token**. Choose
+   **Object Read only**, limit it to the `sm64-kaizo-images` bucket, and create it. Copy the
+   **Access Key ID** and **Secret Access Key** (the secret is shown once). Your **Account ID** is on the
+   R2 overview page.
+2. Add them to `apps/api/.env` (never commit this file):
+
+   ```
+   R2_ACCOUNT_ID=your-account-id
+   R2_ACCESS_KEY_ID=...
+   R2_SECRET_ACCESS_KEY=...
+   R2_BUCKET=sm64-kaizo-images
+   ```
+
+3. Run both pulls from the repo root:
+
+   ```sh
+   npm run db:pull       # live database → apps/api/local.db (needs the Turso URL and token in .env)
+   npm run images:pull   # live bucket → apps/api/uploads/
+   ```
+
+`images:pull` only downloads files that are missing or changed, so it's quick to run again after the
+next `db:pull`. It only reads from the bucket; a read-only token is all it needs.
 
 The built-in pictures used when no header is set live in `apps/web/public/headers/`
 (`main.webp`, `extended.webp`, `ultra.webp`). Replace a file to change that default.
