@@ -140,6 +140,16 @@
   color: #161a46;
   filter: drop-shadow(0 1px 0 #fff5c4) drop-shadow(0 1px 0 #e0a400) drop-shadow(0 1px 0 #9a5d00) drop-shadow(0 4px 8px rgb(60 30 0 / 0.4));
 }
+/*
+ * Gold lettering is painted with background-clip: text, which only paints inside the heading's box.
+ * With these tight line heights, descenders on the last line (g, y, p) and accents on the first hang
+ * outside it and vanish. Padding grows the box to cover them; the margins take it back, so nothing moves.
+ */
+:root .hero-list h1,
+:root .hero-board.has-image h1,
+:root .hero-star h1 {
+  padding-block: 0.1em 0.2em; margin-top: -0.1em; margin-bottom: calc(1.25rem - 0.2em);
+}
 :root .hero .page-head { align-items: flex-end; }
 :root .hero a { color: #fff; }
 :root .hero .muted { color: rgb(255 255 255 / 0.75); }
