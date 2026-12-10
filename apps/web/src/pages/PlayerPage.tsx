@@ -10,9 +10,6 @@ import { HistoryList } from "../mod/HistoryList";
 import { PlayerEditPanel } from "../mod/PlayerEditPanel";
 import { tierStyle } from "../tiers";
 
-/** How many of a player's hardest clears the showcase at the top of their page holds. */
-const TOP_COUNT = 20;
-
 export function PlayerPage() {
   const { slug = "" } = useParams();
   const query = useQuery({ queryKey: ["player", slug], queryFn: () => api.player(slug) });
@@ -62,8 +59,6 @@ function Player({ player }: { player: PlayerDetail }) {
         </section>
       )}
 
-      {player.records.length > 0 && <TopStars records={player.records.slice(0, TOP_COUNT)} />}
-
       <h2>Completions ({player.records.length})</h2>
       {player.records.length > 0 && (
         <>
@@ -73,6 +68,7 @@ function Player({ player }: { player: PlayerDetail }) {
           <table className="list player-clears">
             <thead>
               <tr>
+                <th className="num">#</th>
                 <th className="num">Tier</th>
                 <th>Star</th>
                 <th className="num hide-narrow">Points</th>
@@ -80,8 +76,9 @@ function Player({ player }: { player: PlayerDetail }) {
               </tr>
             </thead>
             <tbody>
-              {player.records.map((r) => (
+              {player.records.map((r, i) => (
                 <tr key={r.id} style={tierStyle(r.star.tier)}>
+                  <td className="num muted">{i + 1}</td>
                   <td className="num">
                     <span className="tier-num">{formatTier(r.star.tier)}</span>
                   </td>
@@ -103,28 +100,5 @@ function Player({ player }: { player: PlayerDetail }) {
         </>
       )}
     </>
-  );
-}
-
-/**
- * The player's hardest clears as cards, ranked: their top TOP_COUNT, or all of them if they have fewer.
- */
-function TopStars({ records }: { records: PlayerDetail["records"] }) {
-  return (
-    <section>
-      <h2>Top {records.length}</h2>
-      <ol className="top-stars">
-        {records.map((r, i) => (
-          <li key={r.id} style={tierStyle(r.star.tier)}>
-            <span className="top-rank">{i + 1}</span>
-            <span className="tier-num">{formatTier(r.star.tier)}</span>
-            <Link to={`/stars/${r.star.slug}`} className="top-title" title={starTitle(r.star)}>
-              <span className="top-stage">{r.star.stage}</span>
-              <span>{r.star.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </section>
   );
 }
