@@ -55,12 +55,9 @@ weight = (1 / √span) × distance factor
 
 - **span** = number of tiers the bracket covers, counting both ends: `tier(B) − tier(A) + 1`, at least 1.
 - **Skill level** = the average tier of the voter's 5 hardest clears. This uses an average because one outlier clear (a t20 plus four t10s) shouldn't define it.
-- **Distance factor**, for how far the voted tier is below the voter's skill level (starting values, to be tuned):
-  - 8 tiers or fewer below: × 1
-  - 9–12 below: × 0.5
-  - more than 12 below: × 0.25
-
-  This exists because strong players compress the bottom of the scale. To someone who is very good, t1 and t4 feel the same.
+- **Distance factor**, for how far the voted tier is from the voter's skill level (starting values, to be tuned):
+  - Below: 8 tiers or fewer × 1, 9–12 × 0.5, more than 12 × 0.25. Strong players compress the bottom of the scale: to someone who is very good, t1 and t4 feel the same.
+  - Above: 4 tiers or fewer × 1, 5–8 × 0.5, more than 8 × 0.25. Everything near a player's limit feels brutal, so stars past it get inflated. This is stricter than below because difficulty doubles every 4 tiers, but it leaves room for a breakthrough clear, which always sits a few tiers over the average of the voter's 5 hardest.
 
 ### Aggregation
 

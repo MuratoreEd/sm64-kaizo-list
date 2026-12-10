@@ -24,7 +24,7 @@ function Votes() {
     <>
       <h1>Tier votes</h1>
       <p className="muted">
-        A vote brackets a star between two of the voter’s clears and picks a tier inside. Its weight is 1/√span, less when the pick is far below the
+        A vote brackets a star between two of the voter’s clears and picks a tier inside. Its weight is 1/√span, less when the pick is far below or above the
         voter’s level (the average of their {VOTES.skillClears} hardest clears). A star moves to the weighted median once {VOTES.minVotes} votes count,
         unless its tier is locked. <strong>Flagged</strong>: two strong votes (weight ≥ {VOTES.strongWeight}) whose brackets don’t overlap.
       </p>

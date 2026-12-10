@@ -367,12 +367,24 @@ export const VOTES = {
   strongWeight: 0.5,
   /** Skill level is the average tier of this many of the voter's hardest clears. */
   skillClears: 5,
-  /** How far below the voter's skill level the picked tier may be before the vote counts less. */
-  distance: [
-    { within: 8, factor: 1 },
-    { within: 12, factor: 0.5 },
-    { within: Number.POSITIVE_INFINITY, factor: 0.25 },
-  ],
+  /**
+   * How far the picked tier may be from the voter's skill level before the vote counts less. Below:
+   * strong players can't tell easy tiers apart. Above: everything near your limit feels brutal, so
+   * stars past it get inflated. Above is stricter (difficulty doubles every 4 tiers) but still allows
+   * a breakthrough clear, which always sits a few tiers over the average of your 5 hardest.
+   */
+  distance: {
+    below: [
+      { within: 8, factor: 1 },
+      { within: 12, factor: 0.5 },
+      { within: Number.POSITIVE_INFINITY, factor: 0.25 },
+    ],
+    above: [
+      { within: 4, factor: 1 },
+      { within: 8, factor: 0.5 },
+      { within: Number.POSITIVE_INFINITY, factor: 0.25 },
+    ],
+  },
 } as const;
 
 /** Average tier of the hardest few clears (0 with none). */
@@ -381,10 +393,11 @@ export function skillLevel(clearTiers: number[]): number {
   return top.length ? top.reduce((s, t) => s + t, 0) / top.length : 0;
 }
 
-/** Strong players can't tell easy tiers apart, so a pick far below the voter's level counts less. */
+/** A pick far from the voter's skill level, either way, counts less (VOTES.distance). */
 export function distanceFactor(voterSkill: number, pickedTier: number): number {
-  const below = voterSkill - pickedTier;
-  return VOTES.distance.find((d) => below <= d.within)!.factor;
+  const off = pickedTier - voterSkill;
+  const steps = off >= 0 ? VOTES.distance.above : VOTES.distance.below;
+  return steps.find((d) => Math.abs(off) <= d.within)!.factor;
 }
 
 /** Tiers a bracket covers. An open end reaches the floor or the top tier. */
