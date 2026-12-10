@@ -14,52 +14,47 @@
 }
 
 :root {
-  --bg: #eceffa;
+  --bg: #eef0f3;
   --surface: #ffffff;
-  --fg: #161a46;
-  --muted: #555c8a;
-  --line: #d4d7ea;
-  --row: #e2e6f6;
-  --accent: #3a43a8;
+  --fg: #141a2a;
+  --muted: #586174;
+  --line: #d6dae2;
+  --row: #e4e8ee;
+  --accent: #8a5200;
   --gold: #ffcf33;
   --gold-deep: #9a5d00;
   --bar-alpha: 13%;
   --rank-mix: black;
   --rank-amount: 18%;
-  --grain-opacity: 0.05;
   font-family: "Atkinson Hyperlegible", "Noto Sans JP", system-ui, sans-serif;
   line-height: 1.5;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #10123a;
-    --surface: #171a4a;
-    --fg: #eef0ff;
-    --muted: #a2a8d6;
-    --line: #272c68;
-    --row: #1a1e52;
-    --accent: #a9b6ff;
+    --bg: #0c1020;
+    --surface: #141a2e;
+    --fg: #eef1f8;
+    --muted: #a4adc4;
+    --line: #263049;
+    --row: #182036;
+    --accent: #ffd966;
     --bar-alpha: 17%;
     --rank-mix: white;
     --rank-amount: 30%;
-    --grain-opacity: 0.07;
   }
 }
 
-/* ---------- page texture: flat-shaded low-poly night (generated tile), a glow, and fine grain ---------- */
+/* ---------- page texture: flat-shaded low-poly night (generated tile), shown where the level slideshow isn't ---------- */
 :root { --tile: url("/textures/haze.svg"); }
 @media (prefers-color-scheme: dark) { :root { --tile: url("/textures/night.svg"); } }
 :root body {
   position: relative; z-index: 0;
-  background:
-    radial-gradient(90% 55% at 70% -5%, color-mix(in srgb, #4a4fd0 30%, transparent), transparent 70%),
-    var(--tile) 0 0 / 720px 720px repeat,
-    var(--bg);
+  background: var(--tile) 0 0 / 720px 720px repeat, var(--bg);
   background-attachment: fixed;
 }
-:root body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: var(--grain-opacity);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* phones: the panels sit close together, so the facets fade back to a hint */
+@media (max-width: 899px) {
+  :root body { background: linear-gradient(color-mix(in srgb, var(--bg) 55%, transparent), color-mix(in srgb, var(--bg) 55%, transparent)), var(--tile) 0 0 / 720px 720px repeat, var(--bg); }
 }
 
 /* ---------- chunky gold lettering (the low-poly texture, extruded) ---------- */
@@ -80,12 +75,12 @@
 /* on the light page the gold logo washes out, so it turns indigo with a gold extrusion */
 @media not (prefers-color-scheme: dark) {
   :root .brand {
-    background: none; color: #161a46;
+    background: none; color: #141a2a;
     filter: drop-shadow(0 1px 0 #ffcf33) drop-shadow(0 1px 0 #e0a400) drop-shadow(0 1px 0 #9a5d00);
   }
 }
 :root nav { gap: 0.25rem; flex-wrap: wrap; }
-:root nav a { color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 999px; }
+:root nav a { color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 4px; }
 :root nav a:hover { color: var(--fg); text-decoration: none; background: var(--row); }
 :root nav a.active { color: var(--fg); font-weight: 700; background: var(--row); }
 :root a { color: var(--accent); }
@@ -97,18 +92,18 @@
 
 /* ---------- hero: a real kaizo stage behind the list, low-poly gold behind the leaderboard ---------- */
 :root .hero {
-  position: relative; overflow: hidden; border-radius: 20px; margin-bottom: 1.25rem; color: #fff;
+  position: relative; overflow: hidden; border-radius: 8px; margin-bottom: 1.25rem; color: #fff;
   padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1rem, 3vw, 2rem) 0;
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 40px -18px rgb(5 6 30 / 0.7);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 40px -18px rgb(4 6 14 / 0.7);
 }
 /* the list's header image (public/headers/main.webp, or a mod-uploaded one) and accent */
 :root .hero-list {
   --hero-img: url("/headers/main.webp");
   --section: var(--gold);
-  --section-ink: #161a46;
+  --section-ink: #141a2a;
   background:
-    linear-gradient(180deg, rgb(8 9 36 / 0.1) 0%, rgb(8 9 36 / 0.45) 50%, rgb(8 9 36 / 0.92) 100%),
-    var(--hero-img) var(--hero-pos, center 38%) / cover, #0a0b26;
+    linear-gradient(180deg, rgb(8 11 22 / 0.1) 0%, rgb(8 11 22 / 0.45) 50%, rgb(8 11 22 / 0.92) 100%),
+    var(--hero-img) var(--hero-pos, center 38%) / cover, #080b16;
 }
 :root .hero-list .tab.active { background: var(--section); color: var(--section-ink); }
 :root .hero-list .tab.active .muted { color: color-mix(in srgb, var(--section-ink) 70%, transparent); }
@@ -122,8 +117,8 @@
 :root .hero-board.has-image,
 :root .hero-star {
   background:
-    linear-gradient(180deg, rgb(8 9 36 / 0.1) 0%, rgb(8 9 36 / 0.45) 50%, rgb(8 9 36 / 0.92) 100%),
-    var(--hero-img) var(--hero-pos, center) / cover, #0a0b26;
+    linear-gradient(180deg, rgb(8 11 22 / 0.1) 0%, rgb(8 11 22 / 0.45) 50%, rgb(8 11 22 / 0.92) 100%),
+    var(--hero-img) var(--hero-pos, center) / cover, #080b16;
 }
 :root .hero-board.has-image h1,
 :root .hero-star h1 {
@@ -132,12 +127,19 @@
   filter: drop-shadow(0 1px 0 var(--gold-deep)) drop-shadow(0 1px 0 var(--gold-deep)) drop-shadow(0 1px 0 #5a3300)
     drop-shadow(0 4px 6px rgb(0 0 0 / 0.35));
 }
-:root .hero-star { padding-top: clamp(4rem, 12vw, 8rem); padding-bottom: 0.5rem; }
+/* the star's picture stays visible: a shorter hero, shaded only under the title, with the facts at full size */
+:root .hero-star {
+  padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: 0.5rem;
+  background:
+    linear-gradient(180deg, rgb(8 11 22 / 0) 25%, rgb(8 11 22 / 0.55) 60%, rgb(8 11 22 / 0.9) 100%),
+    var(--hero-img) var(--hero-pos, center) / cover, #080b16;
+}
+:root .hero-star .star-facts { font-size: 1.1rem; }
 :root .hero-star h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); max-width: 22ch; line-height: 0.95; margin-bottom: 0.6rem; }
 :root .hero-star p { margin: 0 0 0.75rem; }
 :root .hero h1 { font-size: clamp(3.4rem, 10vw, 7rem); margin: 0 0 1.25rem; }
 :root .hero-board h1 {
-  color: #161a46;
+  color: #141a2a;
   filter: drop-shadow(0 1px 0 #fff5c4) drop-shadow(0 1px 0 #e0a400) drop-shadow(0 1px 0 #9a5d00) drop-shadow(0 4px 8px rgb(60 30 0 / 0.4));
 }
 /*
@@ -154,25 +156,24 @@
 :root .hero a { color: #fff; }
 :root .hero .muted { color: rgb(255 255 255 / 0.75); }
 
-/* section tabs sit on a frosted strip along the bottom of the hero */
+/* section tabs sit on a solid strip along the bottom of the hero: square cells, the current one a full gold block */
 :root .tabs { gap: 0.25rem; margin-bottom: 0.5rem; }
 :root .hero .tabs {
-  margin: 0 calc(-1 * clamp(1rem, 3vw, 2rem)); padding: 0.4rem clamp(0.5rem, 2.5vw, 1.5rem);
-  background: rgb(10 11 40 / 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid rgb(255 255 255 / 0.12);
+  margin: 0 calc(-1 * clamp(1rem, 3vw, 2rem)); padding: 0 clamp(0.5rem, 2.5vw, 1.5rem); gap: 0;
+  background: #080b16;
 }
 :root .tab {
-  background: none; border: 0; border-radius: 999px; padding: 0.4rem 0.85rem; color: rgb(255 255 255 / 0.78);
+  background: none; border: 0; border-radius: 0; padding: 0.65rem 0.85rem; color: rgb(255 255 255 / 0.78);
   text-transform: none; font-weight: 400; box-shadow: none;
 }
 :root .tab .muted { color: rgb(255 255 255 / 0.55); }
 :root .tab .tab-count { font-size: 0.72em; font-weight: 500; opacity: 0.7; }
 :root .tab:hover:not(.active) { background: rgb(255 255 255 / 0.1); filter: none; }
-:root .tab.active { background: var(--gold); color: #161a46; font-weight: 700; }
-:root .tab.active .muted { color: rgb(22 26 70 / 0.7); }
+:root .tab.active { background: var(--gold); color: #141a2a; font-weight: 700; }
+:root .tab.active .muted { color: rgb(20 26 42 / 0.7); }
 :root .tab:active:not(:disabled) { transform: none; box-shadow: none; }
 :root main > .tabs .tab { color: var(--muted); }
-:root main > .tabs .tab.active { color: #161a46; }
+:root main > .tabs .tab.active { color: #141a2a; }
 
 /* ---------- the list ---------- */
 :root table.list th {
@@ -218,7 +219,7 @@
 :root .star-row:hover > td:first-child::after { background: color-mix(in srgb, var(--tc) 7%, transparent); }
 :root .star-row td { vertical-align: middle; }
 /* each tier starts with a header row: its numeral, sized by difficulty, in the tier colour */
-:root table.list tr.tier-row td { padding: 1.1rem 0.6rem 0.35rem; border-bottom: 2px solid color-mix(in srgb, var(--tc) 55%, transparent); background: transparent; scroll-margin-top: 1rem; }
+:root table.list tr.tier-row td { padding: 1.1rem 0.6rem 0.35rem; border-bottom: 2px solid color-mix(in srgb, var(--tc) 55%, transparent); background: transparent; }
 :root table.list tbody tr.tier-row:hover { background: transparent; }
 :root tr.tier-row td { font-weight: 700; }
 :root tr.tier-row td > * { vertical-align: baseline; }
@@ -244,12 +245,14 @@
 }
 /* the number sits on a chip in its tier colour */
 :root .tier-num {
-  display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center;
-  font-weight: 700; color: var(--tink); background: var(--tc);
+  display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 4px; text-align: center;
+  font-weight: 700; color: var(--tink); background: var(--tchip, var(--tc));
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), /* keeps pale tiers visible on light backgrounds */
     0 0 calc(var(--d) * var(--d) * var(--d) * 14px) color-mix(in srgb, var(--tc) 75%, transparent); /* hard tiers glow */
 }
-:root .star-row td:nth-last-child(-n + 2) { color: var(--muted); }
+/* the hack is supporting detail; clears, the one number that differs between stars in a tier, reads at full weight */
+:root .star-row td.hack { color: var(--muted); }
+:root .star-row td.clears { color: var(--fg); font-weight: 700; }
 
 /* ---------- leaderboard: bars are each player's share of the leader's points ---------- */
 :root .board tbody tr { --bar: #e8ad00; --bar-alpha: 14%; }
@@ -272,23 +275,21 @@
   :root .topbar {
     position: sticky; top: 0; height: 100vh; margin: 0; padding: 1.75rem 0.9rem 1.25rem;
     flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 2rem;
-    background: color-mix(in srgb, var(--surface) 55%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
     border-right: 1px solid var(--line);
   }
   :root .brand { font-size: 1.75rem; padding: 0 0.6rem; white-space: nowrap; }
   :root nav { flex-direction: column; flex-wrap: nowrap; flex: 1; gap: 2px; }
-  :root nav a { padding: 0.55rem 0.8rem; border-radius: 10px; font-size: 1.05rem; }
-  :root nav a.active { box-shadow: inset 3px 0 0 var(--gold); }
+  :root nav a { padding: 0.55rem 0.8rem; border-radius: 4px; font-size: 1.05rem; }
   :root nav > :last-child { margin-top: auto; }
   :root main { width: 100%; max-width: 1320px; padding: 1.5rem clamp(1.25rem, 3vw, 2.75rem) 3rem; }
 }
 
 /* ---------- background slideshow: course pictures fading one into the next behind everything ---------- */
-:root .backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: #0a0b26; }
+:root .backdrop { position: fixed; inset: 0; z-index: -2; pointer-events: none; background: #080b16; }
 :root .backdrop-slide {
-  /* a soft blur, so the picture reads as atmosphere; the edges sit off-screen so the blur doesn't fade them */
-  position: absolute; inset: -24px; opacity: 0; transition: opacity 2.4s ease, filter 0.5s ease; filter: blur(4px);
+  /* only a slight softening, so the level still reads as itself; the edges sit off-screen so the blur doesn't fade them */
+  position: absolute; inset: -24px; opacity: 0; transition: opacity 2.4s ease, filter 0.5s ease; filter: blur(1.5px);
   background: var(--hero-img) var(--hero-pos, center) / cover no-repeat;
 }
 :root .backdrop-slide.was { opacity: 1; }
@@ -296,12 +297,12 @@
 /* dimmed toward the page colour, so it reads as texture rather than a poster */
 :root .backdrop::after {
   content: ""; position: absolute; inset: 0; z-index: 2; transition: opacity 0.5s ease;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 40%, transparent), color-mix(in srgb, var(--bg) 62%, transparent));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 48%, transparent), color-mix(in srgb, var(--bg) 66%, transparent));
 }
 /* the content column gets a near-solid panel so text never sits straight on a photo */
 :root .has-backdrop main {
   background: color-mix(in srgb, var(--bg) 80%, transparent); min-height: 100vh;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent), 0 0 60px -10px rgb(5 6 30 / 0.5);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--line) 60%, transparent), 0 0 60px -10px rgb(4 6 14 / 0.5);
 }
 :root .backdrop-info { display: none; }
 @media (min-width: 900px) {
@@ -310,11 +311,11 @@
   :root .backdrop-caption::before { content: "Background: "; }
   :root .backdrop-caption a { color: inherit; }
   :root .backdrop-caption a:hover { color: var(--fg); }
-  :root .has-backdrop .topbar { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+  :root .has-backdrop .topbar { background: color-mix(in srgb, var(--surface) 82%, transparent); }
 }
 /* the eye button: hides the page and unblurs the picture, to look at the background itself */
 :root button.peek-button {
-  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border-radius: 999px;
+  flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0; border-radius: 4px;
   background: transparent; border: 1px solid var(--line); color: var(--muted); box-shadow: none;
 }
 :root button.peek-button:hover { color: var(--fg); background: var(--row); filter: none; }
@@ -326,9 +327,8 @@
 :root:has(.peeking) { overflow: hidden; }
 :root .peek-bar {
   position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 10; display: flex; align-items: center; gap: 0.6rem;
-  max-width: calc(100vw - 2.5rem); padding: 0.4rem 0.4rem 0.4rem 1rem; border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 75%, transparent); border: 1px solid var(--line);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px -12px rgb(5 6 30 / 0.6);
+  max-width: calc(100vw - 2.5rem); padding: 0.4rem 0.4rem 0.4rem 1rem; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px -12px rgb(4 6 14 / 0.6);
   animation: peek-in 0.35s ease both;
 }
 :root .peek-bar .backdrop-caption { font-size: 0.9rem; }
@@ -346,28 +346,26 @@
   :root .rail {
     position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin;
     display: flex; flex-direction: column; gap: 1.75rem; padding: 1.5rem 1.25rem 2.5rem;
-    background: color-mix(in srgb, var(--surface) 70%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
     border-left: 1px solid var(--line);
   }
   :root .has-rail .star-row.previewed > td:first-child::after {
-    background: color-mix(in srgb, var(--tc) 12%, transparent);
-    box-shadow: inset 3px 0 0 var(--tc);
+    background: color-mix(in srgb, var(--tc) 14%, transparent);
   }
 }
 :root .rail h2 { font-size: 1.45rem; line-height: 1; margin: 0 0 0.75rem; }
 
 :root .star-preview {
-  border-radius: 16px; overflow: hidden; background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgb(5 6 30 / 0.6);
+  border-radius: 8px; overflow: hidden; background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 14px 30px -18px rgb(4 6 14 / 0.6);
 }
 :root .preview-picture {
   position: relative; display: block; aspect-ratio: 16 / 10;
   background: var(--hero-img, none) var(--hero-pos, center) / cover no-repeat,
-    linear-gradient(135deg, color-mix(in srgb, var(--tc) 70%, #0a0b26), #0a0b26);
+    linear-gradient(135deg, color-mix(in srgb, var(--tc) 70%, #080b16), #080b16);
 }
 :root .preview-picture::after {
-  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(8 9 36 / 0.85));
+  content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(8 11 22 / 0.85));
 }
 :root .preview-rank {
   position: absolute; z-index: 1; left: 1rem; bottom: 0.35rem;
@@ -380,12 +378,11 @@
 /* no picture yet: the rank sits beside the title instead of on the picture */
 :root .star-preview h2.with-rank { display: flex; align-items: flex-end; gap: 0.75rem; }
 :root .star-preview h2.with-rank .preview-rank { position: static; font-size: calc(2.4rem + var(--d) * 1.8rem); flex: none; }
-:root .star-preview { border-top: 4px solid var(--tc); }
 :root .star-preview h2 { font-size: 1.65rem; line-height: 1; margin: 0 0 0.6rem; }
 :root .star-preview h2 a { color: var(--fg); }
 :root .star-preview h2 .stage { display: block; font-size: 0.62em; font-weight: 700; }
 :root .preview-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem; margin: 0 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
-:root .tier-chip { background: var(--tc); color: var(--tink); font-weight: 700; border-radius: 6px; padding: 0 0.45rem; }
+:root .tier-chip { background: var(--tchip, var(--tc)); color: var(--tink); font-weight: 700; border-radius: 4px; padding: 0 0.45rem; }
 :root .preview-clears { margin: 0 0 0.5rem; }
 :root .preview-description {
   margin: 0 0 0.6rem; font-size: 0.9rem; color: var(--muted);
@@ -394,32 +391,34 @@
 :root .preview-links { gap: 1rem; margin: 0; font-weight: 700; }
 
 :root .activity-list { margin: 0; padding: 0; list-style: none; }
-:root .activity-list li { position: relative; padding: 0.6rem 0 0.6rem 0.95rem; border-bottom: 1px solid var(--line); }
-:root .activity-list li:last-child { border-bottom: 0; }
-/* a short bar in the star's tier colour, like the list's */
-:root .activity-list li::before {
-  content: ""; position: absolute; left: 0; top: 0.75rem; bottom: 0.75rem; width: 4px; border-radius: 2px; background: var(--tc);
+:root .activity-list li {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.7rem; align-items: start;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--line);
 }
+:root .activity-list li:last-child { border-bottom: 0; }
+/* the star's tier, as the same chip the list uses, so the feed says the tier outright */
+:root .activity-list .tier-num { grid-row: span 2; min-width: 0; width: 100%; margin-top: 0.1rem; font-size: 0.85rem; }
+:root .activity-list time { grid-column: 2; }
 :root .activity-list p { margin: 0 0 0.15rem; font-size: 0.92rem; line-height: 1.4; }
 :root .activity-list time { font-size: 0.78rem; color: var(--muted); }
 :root .activity-star { color: var(--fg); font-weight: 700; }
 :root .activity-player { font-weight: 700; }
 :root .first-clear {
-  display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 999px; vertical-align: 0.1em;
-  background: var(--gold); color: #161a46; font-size: 0.72rem; font-weight: 700; box-shadow: 0 1px 0 #b07800;
+  display: inline-block; margin-left: 0.4rem; padding: 0 0.45rem; border-radius: 4px; vertical-align: 0.1em;
+  background: var(--gold); color: #141a2a; font-size: 0.72rem; font-weight: 700; box-shadow: 0 1px 0 #b07800;
 }
 
 /* ---------- controls ---------- */
 :root button, :root .button {
-  background: var(--gold); border-color: var(--gold); color: #161a46; font-weight: 700; border-radius: 8px;
+  background: var(--gold); border-color: var(--gold); color: #141a2a; font-weight: 700; border-radius: 4px;
   box-shadow: 0 3px 0 #b07800;
 }
 :root button:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #b07800; }
 :root button.secondary, :root .button.secondary { background: var(--surface); border-color: var(--line); color: var(--fg); box-shadow: 0 2px 0 var(--line); }
 :root button.link-button { background: none; box-shadow: none; color: var(--accent); font-weight: 400; }
 :root button.danger { background: #c02040; border-color: #c02040; color: #fff; box-shadow: 0 3px 0 #7a1028; }
-:root input, :root select, :root textarea { border-radius: 8px; background: var(--surface); }
-:root .card { border-radius: 12px; background: var(--surface); }
+:root input, :root select, :root textarea { border-radius: 4px; background: var(--surface); }
+:root .card { border-radius: 8px; background: var(--surface); }
 :root .badge { text-transform: none; letter-spacing: 0; }
 :root :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
@@ -437,8 +436,8 @@
 :root .tier-jump-chip:hover { filter: brightness(1.1); }
 :root .subpages { gap: 0.3rem; margin: 0.5rem 0; flex-wrap: wrap; }
 :root .anchor-badge {
-  display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
-  vertical-align: middle; color: var(--tink, var(--fg)); background: color-mix(in srgb, var(--tc, var(--line)) 80%, transparent);
+  display: inline-block; margin-left: 0.45rem; padding: 0 0.4rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700;
+  vertical-align: middle; color: var(--tink, var(--fg)); background: var(--tchip, var(--tc, var(--line)));
 }
 :root .star-facts .tier-chip { margin-left: 0.25rem; }
 .show-narrow { display: none; }
@@ -450,6 +449,7 @@
 /* ---------- hack combobox ---------- */
 .combobox { position: relative; min-width: 14rem; }
 .combobox input { width: 100%; padding-right: 1.8rem; }
+.combobox-field { position: relative; }
 .combobox-clear {
   position: absolute; right: 0.3rem; top: 50%; transform: translateY(-50%); padding: 0 0.4rem; line-height: 1.3;
   background: transparent !important; color: var(--muted) !important; border: 0 !important; box-shadow: none !important;
@@ -459,11 +459,11 @@
   list-style: none; background: var(--surface, var(--bg)); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.35);
   min-width: 20rem;
 }
-.combobox-list li { padding: 0.3rem 0.5rem; border-radius: 5px; cursor: pointer; }
+.combobox-list li { padding: 0.3rem 0.5rem; border-radius: 4px; cursor: pointer; }
 .combobox-list li.active { background: var(--row); }
 
 /* ---------- tier vote and star picker (submit form, star page) ---------- */
-.tier-vote { border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem 0.9rem 0.8rem; margin: 0; }
+.tier-vote { border: 1px solid var(--line); border-radius: 8px; padding: 0.6rem 0.9rem 0.8rem; margin: 0; }
 .tier-vote legend { font-weight: 600; padding: 0 0.3rem; }
 .vote-question { margin: 0; font-size: 1.05rem; }
 .vote-star { font-weight: 600; }
@@ -472,7 +472,7 @@
   min-width: 2.4rem; background: color-mix(in srgb, var(--tc) 22%, var(--surface)); color: var(--fg);
   border: 2px solid color-mix(in srgb, var(--tc) 60%, transparent); box-shadow: none;
 }
-:root button.tier-pick.picked { background: var(--tc); color: var(--tink); border-color: var(--fg); }
+:root button.tier-pick.picked { background: var(--tchip, var(--tc)); color: var(--tink); border-color: var(--fg); }
 .picker-results { display: flex; flex-direction: column; gap: 0.15rem; max-height: 24rem; overflow-y: auto; }
 :root button.picker-result {
   width: 100%; text-align: left; background: transparent; color: var(--fg); border: 0; box-shadow: none; font-weight: 400; padding: 0.3rem 0.4rem;
@@ -481,3 +481,128 @@
 .chosen-star { flex-wrap: wrap; gap: 0.5rem; }
 .vote-panel h2 { margin-top: 0; }
 table.votes tr.muted td { opacity: 0.65; }
+
+/* ---------- claim strip: one quiet line, not a card in the way ---------- */
+:root .claim-strip {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; flex-wrap: wrap;
+  margin: 0 0 0.75rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 60%, transparent); font-size: 0.92rem;
+}
+:root .claim-strip p { margin: 0; text-wrap: pretty; }
+:root .claim-strip a { font-weight: 700; }
+:root button.claim-hide { color: var(--muted); font-size: 0.85rem; }
+:root button.claim-hide:hover { color: var(--fg); }
+
+/* a tier of one or two stars gets a tighter header, so the sparse top tiers don't fill the first screen;
+   the numeral still scales with difficulty, just from a smaller range */
+:root table.list tr.tier-row.sparse td { padding-top: 0.55rem; }
+:root tr.tier-row.sparse .tier-numeral { font-size: calc(1.4rem + var(--d) * 1.6rem); }
+
+/* phones: a shorter hero and one scrolling row of tabs, so the first stars show on the first screen */
+@media (max-width: 600px) {
+  :root .hero { padding-top: 1.5rem; }
+  :root .hero h1 { font-size: clamp(2.4rem, 12vw, 3.4rem); margin-bottom: 0.9rem; }
+  :root .hero .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  :root .hero .tabs::-webkit-scrollbar { display: none; }
+  :root .hero .tab { flex: none; }
+  :root .claim-strip { flex-wrap: nowrap; }
+  :root .claim-strip p { flex: 1; min-width: 0; }
+}
+
+/* ---------- keyboard and screen-reader helpers ---------- */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+:root .skip-link {
+  position: fixed; left: 1rem; top: 1rem; z-index: 50; padding: 0.5rem 0.9rem; border-radius: 4px;
+  background: var(--gold); color: #141a2a; font-weight: 700; box-shadow: 0 3px 0 #b07800;
+  transform: translateY(-200%);
+}
+:root .skip-link:focus-visible { transform: none; text-decoration: none; }
+:root main:focus { outline: none; }
+
+/* list page tabs are links now; while searching, a page with no matches is shown but not clickable */
+:root a.tab { display: inline-block; text-decoration: none; }
+:root .tab.empty { opacity: 0.45; cursor: default; }
+
+/* an empty search says what was searched and offers the ways out */
+:root .empty-search p { margin: 0 0 0.6rem; }
+:root .hero a.tab { color: rgb(255 255 255 / 0.78); }
+:root .hero a.tab:hover:not(.active) { color: #fff; }
+:root .hero a.tab.active { color: #141a2a; }
+
+/* light theme: tier numerals and tier underlines use the tier colour darkened to read on the pale page */
+@media not (prefers-color-scheme: dark) {
+  :root .tier-numeral { color: var(--tc-light, var(--tc)); }
+  :root table.list tr.tier-row td { border-bottom-color: color-mix(in srgb, var(--tc-light, var(--tc)) 75%, transparent); }
+}
+
+/* ---------- list layout: headers that stay, numbers beside the names ---------- */
+:root table.stars thead th {
+  position: sticky; top: 0; z-index: 2;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+:root table.list th.fill, :root table.list td.fill { padding: 0; }
+@media (min-width: 1200px) {
+  /* names keep their own width and the filler takes the rest, so Hack and Clears follow the names */
+  :root table.stars td:first-child { white-space: nowrap; }
+  :root table.stars .fill { width: 100%; }
+}
+@media (max-width: 1199px) {
+  :root table.stars .fill { display: none; }
+}
+
+/* jump chips: a visible label, and finger-sized targets on touch screens */
+:root .tier-jump { align-items: center; }
+:root .tier-jump-label { font-size: 0.85rem; color: var(--muted); margin-right: 0.2rem; }
+@media (pointer: coarse) {
+  :root .tier-jump-chip { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; }
+}
+/* a jumped-to tier header lands below the sticky column headers, not under them */
+:root table.list tr.tier-row { scroll-margin-top: 3rem; }
+
+/* ---------- clarify: hack links, anchor badge link, tier help ---------- */
+:root table.list td.hack a.hack-link { color: inherit; text-decoration: none; }
+:root table.list td.hack a.hack-link:hover, :root table.list td.hack a.hack-link:focus-visible { color: var(--fg); text-decoration: underline; }
+:root a.anchor-badge { text-decoration: none; }
+:root a.anchor-badge:hover, :root a.anchor-badge:focus-visible { text-decoration: underline; }
+:root .tier-help { margin-left: auto; font-size: 0.85rem; color: var(--muted); }
+:root .tier-help:hover { color: var(--fg); }
+:root .resources-section { max-width: 42rem; }
+:root .resources-section h2 { margin-top: 2rem; }
+/* the tab labels name their tiers in full ("Tiers 12–22 · 106"); tighter sides keep all ten on one row on a laptop */
+:root .hero .tab { padding-inline: 0.7rem; }
+/* gold reads at about 1.4:1 on the light page; ink keeps the focus ring visible there. The hero stays dark, so it keeps gold. */
+@media not (prefers-color-scheme: dark) {
+  :root :focus-visible { outline-color: #141a2a; }
+  :root .hero :focus-visible { outline-color: var(--gold); }
+}
+
+/* ---------- re-critique fixes ---------- */
+/* the badge is a link inside the table, so it must outrank the table's link colour to keep its chip ink */
+:root table.list a.anchor-badge { color: var(--tink, var(--fg)); font-size: 0.75rem; }
+/* hacks with no stars matching the search words */
+.combobox-list li.none { opacity: 0.55; }
+:root .combobox input::placeholder, :root .star-search::placeholder { color: var(--muted); opacity: 1; }
+/* search mode: the tabs narrow the results, and say so */
+:root .hero .tabs-label { align-self: center; flex: none; font-size: 0.85rem; color: rgb(255 255 255 / 0.78); margin-right: 0.2rem; }
+/* points move as one piece instead of breaking "points / each" across lines */
+:root tr.tier-row .muted { white-space: nowrap; }
+
+@media (max-width: 600px) {
+  /* the hack filter shares a row with search, so its list spans the whole filter row, inside the screen */
+  :root .list-filters { position: relative; }
+  :root .list-filters .combobox { position: static; }
+  :root .list-filters .combobox-list { left: 0; right: 0; min-width: 0; width: auto; max-width: none; }
+  /* search and hack filter share one row */
+  :root .list-filters { flex-wrap: nowrap; }
+  :root .list-filters .star-search { flex: 1 1 0; }
+  :root .list-filters .combobox { flex: 1 1 0; min-width: 0; }
+  :root .list-filters > button { flex: none; }
+  /* jump chips: one row that scrolls sideways, like the page tabs */
+  :root .tier-jump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+  :root .tier-jump::-webkit-scrollbar { display: none; }
+  :root .tier-jump > * { flex: none; }
+}

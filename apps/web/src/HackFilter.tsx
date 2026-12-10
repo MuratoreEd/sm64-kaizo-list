@@ -1,8 +1,10 @@
 import type { HackSummary } from "@kaizo/shared";
-import { useId, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { plural } from "./format";
 import { hackLabel } from "./starFilter";
 
-const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const fold = (s: string) =>
+  s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
 /**
  * Hack filter as a type-to-filter combobox: matches abbreviation and full name, shows each hack's
@@ -26,11 +28,30 @@ export function HackFilter({
 
   const matches = useMemo(() => {
     const q = fold(text ?? "").trim();
-    if (!q) return hacks;
+    // Nothing typed: the hacks with the most stars first, the ones people look for most.
+    if (!q)
+      return [...hacks].sort(
+        (a, b) =>
+          b.count - a.count || a.abbreviation.localeCompare(b.abbreviation),
+      );
     // Abbreviations that start with the text first, then any other match.
-    const hits = hacks.filter((h) => fold(`${h.abbreviation} ${h.name ?? ""}`).includes(q));
-    return [...hits.filter((h) => fold(h.abbreviation).startsWith(q)), ...hits.filter((h) => !fold(h.abbreviation).startsWith(q))];
+    const hits = hacks.filter((h) =>
+      fold(`${h.abbreviation} ${h.name ?? ""}`).includes(q),
+    );
+    return [
+      ...hits.filter((h) => fold(h.abbreviation).startsWith(q)),
+      ...hits.filter((h) => !fold(h.abbreviation).startsWith(q)),
+    ];
   }, [hacks, text]);
+
+  // Keep the highlighted option in view while moving through the list with the arrow keys.
+  const list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    if (open)
+      list.current
+        ?.querySelector<HTMLElement>('[aria-selected="true"]')
+        ?.scrollIntoView({ block: "nearest" });
+  }, [active, open]);
 
   const choose = (h: HackSummary | null) => {
     onChange(h?.abbreviation ?? "");
@@ -40,54 +61,81 @@ export function HackFilter({
 
   return (
     <div className="combobox">
-      <input
-        ref={input}
-        role="combobox"
-        aria-label="Filter by hack"
-        aria-expanded={open}
-        aria-controls={`${id}-list`}
-        aria-activedescendant={open && matches[active] ? `${id}-${matches[active]!.id}` : undefined}
-        placeholder="All hacks"
-        value={text ?? (picked ? `${hackLabel(picked)} (${picked.count})` : value)}
-        onFocus={(e) => {
-          setOpen(true);
-          e.target.select();
-        }}
-        onBlur={() => {
-          setOpen(false);
-          setText(null);
-        }}
-        onChange={(e) => {
-          setText(e.target.value);
-          setActive(0);
-          setOpen(true);
-          if (e.target.value === "") onChange("");
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "ArrowDown") {
-            e.preventDefault();
-            setOpen(true);
-            setActive((a) => Math.min(matches.length - 1, a + 1));
-          } else if (e.key === "ArrowUp") {
-            e.preventDefault();
-            setActive((a) => Math.max(0, a - 1));
-          } else if (e.key === "Enter") {
-            if (!open) return;
-            e.preventDefault();
-            if (matches[active]) choose(matches[active]);
-          } else if (e.key === "Escape") {
+      <div className="combobox-field">
+        <input
+          ref={input}
+          role="combobox"
+          aria-autocomplete="list"
+          aria-label="Filter by hack"
+          aria-expanded={open}
+          aria-controls={`${id}-list`}
+          aria-activedescendant={
+            open && matches[active] ? `${id}-${matches[active]!.id}` : undefined
+          }
+          placeholder="All hacks"
+          value={
+            text ??
+            (picked
+              ? `${picked.abbreviation} · ${plural(picked.count, "star")}`
+              : value)
+          }
+          title={picked ? hackLabel(picked) : undefined}
+          // Opens on intent (a click, typing or the down arrow), not on focus, so tabbing past it doesn't
+          // drop a long list over the results.
+          onFocus={(e) => {
+            setActive(0);
+            e.target.select();
+          }}
+          onClick={() => setOpen(true)}
+          onBlur={() => {
             setOpen(false);
             setText(null);
-          }
-        }}
-      />
-      {value && (
-        <button type="button" className="combobox-clear" aria-label="Show all hacks" onMouseDown={(e) => e.preventDefault()} onClick={() => choose(null)}>
-          ×
-        </button>
-      )}
+          }}
+          onChange={(e) => {
+            setText(e.target.value);
+            setActive(0);
+            setOpen(true);
+            if (e.target.value === "") onChange("");
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowDown") {
+              e.preventDefault();
+              setOpen(true);
+              setActive((a) =>
+                Math.min(Math.min(matches.length, 60) - 1, a + 1),
+              );
+            } else if (e.key === "ArrowUp") {
+              e.preventDefault();
+              setActive((a) => Math.max(0, a - 1));
+            } else if (e.key === "Enter") {
+              if (!open) return;
+              e.preventDefault();
+              if (matches[active]) choose(matches[active]);
+            } else if (e.key === "Escape") {
+              setOpen(false);
+              setText(null);
+            }
+          }}
+        />
+        {value && (
+          <button
+            type="button"
+            className="combobox-clear"
+            aria-label="Show all hacks"
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => choose(null)}
+          >
+            ×
+          </button>
+        )}
+      </div>
       {open && (
-        <ul className="combobox-list" id={`${id}-list`} role="listbox">
+        <ul
+          className="combobox-list"
+          id={`${id}-list`}
+          role="listbox"
+          ref={list}
+        >
           {matches.length === 0 && <li className="muted">No hack matches.</li>}
           {matches.slice(0, 60).map((h, i) => (
             <li
@@ -95,16 +143,23 @@ export function HackFilter({
               id={`${id}-${h.id}`}
               role="option"
               aria-selected={i === active}
-              className={i === active ? "active" : undefined}
+              className={
+                [i === active && "active", h.count === 0 && "none"]
+                  .filter(Boolean)
+                  .join(" ") || undefined
+              }
               onMouseDown={(e) => e.preventDefault()}
               onMouseEnter={() => setActive(i)}
               onClick={() => choose(h)}
             >
               <strong>{h.abbreviation}</strong>
-              {h.name && <span className="muted"> – {h.name}</span>} <span className="muted">({h.count})</span>
+              {h.name && <span className="muted"> – {h.name}</span>}{" "}
+              <span className="muted">({h.count})</span>
             </li>
           ))}
-          {matches.length > 60 && <li className="muted">{matches.length - 60} more: keep typing…</li>}
+          {matches.length > 60 && (
+            <li className="muted">{matches.length - 60} more: keep typing…</li>
+          )}
         </ul>
       )}
     </div>

@@ -35,6 +35,9 @@ export function Layout() {
   }, [peeking]);
   return (
     <div className={`shell${wide ? " has-rail" : ""}${backdrop ? " has-backdrop" : ""}${peeking ? " peeking" : ""}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Backdrop onShow={onShow} />
       <header className="topbar">
         <NavLink to="/" className="brand">
@@ -81,7 +84,7 @@ export function Layout() {
         </div>
       )}
       <RailSlot.Provider value={wide ? railSlot : null}>
-        <main>
+        <main id="main" tabIndex={-1}>
           <ClaimPrompt />
           <Outlet />
         </main>

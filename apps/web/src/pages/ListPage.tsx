@@ -1,4 +1,4 @@
-import { formatPoints, groupPages, LIST_PAGE, pageHeaderSlot, pageLabel, pageTab, type StarSummary, type TierPage } from "@kaizo/shared";
+import { formatPoints, groupPages, LIST_PAGE, pageHeaderSlot, pageLabel, type HackSummary, type StarSummary, type TierPage } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
@@ -7,12 +7,32 @@ import { useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatHacks, plural } from "../format";
 import { HackFilter } from "../HackFilter";
-import { heroStyle } from "../headers";
+import { heroStyle, useLoadedHeader } from "../headers";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
 import { InRail, StarPreview } from "../rail";
 import { allHacks, starMatcher } from "../starFilter";
 import { setTopTier, tierStyle } from "../tiers";
+
+/** The search page's heading says what is being searched for: the hack, the words, or both. */
+const searchTitle = (search: string, hack: string) => [hack, search.trim() && `“${search.trim()}”`].filter(Boolean).join(" · ") || "Search";
+
+/** A star's hacks, each a link to the list filtered to that hack, with the full name on hover. */
+function HackLinks({ hacks }: { hacks: HackSummary[] }) {
+  if (!hacks.length) return <>—</>;
+  return (
+    <>
+      {hacks.map((h, i) => (
+        <Fragment key={h.id}>
+          {i > 0 && " / "}
+          <Link to={`/?hack=${encodeURIComponent(h.abbreviation)}`} className="hack-link" title={h.name ?? undefined}>
+            {h.abbreviation}
+          </Link>
+        </Fragment>
+      ))}
+    </>
+  );
+}
 
 /** Stars shown at first while searching; the rest behind a "show all" button. */
 const FIRST_RESULTS = 100;
@@ -51,14 +71,19 @@ export function ListPage() {
   const search = params.get("q") ?? "";
   const hackFilter = params.get("hack") ?? "";
   const filtering = search.trim() !== "" || hackFilter !== "";
+  // While searching, a tab narrows the results to its page (?in=<tier>), leaving ?tier alone so that
+  // clearing the search goes back to the page you were on.
+  const scopeParam = filtering ? Number(params.get("in")) || null : null;
+  const scope = scopeParam ? pages.find((p) => scopeParam >= p.from && scopeParam <= p.to) : undefined;
   const [showAll, setShowAll] = useState(false);
-  useEffect(() => setShowAll(false), [search, hackFilter]);
+  useEffect(() => setShowAll(false), [search, hackFilter, scope?.from]);
   const setFilter = (key: "q" | "hack", value: string) =>
     setParams(
       (prev) => {
         const next = new URLSearchParams(prev);
         if (value) next.set(key, value);
         else next.delete(key);
+        next.delete("in");
         return next;
       },
       { replace: true },
@@ -69,40 +94,114 @@ export function ListPage() {
         const next = new URLSearchParams(prev);
         next.delete("q");
         next.delete("hack");
+        next.delete("in");
         return next;
       },
       { replace: true },
     );
+  /** The link for a tab: the page itself, or while searching, the search narrowed to (or widened from) it. */
+  const tabSearch = (p: TierPage) => {
+    if (!filtering) return `?tier=${p.to}`;
+    const next = new URLSearchParams(params);
+    if (p === scope) next.delete("in");
+    else next.set("in", String(p.to));
+    return `?${next}`;
+  };
   const goTo = (tier: number, p?: number) => setParams(p && p > 1 ? { tier: String(tier), p: String(p) } : { tier: String(tier) });
 
   // The open page's own picture (set on one of its tiers), else the list's.
   const headers = useQuery({ queryKey: ["site-headers"], queryFn: api.siteHeaders }).data;
   const pageSlot = headers && page && !filtering ? pageHeaderSlot(headers, page) : null;
-  const header = (pageSlot && headers?.[pageSlot]) || headers?.list;
+  // A picture that fails to load falls back to the list's, then to the built-in one in theme.css.
+  const listHeader = useLoadedHeader(headers?.list);
+  const slotHeader = useLoadedHeader(pageSlot ? headers?.[pageSlot] : null);
+  const header = slotHeader || listHeader;
   // Your own clears, only when you're logged in with a claimed player.
   const { me } = useAuth();
   const mySlug = me?.player?.slug;
   const mine = useQuery({ queryKey: ["player", mySlug], queryFn: () => api.player(mySlug!), enabled: !!mySlug });
   const cleared = mySlug ? new Set(mine.data?.records.map((r) => r.star.id)) : null;
 
-  const hackOptions = useMemo(() => allHacks(stars), [stars]);
-  // While filtering, matches come from every page; otherwise the open page (or sub-page).
-  const matches = useMemo(() => (filtering ? stars.filter(starMatcher(search, hackFilter)) : []), [stars, filtering, search, hackFilter]);
+  // While words are typed, each hack's count is how many of its stars match them, so picking a hack
+  // never leads to an empty list unexpectedly; hacks with none sink to the end of the list.
+  const hackOptions = useMemo(() => {
+    const base = allHacks(stars);
+    if (!search.trim()) return base;
+    const inSearch = new Map(allHacks(stars.filter(starMatcher(search, ""))).map((h) => [h.id, h.count]));
+    return base.map((h) => ({ ...h, count: inSearch.get(h.id) ?? 0 }));
+  }, [stars, search]);
+  // While filtering, matches come from every page (or the one the search is narrowed to); otherwise
+  // the open page (or sub-page).
+  const allMatches = useMemo(() => (filtering ? stars.filter(starMatcher(search, hackFilter)) : []), [stars, filtering, search, hackFilter]);
+  const matches = useMemo(
+    () => (scope ? allMatches.filter((s) => s.tier >= scope.from && s.tier <= scope.to) : allMatches),
+    [allMatches, scope],
+  );
   const shown = useMemo(() => {
     if (filtering) return showAll ? matches : matches.slice(0, FIRST_RESULTS);
     if (!page) return [];
     const inPage = stars.filter((s) => s.tier >= page.from && s.tier <= page.to);
     return subpages > 1 ? inPage.slice((subpage - 1) * LIST_PAGE.rowsPerSubpage, subpage * LIST_PAGE.rowsPerSubpage) : inPage;
   }, [stars, filtering, matches, showAll, page, subpage, subpages]);
-  const counts = useMemo(() => tierCounts(filtering ? matches : stars), [filtering, matches, stars]);
+  const counts = useMemo(() => tierCounts(filtering ? allMatches : stars), [filtering, allMatches, stars]);
   const pageTiers = page ? [...tierCounts(stars).keys()].filter((t) => t >= page.from && t <= page.to) : [];
 
   // A link to a tier scrolls to its header once the page is showing (the page's own top tier is
   // already at the top, so tabs don't scroll).
   useEffect(() => {
     if (!tierParam || filtering || !shown.length || tierParam === page?.to) return;
-    document.getElementById(`tier-${tierParam}`)?.scrollIntoView({ block: "start", behavior: "smooth" });
+    scrollToTier(tierParam);
   }, [tierParam, filtering, shown.length, page?.to]);
+
+  // Opening another page or sub-page (a tab, Prev/Next) starts you at the top of its table, if you'd
+  // scrolled past it; otherwise "Next" at the bottom would leave you at the bottom of the next page.
+  const tableRef = useRef<HTMLTableElement>(null);
+  const pageKey = filtering ? `search:${scope?.from ?? ""}` : `${page?.from}:${subpage}`;
+  const lastPageKey = useRef(pageKey);
+  useEffect(() => {
+    if (lastPageKey.current === pageKey) return;
+    lastPageKey.current = pageKey;
+    if (!filtering && tierParam && tierParam !== page?.to) return; // scrolled to that tier instead
+    const table = tableRef.current;
+    if (table && table.getBoundingClientRect().top < 0) table.scrollIntoView({ block: "start", behavior: scrollBehavior() });
+  }, [pageKey, filtering, tierParam, page?.to]);
+
+  // "/" (or Ctrl/Cmd+K) jumps to the search box from anywhere on the page.
+  const searchRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && (e.target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName));
+      const slash = e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+      const k = e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey) && !e.altKey;
+      if (!slash && !k) return;
+      e.preventDefault();
+      searchRef.current?.focus();
+      searchRef.current?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // The tab title names what's open, so tabs, history and screen readers can tell pages apart.
+  useEffect(() => {
+    const what = filtering
+      ? `Search${search.trim() ? `: ${search.trim()}` : ""}${hackFilter ? ` in ${hackFilter}` : ""}`
+      : page
+        ? pageLabel(page)
+        : "The list";
+    document.title = `${what} · Kaizo64`;
+  }, [filtering, search, hackFilter, page]);
+  useEffect(() => () => void (document.title = "Kaizo64"), []);
+
+  // On phones the tabs are one scrolling row: keep the open page's tab in view.
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = tabsRef.current;
+    const active = row?.querySelector<HTMLElement>(".tab.active");
+    if (!row || !active || row.scrollWidth <= row.clientWidth) return;
+    const offset = active.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
+    row.scrollLeft = offset - (row.clientWidth - active.offsetWidth) / 2;
+  }, [page?.from, scope?.from, filtering, pages.length]);
 
   // The star shown in the preview beside the list: the one last pointed at, else the first shown.
   const [previewId, setPreviewId] = useState<number | null>(null);
@@ -110,7 +209,12 @@ export function ListPage() {
   useEffect(() => setPreviewId(null), [page?.from, subpage]);
   useEffect(() => () => clearTimeout(hoverTimer.current), []);
   const previewed = shown.find((s) => s.id === previewId) ?? shown[0];
-  const columns = 5 + (cleared ? 1 : 0);
+  // Rows are always grouped under tier headers, which carry the tier and points, so rows don't repeat
+  // them. Filtered to one hack, the Hack column would repeat the filter on every row, so it goes too.
+  const showHack = !hackFilter;
+  // The last column is an empty filler that takes the spare width on wide screens, so the numbers sit
+  // beside the star names instead of a long way off at the far edge.
+  const columns = 3 + (showHack ? 1 : 0) + (cleared ? 1 : 0);
   const point = (id: number, now = false) => {
     clearTimeout(hoverTimer.current);
     // A short wait while hovering, so sweeping the mouse across rows doesn't load every star.
@@ -122,7 +226,7 @@ export function ListPage() {
     <>
       <header className="hero hero-list" style={heroStyle(header)}>
         <div className="row spread page-head">
-          <h1>{filtering ? "Search" : page ? pageLabel(page) : "The list"}</h1>
+          <h1>{filtering ? searchTitle(search, hackFilter) : page ? pageLabel(page) : "The list"}</h1>
           {isMod && !adding && (
             <span className="row">
               {page && !filtering && (
@@ -140,25 +244,48 @@ export function ListPage() {
             </span>
           )}
         </div>
-        <div className="tabs" role="tablist" aria-label="List pages">
-          {pages.map((p) => (
-            <button
-              key={p.from}
-              role="tab"
-              aria-selected={p === page && !filtering}
-              className={p === page && !filtering ? "tab active" : "tab"}
-              onClick={() => (filtering ? setParams({ tier: String(p.to) }) : goTo(p.to))}
-            >
-              {pageTab(p)} <span className="tab-count">({filtering ? `${countIn(counts, p)} found` : p.count})</span>
-            </button>
-          ))}
+        {/* role rather than <nav>: the sidebar's nav styles apply to every nav element */}
+        <div role="navigation" className="tabs" aria-label={filtering ? "Narrow the search to a page" : "List pages"} ref={tabsRef}>
+          {filtering && (
+            <span className="tabs-label" aria-hidden="true">
+              {scope ? "Narrowed to:" : "Narrow to:"}
+            </span>
+          )}
+          {pages.map((p) => {
+            const active = filtering ? p === scope : p === page;
+            const found = filtering ? countIn(counts, p) : p.count;
+            const label = (
+              <>
+                {pageLabel(p)} <span className="tab-count">· {found}</span>
+              </>
+            );
+            // Nothing found on a page: nothing to narrow to.
+            return filtering && found === 0 ? (
+              <span key={p.from} className="tab empty" aria-disabled="true">
+                {label}
+              </span>
+            ) : (
+              <Link
+                key={p.from}
+                to={{ search: tabSearch(p) }}
+                replace={filtering}
+                className={active ? "tab active" : "tab"}
+                aria-current={active ? "page" : undefined}
+                title={filtering ? (active ? "Search every page again" : `Only show matches in ${pageLabel(p)}`) : undefined}
+              >
+                {label}
+              </Link>
+            );
+          })}
         </div>
       </header>
       <div className="row list-filters">
         <input
+          ref={searchRef}
           type="search"
           className="star-search"
-          placeholder="Search stars or hacks…"
+          placeholder="Search stars or hacks…  ( / )"
+          aria-keyshortcuts="/ Control+K Meta+K"
           aria-label="Search stars by stage, name or hack"
           value={search}
           onChange={(e) => setFilter("q", e.target.value)}
@@ -171,12 +298,28 @@ export function ListPage() {
         )}
       </div>
       {!filtering && pageTiers.length > 1 && (
-        <div role="navigation" className="tier-jump row" aria-label="Jump to a tier">
+        <div role="navigation" className="tier-jump row" aria-labelledby="tier-jump-label">
+          <span className="tier-jump-label" id="tier-jump-label">
+            Jump to tier
+          </span>
           {pageTiers.map((t) => (
-            <button key={t} className="tier-num tier-jump-chip" style={tierStyle(t)} onClick={() => goTo(t)} title={`Tier ${t} · ${plural(counts.get(t) ?? 0, "star")}`}>
+            <button
+              key={t}
+              className="tier-num tier-jump-chip"
+              style={tierStyle(t)}
+              onClick={() => {
+                goTo(t);
+                scrollToTier(t); // also when it's already the tier in the link, after scrolling away
+              }}
+              title={`Tier ${t} · ${plural(counts.get(t) ?? 0, "star")}`}
+              aria-label={`Tier ${t}, ${plural(counts.get(t) ?? 0, "star")}`}
+            >
               {t}
             </button>
           ))}
+          <Link to="/resources#how-tiers-work" className="tier-help">
+            How tiers work
+          </Link>
         </div>
       )}
       {adding && <AddStar onDone={() => setAdding(false)} />}
@@ -185,12 +328,37 @@ export function ListPage() {
           <StarPreview star={previewed} />
         </InRail>
       )}
+      {/* always in the page, so screen readers announce each new count as the search changes */}
+      <p className="visually-hidden" role="status">
+        {filtering && query.data ? (matches.length ? `${plural(matches.length, "star")} found` : "No stars match") : ""}
+      </p>
       <QueryView query={query}>
         {(all) =>
           all.length === 0 ? (
             <p className="muted">No stars yet.</p>
           ) : filtering && matches.length === 0 ? (
-            <p className="muted">No stars match.</p>
+            <div className="empty-search">
+              <p>
+                No stars match{search.trim() && <> “{search.trim()}”</>}
+                {hackFilter && <> in {hackFilter}</>}
+                {scope && <> on {pageLabel(scope)}</>}.
+              </p>
+              <div className="row">
+                {scope && (
+                  <Link className="button secondary" replace to={{ search: tabSearch(scope) }}>
+                    Search every page
+                  </Link>
+                )}
+                {search.trim() && hackFilter && (
+                  <button className="secondary" onClick={() => setFilter("hack", "")}>
+                    Search all hacks
+                  </button>
+                )}
+                <button className="secondary" onClick={clearFilters}>
+                  Clear search
+                </button>
+              </div>
+            </div>
           ) : (
             <>
               {filtering && (
@@ -199,19 +367,18 @@ export function ListPage() {
                 </p>
               )}
               {!filtering && subpages > 1 && <SubpageNav page={page!} subpage={subpage} subpages={subpages} goTo={goTo} />}
-              <table className="list stars">
+              <table className="list stars" ref={tableRef}>
                 <thead>
                   <tr>
                     <th>Star</th>
-                    <th className="hide-narrow">Hack</th>
-                    <th className="num">Tier</th>
-                    <th className="num hide-narrow">Points</th>
+                    {showHack && <th className="hide-narrow">Hack</th>}
                     <th className="num">Clears</th>
                     {cleared && (
                       <th className="check" title="Stars you've cleared">
                         You
                       </th>
                     )}
+                    <th className="fill" aria-hidden="true" />
                   </tr>
                 </thead>
                 <tbody>
@@ -219,11 +386,12 @@ export function ListPage() {
                     <Fragment key={s.id}>
                       {/* Each tier starts with its header: the stars in it are ties, shown most-cleared first. */}
                       {(i === 0 || shown[i - 1]!.tier !== s.tier) && (
-                        <tr className="tier-row" id={`tier-${s.tier}`} style={tierStyle(s.tier)}>
+                        <tr className={(counts.get(s.tier) ?? 0) <= 2 ? "tier-row sparse" : "tier-row"} id={`tier-${s.tier}`} style={tierStyle(s.tier)}>
                           <td colSpan={columns}>
                             <span className="tier-numeral">{s.tier}</span>
                             <span>
                               Tier {s.tier} <span className="muted">· {plural(counts.get(s.tier) ?? 0, "star")}</span>
+                              {s.points !== null && <span className="muted tier-points"> · {formatPoints(s.points)} points each</span>}
                               {!filtering && subpages > 1 && (
                                 <span className="muted">
                                   {" "}
@@ -246,9 +414,13 @@ export function ListPage() {
                             <span className="stage">{s.stage}</span> – {s.name}
                           </Link>
                           {s.anchor && (
-                            <span className="anchor-badge" title="Anchor: a well-known star that shows what this tier feels like">
+                            <Link
+                              to="/resources#anchors"
+                              className="anchor-badge"
+                              title="Anchor: a well-known star whose tier is agreed, showing what this tier feels like"
+                            >
                               anchor
-                            </span>
+                            </Link>
                           )}
                           {isMod && s.tierLocked && !s.anchor && (
                             <span className="muted small-inline" title="Tier locked: votes don't move it">
@@ -256,23 +428,25 @@ export function ListPage() {
                               🔒
                             </span>
                           )}
-                          <span className="hack-inline show-narrow">{formatHacks(s.hacks)}</span>
+                          {showHack && <span className="hack-inline show-narrow">{formatHacks(s.hacks)}</span>}
                         </td>
-                        <td className="hack hide-narrow">{formatHacks(s.hacks)}</td>
-                        <td className="num tier" title={`Tier ${s.tier}`}>
-                          <span className="tier-num">{s.tier}</span>
-                        </td>
-                        <td className="num muted hide-narrow">{s.points === null ? "—" : formatPoints(s.points)}</td>
-                        <td className="num">{s.clearCount}</td>
+                        {showHack && (
+                          <td className="hack hide-narrow">
+                            <HackLinks hacks={s.hacks} />
+                          </td>
+                        )}
+                        <td className="num clears">{s.clearCount}</td>
                         {cleared && (
                           <td className="check">
                             {cleared.has(s.id) && (
-                              <span className="checkmark" title="You've cleared this star" aria-label="Cleared">
-                                ✓
+                              <span className="checkmark" title="You've cleared this star">
+                                <span aria-hidden>✓</span>
+                                <span className="visually-hidden">Cleared</span>
                               </span>
                             )}
                           </td>
                         )}
+                        <td className="fill" aria-hidden="true" />
                       </tr>
                     </Fragment>
                   ))}
@@ -293,6 +467,11 @@ export function ListPage() {
     </>
   );
 }
+
+/** Smooth scrolling, unless the visitor asked for reduced motion. */
+const scrollBehavior = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+const scrollToTier = (tier: number) => document.getElementById(`tier-${tier}`)?.scrollIntoView({ block: "start", behavior: scrollBehavior() });
 
 /** The page holding the tier nearest to `tier`, for a link to an empty tier. */
 function nearestPage(pages: TierPage[], tier: number) {

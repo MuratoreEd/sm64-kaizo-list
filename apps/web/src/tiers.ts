@@ -52,19 +52,80 @@ function tierLch(tier: number): [number, number, number] {
   return [l0 + (l1 - l0) * f, c0 + (c1 - c0) * f, (h0 + dh * f + 360) % 360];
 }
 
-/** A tier's colour, and the text colour that reads on it. */
+// ---------- contrast: picked from measured luminance, not guessed from lightness ----------
+
+/** WCAG relative luminance of an OKLCH colour (clipped to sRGB). */
+function luminance([l, c, h]: [number, number, number]) {
+  const a = c * Math.cos((h * Math.PI) / 180);
+  const b = c * Math.sin((h * Math.PI) / 180);
+  const L = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const M = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const S = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const clip = (v: number) => Math.min(1, Math.max(0, v));
+  const r = clip(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S);
+  const g = clip(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S);
+  const bl = clip(-0.0041960863 * L - 0.7034186147 * M + 1.707614701 * S);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+}
+const ratio = (y1: number, y2: number) => (Math.max(y1, y2) + 0.05) / (Math.min(y1, y2) + 0.05);
+const DARK_INK = "#15112b";
+const DARK_INK_Y = 0.00735; // luminance of #15112b
+const WHITE_Y = 1;
+const HAZE_Y = 0.8695; // the light page, #eef0f3
+const oklch = ([l, c, h]: [number, number, number]) => `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`;
+
+/**
+ * Text on a tier colour (chips, badges, picked vote buttons) must reach 4.5:1. The text colour is
+ * whichever of dark or white reads better; if neither quite does, the chip's own colour moves a
+ * little lighter (under dark text) or darker (under white text) until it does. Hue and chroma stay,
+ * so the chip is still recognisably its tier.
+ */
+function chip(lch: [number, number, number]) {
+  let [l, c, h] = lch;
+  const dark = ratio(luminance(lch), DARK_INK_Y) >= ratio(luminance(lch), WHITE_Y);
+  const target = 4.6;
+  for (let i = 0; i < 40; i++) {
+    const y = luminance([l, c, h]);
+    if (ratio(y, dark ? DARK_INK_Y : WHITE_Y) >= target) break;
+    l += dark ? 0.005 : -0.005;
+  }
+  return { chip: oklch([l, c, h]), ink: dark ? DARK_INK : "#fff" };
+}
+
+/** The tier colour, darkened just enough to stand as large text (3:1) on the light page. */
+function onLight(lch: [number, number, number]) {
+  let [l, c, h] = lch;
+  for (let i = 0; i < 80 && ratio(luminance([l, c, h]), HAZE_Y) < 3.2; i++) {
+    l -= 0.005;
+    c *= 0.99; // ease chroma off as it darkens, so it doesn't turn muddy
+  }
+  return oklch([l, c, h]);
+}
+
+/**
+ * A tier's colour; `chip` and `ink`, the background and text for anything with words on the colour;
+ * and `onLight`, the colour for tier numerals and lines on the light theme's pale page.
+ */
 export const tierBand = (tier: number | null) => {
-  const [l, c, h] = tierLch(tier ?? 1);
-  return { color: `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${h.toFixed(1)})`, ink: l > 0.69 ? "#15112b" : "#fff" };
+  const lch = tierLch(tier ?? 1);
+  const { chip: chipColor, ink } = chip(lch);
+  return { color: oklch(lch), chip: chipColor, ink, onLight: onLight(lch) };
 };
 
 /** How far a star's row bar reaches: its tier over the top tier, so the top tier fills the row. */
 export const barLength = (tier: number | null) => (tier == null ? 0 : Math.min(1, Math.max(0, tier / topTier)));
 
-/** A star's difficulty (--d, sizes tier numerals), row bar length (--t) and tier colours (--tc, --tink). */
+/** A star's difficulty (--d, sizes tier numerals), row bar length (--t) and tier colours (--tc, --tchip, --tink, --tc-light). */
 export const tierStyle = (tier: number | null) => {
   const band = tierBand(tier);
-  return { "--d": difficulty(tier).toFixed(4), "--t": barLength(tier).toFixed(4), "--tc": band.color, "--tink": band.ink } as CSSProperties;
+  return {
+    "--d": difficulty(tier).toFixed(4),
+    "--t": barLength(tier).toFixed(4),
+    "--tc": band.color,
+    "--tchip": band.chip,
+    "--tink": band.ink,
+    "--tc-light": band.onLight,
+  } as CSSProperties;
 };
 
 /** The row bars' gradient: through every tier's colour, each at its tier's place along the row. */

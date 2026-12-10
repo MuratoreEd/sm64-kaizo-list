@@ -49,7 +49,7 @@ export function StarPreview({ star }: { star: StarSummary }) {
   const firstClear = d?.records.find((r) => r.completionOrder === 1) ?? d?.records[0];
   const picture = d ? starPicture(d.headerImage, d.videoUrl) : undefined;
   return (
-    <section className="star-preview" style={tierStyle(star.tier)} aria-live="polite">
+    <section className="star-preview" style={tierStyle(star.tier)} aria-label="Star preview">
       {/* Only stars with a picture get the picture block; the rest show their rank beside the title. */}
       {picture && (
         <Link to={`/stars/${star.slug}`} className="preview-picture" style={picture} tabIndex={-1} aria-hidden>
@@ -160,13 +160,21 @@ export function RecentActivity() {
       {query.isPending ? (
         <p className="muted">Loading…</p>
       ) : query.isError ? (
-        <p className="muted">Couldn’t load recent activity.</p>
+        <p className="muted">
+          Couldn’t load recent activity.{" "}
+          <button className="link-button" onClick={() => query.refetch()} disabled={query.isFetching}>
+            {query.isFetching ? "Trying again…" : "Try again"}
+          </button>
+        </p>
       ) : query.data.length === 0 ? (
         <p className="muted">New clears, new stars and tier changes will show up here.</p>
       ) : (
         <ol className="plain activity-list">
           {query.data.map((item, i) => (
             <li key={i} className={`activity-${item.kind}`} style={tierStyle(item.star.tier)}>
+              <span className="tier-num" title={`Tier ${formatTier(item.star.tier)}`}>
+                {formatTier(item.star.tier)}
+              </span>
               <p>
                 <ActivityLine item={item} />
               </p>

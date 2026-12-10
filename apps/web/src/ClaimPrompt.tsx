@@ -1,6 +1,6 @@
 import type { Me } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Link, useLocation } from "react-router";
 import { api } from "./api";
 import { useAuth } from "./auth";
@@ -36,30 +36,35 @@ export function ClaimPrompt() {
   };
   const found = suggestions.data ?? [];
 
+  // One quiet line, so it never stands between a returning player and the page.
   return (
-    <section className="card claim-prompt" aria-label="Claim your player name">
-      <h2>Claim your player name</h2>
+    <section className="claim-strip" aria-label="Claim your player name">
       <p>
-        Already on the list? Claim your player so your clears are tied to this account. A mod checks each claim.
-      </p>
-      {found.length > 0 && (
-        <div className="row claim-suggestions">
-          <span className="muted">{found.length === 1 ? "Is this you?" : "Is one of these you?"}</span>
-          {found.map((p) => (
-            <Link key={p.id} className="button" to="/account" state={{ claim: p }}>
-              I’m {p.displayName}
+        <span className="muted">Already on the list?</span>{" "}
+        {found.length > 0 ? (
+          <>
+            {found.map((p, i) => (
+              <Fragment key={p.id}>
+                {i > 0 && <span className="muted"> or </span>}
+                <Link to="/account" state={{ claim: p }}>
+                  I’m {p.displayName}
+                </Link>
+              </Fragment>
+            ))}
+            <span className="muted"> · </span>
+            <Link to="/account" state={{ claimFocus: true }}>
+              someone else
             </Link>
-          ))}
-        </div>
-      )}
-      <div className="row">
-        <Link className={found.length ? "button secondary" : "button"} to="/account" state={{ claimFocus: true }}>
-          {found.length ? "Someone else, find my name" : "Find my name"}
-        </Link>
-        <button className="link-button" onClick={dismiss}>
-          I’m not on the list yet
-        </button>
-      </div>
+          </>
+        ) : (
+          <Link to="/account" state={{ claimFocus: true }}>
+            Claim your player name ›
+          </Link>
+        )}
+      </p>
+      <button className="link-button claim-hide" onClick={dismiss} title="You can still claim from your account page">
+        Hide
+      </button>
     </section>
   );
 }
