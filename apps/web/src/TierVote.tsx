@@ -5,7 +5,7 @@ import { starTitle } from "./format";
 import { tierStyle } from "./tiers";
 
 /** One of the voter's clears, to compare with. */
-export type Clear = Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "clearCount">;
+export type Clear = Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "clearCount" | "anchor">;
 type Ref = Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier">;
 
 /** A finished bracket: harder than `lower`, easier than `upper` (null is an open end). */
@@ -48,14 +48,16 @@ export function TierVoteForm({
   required?: boolean;
 }) {
   // One star per tier the voter has cleared, easiest tier first: stars in a tier are ties, so asking
-  // about two of them can't narrow the bracket. The representative is their clear in that tier that
+  // about two of them can't narrow the bracket. The representative is an anchor if they've cleared
+  // one there (the agreed reference for what the tier feels like), else their clear in that tier that
   // the most people have cleared, the likeliest to be familiar. The star's place in this list is what
   // the comparisons find.
+  const better = (a: Clear, b: Clear) => (a.anchor !== b.anchor ? a.anchor : a.clearCount > b.clearCount);
   const sorted: Clear[] = [];
   for (const c of clears.filter((c) => c.id !== starId).sort((a, b) => compareStars(b, a))) {
     const last = sorted.at(-1);
     if (last?.tier !== c.tier) sorted.push(c);
-    else if (c.clearCount > last.clearCount) sorted[sorted.length - 1] = c;
+    else if (better(c, last)) sorted[sorted.length - 1] = c;
   }
   const [phase, setPhase] = useState<Phase>(() =>
     initial ? { kind: "pick", bracket: { lower: initial.lower, upper: initial.upper }, picked: initial.pickedTier } : { kind: "idle" },
@@ -127,6 +129,14 @@ export function TierVoteForm({
             <Link to={`/stars/${sorted[phase.probe]!.slug}`} target="_blank" className="vote-star" style={tierStyle(sorted[phase.probe]!.tier)}>
               <span className="tier-num">{sorted[phase.probe]!.tier}</span> {starTitle(sorted[phase.probe]!)}
             </Link>
+            {sorted[phase.probe]!.anchor && (
+              <>
+                {" "}
+                <span className="anchor-badge" title="Anchor: the agreed reference for what this tier feels like">
+                  anchor
+                </span>
+              </>
+            )}
             ?
           </p>
           <div className="row">

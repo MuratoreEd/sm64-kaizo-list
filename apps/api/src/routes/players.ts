@@ -95,6 +95,7 @@ export const playersRoute = new Hono<AppEnv>()
         tier: star.tier,
         points: star.points,
         clearCount: star.clearCount,
+        anchor: star.anchor,
       },
       counted: Math.round(counted[i]!),
     })),

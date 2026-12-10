@@ -87,7 +87,7 @@ export interface PlayerDetail extends PlayerSummary {
   /** Only mods ever see a banned player's page; for everyone else it's not found. */
   ban: PlayerBan | null;
   /** Hardest first. `counted` is what the clear adds to the score after the decay. */
-  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "points" | "clearCount">; counted: number })[];
+  records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "points" | "clearCount" | "anchor">; counted: number })[];
 }
 
 export interface ApiError {

@@ -180,9 +180,9 @@ Position becomes derived (tier first, then the neutral order) or goes away. Plac
 - **Who counts:** a vote counts only while the voter's player has an approved clear of the star and isn't banned. The submitter's vote on a new star they haven't cleared is kept but doesn't count.
 - **Where votes come from:** the submit form (stored with the submission, saved as a vote when a mod approves it) **and** a "Your tier vote" panel on the page of any star you have an approved clear of.
 - **Point base:** **2,000** instead of 500. Every number is ×4 (tier 1 = 2,000, tier 22 = 216,840; #1 player ≈ 1.13M, median ≈ 21k); rankings are unchanged.
-- **Anchors:** none marked by the migration. Mods mark them from the star page; marking an anchor also locks its tier.
+- **Anchors:** none marked by the migration. Mods mark them from the star page; marking an anchor also locks its tier. Besides the lock and a badge, anchors are what the vote form compares against first, so votes are measured against the agreed reference stars.
 - **Tier 1 floor:** enforced by clamping (no consensus goes below 1), not by locking all 218 tier 1 stars, so a misplaced tier 1 star can still be voted up.
-- **Comparisons:** the form compares against **one star per tier** the voter has cleared (their most-cleared star in it), since stars in one tier are ties. That takes about 4–5 questions. "About the same" ends the search with a one-tier bracket. An open top allows picking one tier above the current top.
+- **Comparisons:** the form compares against **one star per tier** the voter has cleared, since stars in one tier are ties: an anchor if they've cleared one there, otherwise their most-cleared star in it. That takes about 4–5 questions. "About the same" ends the search with a one-tier bracket. An open top allows picking one tier above the current top.
 - **Bracket candidates:** no separate endpoint; the form uses the voter's clears from `GET /players/:slug`.
 - **Recounting:** on a vote set or withdrawn, and when a clear is approved, added, deleted or moved to another player (that player's voted stars are recounted). Not on a ban or unban, or when a mod edits a tier; the next vote on the star catches up.
 - **Section leaderboards:** removed, not turned into tier filters.
