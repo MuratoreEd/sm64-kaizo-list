@@ -1,5 +1,6 @@
 import { IMAGE_UPLOAD, type UploadedImage } from "@kaizo/shared";
 import { Hono } from "hono";
+import { listUnchanged } from "../../cache";
 import { bodyLimit } from "hono/body-limit";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
@@ -29,6 +30,7 @@ export const modImagesRoute = new Hono<AppEnv>().post(
   "/",
   bodyLimit({ maxSize: IMAGE_UPLOAD.maxBytes, onError: () => fail(413, `Images can be at most ${IMAGE_UPLOAD.maxBytes / 1024 / 1024} MB`) }),
   async (c) => {
+  listUnchanged(c); // an uploaded picture isn't shown until it's placed somewhere
   const actor = c.var.user!;
   const type = (c.req.header("Content-Type") ?? "").split(";")[0]!.trim().toLowerCase();
   if (!(IMAGE_UPLOAD.types as readonly string[]).includes(type)) fail(415, "Upload a WebP, JPEG or PNG image");

@@ -2,6 +2,7 @@ import { hasRole, type NewStarProposal, type Submission, type SubmissionForRevie
 import { and, count, desc, eq, inArray, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
+import { listUnchanged } from "../cache";
 import type { AppEnv } from "../app";
 import { logAction } from "../audit";
 import { requireRole, requireUser } from "../auth/session";
@@ -89,6 +90,7 @@ function toSubmission({ sub, star }: Row, starMap: Map<number, StarRef>): Submis
 export const submissionsRoute = new Hono<AppEnv>()
   /** Submit a clear of a listed star, or (with `newStar`) a star to add to the list. */
   .post("/", async (c) => {
+    listUnchanged(c); // waits for a mod; nothing on the list changes
     const user = requireUser(c.var.user);
     const body = await jsonBody(c);
     // A clear may come without a video if the submitter explains why; a new star always needs one.
@@ -202,6 +204,7 @@ export const submissionsRoute = new Hono<AppEnv>()
 
   /** Withdraw your own pending submission. */
   .delete("/:id", async (c) => {
+    listUnchanged(c); // waits for a mod; nothing on the list changes
     const user = requireUser(c.var.user);
     const id = intParam(c, "id");
     const deleted = await c.var.db
@@ -344,6 +347,7 @@ export const submissionsRoute = new Hono<AppEnv>()
   })
 
   .post("/:id/reject", requireRole("mod"), async (c) => {
+    listUnchanged(c); // a rejected submission never reached the list
     const mod = c.var.user!;
     const id = intParam(c, "id");
     const body = await c.req.json().catch(() => ({}));

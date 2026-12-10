@@ -23,7 +23,11 @@ import { starsRoute } from "./routes/stars";
 import { submissionsRoute } from "./routes/submissions";
 import { usersRoute } from "./routes/users";
 
-export type AppEnv = { Bindings: Env; Variables: { db: Db; images: ImageStore; user: SessionUser | null } };
+export type AppEnv = {
+  Bindings: Env;
+  /** keepCache: set by listUnchanged() (src/cache.ts) on writes that can't change stored results. */
+  Variables: { db: Db; images: ImageStore; user: SessionUser | null; keepCache?: boolean };
+};
 
 /** Builds the app. Each runtime supplies its own libSQL client and image storage. */
 export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => ImageStore) {
@@ -55,12 +59,14 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
     await next();
   });
 
-  // Any write may change what the stored results show (src/cache.ts), so throw them away after it.
-  // Login and logout don't touch list data.
+  // A write may change what the stored results show (src/cache.ts), so throw them away after it.
+  // Rebuilding them reads tens of thousands of rows, so not after: a failed or refused request (it
+  // changed nothing), login and logout, or a write its handler marked with listUnchanged().
   app.use("*", async (c, next) => {
     await next();
     const method = c.req.method;
     if (method === "GET" || method === "HEAD" || method === "OPTIONS" || c.req.path.startsWith("/auth")) return;
+    if (c.res.status >= 400 || c.var.keepCache) return;
     try {
       await clearCache(c.var.db);
     } catch (err) {

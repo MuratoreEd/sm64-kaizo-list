@@ -1,33 +1,36 @@
-import { playerScore, starValue, type LeaderboardEntry } from "@kaizo/shared";
-import { and, eq, isNull } from "drizzle-orm";
+import { playerScore, starValue, type LeaderboardEntry, type StarSummary } from "@kaizo/shared";
+import { eq, isNull } from "drizzle-orm";
 import type { Context } from "hono";
 import type { AppEnv } from "./app";
 import { cached } from "./cache";
 import type { Db } from "./db/client";
-import { players, records, stars } from "./db/schema";
+import { players, records } from "./db/schema";
+import { activeStars } from "./routes/stars";
 
 /**
  * The leaderboard, worked out from the current list every time, so points follow the tiers as they
  * move. A star is worth starValue(tier); a player's score adds their clears from the most valuable
  * down, each counting POINTS.decay (0.95)× the one before (playerScore).
+ *
+ * `list` is the stored star list (activeStars). Turso bills every row a query touches, a join's
+ * lookups included, so clears and players are read on their own and matched up here: about 9,700
+ * rows instead of the 28,000 a three-table join reads.
  */
-export async function computeLeaderboard(db: Db): Promise<LeaderboardEntry[]> {
-  const rows = await db
-    .select({
-      playerId: players.id,
-      slug: players.slug,
-      displayName: players.displayName,
-      country: players.country,
-      starId: stars.id,
-      starSlug: stars.slug,
-      stage: stars.stage,
-      name: stars.name,
-      tier: stars.tier,
-    })
-    .from(records)
-    .innerJoin(stars, eq(records.starId, stars.id))
-    .innerJoin(players, eq(records.playerId, players.id))
-    .where(and(eq(records.status, "approved"), isNull(stars.archivedAt), isNull(players.bannedAt)));
+export async function computeLeaderboard(db: Db, list: StarSummary[]): Promise<LeaderboardEntry[]> {
+  const [clearRows, playerRows] = await Promise.all([
+    db.select({ playerId: records.playerId, starId: records.starId }).from(records).where(eq(records.status, "approved")),
+    db.select({ id: players.id, slug: players.slug, displayName: players.displayName, country: players.country }).from(players).where(isNull(players.bannedAt)),
+  ]);
+  const starById = new Map(list.map((s) => [s.id, s]));
+  const playerById = new Map(playerRows.map((p) => [p.id, p]));
+  // Approved clears of stars on the list by players who aren't banned (the list holds only active stars).
+  const rows = clearRows.flatMap(({ playerId, starId }) => {
+    const star = starById.get(starId);
+    const player = playerById.get(playerId);
+    return star && player
+      ? [{ playerId, slug: player.slug, displayName: player.displayName, country: player.country, starId, starSlug: star.slug, stage: star.stage, name: star.name, tier: star.tier }]
+      : [];
+  });
 
   // Clear counts break ties for "hardest clear": in one tier, the star fewer people have cleared.
   const clearCount = new Map<number, number>();
@@ -63,5 +66,5 @@ export async function computeLeaderboard(db: Db): Promise<LeaderboardEntry[]> {
 
 /** The leaderboard, stored until the next edit (src/cache.ts). */
 export function leaderboard(c: Context<AppEnv>): Promise<LeaderboardEntry[]> {
-  return cached(c, "leaderboard", () => computeLeaderboard(c.var.db));
+  return cached(c, "leaderboard", async () => computeLeaderboard(c.var.db, await activeStars(c)));
 }

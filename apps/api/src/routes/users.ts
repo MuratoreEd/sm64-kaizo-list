@@ -1,6 +1,7 @@
 import type { Role, UserSummary } from "@kaizo/shared";
 import { desc, eq, inArray, like, or } from "drizzle-orm";
 import { Hono } from "hono";
+import { listUnchanged } from "../cache";
 import type { AppEnv } from "../app";
 import { logAction } from "../audit";
 import { requireRole } from "../auth/session";
@@ -55,6 +56,8 @@ export const usersRoute = new Hono<AppEnv>()
     const actor = c.var.user!;
     const id = intParam(c, "id");
     const body = await jsonBody(c);
+    // A role change alone touches nothing stored; linking a player changes who's "claimed" and whose votes count.
+    if (!("playerId" in body)) listUnchanged(c);
     const db = c.var.db;
     const [target] = await db.select().from(users).where(eq(users.id, id));
     if (!target) fail(404, "User not found");

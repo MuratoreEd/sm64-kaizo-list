@@ -1,6 +1,7 @@
 import type { ArchivedStar } from "@kaizo/shared";
 import { desc, eq, isNotNull, sql } from "drizzle-orm";
 import { Hono } from "hono";
+import { listUnchanged } from "../../cache";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { hacks, starHacks, stars } from "../../db/schema";
@@ -167,6 +168,7 @@ export const modStarsRoute = new Hono<AppEnv>()
    * on the star it was set from.
    */
   .put("/:id/header", async (c) => {
+    listUnchanged(c); // level headers are read fresh on every request
     const actor = c.var.user!;
     const starId = intParam(c, "id");
     const db = c.var.db;

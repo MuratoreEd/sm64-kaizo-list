@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import { listUnchanged } from "../../cache";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { fail, jsonBody } from "../../http";
@@ -8,6 +9,7 @@ import { diff } from "./common";
 
 /** PUT /mod/site-headers/:slot { imageId | null, focusX, focusY } */
 export const modSiteHeadersRoute = new Hono<AppEnv>().put("/:slot", async (c) => {
+  listUnchanged(c); // site headers are read fresh on every request
   const actor = c.var.user!;
   const slot = c.req.param("slot");
   if (!isSlot(slot)) fail(404, "No such header");

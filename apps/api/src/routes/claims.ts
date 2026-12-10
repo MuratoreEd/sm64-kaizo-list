@@ -1,6 +1,7 @@
 import { hasRole, type ClaimForReview, type ClaimStatus, type PlayerSummary } from "@kaizo/shared";
 import { and, count, desc, eq, inArray, ne } from "drizzle-orm";
 import { Hono } from "hono";
+import { listUnchanged } from "../cache";
 import type { AppEnv } from "../app";
 import { logAction } from "../audit";
 import { requireRole, requireUser } from "../auth/session";
@@ -26,6 +27,7 @@ export const claimsRoute = new Hono<AppEnv>()
 
   /** "I am this player." */
   .post("/", async (c) => {
+    listUnchanged(c); // waits for a mod; nothing on the list changes
     const user = requireUser(c.var.user);
     const body = await jsonBody(c);
     const playerId = Number(body.playerId);
@@ -50,6 +52,7 @@ export const claimsRoute = new Hono<AppEnv>()
 
   /** Cancel your own pending claim. */
   .delete("/:id", async (c) => {
+    listUnchanged(c); // waits for a mod; nothing on the list changes
     const user = requireUser(c.var.user);
     const id = intParam(c, "id");
     const db = c.var.db;
@@ -149,6 +152,7 @@ export const claimsRoute = new Hono<AppEnv>()
   })
 
   .post("/:id/reject", requireRole("mod"), async (c) => {
+    listUnchanged(c); // a rejected claim links nobody
     const mod = c.var.user!;
     const id = intParam(c, "id");
     const body = await c.req.json().catch(() => ({}));

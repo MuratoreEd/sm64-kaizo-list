@@ -1,5 +1,5 @@
 import { compareStars, hasRole, starValue, type HackSummary, type StarDetail, type StarSummary, type TierVote } from "@kaizo/shared";
-import { and, count, eq, inArray, isNull } from "drizzle-orm";
+import { and, count, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
 import { logAction } from "../audit";
@@ -14,11 +14,8 @@ import { applyConsensus, describeVote, parseVote, saveVote, voteSummaries } from
 
 type StarRow = typeof stars.$inferSelect;
 
-/**
- * Adds hacks, approved clear counts and points to star rows. With `whole`, the rows are the whole
- * list, so hacks and counts are read without an id filter (cheaper than 1,000+ bound parameters).
- */
-async function summarize(db: Db, rows: StarRow[], whole = false): Promise<StarSummary[]> {
+/** Adds hacks, approved clear counts and points to a few star rows (see summarizeAll for the whole list). */
+async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
@@ -27,12 +24,12 @@ async function summarize(db: Db, rows: StarRow[], whole = false): Promise<StarSu
       .select({ starId: starHacks.starId, id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name })
       .from(starHacks)
       .innerJoin(hacks, eq(starHacks.hackId, hacks.id))
-      .where(whole ? undefined : inArray(starHacks.starId, ids)),
+      .where(inArray(starHacks.starId, ids)),
     db
       .select({ starId: records.starId, n: count() })
       .from(records)
       .innerJoin(players, eq(records.playerId, players.id))
-      .where(and(whole ? undefined : inArray(records.starId, ids), eq(records.status, "approved"), isNull(players.bannedAt)))
+      .where(and(inArray(records.starId, ids), eq(records.status, "approved"), isNull(players.bannedAt)))
       .groupBy(records.starId),
   ]);
 
@@ -41,7 +38,34 @@ async function summarize(db: Db, rows: StarRow[], whole = false): Promise<StarSu
     hacksByStar.set(starId, [...(hacksByStar.get(starId) ?? []), hack]);
   }
   const clears = new Map(clearRows.map((r) => [r.starId, r.n]));
+  return withDetails(rows, hacksByStar, clears);
+}
 
+/**
+ * The same for the whole list. Turso bills every row a query touches, a joined table's lookups
+ * included, so each table is read once on its own and they're put together here: about 12,000 rows
+ * instead of the 22,000 the joins and GROUP BY read.
+ */
+async function summarizeAll(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
+  const [links, hackRows, clearRows, banned] = await Promise.all([
+    db.select({ starId: starHacks.starId, hackId: starHacks.hackId }).from(starHacks),
+    db.select({ id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name }).from(hacks),
+    db.select({ starId: records.starId, playerId: records.playerId }).from(records).where(eq(records.status, "approved")),
+    db.select({ id: players.id }).from(players).where(isNotNull(players.bannedAt)),
+  ]);
+  const hackById = new Map(hackRows.map((h) => [h.id, h]));
+  const hacksByStar = new Map<number, HackSummary[]>();
+  for (const { starId, hackId } of links) {
+    const hack = hackById.get(hackId);
+    if (hack) hacksByStar.set(starId, [...(hacksByStar.get(starId) ?? []), hack]);
+  }
+  const bannedIds = new Set(banned.map((p) => p.id));
+  const clears = new Map<number, number>();
+  for (const r of clearRows) if (!bannedIds.has(r.playerId)) clears.set(r.starId, (clears.get(r.starId) ?? 0) + 1);
+  return withDetails(rows, hacksByStar, clears);
+}
+
+function withDetails(rows: StarRow[], hacksByStar: Map<number, HackSummary[]>, clears: Map<number, number>): StarSummary[] {
   return rows.map((s) => ({
     id: s.id,
     slug: s.slug,
@@ -64,7 +88,7 @@ export function activeStars(c: Context<AppEnv>): Promise<StarSummary[]> {
   return cached(c, "stars", async () => {
     const db = c.var.db;
     const rows = await db.select().from(stars).where(isNull(stars.archivedAt));
-    return (await summarize(db, rows, true)).sort(compareStars);
+    return (await summarizeAll(db, rows)).sort(compareStars);
   });
 }
 
