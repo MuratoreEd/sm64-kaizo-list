@@ -1,7 +1,9 @@
+import { hasRole } from "@kaizo/shared";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
+import type { SessionUser } from "../../auth/session";
 import { players, records, stars } from "../../db/schema";
 import { fail, intParam, jsonBody } from "../../http";
 import { date, diff, text, url, type Tx } from "./common";
@@ -25,6 +27,15 @@ export async function applyOrder(tx: Tx, starId: number, ids: number[]) {
   for (const [i, recordId] of ids.entries()) {
     await tx.update(records).set({ completionOrder: i + 1 }).where(and(eq(records.id, recordId), eq(records.starId, starId)));
   }
+}
+
+/**
+ * Mods can't put clears on their own player or edit their own clears: like their own
+ * submissions, those go through another mod. Admins are exempt.
+ */
+function ensureNotOwnClear(actor: SessionUser, playerId: number) {
+  if (actor.playerId !== null && playerId === actor.playerId && !hasRole(actor.role, "admin"))
+    fail(403, "You can't add or edit your own clears. Submit them from the Submit page and another mod will approve them.");
 }
 
 async function ensureNotDuplicate(tx: Tx, starId: number, playerId: number, exceptId?: number) {
@@ -57,6 +68,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
         if (!Number.isInteger(playerId)) fail(400, "Pick a player or enter a new player name");
         const [p] = await tx.select({ id: players.id }).from(players).where(eq(players.id, playerId));
         if (!p) fail(404, "Player not found");
+        ensureNotOwnClear(actor, playerId);
         await ensureNotDuplicate(tx, starId, playerId);
       }
       const [{ maxOrder }] = (await tx
@@ -101,6 +113,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
     const db = c.var.db;
     const [row] = await db.select().from(records).where(eq(records.id, recordId));
     if (!row) fail(404, "Clear not found");
+    ensureNotOwnClear(actor, row.playerId);
     const patch: Partial<Pick<RecordRow, "videoUrl" | "achievedAt" | "playerId">> = {};
     if ("videoUrl" in body) patch.videoUrl = url(body, "videoUrl");
     if ("achievedAt" in body) patch.achievedAt = date(body, "achievedAt");
@@ -108,6 +121,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
       const pid = Number(body.playerId);
       const [p] = await db.select({ id: players.id }).from(players).where(eq(players.id, pid));
       if (!p) fail(404, "Player not found");
+      ensureNotOwnClear(actor, pid);
       await ensureNotDuplicate(db, row.starId, pid, recordId);
       patch.playerId = pid;
     }

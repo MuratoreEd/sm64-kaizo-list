@@ -1,7 +1,8 @@
-import type { PlayerSummary, StarDetail } from "@kaizo/shared";
+import { hasRole, type PlayerSummary, type StarDetail } from "@kaizo/shared";
 import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
+import { useAuth } from "../auth";
 import { PlayerPicker } from "../components";
 import { useEdit } from "./useEdit";
 
@@ -105,7 +106,10 @@ function RecordRow({ record, onUp, onDown, busy }: { record: Rec; onUp?: () => v
 }
 
 function AddRecord({ starId }: { starId: number }) {
+  const { me } = useAuth();
   const [player, setPlayer] = useState<PlayerSummary | null>(null);
+  // Mods submit their own clears like everyone else; only admins may add them here.
+  const ownClear = !!player && player.id === me?.player?.id && !hasRole(me.role, "admin");
   const [newName, setNewName] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
   const [achievedAt, setAchievedAt] = useState("");
@@ -153,10 +157,15 @@ function AddRecord({ starId }: { starId: number }) {
       <div className="row">
         <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="Video link" />
         <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} title="Date (optional)" />
-        <button disabled={add.isPending || !(player || newName?.trim())} onClick={() => add.mutate(undefined)}>
+        <button disabled={add.isPending || ownClear || !(player || newName?.trim())} onClick={() => add.mutate(undefined)}>
           Add clear
         </button>
       </div>
+      {ownClear && (
+        <p className="muted small-inline">
+          That’s you. Submit your own clears from the <Link to="/submit">Submit page</Link> and another mod will approve them.
+        </p>
+      )}
       {add.isError && <p className="error">{add.error.message}</p>}
     </div>
   );
