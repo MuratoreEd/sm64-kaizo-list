@@ -236,7 +236,7 @@ function MySubmissions() {
                   <span className={`status ${s.status}`}>{STATUS_LABEL[s.status]}</span>
                 </div>
                 <div className="muted small-inline">
-                  submitted {s.createdAt.slice(0, 10)} · <a href={s.videoUrl}>video</a>
+                  submitted {s.createdAt.slice(0, 10)} · {s.videoUrl ? <a href={s.videoUrl}>video</a> : "no video"}
                   {s.reason && <> · reason: “{s.reason}”</>}
                   {s.status === "pending" && (
                     <>

@@ -122,6 +122,8 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   const stars = useQuery({ queryKey: ["stars"], queryFn: api.stars });
   const [starId, setStarId] = useState<number | null>(null);
   const [videoUrl, setVideoUrl] = useState("");
+  const [noVideo, setNoVideo] = useState(false);
+  const [noVideoReason, setNoVideoReason] = useState("");
   const [achievedAt, setAchievedAt] = useState("");
   const [note, setNote] = useState("");
   const [newPlayerName, setNewPlayerName] = useState(me!.displayName);
@@ -135,7 +137,8 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
     () =>
       api.submit({
         starId: chosen!,
-        videoUrl: videoUrl.trim(),
+        videoUrl: noVideo ? null : videoUrl.trim(),
+        noVideoReason: noVideo ? noVideoReason.trim() : null,
         achievedAt: achievedAt || null,
         note: note.trim() || null,
         newPlayerName: me!.player ? null : newPlayerName.trim(),
@@ -144,6 +147,8 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
     () => {
       onSent(chosenStar ? `${chosenStar.stage} – ${chosenStar.name}` : "your clear");
       setVideoUrl("");
+      setNoVideo(false);
+      setNoVideoReason("");
       setAchievedAt("");
       setNote("");
       setStarId(null);
@@ -169,11 +174,31 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
               setVote(null);
             }}
           />
-          <label>
-            Video link
-            <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
-            <span className="muted small-inline">The full clear, start to finish. YouTube, Twitch, Bilibili, etc.</span>
+          {!noVideo && (
+            <label>
+              Video link
+              <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
+              <span className="muted small-inline">The full clear, start to finish. YouTube, Twitch, Bilibili, etc.</span>
+            </label>
+          )}
+          <label className="check">
+            <input type="checkbox" checked={noVideo} onChange={(e) => setNoVideo(e.target.checked)} />
+            <span>No video</span>
           </label>
+          {noVideo && (
+            <label>
+              Why is there no video?
+              <textarea
+                value={noVideoReason}
+                onChange={(e) => setNoVideoReason(e.target.value)}
+                required
+                rows={3}
+                maxLength={1000}
+                placeholder="e.g. recording failed, cleared on stream before VODs were saved…"
+              />
+              <span className="muted small-inline">A mod reads this to decide whether to accept the clear without a video.</span>
+            </label>
+          )}
           <label>
             <span>
               Date cleared <span className="muted small-inline">(optional)</span>

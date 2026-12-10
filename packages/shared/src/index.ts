@@ -229,7 +229,9 @@ export interface Submission {
   newStar: NewStarProposal | null;
   /** Set when the submitter isn't on the list yet; the player is created on approval. */
   newPlayerName: string | null;
-  videoUrl: string;
+  /** Null for a clear submitted without a video; `noVideoReason` then says why. */
+  videoUrl: string | null;
+  noVideoReason: string | null;
   achievedAt: string | null;
   note: string | null;
   /** Why it was rejected, shown to the submitter. */
@@ -249,7 +251,9 @@ export interface SubmissionInput {
   /** The star the clear is for; leave out and give `newStar` to propose a new star instead. */
   starId?: number | null;
   newStar?: NewStarProposal | null;
-  videoUrl: string;
+  /** Leave out or null for a clear with no video, and give `noVideoReason` instead (not for a new star). */
+  videoUrl?: string | null;
+  noVideoReason?: string | null;
   achievedAt?: string | null;
   note?: string | null;
   /** Only for accounts not linked to a player yet. */

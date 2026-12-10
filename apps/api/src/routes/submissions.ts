@@ -77,6 +77,7 @@ function toSubmission({ sub, star }: Row, starMap: Map<number, StarRef>): Submis
     newStar: sub.newStar ?? null,
     newPlayerName: sub.newPlayerName,
     videoUrl: sub.videoUrl,
+    noVideoReason: sub.noVideoReason,
     achievedAt: sub.achievedAt,
     note: sub.note,
     reason: sub.reason,
@@ -90,7 +91,10 @@ export const submissionsRoute = new Hono<AppEnv>()
   .post("/", async (c) => {
     const user = requireUser(c.var.user);
     const body = await jsonBody(c);
-    const videoUrl = url(body, "videoUrl") ?? fail(400, "A video link is required");
+    // A clear may come without a video if the submitter explains why; a new star always needs one.
+    const videoUrl = url(body, "videoUrl");
+    const noVideoReason = videoUrl ? null : text(body, "noVideoReason", { max: 1000 });
+    if (!videoUrl && (body.newStar || !noVideoReason)) fail(400, body.newStar ? "A video link is required" : "Add a video link, or explain why there's no video");
     const note = text(body, "note", { max: 500 });
     const db = c.var.db;
     const [account] = await db
@@ -168,7 +172,7 @@ export const submissionsRoute = new Hono<AppEnv>()
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, achievedAt, note, vote })
+      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, noVideoReason, achievedAt, note, vote })
       .returning({ id: submissions.id });
     await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, {
       starId,
@@ -176,6 +180,7 @@ export const submissionsRoute = new Hono<AppEnv>()
       playerId,
       newPlayerName,
       videoUrl,
+      noVideoReason,
       vote,
     });
     return c.json({ id: sub!.id }, 201);

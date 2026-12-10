@@ -125,7 +125,13 @@ function Review({ sub }: { sub: SubmissionForReview }) {
             : "The video isn't their clear: approving adds the star only, with the video as its showcase."}
         </span>
       )}
-      <VideoEmbed url={sub.videoUrl} />
+      {sub.videoUrl ? (
+        <VideoEmbed url={sub.videoUrl} />
+      ) : (
+        <p>
+          <strong>No video.</strong> Their explanation: <span className="note">“{sub.noVideoReason}”</span>
+        </p>
+      )}
       {sub.achievedAt && <span className="muted">Cleared {sub.achievedAt}</span>}
       {sub.note && <p className="note">“{sub.note}”</p>}
 

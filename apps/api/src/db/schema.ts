@@ -219,7 +219,10 @@ export const submissions = sqliteTable(
     newStar: text("new_star", { mode: "json" }).$type<NewStarProposal>(),
     /** Name for a brand-new player, when the account isn't linked to one yet. */
     newPlayerName: text("new_player_name"),
-    videoUrl: text("video_url").notNull(),
+    /** Null only for a clear submitted without a video, explained in `noVideoReason`. */
+    videoUrl: text("video_url"),
+    /** Why a clear has no video (required when `videoUrl` is null). */
+    noVideoReason: text("no_video_reason"),
     achievedAt: text("achieved_at"),
     note: text("note"),
     status: text("status", { enum: ["pending", "approved", "rejected"] }).notNull().default("pending"),
