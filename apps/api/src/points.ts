@@ -9,7 +9,7 @@ import { players, records, stars } from "./db/schema";
 /**
  * The leaderboard, worked out from the current list every time, so points follow the tiers as they
  * move. A star is worth starValue(tier); a player's score adds their clears from the most valuable
- * down, each counting 0.92× the one before (playerScore).
+ * down, each counting POINTS.decay (0.95)× the one before (playerScore).
  */
 export async function computeLeaderboard(db: Db): Promise<LeaderboardEntry[]> {
   const rows = await db

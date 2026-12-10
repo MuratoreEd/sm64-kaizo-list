@@ -334,7 +334,7 @@ export const pageLabel = (p: Pick<TierPage, "from" | "to">) => (p.from === p.to 
  * most valuable down, each worth `decay` times less than the one before (osu!-style), so the hardest
  * clears count most and easy clears add a little.
  */
-export const POINTS = { base: 2000, multiplier: 1.25, decay: 0.92 } as const;
+export const POINTS = { base: 2000, multiplier: 1.25, decay: 0.95 } as const;
 
 export const starValue = (tier: number) => Math.round(POINTS.base * POINTS.multiplier ** (tier - 1));
 

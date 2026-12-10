@@ -86,10 +86,10 @@ All points are whole numbers. Decimals are no longer shown: `formatPoints` chang
 Sort a player's clears by star value, highest first, then:
 
 ```
-score = round( Σ starValue_i × 0.92^i )   for i = 0, 1, 2, …
+score = round( Σ starValue_i × 0.95^i )   for i = 0, 1, 2, …
 ```
 
-The hardest clears dominate. Every extra clear still adds something, but easy clears add very little. 0.92 was chosen so that the hardest clear wins, while a large body of clears still counts.
+The hardest clears dominate. Every extra clear still adds something, but easy clears add very little. 0.95 was chosen so that the hardest clear wins, while a large body of clears still counts. (It started at 0.92; 0.95 gives later clears more weight.)
 
 Simulated on the live data with the initial binning (317 players):
 
