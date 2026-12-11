@@ -1,9 +1,9 @@
 # Legacy tiers report
 
-Generated 2026-12-11T01:44:13.053Z. Database: file:local.db. Dry run: nothing changed (pass --apply).
+Generated 2026-12-11T02:13:17.961Z. Database: remote (Turso). **Applied.**
 
 - 1307 rows in the sheet, 1310 stars on the site (1264 active)
-- **1306 stars** get the sheet's rating as their legacy tier and are re-binned from it (1 change tier)
+- **1306 stars** get the sheet's rating as their legacy tier and are re-binned from it (587 change tier)
 - **4 active stars have no sheet rating** and keep their tier
 
 ## Active stars the sheet doesn't have (4)
@@ -27,32 +27,33 @@ For completeness; archived stars aren't on the list.
 
 _None._
 
-## Locked stars re-binned (24)
+## Locked stars re-binned (25)
 
 Their lock was set on the old scale; check them.
 
 - Mid 11 · TsucnenT's Dawn - Red Coins [TWDE] · 3 clears → Mid 11
 - Mid 10 · Everlasting Encore - Red Coins [TWDE] · 5 clears → Mid 10
-- High 9 · Bonds Toward the Future - Discolored Sky Castles [TWDE] · 6 clears → High 9
+- Low 10 · Bonds Toward the Future - Discolored Sky Castles [TWDE] · 6 clears → High 9
 - Mid 9 · Rambi's Reverie - Red Coins [TWDE] · 7 clears → Mid 9
 - Mid 9 · Divine Sentence - Red Coins [SNR] · 10 clears → Mid 9
-- High 8 · Oblivion Ashes - Memory Successors [SMEJ] · 3 clears → High 8
-- High 8 · Bowser's Lost Ruin - Red Coins [TWDE] · 10 clears → High 8
+- Low 9 · Oblivion Ashes - Memory Successors [SMEJ] · 3 clears → High 8
+- Low 9 · Bowser's Lost Ruin - Red Coins [TWDE] · 10 clears → High 8
 - Mid 8 · Wall Wall Melancholy - Encouragement from My Best Friend [TWDE] · 14 clears → Mid 8
 - Mid 8 · Invasion of Chaos - Red Coins [IoC] · 9 clears → Mid 8
-- Low 8 · Holy Escape - Ballad of Many Gorgeous People [UT] · 3 clears → Low 8
+- Mid 8 · Holy Escape - Ballad of Many Gorgeous People [UT] · 3 clears → Low 8
 - Low 8 · Final Destination - I Want It To Be Done [LLT] · 3 clears → Low 8
-- High 7 · The Gate of the Evil - Red Coins [IoF] · 15 clears → High 7
-- High 7 · Cosmic Square Garden - Red Color Program [SNR] · 12 clears → High 7
+- Low 8 · The Gate of the Evil - Red Coins [IoF] · 15 clears → High 7
+- Mid 7 · Cosmic Square Garden - Red Color Program [SNR] · 12 clears → High 7
 - Mid 7 · Joy or Sorrow - Red Amulets in Legacy Island [TWDE] · 20 clears → Mid 7
 - Mid 7 · Lost Hopes - Thousand Mile Pain Campaign [UT] · 5 clears → Mid 7
-- High 6 · Wings of Icarus - Red Coins [SMEJ] · 9 clears → High 6
-- High 6 · Fragments of Treasure - Red Coins [IoF] · 19 clears → High 6
+- Low 7 · Wings of Icarus - Red Coins [SMEJ] · 9 clears → High 6
+- Low 7 · Heaven of Faith - Cherry Coins of Faith [SotB2] · 25 clears → High 6
+- Mid 6 · Fragments of Treasure - Red Coins [IoF] · 19 clears → High 6
 - Mid 6 · Submerged Suffocation - A Faint Glimpse of the Light [TtR] · 16 clears → Mid 6
 - Mid 6 · TsucnenT's Dream - Red Coins [SMTW] · 88 clears → Mid 6
 - Low 6 · Bad End Chuckya World - End of the World With Bloody Nails [IoC] · 11 clears → Low 6
-- High 5 · Subterranean City Flame - Vengeful Red Spirit's Erratic Step [TWDE] · 25 clears → High 5
-- High 5 · Bowser's Blood - Red Coins [SNR] · 28 clears → High 5
+- Low 6 · Subterranean City Flame - Vengeful Red Spirit's Erratic Step [TWDE] · 25 clears → High 5
+- Mid 5 · Bowser's Blood - Red Coins [SNR] · 28 clears → High 5
 - Mid 5 · Bonds Toward the Future - Sky High Yellow Castle Dream Edition [TWDE] · 18 clears → Mid 5
 - Mid 5 · Refined Glimpse Paradox - Red-Hot Paradoxical Coins -MC- [KBR2] · 43 clears → Mid 5
 
@@ -74,8 +75,594 @@ Same stage, star and hack. Only the first is used.
 
 - #946 Bowser in the Quicksand - Secrets [SM74E6]
 
-## Tier changes (1)
+## Tier changes (587)
 
 Site tier (converted from the half-tier scale) → the sheet's rating, re-binned.
 
-- Heaven of Faith - Cherry Coins of Faith: Mid 6 → 6.29 = High 6
+- A New Love - Red Coins: Mid 10 → 10.2 = High 10
+- Bonds Toward the Future - Discolored Sky Castles: Low 10 → 9.44 = High 9
+- Sandronic Bureau - Red Coins: Low 10 → 9.3 = High 9
+- Final Tragedy - 120 Coins: Mid 9 → 9.19 = High 9
+- Frozen Faithless Moon - Faithless Coins of Iniquity: Mid 9 → 8.8 = Low 9
+- Rainbow Drugs - The Perfect Run: Mid 9 → 8.8 = Low 9
+- Vanished Wastelanders - The End of the War: Low 9 → 8.46 = High 8
+- Oblivion Ashes - Memory Successors: Low 9 → 8.33 = High 8
+- Lost Shrine - Sum of a Lost Sacrifice: Low 9 → 8.29 = High 8
+- Unprecedented Aerial Fortress - Carve Victory On The Dawn Horizon: Low 9 → 8.26 = High 8
+- Bowser's Lost Ruin - Red Coins: Low 9 → 8.23 = High 8
+- Infinite Spite - Blessed Position: Mid 8 → 7.78 = Low 8
+- Columbina's Lunar Hideout - Red Coins: Mid 8 → 7.78 = Low 8
+- Holy Escape - Ballad of Many Gorgeous People: Mid 8 → 7.6 = Low 8
+- Final Tragedy - Wallkick Exhibition: Low 8 → 7.46 = High 7
+- Dream on Fire - Red Coins: Low 8 → 7.45 = High 7
+- Empyrean Redoubt - Reconsideration of Life Decisions: Low 8 → 7.42 = High 7
+- TsucnenT's Dawn - Legacy of Sorrow: Low 8 → 7.33 = High 7
+- Strange Sands - Torture Test: Low 8 → 7.31 = High 7
+- Dimension 789 - Katzuh Favorites: Low 8 → 7.3 = High 7
+- Anguished Sky - Bleeding Sky Chambers: Low 8 → 7.27 = High 7
+- Ambience of Madness - The Ambience's Horrors: Low 8 → 7.25 = High 7
+- The Gate of the Evil - Red Coins: Low 8 → 7.26 = High 7
+- Mualani Cauldron - Red Coins: Low 8 → 7.32 = High 7
+- Medieval Maroon Complex - Red Coins: Mid 7 → 7.2 = High 7
+- Bleak and Blank - Red Coins: Mid 7 → 7.2 = High 7
+- Trials of Faith - Red Coins: Mid 7 → 7.18 = High 7
+- Cosmic Square Garden - Red Color Program: Mid 7 → 7.18 = High 7
+- Ayaka's Domination - The True Coni Destroyer: Mid 7 → 6.63 = Low 7
+- Strange Sands - Glory Hole: Mid 7 → 6.83 = Low 7
+- TsucnenTree's Dream - Red Coins: Mid 7 → 6.8 = Low 7
+- TsucnenT's Despair - Red Coins: Mid 7 → 6.8 = Low 7
+- HIbaNYAN's Final Memory - Red Coins: Mid 7 → 6.79 = Low 7
+- Ascended Cosmic Eternity - Conquer the Event Horizon: Mid 7 → 6.78 = Low 7
+- Everlasting Encore - The Deadly Red Building: Mid 7 → 6.76 = Low 7
+- Everlasting Encore - Seen from Far Away: Low 7 → 6.43 = High 6
+- Rhythmic Ominous Dream - Shining Ungrateful Fates: Low 7 → 6.43 = High 6
+- Serium's Delirium - The Ultimate Experience: Low 7 → 6.42 = High 6
+- Bowser's Vast Desert Base - A Dozen Squared Across the Massive Structure: Low 7 → 6.4 = High 6
+- Eclipse of the Shit - Big Dick John's Grocery Store Heist: Low 7 → 6.4 = High 6
+- Integration of Fragments - Red Coins: Low 7 → 6.39 = High 6
+- Final Tragedy - Purple Needles of Painful Reproach: Low 7 → 6.35 = High 6
+- Aftershock Nightmare - Red Coins: Low 7 → 6.35 = High 6
+- Divine Sentence - Celestial Climb: Low 7 → 6.33 = High 6
+- Venina - 100 Coins: Low 7 → 6.33 = High 6
+- Wings of Icarus - Red Coins: Low 7 → 6.32 = High 6
+- Bowser's Babylon - Red Coins: Low 7 → 6.3 = High 6
+- Heaven of Faith - Cherry Coins of Faith: Low 7 → 6.29 = High 6
+- Ven Ven Nenocholy - Blood-Red Encouragement From My Ruined Friend: Low 7 → 6.28 = High 6
+- Final Destination - Tick and Tocking Mode: Low 7 → 6.26 = High 6
+- Dimension of Realms - Rainbow Secrets: Low 7 → 6.25 = High 6
+- Everlasting Encore - Break Into the Cage: Low 7 → 6.25 = High 6
+- Mare Tranquillitatis - Purely Red Hell: Mid 6 → 6.21 = High 6
+- Tsucnent's Green - Red Coins But Green: Mid 6 → 6.2 = High 6
+- Transparent Obscure Ruins - 75 Red Coins Impossible: Mid 6 → 6.2 = High 6
+- Bovine Sentence - Competitive Red Coin Eating: Mid 6 → 6.2 = High 6
+- Fragments of Treasure - Red Coins: Mid 6 → 6.18 = High 6
+- Komachi's Junk Castle - Red Coins: Mid 6 → 6.17 = High 6
+- Oblivion Ashes - Apex Legend: Mid 6 → 5.83 = Low 6
+- TsucnenT's Dawn - Cubic's Territories: Mid 6 → 5.82 = Low 6
+- Wondering Wallkick World - The Road of the Poison Swamp: Mid 6 → 5.81 = Low 6
+- Dark Distant Tragedy - Star At the End: Mid 6 → 5.8 = Low 6
+- Tranquility - The Ninth Circle: Mid 6 → 5.8 = Low 6
+- Bowser in the Quicksand - Red Coins: Mid 6 → 5.8 = Low 6
+- Everett's Interpretation - Red Coins: Mid 6 → 5.78 = Low 6
+- Refined Brown Paradox - Red-Brown Paradoxical BALLZ: Mid 6 → 5.77 = Low 6
+- The Ascended Symphony - Vol 02 Rettouzyoutou: Mid 6 → 5.77 = Low 6
+- TsucnenT's Dawn - Eternal Melancholy: Mid 6 → 5.76 = Low 6
+- Victory Kingdom - Flap Towards the Hope: Mid 6 → 5.75 = Low 6
+- Lost Hopes - 120 Coins: Mid 6 → 5.75 = Low 6
+- Faruzan Cauldron - Puzzle of the Century: Mid 6 → 5.75 = Low 6
+- Lost Dark World - Normalx71 Loses 45 Reds: Mid 6 → 5.75 = Low 6
+- Mario of Heaven - A Game of Luck at the End of Heaven of Faith: Low 6 → 5.46 = High 5
+- Deep Shell Hell - Secrets of the Rectangles: Low 6 → 5.45 = High 5
+- Cloudy Claustrophobic Caverns - Spooky Spelunking: Low 6 → 5.45 = High 5
+- Sudden Death Cave - 100 Coins: Low 6 → 5.45 = High 5
+- Bowser in the Dark World - Red Coins: Low 6 → 5.4 = High 5
+- Crimson Hell Cliffs - Dawn of a Forsaken Reality: Low 6 → 5.4 = High 5
+- Starlight Runway - Shutdown the Handroid: Low 6 → 5.4 = High 5
+- Oblivion Ashes - Hunting Forest: Low 6 → 5.38 = High 5
+- Subterranean City Flame - Vengeful Red Spirit's Erratic Step: Low 6 → 5.37 = High 5
+- Lost Shrine - Beginning of the Lost Saga: Low 6 → 5.37 = High 5
+- Bowser's Final Promenade But Green - Red Coins But Green: Low 6 → 5.35 = High 5
+- Secret Swamp - Red Coins: Low 6 → 5.33 = High 5
+- Overworld 2 - Red Coins: Low 6 → 5.3 = High 5
+- Interdimensional Rainbow Realm - The Great Ascension: Low 6 → 5.3 = High 5
+- Unprecedented Aerial Fortress - Inazuma Challenger: Low 6 → 5.25 = High 5
+- Bowser's Blood - Red Coins: Mid 5 → 5.24 = High 5
+- Stalin Sphere - The Leningrad Variation: Mid 5 → 5.23 = High 5
+- Vanished Wastelanders - 100 Coins: Mid 5 → 5.21 = High 5
+- Tree Trunk Trickery - Pure Desperation: Mid 5 → 5.21 = High 5
+- Ministry of Satan - Bloody Tears of Heresy: Mid 5 → 5.2 = High 5
+- Cursed Winter Forest - Tedious Search for Lost Buddies: Mid 5 → 5.18 = High 5
+- Into The Underworld - Sacrificial Red Coins of Treachery: Mid 5 → 5.18 = High 5
+- Empyrean Redoubt - Star 8: Mid 5 → 4.83 = Low 5
+- Bowser's Trickier Castle - Red Coins: Mid 5 → 4.81 = Low 5
+- Edils Ytsud Dlo - Red Coins: Mid 5 → 4.8 = Low 5
+- Forbidden Cave - 100 Coins (Hard Version): Mid 5 → 4.8 = Low 5
+- Midnight Cove - Red Hot Log Rolling: Mid 5 → 4.75 = Low 5
+- Land of Pnzpnz - The Road to Slope Master: Mid 5 → 4.75 = Low 5
+- Golden Fort of the Meadow - Ephemeral Adventure in the Meadow: Mid 5 → 4.75 = Low 5
+- Periligion's Grass - Red Coins: Mid 5 → 4.75 = Low 5
+- The Golden Palace - A Rich Plumber's Reward: Low 5 → 4.48 = High 4
+- Oblivion Ashes - 100 Coins: Low 5 → 4.43 = High 4
+- Invasion of Chaos - Outside the Blue Tower: Low 5 → 4.42 = High 4
+- Coni Crippling Colosseum - Get Wrecked, Coni: Low 5 → 4.42 = High 4
+- Deadly Gas Mines - A Month in the Toxic Mines: Low 5 → 4.42 = High 4
+- Lost Memories - Remnant of TT Reds: Low 5 → 4.41 = High 4
+- Layla in the Dream Sphere - No Rest Till Red Coins: Low 5 → 4.41 = High 4
+- Malice in the Darkness - Grief Gimmick: Low 5 → 4.41 = High 4
+- Die Lavahölle - Finde die 8 Roten Muenzen: Low 5 → 4.4 = High 4
+- Shadow Void - Red Coins: Low 5 → 4.4 = High 4
+- Ascended Cosmic Eternity - 100 Coins: Low 5 → 4.4 = High 4
+- Brave Man Last Path - Red Coins: Low 5 → 4.38 = High 4
+- Extra Course - Cherry Coins of Impurity: Low 5 → 4.37 = High 4
+- My First Determination - Second Invisible Graphite: Low 5 → 4.37 = High 4
+- Lost Shrine - 100 Coins: Low 5 → 4.36 = High 4
+- Crudely - Cheese Toast And OJ: Low 5 → 4.35 = High 4
+- Ashender Alpine - Really Good Placement (Of Red Coins): Low 5 → 4.35 = High 4
+- Realm of Torment - Dawn of the Black Hearts: Low 5 → 4.35 = High 4
+- Vanished Wastelanders - Collapse Castle: Low 5 → 4.34 = High 4
+- Frigid Fragile Fate - Red Evils Over the Ruin -MC,VC-: Low 5 → 4.34 = High 4
+- Navia Cauldron - From the Spina With Love!: Low 5 → 4.32 = High 4
+- Explosion Evolution - Darwin's Game: Low 5 → 4.31 = High 4
+- Lost Shrine - Unsuspecting Hideout: Low 5 → 4.31 = High 4
+- Chemistry Laboratory - Contamination Lab Survival: Low 5 → 4.31 = High 4
+- Total Coni Destruction - Total Coni Annihilation: Low 5 → 4.3 = High 4
+- Dark and Muddy Cocktail - Hardest Star of EEE: Low 5 → 4.3 = High 4
+- Sandy Pure Zone - 12 Daring Coins of the Sand: Low 5 → 4.3 = High 4
+- Global Apocalypse - Red Coins: Low 5 → 4.3 = High 4
+- Bowser's Ultimate Finale - Red Coins: Low 5 → 4.29 = High 4
+- Vanished Wastelanders - Tri-Dive High Jumper: Low 5 → 4.29 = High 4
+- Shrine to Nao Tomori - True Love: Low 5 → 4.28 = High 4
+- Oblivion Ashes - Reinforced Path: Low 5 → 4.27 = High 4
+- Snake Zone - Snake Favorites: Low 5 → 4.25 = High 4
+- Deskented Spabdess - Painful Infection: Low 5 → 4.25 = High 4
+- Bleak and Blank - Frozen Orbit: Low 5 → 4.25 = High 4
+- Eternal Lethality - Star 7: Low 5 → 4.25 = High 4
+- Rambi's Reverie - QSLG Trial ft. Double Fire: Mid 4 → 4.22 = High 4
+- Sandy Quicksandy Desert - 100 Coins: Mid 4 → 4.2 = High 4
+- Pure Devastation - Floatation in A Twisted Form: Mid 4 → 4.2 = High 4
+- Cloudy Sometimes Sunny - Between Sunny And Cloudy: Mid 4 → 4.2 = High 4
+- Periligion's Delusion Factory - Red Coins: Mid 4 → 4.18 = High 4
+- Rambi's Reverie - Pillar in the Endless Sky: Mid 4 → 4.18 = High 4
+- Domination - 100 Coins: Mid 4 → 3.83 = Low 4
+- Battlefield of Doom - 15 Scattered Red Coins: Mid 4 → 3.83 = Low 4
+- Violet Apexi - Finding Yourself Obsolete: Mid 4 → 3.82 = Low 4
+- Keqing's Real Estate - Stellar Restoration: Low 8 → 7.33 = High 7
+- Twilight Sanctuary - Red Coins: Mid 4 → 3.81 = Low 4
+- Ninja's Hiding Place - The Path to Advanced Ninja: Mid 4 → 3.8 = Low 4
+- Bowzer in De Zanctuary - Red Coins: Mid 4 → 3.8 = Low 4
+- Edils Ylppus Dlo - Red Coins: Mid 4 → 3.8 = Low 4
+- Dark Obelisk (by Lincrash) - Star At the End: Mid 4 → 3.8 = Low 4
+- Lost Dark World - 100 Coins: Mid 4 → 3.8 = Low 4
+- Ashen Misery - Miserable Troupe: Mid 4 → 3.79 = Low 4
+- Mario of Heaven - Complete Frame and 6 Pieces of Material: Mid 4 → 3.75 = Low 4
+- Radioactive Realm - 32 Coins of Devistation: Mid 4 → 3.75 = Low 4
+- Grand Scorched Ruins - Deshret's Treasure: Low 4 → 3.49 = High 3
+- Mario of Heaven - Five Secrets and Five Green Devils: Low 4 → 3.48 = High 3
+- Orange Soda Pits - Cherry Soda Coins: Low 4 → 3.47 = High 3
+- Super Mario Can't Stop - Course 14 Star: Low 4 → 3.46 = High 3
+- Pure Devastation - Sail the Seas of Torment: Low 4 → 3.45 = High 3
+- The Beast in the Sweet World - Red Coins: Low 4 → 3.44 = High 3
+- Final Destination - Skies Above and Wide: Low 4 → 3.44 = High 3
+- Bowser's No Promenade - Red Coins: Low 4 → 3.43 = High 3
+- Bowser's Lost Ruin - Top of the Eccentric Room: Low 4 → 3.42 = High 3
+- Yuuka's Flower Garden - Yuuka's Treasures: Low 4 → 3.41 = High 3
+- Sky Pillars - Floating Red Coins: Low 4 → 3.4 = High 3
+- Koopa's Desert - Koopa's Sandy Red Coins: Low 4 → 3.4 = High 3
+- Whomp's Obelisks - 100 Coins: Low 4 → 3.4 = High 3
+- Green Stratosphere - Borders With Heaven: Low 4 → 3.4 = High 3
+- Snowy Stairway Trudge - Inhabitants of the Snowy Bridge: Low 4 → 3.4 = High 3
+- Shoutouts to Scam Likely - Period Currency -From Rev-: Low 4 → 3.4 = High 3
+- After the Starstorm - Legendary Magic: Low 4 → 3.4 = High 3
+- Formidable Factory - Manufactured Red Coins: Low 4 → 3.4 = High 3
+- Renaissance Lair - Treasures of a Renaissance: Low 4 → 3.4 = High 3
+- Refined Crudelo Paradox Sphere - Red-Hot Scream of the Paradox: Low 4 → 3.39 = High 3
+- Uranium-Tainted Cave - The Last Survivor in the Cave: Low 4 → 3.38 = High 3
+- Invasion of Chaos - The Yellow Tower's Torture: Low 4 → 3.38 = High 3
+- Joy or Sorrow - Discolored Cotton Cape: Low 4 → 3.36 = High 3
+- Cubic Phobic - Tops of the Thunder Fortress: Low 4 → 3.36 = High 3
+- Trials of Faith - Object Shenanigans: Low 4 → 3.35 = High 3
+- Old Scheisshaus Slide - Red Coins: Low 4 → 3.35 = High 3
+- ...Hell - Star At the End: Low 4 → 3.35 = High 3
+- Deadly Horror - Comprehensive Red Coins Challenge: Low 4 → 3.35 = High 3
+- Mare Tranquillitatis - 100 Coins: Low 4 → 3.35 = High 3
+- Traveling in the Dark - Grab the Spider's Thread: Low 4 → 3.33 = High 3
+- Ztarded Zanctuary - Red Coins: Low 4 → 3.33 = High 3
+- Blind Night - Hyper Speed Walljumping?: Low 4 → 3.33 = High 3
+- Convenient Conceit Coffin - Frigid Wallkick Labyrinth: Low 4 → 3.32 = High 3
+- Journey to Deep Space II - Flying for Red Coins: Low 4 → 3.31 = High 3
+- Empyrean Redoubt - Hand-Curved Pain Over the Firmament: Low 4 → 3.3 = High 3
+- Crudely - My Strategy Verks!: Low 4 → 3.3 = High 3
+- Stevie Wonder Experience - Top Star: Low 4 → 3.3 = High 3
+- Danger Glow - 12 Objects of Manipulation -WC MC-: Low 4 → 3.3 = High 3
+- Luminity - Anemo Star: Low 4 → 3.3 = High 3
+- Sandronic Bureau - Metal Ball Tower: Low 4 → 3.3 = High 3
+- Cubic Phobic - 120 Coins: Low 4 → 3.28 = High 3
+- Charlotte Cauldron - Red Coins: Low 4 → 3.26 = High 3
+- Death Valley - Incredibly Shitty Desert Coins: Low 4 → 3.26 = High 3
+- Beginning the Tragedy - 120 Coins: Low 4 → 3.26 = High 3
+- Half Life - 30 Coins 1 Life: Low 4 → 3.25 = High 3
+- The Cauldron Server - Really Bad Wallkicks: Low 4 → 3.25 = High 3
+- Eternal Tortuous Viciosity - Red Coins: Low 4 → 3.25 = High 3
+- The Fischl Fortress - The Prinzessin De Fertilizer: Mid 3 → 3.24 = High 3
+- Ancient Ash - Round Around: Mid 3 → 3.24 = High 3
+- Infernal Complex - Burning Red Hot Coins: Mid 3 → 3.24 = High 3
+- Devil's Abandoned Factory - Red Coins: Mid 3 → 3.23 = High 3
+- Quotidian Quadrivium - Clumsy Cubes: Mid 3 → 3.21 = High 3
+- Lost Segments of a Distant Creation - Cosmic Square Reincarnation: Mid 3 → 3.21 = High 3
+- Shattered Sky - Star At the End: Mid 3 → 3.2 = High 3
+- Stevie Wonder Experience - Red Coins: Mid 3 → 3.2 = High 3
+- Aberrant Abrasive Ability - The Perfect Box Jumping: Mid 3 → 3.18 = High 3
+- Ultra Lava Soils - WTF Parkout on the Sky: Mid 3 → 3.18 = High 3
+- Laundry Sphere - Please Wash the Dishes: Mid 3 → 3.18 = High 3
+- Project Viper - You Did It !!!!!: Mid 3 → 3.18 = High 3
+- Dreams of Sakura - Coni's Coins: Mid 3 → 3.17 = High 3
+- Ayaka's Domination - Ayakannihiliation: Mid 3 → 3.17 = High 3
+- Alluring Diadem - Red Coins: Mid 3 → 2.83 = Low 3
+- New Subterranean Base - Cherry Coins Here???: Mid 3 → 2.83 = Low 3
+- Heaven of Faith - Miracle Secrets: Mid 3 → 2.83 = Low 3
+- Land of the Rising Sun - Wallkick Road of Exotic Grounds: Mid 3 → 2.83 = Low 3
+- Infinite Spite - Cog in an Ant Farm: Mid 3 → 2.82 = Low 3
+- The Final Challenge - Red Coins: Mid 3 → 2.82 = Low 3
+- Constellation Canopy - Master Quest 2: Mid 3 → 2.82 = Low 3
+- Medieval Maroon Complex - Wing Cap Star: Mid 3 → 2.81 = Low 3
+- Dust Cap of Torment - Red Coins: Mid 3 → 2.8 = Low 3
+- Spectral Shadows - The Beginning of Wrath: Mid 3 → 2.8 = Low 3
+- Medieval Maroon Complex - Precise Long Jump: Mid 3 → 2.8 = Low 3
+- Luminity - Hydro Star: Mid 3 → 2.8 = Low 3
+- Prisma Parallel Universe - Radiant King Bob-omb Showdown: Mid 3 → 2.8 = Low 3
+- Symmetrical Mossy Ruins - Gauntlet of Hope and Despair: Mid 3 → 2.79 = Low 3
+- Mysterious Cliff Village - Inherited Red Treasures: Mid 3 → 2.78 = Low 3
+- Untiltomorrow.exe - Matrices of Tomorrow: Mid 3 → 2.77 = Low 3
+- Violet Apexi - Are We Its Friend?: Mid 3 → 2.77 = Low 3
+- Bleak and Blank - Reddish Infernal Room: Mid 3 → 2.77 = Low 3
+- Wall Wall Melancholy - Detour to Traumatic Tragedy: Mid 3 → 2.76 = Low 3
+- Dark Shrine - Sum of the Infinite Horizon: Mid 3 → 2.75 = Low 3
+- Perpetual Megacity - Perpetual Floating Megahouse: Mid 3 → 2.75 = Low 3
+- Strange Sands - The Past Less Travelled: Mid 3 → 2.75 = Low 3
+- Medieval Maroon Complex - Metal Cap Star: Mid 3 → 2.75 = Low 3
+- Perpetual Megacity - 100 Coins: Low 3 → 2.49 = High 2
+- Vanished Wastelanders - Launcher's Fuse: Low 3 → 2.49 = High 2
+- Snow Icy Galaxy - 100 Coins: Low 3 → 2.48 = High 2
+- Weegee Hut Jr's - 15 Bullshit ! Boxes: Low 3 → 2.48 = High 2
+- Lost Hopes - Buildings Swallowed Up: Low 3 → 2.47 = High 2
+- Yellow Cauldron - 18 Coins for your Insanity: Low 3 → 2.47 = High 2
+- Joy or Sorrow - Invitation of the Ancient Castle: Low 3 → 2.47 = High 2
+- Oogly Fake Balls Boo - Hemorrhoids: Low 3 → 2.46 = High 2
+- Ruby Rose Cauldron - Ruby Rose-Red Coins of RWBY: Low 3 → 2.46 = High 2
+- An Icicle - 100 Coins: Low 3 → 2.45 = High 2
+- Spectral Harbor - Free-Spirited Red Coins: Low 3 → 2.45 = High 2
+- Rainbow Shadows - The Crossing of Pain: Low 3 → 2.45 = High 2
+- Rainbow Capitalism - 100 Coins: Low 3 → 2.45 = High 2
+- Pain Sphere - Boxes of Failure: Low 3 → 2.45 = High 2
+- Pure Snow Zone - 12 Precarious Coins of the Pure: Low 3 → 2.45 = High 2
+- Transparent Obscure Ruins - 100 Coins: Low 3 → 2.45 = High 2
+- A New Love - Polekick Quartet: Low 3 → 2.45 = High 2
+- Mare Tranquillitatis - The Castle Where the Rabbit Lives: Low 3 → 2.45 = High 2
+- Perpetual Megacity - Perpetual Sacrifice Ritual: Low 3 → 2.44 = High 2
+- Violet Apexi - The Purple Tide Lures: Low 3 → 2.43 = High 2
+- Hu Tao Funeral Realm - The Funeral Parlor's Secret: Low 3 → 2.43 = High 2
+- Infinite Exosphere - Extinct Instinct: Low 3 → 2.43 = High 2
+- Cosmic Square Garden - Shoot Down Shooting Star: Low 3 → 2.43 = High 2
+- Bowser's Final Promenade - Red Coins: Low 3 → 2.4 = High 2
+- Chimera Ocean - Gay SS Rank 2.0: Low 3 → 2.4 = High 2
+- Mare Tranquillitatis - Bridge of Purifications: Low 3 → 2.4 = High 2
+- Super 8 Final Galaxy - TAS of Flying and Field: Low 3 → 2.4 = High 2
+- Green Stratosphere - Lonely Turret: Low 3 → 2.4 = High 2
+- Color-Blind Age - Actual Top of the Level: Low 3 → 2.4 = High 2
+- Bleck's Bodacious Bayou - Top Star: Low 3 → 2.4 = High 2
+- Bowser's Rainbow Realm - Secrets: Low 3 → 2.4 = High 2
+- Transparent Obscure Ruins - Transparent Floors: Low 3 → 2.4 = High 2
+- Acid Terrace - Journey to the Death: Low 3 → 2.4 = High 2
+- Quotidian Quadrivium - Cubic Wasteland: Low 3 → 2.4 = High 2
+- Exotic Danger - Spicy Red Coins: Low 3 → 2.39 = High 2
+- Devastation Destination - Bloodred Devastation -VC-: Low 3 → 2.39 = High 2
+- Ozzie's Silly Adventure - Overworld Star (Viper Edition): Low 3 → 2.39 = High 2
+- Broken Crystal Land - Search for the Burning Red Coins: Low 3 → 2.38 = High 2
+- Quotidian Quadrivium - Burning Cube Climb: Low 3 → 2.38 = High 2
+- Ope Hell - Find the 42 Red Coins: Low 3 → 2.38 = High 2
+- Rushing Destiny - Red Coin Rush Marathon -MC-: Low 3 → 2.37 = High 2
+- Corrupted Dark Limbo - Red Amulets in the Darkness: Low 3 → 2.36 = High 2
+- Dream on Fire - Heptagon Wallkicks: Low 3 → 2.35 = High 2
+- It Is Currently Snowing - Box Party: Low 3 → 2.35 = High 2
+- Pluto's Challenge - Renaissance of the Beloved: Low 3 → 2.35 = High 2
+- Eternal Lethality - Star 4: Low 3 → 2.35 = High 2
+- Columbina's Lunar Hideout - Invisible Fire Spewer: Low 3 → 2.35 = High 2
+- Ninja's Hiding Place - Eccentrics are good at Adjusting: Low 3 → 2.33 = High 2
+- Eternal Tortuous Viciosity - Crossover Canyon: Low 3 → 2.33 = High 2
+- Cloudy Sometimes Sunny - Cliffhanger Dimension Dive: Low 3 → 2.33 = High 2
+- Cloudy Sometimes Sunny - Not Very Gentle Mountain Roads: Low 3 → 2.33 = High 2
+- Sandsky for Koenigsegg - Red Coins: Low 3 → 2.33 = High 2
+- Nilou Cauldron - Blooming Red Coins: Low 3 → 2.33 = High 2
+- Luminium Memories - Remnant of SM74 Reds: Low 3 → 2.32 = High 2
+- Frozen Hopes - Northeast Rooftops: Low 3 → 2.3 = High 2
+- Strange Sands - Pleasure Test: Low 3 → 2.3 = High 2
+- Red Dead Redepthtion - Red is Dead Coins: Low 3 → 2.3 = High 2
+- Spectral Shadows - Top of the Central Tower: Low 3 → 2.3 = High 2
+- Ministry of Satan - Mind Breaker: Low 3 → 2.3 = High 2
+- Lost Segments of a Distant Creation - Greyscale Roundabout -MC-: Low 3 → 2.3 = High 2
+- Mualani Cauldron - Secrets: Low 3 → 2.28 = High 2
+- Floating Sky Beach Island - Red Coins: Low 3 → 2.28 = High 2
+- Imitate One's Founder - Star 6: Low 3 → 2.27 = High 2
+- Bowser's Lost Ruin - The Perfect Lavabounce: Low 3 → 2.26 = High 2
+- Machinationsville - 9 Patterns of Eternal Pain: Low 3 → 2.26 = High 2
+- Infinite Spite - Breach the Joy Wall: Low 3 → 2.25 = High 2
+- Stem Major - Are You Kidding Me, 39 Reds?: Low 3 → 2.25 = High 2
+- Color-Blind Age - Top of the Level: Low 3 → 2.25 = High 2
+- Bowser's Goon Cave - Red Coins: Low 3 → 2.25 = High 2
+- Literally Celeste - 100 Coins: Low 3 → 2.25 = High 2
+- Gauntlet of the Gods - Wing Cap Star: Low 3 → 2.25 = High 2
+- Ultra Sky - 100 Coins: Low 3 → 2.25 = High 2
+- Overworld 3 - Red Coins: Mid 2 → 2.24 = High 2
+- Pillars of Pain - Red Pain Rain: Mid 2 → 2.24 = High 2
+- Infinite Exosphere - Altitude Aptitude: Mid 2 → 2.24 = High 2
+- Vanish Cap Lava Maze - Red Coins: Mid 2 → 2.23 = High 2
+- A Donderful Happy Dream - Discolored ADHD Castles: Mid 2 → 2.23 = High 2
+- Fragments of Treasure - Top of the Fragments: Mid 2 → 2.23 = High 2
+- Ninja's Hiding Place - Shobon's Melancholy: Mid 2 → 2.23 = High 2
+- Infinite Exosphere - Unethical Exotrickery Spawn: Mid 2 → 2.22 = High 2
+- Stupid Death at Agy's House - 100 Coins: Mid 2 → 2.2 = High 2
+- Edils Ytsud Dlo - Metal Boxes: Mid 2 → 2.2 = High 2
+- Alien City Galaxy - 100 Coins: Mid 2 → 2.2 = High 2
+- Eccentric Excavation - Arenaceous Red Coins: Mid 2 → 2.2 = High 2
+- Pure Aggravation - Hopeless Insanity: Mid 2 → 2.2 = High 2
+- Ambience of Destination - Carpet.mp5: Mid 2 → 2.2 = High 2
+- Yellow Switch Palace - Red Coins: Mid 2 → 2.2 = High 2
+- Color-Blind Age - Random Star in the Middle: Mid 2 → 2.2 = High 2
+- Color-Blind Age - Metal Box Star: Mid 2 → 2.2 = High 2
+- Ninja's Hiding Place - Clear Walls may not be parallel: Mid 2 → 2.2 = High 2
+- Bleak and Blank - Greenish Polygons: Mid 2 → 2.2 = High 2
+- Solemn Judgment - Red Coins: Mid 2 → 2.2 = High 2
+- Finally, the Third Sphere - The True Final Nightmare...: Mid 2 → 2.2 = High 2
+- Transparent Obscure Ruins - Hidden on a Wall: Mid 2 → 2.2 = High 2
+- Absolute Red Sky - Thinly-Sliced Walljumps: Mid 2 → 2.2 = High 2
+- Bowser's Grey Fortaleza - Red Coins: Mid 2 → 2.2 = High 2
+- Acid Terrace - Game of the Lava Road Part 99999: Mid 2 → 2.2 = High 2
+- Infrared Paradise - Star 4: Mid 2 → 2.2 = High 2
+- Violet Apexi - This Event's Apex: Mid 2 → 2.2 = High 2
+- Stardust Constipation - Interstellar Infinity: Mid 2 → 2.19 = High 2
+- MongLee - -: Mid 2 → 2.19 = High 2
+- Boo's Private Jails - Free the Red Coins!: Mid 2 → 2.19 = High 2
+- Watched Pot - The Worst of All Worlds: Mid 2 → 2.18 = High 2
+- Convenient Conceit Coffin - Course 2 Star: Mid 2 → 2.18 = High 2
+- Along Changjiang River - Appreciate Water at Dujiangyan: Mid 2 → 2.18 = High 2
+- Blue Switch Palace - Red Coins: Mid 2 → 2.18 = High 2
+- Lost Hopes - Abandoned City Clouds: Mid 2 → 2.17 = High 2
+- Quotidian Quadrivium - Ridiculous Ramps: Mid 2 → 2.17 = High 2
+- Mare Tranquillitatis - Craters and Burning Cylinders: Mid 2 → 2.17 = High 2
+- Boogers - Bloody Nose of Rage: Mid 2 → 1.83 = Low 2
+- Sacred Elysium - Red Coins: Mid 2 → 1.82 = Low 2
+- Mona Cauldron - Barely Any Mora: Mid 2 → 1.81 = Low 2
+- Sparking Resolve - Release Resolution: Mid 2 → 1.8 = Low 2
+- Undefined Final Ocean - Past the Pipe: Mid 2 → 1.8 = Low 2
+- Fort Maladie - Contiguous Climb: Mid 2 → 1.8 = Low 2
+- The Academy - First Floor - Eight Red Rewards: Mid 2 → 1.8 = Low 2
+- Biggie Sands - 100 Coins: Mid 2 → 1.8 = Low 2
+- I Was Born in the River - Red Coins: Mid 2 → 1.8 = Low 2
+- Danger Bridge - Encounter With Snufits: Mid 2 → 1.8 = Low 2
+- Global Apocalypse - Star 5: Mid 2 → 1.8 = Low 2
+- Sandronic Bureau - QSLG Tower: Mid 2 → 1.8 = Low 2
+- Katze Please Precipitous Distress - The Grueling Road to the Summit: Mid 2 → 1.8 = Low 2
+- Trials of Faith - Ravioli: Mid 2 → 1.79 = Low 2
+- Central Underground Station - The Root of Bienvenue's Evil -MC-: Mid 2 → 1.79 = Low 2
+- Lost Hopes - Stretching Over City Skylines: Mid 2 → 1.78 = Low 2
+- Final Step - To Triumph Above All Else: Mid 2 → 1.78 = Low 2
+- Absolute Red Sky - Withering Green House -VC-: Mid 2 → 1.78 = Low 2
+- The Gate of the Evil - Crossover Challenge: Mid 2 → 1.77 = Low 2
+- Coni Crusher - Coni Crushing Coins: Mid 2 → 1.77 = Low 2
+- Refined Brown Paradox - 100 Coins: Mid 2 → 1.77 = Low 2
+- Cosmic Square Garden - Deep Deep Endroll: Mid 2 → 1.77 = Low 2
+- Bowser's Land of Fantasy - Curse of Dreams and Reality: Mid 2 → 1.76 = Low 2
+- Sky Gate Valley - Top of the Sky Gate Waterfall: Mid 2 → 1.75 = Low 2
+- System of a Glacier - Chilling Labyrinth: Mid 2 → 1.75 = Low 2
+- Luminity - Geo Star: Mid 2 → 1.75 = Low 2
+- Lost Shrine - The Yellow Fort's Basement: Low 2 → 1.49 = High 1
+- Invasion of Chaos - 2nd Green Tower Star: Low 2 → 1.49 = High 1
+- Integration of Fragments - Fragile Fate: Low 2 → 1.48 = High 1
+- Hiei - Galaxy Red Coins: Low 2 → 1.48 = High 1
+- Molten Mesa - Red Coins: Low 2 → 1.48 = High 1
+- Spectral Shadows - Jumps to the Side: Low 2 → 1.48 = High 1
+- Divine Sentence - Various Pillars Madness: Low 2 → 1.46 = High 1
+- Swirling Tsurreal Doom - Thicks: Low 2 → 1.45 = High 1
+- Constellation Crisis - Just Some Up and Down -WC-: Low 2 → 1.45 = High 1
+- Ruined Peaks - 15 Aggravating Red Coins: Low 2 → 1.45 = High 1
+- Floating Volcanic Galaxy - Lava Bounce Platform: Low 2 → 1.45 = High 1
+- Acid Underground - Red Coins: Low 2 → 1.45 = High 1
+- Skydoesminecraft - KBR1 Throwback: Low 2 → 1.45 = High 1
+- Illustrious Peril - Storm The Big Red Building: Low 2 → 1.45 = High 1
+- Forgotten Mausoleum - Guardian of Pure Fire: Low 2 → 1.44 = High 1
+- Serene Yellow Blur - Between Closely Tightened Walls: Low 2 → 1.44 = High 1
+- Swirling Tsurreal Doom - Bowling but different: Low 2 → 1.43 = High 1
+- Deteriorated Astral Plane - Physics-Defying Stronghold: Low 2 → 1.43 = High 1
+- Deteriorated Astral Plane - 100 Coins: Low 2 → 1.43 = High 1
+- Ashender Alpine - Sorry Keyboard Users: Low 2 → 1.43 = High 1
+- Midnight Miscolored Plagues - The Plague's Desirement: Low 2 → 1.43 = High 1
+- Bowser's Mirror Castle - 100 Coins: Low 2 → 1.41 = High 1
+- Rainbow of the Damned - 100 Coins: Low 2 → 1.41 = High 1
+- Insane Inferno - 100 Coins: Low 2 → 1.4 = High 1
+- Biggie Sands - The Secrets Are A Canon Event: Low 2 → 1.4 = High 1
+- Trials of Death - Incredibly Gassy: Low 2 → 1.4 = High 1
+- Trials of Death - 100 Coins: Low 2 → 1.4 = High 1
+- Wing Cap - Cap Switch Star: Low 2 → 1.4 = High 1
+- Transparent Obscure Ruins - Invisible Box, Outside The Black Walls: Low 2 → 1.4 = High 1
+- Bowser's Cathedral - Red Coins: Low 2 → 1.4 = High 1
+- Aftershock Nightmare - Star 4: Low 2 → 1.4 = High 1
+- Legendary Utopia - Red Coins Area 2: Low 2 → 1.39 = High 1
+- Interstellar Asteroid - A Galactic Catastrophe That Starts Suddenly: Low 2 → 1.39 = High 1
+- Yuuka's Flower Garden - Encircle the Wall: Low 2 → 1.38 = High 1
+- My First Determination - The Entrance to Land of Fantasy: Low 2 → 1.38 = High 1
+- Ascended Cosmic Eternity - Death Over the Towers of Precariousness: Low 2 → 1.37 = High 1
+- Dreadful Gloomy Land - Teamwork with the Enemy: Low 2 → 1.36 = High 1
+- Dark Labyrinth Galaxy - All Roads Lead of Death: Low 2 → 1.35 = High 1
+- Abandoned Sky City - Cube Land: Low 2 → 1.35 = High 1
+- 5AM Hangover - Star at the End: Low 2 → 1.35 = High 1
+- It Is Currently Snowing - Poverty Poverty Thins: Low 2 → 1.35 = High 1
+- Devour Realm (by sizz and bloody) - Devour Realm: Low 2 → 1.35 = High 1
+- Spectral Shadows - Top of the Central Tower: Low 2 → 1.35 = High 1
+- Temporal Blackout - More Red Lights: Low 2 → 1.35 = High 1
+- Grand Dimensions Gate - Cosmic Cube Garden: Low 2 → 1.34 = High 1
+- Mesmerizing Metropolis - Red Coin City Tour: Low 2 → 1.33 = High 1
+- Trials of Faith - Fake Floors: Low 2 → 1.33 = High 1
+- The Academy - Second Floor - Eight Red Rewards: Low 2 → 1.32 = High 1
+- Infinite Exosphere - Slimy Exobunker: Low 2 → 1.32 = High 1
+- Anti-Weegee - 15 Boxes: Low 2 → 1.31 = High 1
+- Mystical Mist Madness - Misty Red Coins of Doom: Low 2 → 1.31 = High 1
+- Serene Yellow Blur - Strangely Shaped Slopes: Low 2 → 1.3 = High 1
+- Vanish Cap Switch - Red Coins: Low 2 → 1.3 = High 1
+- FeelsBlindMan - Secrets: Low 2 → 1.3 = High 1
+- Green Island Galaxy - Treasure Inside the Big Tree: Low 2 → 1.3 = High 1
+- Abyss of Darkness - Red Coins: Low 2 → 1.3 = High 1
+- Cloudy Sometimes Sunny - To A Lonely Floating Island: Low 2 → 1.3 = High 1
+- Ultra Lava Soils - Coin Puzzle Time!!!: Low 2 → 1.3 = High 1
+- Magic Mushroom Cliffs - Acidclaus's Coin Hunting: Low 2 → 1.3 = High 1
+- Night Out With Skull Kid - Scarry: Low 2 → 1.3 = High 1
+- Old Sus Slide - Red Coins: Low 2 → 1.3 = High 1
+- The Cauldron Server - Red Coins That Died For Your Sins: Low 2 → 1.3 = High 1
+- The Cauldron Server - 100 Coins: Low 2 → 1.3 = High 1
+- Gauntlet of the Gods - Secrets: Low 2 → 1.3 = High 1
+- Crumb Climb But Green - Magic Space "Astered" Belt But Green: Low 2 → 1.3 = High 1
+- Aftershock Nightmare - Star 3: Low 2 → 1.3 = High 1
+- Embodiment of the Corrupted Plantation - Snuffit Bouncing: Low 2 → 1.3 = High 1
+- Bonds Toward the Future - Sky High Castle of Koopa: Low 2 → 1.29 = High 1
+- Tampering Distortion - Scary Cube Slopes: Low 2 → 1.29 = High 1
+- Dried Out Valley - Reds Above the Sand: Low 2 → 1.29 = High 1
+- Bowser's Ultimate Finale - Switch Star: Low 2 → 1.28 = High 1
+- Mystic Ruins - 100 Coins: Low 2 → 1.28 = High 1
+- ??? - Red Coin Journey In The Blue World: Low 2 → 1.28 = High 1
+- Invasion of Chaos - 1st Green Tower Star: Low 2 → 1.28 = High 1
+- Tsucnentree's Dream - Wind Star: Low 2 → 1.28 = High 1
+- Delusional Abyss - The Windy Path: Low 2 → 1.27 = High 1
+- Ascended Cosmic Eternity - Ethereal Shredding: Low 2 → 1.27 = High 1
+- Grand Dimensions Gate - The Final Red Coin Collectathon: Low 2 → 1.26 = High 1
+- Dark Obelisk - Star at the End: Low 2 → 1.26 = High 1
+- Fantastic Scenery - Enjoy the Scenery to the End -WC-: Low 2 → 1.26 = High 1
+- TsucnenT's Dream - Quicksand Ledgegrabs: Low 2 → 1.26 = High 1
+- Crystal Abyss - Blooming Crystal Roses: Low 2 → 1.25 = High 1
+- Victory Kingdom - Sky High Yellow Castle Victory Edition: Low 2 → 1.25 = High 1
+- FeelsBlindMan - Top Star: Low 2 → 1.25 = High 1
+- Sky Gate Valley - Can You See the Mountain Side?: Low 2 → 1.25 = High 1
+- Tsucnentree's Dream - Bob-Omb Star: Low 2 → 1.25 = High 1
+- Rambi's Reverie - A-Maze-Ing Emergency Exit: Low 2 → 1.25 = High 1
+- 120 Coin Comet - Red Coins: Low 2 → 1.25 = High 1
+- Dark Dimension - Secrets: Low 2 → 1.25 = High 1
+- Wall Wall Mountain But Green - Red Coins But Green: Low 2 → 1.25 = High 1
+- Katze Please Precipitous Distress - Detour to Traumatic Tragedy: Low 2 → 1.25 = High 1
+- Nagisa Shiota Cauldron - Ass Class Graduation Exam: Low 2 → 1.25 = High 1
+- Mualani Cauldron - Wiggler Star: Mid 1 → 1.23 = High 1
+- Palace of Power - Red Coins: Mid 1 → 1.23 = High 1
+- Dark Zirkon City - Dark Castle Red Coins: Mid 1 → 1.23 = High 1
+- Toasted Coast But Green - Collecting the Legacy Flags But Green: Mid 1 → 1.23 = High 1
+- Infrared Paradise - Further back on the Roof: Mid 1 → 1.23 = High 1
+- Challenges - Second Challenge: Mid 1 → 1.23 = High 1
+- Brave Man Last Path - Death Floor Tower: Mid 1 → 1.23 = High 1
+- Corrupted Dark Limbo - 100 Coins: Mid 1 → 1.22 = High 1
+- Illustrious Peril - Purple Path's Perilous Parkour: Mid 1 → 1.22 = High 1
+- Interstellar Asteroid - Secret Mission to Oumuamua: Mid 1 → 1.22 = High 1
+- Bloodlust - 100 Coins: Mid 1 → 1.21 = High 1
+- Veneno Sphere - Bloodred Coins of Ruination: Mid 1 → 1.2 = High 1
+- Tsucnentree's Dream - "GWK" Star: Mid 1 → 1.2 = High 1
+- Nascent Cave - Red Coins: Mid 1 → 1.2 = High 1
+- Ascended Cosmic Eternity - Trials of a Wicked Nymph: Mid 1 → 1.2 = High 1
+- Forgotten Mausoleum - Sanctuary Shining in the Sunset: Mid 1 → 1.2 = High 1
+- Abyss of Darkness - Crossover Star: Mid 1 → 1.2 = High 1
+- Blue Wistful Sky - Scars of Neverending Pain: Mid 1 → 1.2 = High 1
+- Cruhelo Sphere - Hi: Mid 1 → 1.2 = High 1
+- Overcast Skyline - Anxiety Work: Mid 1 → 1.2 = High 1
+- Moon Garden Galaxy - 100 Coins: Mid 1 → 1.2 = High 1
+- Mystic Forest - 100 Coins: Mid 1 → 1.2 = High 1
+- Night Out With Skull Kid - Hookup at the Castle: Mid 1 → 1.2 = High 1
+- Malicious Snow Castle - Red Rent Control Laws: Mid 1 → 1.2 = High 1
+- Bowser's Skibidi Palace - Red Coins: Mid 1 → 1.2 = High 1
+- Forbidden Cave - Another Waltz With the Heave-Hos: Mid 1 → 1.2 = High 1
+- Spectral Shadows - The Beginning of Wrath: Mid 1 → 1.2 = High 1
+- Spectral Shadows - Battle With Eyerok Again!: Mid 1 → 1.2 = High 1
+- Frozen Hopes - Multiple Leaps of Faith: Mid 1 → 1.19 = High 1
+- Crystal Cave - Preparation for Overwintering: Mid 1 → 1.19 = High 1
+- Grand Dimensions Core - Red Coins: Mid 1 → 1.19 = High 1
+- Absolute Red Sky - The Conquest of the Right Angle: Mid 1 → 1.18 = High 1
+- nnnnnNNN - Red Coins: Mid 1 → 1.18 = High 1
+- Bowser's Ultimate Finale - Wing Cap Star: Mid 1 → 0.83 = Low 1
+- Election Day - Red Coins: Mid 1 → 0.83 = Low 1
+- IP Location - Star: Mid 1 → 0.83 = Low 1
+- The Darkness Nova - Over The Gate: Mid 1 → 0.83 = Low 1
+- Nevermore Stronghold - Checkpointless Star: Mid 1 → 0.83 = Low 1
+- Mystic Infernal Sky - Red Coins: Mid 1 → 0.83 = Low 1
+- Watched Pot - 100 Coins: Mid 1 → 0.83 = Low 1
+- Crudelo Sphere 2 - Bloody Faiting of Death: Mid 1 → 0.82 = Low 1
+- Frozen Falls Cavern - Freezing Secrets: Mid 1 → 0.81 = Low 1
+- Undefined Final Ocean - Bow and Arrow: Mid 1 → 0.81 = Low 1
+- Overcast Skyline - The Box of Jumps: Mid 1 → 0.8 = Low 1
+- Red-Metric Desert - 10 Reds Mission: Mid 1 → 0.8 = Low 1
+- Night Metal Water Land - A Funny Easy Coin Puzzle: Mid 1 → 0.8 = Low 1
+- Integration of Fragments - Lavawall: Mid 1 → 0.8 = Low 1
+- Absolute Red Sky - Soaring At Your Own Hazard -WC-VC-: Mid 1 → 0.8 = Low 1
+- Aftershock Nightmare - Star 5: Mid 1 → 0.8 = Low 1
+- Furina Cauldron - Spring Forth From the Primordial Sea: Mid 1 → 0.8 = Low 1
+- Ayaka's Domination - You Will Pull For Ayaka: Mid 1 → 0.8 = Low 1
+- Keqing's Real Estate - Primo Jail: Mid 1 → 0.8 = Low 1
+- Luminity - Cryo Star: Mid 1 → 0.8 = Low 1
+- Frozen Falls Cavern - Soft Bank Shell: Mid 1 → 0.8 = Low 1
+- Ascended Cosmic Eternity - Lesser Stars Within the Wormhole: Mid 1 → 0.8 = Low 1
+- The Golden Palace - Gotta Shell Fast!: Mid 1 → 0.79 = Low 1
+- Serene Yellow Blur - Side Slopes Past the Warp: Mid 1 → 0.79 = Low 1
+- Mysterious Snow Castle - Pay of the Red Rent: Mid 1 → 0.78 = Low 1
+- Tampering Distortion - Precise Long Jump: Mid 1 → 0.78 = Low 1
+- Boo Nightmare Zone - Twelve Difficult Coins: Mid 1 → 0.78 = Low 1
+- Bowser in the Infernal Sky - Red Coins: Mid 1 → 0.78 = Low 1
+- Pluto's Challenge - Renaissance of the Beloved: Mid 1 → 0.78 = Low 1
+- Pillars of Pain - Thin Wallkicks, Except Even Worse: Mid 1 → 0.77 = Low 1
+- Frozen Mushroom Cliffs - Santa's Coin Hunting: Mid 1 → 0.77 = Low 1
+- Glass Punishment - Tedious Search for Lost Amps: Mid 1 → 0.77 = Low 1
+- Drug Nightmare - Kaleidoscopic Mistake: Mid 1 → 0.77 = Low 1
+- Medieval Maroon Complex - Vanish Cap Star: Mid 1 → 0.76 = Low 1
+- Rainbow of the Damned - Last Wood Supplies: Mid 1 → 0.76 = Low 1
+- Land of the Boo's - Woodplanks in the Goop: Mid 1 → 0.75 = Low 1
+- Rainbow of the Damned - Crazy Secrets: Mid 1 → 0.75 = Low 1
+- Apocalyptic Terrace - Cage Quicksand: Mid 1 → 0.75 = Low 1
+- Ayaka's Domination - Return of Tic-Tac-Toe: Mid 1 → 0.75 = Low 1
+- Bowser's Dreamy Promenade - End of the Promenade: Mid 1 → 0.75 = Low 1
+- Serene Yellow Blur - Journey Through the Tranquil Desert: Mid 1 → 0.74 = Low 1
+- Quicksand Challenge - Star At the End: Mid 1 → 0.74 = Low 1
+- Ztar Zanctuary - Red Coins: Mid 1 → 0.73 = Low 1
+- Legendary Utopia - Area 1 Red Coins: Mid 1 → 0.73 = Low 1
+- Serium's Delirium - Through Turrets of Thunder: Mid 1 → 0.73 = Low 1
+- Light - Find the 16 Red Coins: Mid 1 → 0.73 = Low 1
+- Cliff of Bubby - Can-You-Guess-Which-Coins: Mid 1 → 0.73 = Low 1
+- Forgotten Mausoleum - Icicles and White Spears: Mid 1 → 0.72 = Low 1
+- Incredible Inferno - Red Coins: Mid 1 → 0.72 = Low 1
+- Rainbow of the Damned - The Little House in the Sky: Mid 1 → 0.71 = Low 1
+- Cubic Phobic - Closed Sky Cage: Mid 1 → 0.7 = Low 1
+- Infrared Paradise - Infernal Encore: Mid 1 → 0.7 = Low 1
+- Tree Trunk Trickery - Hard Hanging Vine: Mid 1 → 0.7 = Low 1
+- Collei Cauldron - Forest Ranger's Patrol Route: Mid 1 → 0.69 = Low 1
+- Little Malice at Dusk - Another Mountain Peak: Mid 1 → 0.68 = Low 1
+- Spiritual Ascension - Red Coins: Mid 1 → 0.67 = Low 1
+- Crimson Hell Cliffs - Another Caged Star: Mid 1 → 0.67 = Low 1
+- Bramble Castle - Red Rose Ramble: Mid 1 → 0.66 = Low 1
+- Combination Madness - Star: Mid 1 → 0.66 = Low 1
+- Tampering Distortion - Secrets: Mid 1 → 0.66 = Low 1
+- Canyon Memories - Red Coins: Mid 1 → 0.66 = Low 1
+- Yep - Reds: Mid 1 → 0.65 = Low 1
+- Optimized No Dust Trails - Red Coins: Mid 1 → 0.65 = Low 1
+- Kids' Playground Slide - Red Coins: Mid 1 → 0.65 = Low 1
+- Below Zero - Conquer the Cold: Mid 1 → 0.64 = Low 1
+- Everlastincheese - Stupid Acer Keyboard You Are Trash Garbage: Mid 1 → 0.63 = Low 1
+- Deserted Cave Marsh - Shiny Shards Inside the March: Mid 1 → 0.63 = Low 1
+- Deserted Cave Marsh - 100 Coins: Mid 1 → 0.63 = Low 1
+- Eternal Purple Void - 15 Painful Red Coins: Mid 1 → 0.62 = Low 1
+- Dark Rainbow Hell - Lost Secret Stars: Mid 1 → 0.6 = Low 1
+- Red Cauldron - Even More Thins: Mid 1 → 0.6 = Low 1
+- Rotation Eternal Hotdog - Heaven of Faith: Mid 1 → 0.6 = Low 1
+- Luminity - Pyro Star: Mid 1 → 0.6 = Low 1
+- Ceful Desolation - Red Coins: Mid 1 → 0.59 = Low 1
+- Corroded Charklet City - Goombas Lava House: Mid 1 → 0.59 = Low 1
+- Dimension of Realms - Glitchy Wallkick Party: Mid 1 → 0.58 = Low 1
+- Akuro in the Dark Dimension - Devil's Currency: Mid 1 → 0.58 = Low 1
+- Everlastincheese - 100 Coins: Mid 1 → 0.58 = Low 1
+- Furina Cauldron - Ass Cancer Shell Ride: Mid 1 → 0.55 = Low 1
+- Ayaka's Domination - Ayaka Supremacy Begins: Mid 1 → 0.55 = Low 1
+- Glass Punishment - Way Too Hard For C7?: Mid 1 → 0.51 = Low 1
+- Puke - Hemorrhoids: Mid 1 → 0.5 = Low 1
+- Dreary Ambience - The Ambience's Truth: Mid 1 → 0.49 = Low 1
+- Waters of Tranquility - Strawberry Hunt: Mid 1 → 0.48 = Low 1
+- Whomp's Residential Castle - IoF 2: Mid 1 → 0.3 = Low 1
+- Spectral Shadows - Dangerous Ceiling: Mid 1 → 0.28 = Low 1
