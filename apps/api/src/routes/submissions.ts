@@ -279,6 +279,14 @@ export const submissionsRoute = new Hono<AppEnv>()
     if (submitter?.bannedAt) fail(409, "The submitter is banned. Reject this submission instead.");
 
     const recordId = await db.transaction(async (tx) => {
+      // Take the submission first, inside the transaction: if another mod approved or rejected it
+      // meanwhile, this matches nothing and stops before anything is created twice.
+      const taken = await tx
+        .update(submissions)
+        .set({ status: "approved", decidedBy: mod.id, decidedAt: nowIso() })
+        .where(and(eq(submissions.id, id), eq(submissions.status, "pending")))
+        .returning({ id: submissions.id });
+      if (!taken.length) fail(409, "Another mod has just decided this submission");
       let starId = sub.starId;
       if (starId === null) {
         const proposal = sub.newStar ?? fail(500, "Submission has no star");
@@ -289,7 +297,7 @@ export const submissionsRoute = new Hono<AppEnv>()
           // The submitter's vote is kept, but only counts once they have a clear of the star.
           if (sub.vote) await saveVote(tx, sub.userId, starId, sub.vote);
           await applyConsensus(tx, [starId], mod.id);
-          await tx.update(submissions).set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso() }).where(eq(submissions.id, id));
+          await tx.update(submissions).set({ starId }).where(eq(submissions.id, id));
           await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, recordId: null });
           return null;
         }
@@ -334,7 +342,7 @@ export const submissionsRoute = new Hono<AppEnv>()
       await logAction(tx, mod.id, "record.create", { type: "record", id: record!.id }, undefined, record);
       await tx
         .update(submissions)
-        .set({ status: "approved", starId, decidedBy: mod.id, decidedAt: nowIso(), recordId: record!.id })
+        .set({ starId, recordId: record!.id })
         .where(eq(submissions.id, id));
       await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, playerId, recordId: record!.id });
       // The vote counts now that the clear is on the list. The new clear can also change the

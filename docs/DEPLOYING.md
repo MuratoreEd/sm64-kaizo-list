@@ -47,12 +47,16 @@ TURSO_AUTH_TOKEN=<the token>
 Create the tables and load the fake test data:
 
 ```powershell
-npm run db:migrate
+npm run db:migrate -- --live
 ```
 
 ```powershell
-npm run db:seed
+npm run db:seed -- --live --yes
 ```
+
+> Database scripts (`db:migrate`, `db:seed`, `import:*`) use the local file `apps/api/local.db` unless you
+> pass `--live`; only then do they use the database named in `.env`. Scripts that replace data also need
+> `--yes` there. `db:pull` is the exception: it always reads the live database, and only writes local.db.
 
 You should see `Seeded 4 stars, 3 players into libsql://...`. (The seed **wipes** the tables first.
 Never run it against the database once real data is in it.)
@@ -290,7 +294,7 @@ Mods upload header pictures from a star's page (**Header image**) and from **Mod
 stores it and serves it from `/images/…`.
 
 - **Already deployed before uploads existed?** Create the bucket once (step 2.3 above), run the database
-  migration (`npm run db:migrate`), then deploy. A Worker deployed without the bucket still runs, but
+  migration (`npm run db:migrate -- --live`), then deploy. A Worker deployed without the bucket still runs, but
   uploads fail with a message saying storage isn't set up.
 - **Local development** keeps uploads in `apps/api/uploads/` (ignored by git). Set `IMAGES_DIR` to use
   another folder. `npm run dev` always uses this folder, even when `.env` has R2 keys, so testing an

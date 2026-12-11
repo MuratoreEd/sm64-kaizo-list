@@ -1,7 +1,7 @@
-import { compareStars, MIN_TIER, type StarSummary, type TierVote, type TierVoteInput } from "@kaizo/shared";
+import { compareStars, MIN_TIER, tierRange, type StarSummary, type TierVote, type TierVoteInput } from "@kaizo/shared";
 import { useState } from "react";
 import { Link } from "react-router";
-import { starTitle } from "./format";
+import { formatTier, starTitle, tierName } from "./format";
 import { tierStyle } from "./tiers";
 
 /** One of the voter's clears, to compare with. */
@@ -127,7 +127,7 @@ export function TierVoteForm({
           <p className="vote-question">
             Is it harder or easier than{" "}
             <Link to={`/stars/${sorted[phase.probe]!.slug}`} target="_blank" className="vote-star" style={tierStyle(sorted[phase.probe]!.tier)}>
-              <span className="tier-num">{sorted[phase.probe]!.tier}</span> {starTitle(sorted[phase.probe]!)}
+              <span className="tier-num">{formatTier(sorted[phase.probe]!.tier)}</span> {starTitle(sorted[phase.probe]!)}
             </Link>
             {sorted[phase.probe]!.anchor && (
               <>
@@ -200,7 +200,7 @@ function PickTier({
   onRestart: () => void;
   onNoOpinion?: () => void;
 }) {
-  const tiers = Array.from({ length: range.hi - range.lo + 1 }, (_, i) => range.hi - i);
+  const tiers = tierRange(range.lo, range.hi);
   const ref = (s: Ref) => (
     <Link to={`/stars/${s.slug}`} target="_blank">
       {starTitle(s)}
@@ -211,18 +211,18 @@ function PickTier({
     <>
       <p className="small-inline">
         {same ? (
-          <>About as hard as {ref(bracket.lower!)} (tier {bracket.lower!.tier}).</>
+          <>About as hard as {ref(bracket.lower!)} ({tierName(bracket.lower!.tier)}).</>
         ) : bracket.lower && bracket.upper ? (
           <>
-            Harder than {ref(bracket.lower)} (tier {bracket.lower.tier}), easier than {ref(bracket.upper)} (tier {bracket.upper.tier}).
+            Harder than {ref(bracket.lower)} ({tierName(bracket.lower.tier)}), easier than {ref(bracket.upper)} ({tierName(bracket.upper.tier)}).
           </>
         ) : bracket.lower ? (
           <>
-            Harder than everything you’ve cleared (your hardest: {ref(bracket.lower)}, tier {bracket.lower.tier}).
+            Harder than everything you’ve cleared (your hardest: {ref(bracket.lower)}, {tierName(bracket.lower.tier)}).
           </>
         ) : bracket.upper ? (
           <>
-            Easier than everything you’ve cleared (your easiest: {ref(bracket.upper)}, tier {bracket.upper.tier}).
+            Easier than everything you’ve cleared (your easiest: {ref(bracket.upper)}, {tierName(bracket.upper.tier)}).
           </>
         ) : (
           <>No clears to compare with.</>
@@ -230,7 +230,7 @@ function PickTier({
       </p>
       <div className="stack">
         <span>Which tier fits best?</span>
-        {tiers.length <= 14 ? (
+        {tiers.length <= 18 ? (
           <div className="row tier-picks" role="radiogroup" aria-label="Tier">
             {tiers.map((t) => (
               <button
@@ -241,8 +241,10 @@ function PickTier({
                 className={t === picked ? "tier-pick picked" : "tier-pick"}
                 style={tierStyle(t)}
                 onClick={() => onPick(t)}
+                aria-label={tierName(t)}
+                title={tierName(t)}
               >
-                {t}
+                {formatTier(t)}
               </button>
             ))}
           </div>
@@ -250,7 +252,7 @@ function PickTier({
           <select aria-label="Tier" value={picked} onChange={(e) => onPick(Number(e.target.value))}>
             {tiers.map((t) => (
               <option key={t} value={t}>
-                Tier {t}
+                {tierName(t)}
               </option>
             ))}
           </select>
@@ -270,17 +272,17 @@ function PickTier({
   );
 }
 
-/** A vote in one line: "tier 12 · harder than A (11), easier than B (13)". */
+/** A vote in one line: "Mid 6 · harder than A (6−), easier than B (6+)". */
 export function VoteText({ vote }: { vote: TierVote }) {
   const ref = (s: Ref) => (
     <>
-      <Link to={`/stars/${s.slug}`}>{starTitle(s)}</Link> ({s.tier})
+      <Link to={`/stars/${s.slug}`}>{starTitle(s)}</Link> ({formatTier(s.tier)})
     </>
   );
   const { lower, upper } = vote;
   return (
     <span className="vote-text">
-      <strong>tier {vote.pickedTier}</strong>
+      <strong>{tierName(vote.pickedTier)}</strong>
       <span className="muted">
         {" · "}
         {lower && upper && lower.id === upper.id ? (

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
-import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../../components";
+import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView, TierSelect } from "../../components";
 import { formatTier } from "../../format";
 import { VoteText } from "../../TierVote";
 import { HackPicker } from "../../mod/HackPicker";
@@ -149,7 +149,7 @@ function Review({ sub }: { sub: SubmissionForReview }) {
               </label>
               <label>
                 Tier
-                <input type="number" step={1} min={1} value={tier} onChange={(e) => setTier(e.target.value)} required />
+                <TierSelect value={tier} onChange={setTier} />
               </label>
               <div className="full">
                 Hack(s)

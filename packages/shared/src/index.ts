@@ -14,7 +14,10 @@ export interface StarSummary {
   slug: string;
   stage: string;
   name: string;
+  /** A step on the thirds scale (see tierLabel): Low 1 = 1, Mid 1 = 2, High 1 = 3, Low 2 = 4… */
   tier: number;
+  /** The star's rating in the Google Sheet, on its decimal scale (e.g. 6.35); null if the sheet doesn't have it. */
+  legacyTier: number | null;
   hacks: HackSummary[];
   clearCount: number;
   /** Points for clearing it (null for archived stars). */
@@ -273,11 +276,35 @@ export interface NewStarApproval {
 // ---------- tiers ----------
 
 /**
- * Tiers are whole numbers from 1 (the fixed floor) up, with no top: a harder star starts a new tier.
- * Stars in one tier are ties. The list shows them most-cleared first (the best-known stars lead), then by
- * stage and name.
+ * Tiers are the Google Sheet's whole tiers (1, 2, … with no top), each split into thirds: low, mid and
+ * high. Whole tier N covers sheet ratings N − 0.5 to N + 0.49, so its thirds are N−0.5 to N−0.17 (low),
+ * N−0.17 to N+0.17 (mid) and N+0.17 to N+0.49 (high).
+ *
+ * A star's `tier` is one integer step on that scale: step = 3·(N − 1) + third + 1, with third 0 = low,
+ * 1 = mid, 2 = high. So Low 1 = 1, Mid 1 = 2, High 1 = 3, Low 2 = 4, … Low 12 = 34. Everything that
+ * counts tiers (votes, brackets, pages) counts these steps. Stars in one step are ties; the list shows
+ * them most-cleared first (the best-known stars lead), then by stage and name.
  */
 export const MIN_TIER = 1;
+/** Steps per whole tier. */
+export const TIER_STEPS = 3;
+const THIRDS = ["Low", "Mid", "High"] as const;
+const THIRD_MARKS = ["\u2212", "", "+"] as const;
+
+/** The whole tier a step belongs to: 1 for Low 1 … High 1. */
+export const wholeTier = (tier: number) => Math.floor((Math.max(MIN_TIER, tier) - 1) / TIER_STEPS) + 1;
+/** 0 low, 1 mid, 2 high. */
+export const tierThird = (tier: number) => (Math.max(MIN_TIER, tier) - 1) % TIER_STEPS;
+/** "Low 6", "Mid 6", "High 6". */
+export const tierLabel = (tier: number) => `${THIRDS[tierThird(tier)]} ${wholeTier(tier)}`;
+/** Compact form for numerals and tight spots: "6−", "6", "6+". */
+export const tierShort = (tier: number) => `${wholeTier(tier)}${THIRD_MARKS[tierThird(tier)]}`;
+/** The step for a sheet rating: 5.5–5.83 → Low 6, 5.84–6.16 → Mid 6, 6.17–6.49 → High 6. At least Low 1. */
+export const tierFromRating = (rating: number) => Math.max(MIN_TIER, Math.floor(Math.round(TIER_STEPS * (rating - 0.5) * 1e6) / 1e6) + 1);
+/** The middle of a step on the sheet's scale: Mid 6 → 6, Low 6 → 5.67, High 6 → 6.33. */
+export const tierCenter = (tier: number) => (tier + 1) / TIER_STEPS;
+/** Every step from `hi` down to `lo`, hardest first. */
+export const tierRange = (lo: number, hi: number) => Array.from({ length: Math.max(0, hi - lo + 1) }, (_, i) => hi - i);
 
 export function compareStars(
   a: { tier: number; clearCount: number; stage: string; name: string },
@@ -286,57 +313,92 @@ export function compareStars(
   return b.tier - a.tier || b.clearCount - a.clearCount || a.stage.localeCompare(b.stage) || a.name.localeCompare(b.name);
 }
 
-/** One page of the list: whole tiers from `from` up to `to` (from ≤ to), cut only at tier boundaries. */
+/** One page of the list: tier steps from `from` up to `to` (from ≤ to), cut only at step boundaries. */
 export interface TierPage {
   from: number;
   to: number;
   count: number;
 }
 
-export const LIST_PAGE = { target: 100, oversize: 150, rowsPerSubpage: 100 } as const;
+export const LIST_PAGE = {
+  /** Stars a page aims for. */
+  target: 100,
+  /** A whole tier with more stars than this is cut into its thirds; smaller ones stay whole. */
+  splitAt: 200,
+  /** A page with fewer stars than this joins its smaller neighbour. */
+  minPage: 50,
+  /** A page with more stars than this is shown in sub-pages of `rowsPerSubpage`. */
+  oversize: 200,
+  rowsPerSubpage: 100,
+} as const;
+
+/** Low, mid and high steps of whole tier `w`. */
+const stepsOf = (w: number) => ({ low: TIER_STEPS * (w - 1) + 1, high: TIER_STEPS * w });
 
 /**
- * Groups tiers into list pages of about `target` stars. Walks the tiers from the top down, adding
- * whole tiers to the current page, and starts a new page when adding the next tier would take the
- * page further from the target than stopping would. A tier over `oversize` stars gets its own page
- * (shown in sub-pages). Pages come hardest first.
+ * Groups the list into pages of about `target` stars, cut at whole tiers where it can be. Each whole
+ * tier is one block, unless it has more than `splitAt` stars, in which case its thirds are blocks of
+ * their own. Walking the blocks from the top down, a block joins the current page unless that takes the
+ * page further from the target than stopping would. Then any page under `minPage` joins whichever
+ * neighbour it makes smaller. A whole-tier block spans all three of its steps even if some are empty,
+ * so a page reads "T7 – T12". Pages come hardest first.
  */
-export function groupPages(tierCounts: Map<number, number>, target: number = LIST_PAGE.target, oversize: number = LIST_PAGE.oversize): TierPage[] {
-  const tiers = [...tierCounts.entries()].filter(([, n]) => n > 0).sort((a, b) => b[0] - a[0]);
+export function groupPages(tierCounts: Map<number, number>, target: number = LIST_PAGE.target): TierPage[] {
+  const wholes = new Map<number, number>();
+  for (const [t, n] of tierCounts) if (n > 0) wholes.set(wholeTier(t), (wholes.get(wholeTier(t)) ?? 0) + n);
+  const blocks: TierPage[] = [];
+  for (const w of [...wholes.keys()].sort((a, b) => b - a)) {
+    const { low, high } = stepsOf(w);
+    if (wholes.get(w)! <= LIST_PAGE.splitAt) blocks.push({ from: low, to: high, count: wholes.get(w)! });
+    else for (let t = high; t >= low; t--) if ((tierCounts.get(t) ?? 0) > 0) blocks.push({ from: t, to: t, count: tierCounts.get(t)! });
+  }
+
   const pages: TierPage[] = [];
-  let cur: TierPage | null = null;
-  for (const [tier, n] of tiers) {
-    if (n > oversize) {
-      if (cur) pages.push(cur);
-      pages.push({ from: tier, to: tier, count: n });
-      cur = null;
+  for (const b of blocks) {
+    const cur = pages.at(-1);
+    if (cur && Math.abs(cur.count + b.count - target) <= Math.abs(cur.count - target)) {
+      cur.from = b.from;
+      cur.count += b.count;
+    } else pages.push({ ...b });
+  }
+
+  for (let i = 0; i < pages.length && pages.length > 1; ) {
+    if (pages[i]!.count >= LIST_PAGE.minPage) {
+      i++;
       continue;
     }
-    if (cur && Math.abs(cur.count + n - target) > Math.abs(cur.count - target)) {
-      pages.push(cur);
-      cur = null;
-    }
-    if (cur) {
-      cur.from = tier;
-      cur.count += n;
-    } else cur = { from: tier, to: tier, count: n };
+    const above = pages[i - 1], below = pages[i + 1];
+    const into = !below || (above && above.count <= below.count) ? i - 1 : i + 1;
+    const a = pages[Math.min(i, into)]!, b = pages[Math.max(i, into)]!;
+    pages.splice(Math.min(i, into), 2, { from: b.from, to: a.to, count: a.count + b.count });
+    i = Math.max(0, Math.min(i, into));
   }
-  if (cur) pages.push(cur);
   return pages;
 }
 
-export const pageLabel = (p: Pick<TierPage, "from" | "to">) => (p.from === p.to ? `Tier ${p.from}` : `Tiers ${p.from}–${p.to}`);
+/**
+ * A page's name: whole tiers it covers completely read "T7 – T12" or "T5"; an end partway through a
+ * tier uses its third, "T3 – T3+", "T1− – T1", "T2+".
+ */
+export function pageLabel(p: Pick<TierPage, "from" | "to">): string {
+  const whole = (w: number) => p.from <= stepsOf(w).low && p.to >= stepsOf(w).high;
+  const from = tierThird(p.from) === 0 && whole(wholeTier(p.from)) ? `T${wholeTier(p.from)}` : `T${tierShort(p.from)}`;
+  const to = tierThird(p.to) === 2 && whole(wholeTier(p.to)) ? `T${wholeTier(p.to)}` : `T${tierShort(p.to)}`;
+  return from === to ? from : `${from} – ${to}`;
+}
 
 // ---------- points ----------
 
 /**
- * A star is worth base · multiplier^(tier − 1) points. A player's score adds up their clears from the
- * most valuable down, each worth `decay` times less than the one before (osu!-style), so the hardest
- * clears count most and easy clears add a little.
+ * A star is worth `base` points at Mid 1 and `perTier` times more for each whole tier up, measured from
+ * the middle of its third (tierCenter), so each third is perTier^(1/3) ≈ 1.16× the one below. This is
+ * the same curve as the half-tier scale it replaced (1.25 per half tier), so scores barely moved. A
+ * player's score adds up their clears from the most valuable down, each worth `decay` times less than
+ * the one before (osu!-style), so the hardest clears count most and easy clears add a little.
  */
-export const POINTS = { base: 2000, multiplier: 1.25, decay: 0.95 } as const;
+export const POINTS = { base: 2000, perTier: 1.5625, decay: 0.95 } as const;
 
-export const starValue = (tier: number) => Math.round(POINTS.base * POINTS.multiplier ** (tier - 1));
+export const starValue = (tier: number) => Math.round(POINTS.base * POINTS.perTier ** (tierCenter(tier) - 1));
 
 /** What each clear counts for in the player's score, in the order given (most valuable first). */
 export const decayedValues = (sortedValues: number[]) => sortedValues.map((v, i) => v * POINTS.decay ** i);
@@ -365,27 +427,39 @@ export interface LeaderboardEntry {
  * not their tiers, so they stay meaningful as the list moves.
  */
 export const VOTES = {
-  /** Counted votes a star needs before the consensus can move it off its current tier. */
-  minVotes: 3,
-  /** A vote at least this heavy (a span of 4 tiers or less) is strong; strong votes that can't both be right flag the star. */
+  /**
+   * Total weight of counted votes a star needs before the consensus can move it. 1.4 is two decent
+   * votes (a bracket one whole tier wide, near the voter's level, weighs 0.71), and more than any one
+   * vote can weigh, so nobody moves a star alone…
+   */
+  minWeight: 1.4,
+  /**
+   * …except that a star needs no more than this much per approved clear: a star only one person has
+   * cleared can't get a second vote, so one decent vote from that person is enough.
+   */
+  minWeightPerClear: 0.7,
+  /** A bracket this many steps wide or narrower weighs fully (half a whole tier); wider ones weigh √(fullSpan / span). */
+  fullSpan: 1.5,
+  /** A vote at least this heavy (a span of 6 steps, two whole tiers, or less) is strong; strong votes that can't both be right flag the star. */
   strongWeight: 0.5,
   /** Skill level is the average tier of this many of the voter's hardest clears. */
   skillClears: 5,
   /**
-   * How far the picked tier may be from the voter's skill level before the vote counts less. Below:
-   * strong players can't tell easy tiers apart. Above: everything near your limit feels brutal, so
-   * stars past it get inflated. Above is stricter (difficulty doubles every 4 tiers) but still allows
-   * a breakthrough clear, which always sits a few tiers over the average of your 5 hardest.
+   * How far (in steps) the picked tier may be from the voter's skill level before the vote counts
+   * less. Below: strong players can't tell easy tiers apart (4 whole tiers at full weight). Above:
+   * everything near your limit feels brutal, so stars past it get inflated. Above is stricter (2 whole
+   * tiers; difficulty roughly doubles every 2) but still allows a breakthrough clear, which always
+   * sits a little over the average of your 5 hardest.
    */
   distance: {
     below: [
-      { within: 8, factor: 1 },
-      { within: 12, factor: 0.5 },
+      { within: 12, factor: 1 },
+      { within: 18, factor: 0.5 },
       { within: Number.POSITIVE_INFINITY, factor: 0.25 },
     ],
     above: [
-      { within: 4, factor: 1 },
-      { within: 8, factor: 0.5 },
+      { within: 6, factor: 1 },
+      { within: 12, factor: 0.5 },
       { within: Number.POSITIVE_INFINITY, factor: 0.25 },
     ],
   },
@@ -412,18 +486,33 @@ export function bracketRange(lowerTier: number | null, upperTier: number | null,
 }
 
 export function voteWeight(span: number, voterSkill: number, pickedTier: number): number {
-  return (1 / Math.sqrt(Math.max(1, span))) * distanceFactor(voterSkill, pickedTier);
+  return Math.min(1, Math.sqrt(VOTES.fullSpan / Math.max(1, span))) * distanceFactor(voterSkill, pickedTier);
 }
 
-/** Weighted median of the picked tiers, or null with no votes. */
-export function consensusTier(votes: { tier: number; weight: number }[]): number | null {
+/** Total counted weight a star needs before its votes move it (VOTES.minWeight, less for a star with one clear). */
+export const weightNeeded = (clearCount: number) => Math.min(VOTES.minWeight, VOTES.minWeightPerClear * Math.max(1, clearCount));
+
+/**
+ * Weighted median of the picked tiers, or null with no votes. When the weight splits exactly in half
+ * between two tiers (two equal votes, say), it's the middle of the two, rounded toward `current`, so
+ * an even split doesn't move the star further than it has to.
+ */
+export function consensusTier(votes: { tier: number; weight: number }[], current?: number): number | null {
   const sorted = votes.filter((v) => v.weight > 0).sort((a, b) => a.tier - b.tier);
   const total = sorted.reduce((s, v) => s + v.weight, 0);
   if (total === 0) return null;
   let acc = 0;
-  for (const v of sorted) {
+  for (let i = 0; i < sorted.length; i++) {
+    const v = sorted[i]!;
     acc += v.weight;
-    if (acc >= total / 2 - 1e-9) return Math.max(MIN_TIER, Math.round(v.tier));
+    if (acc < total / 2 - 1e-9) continue;
+    const next = sorted[i + 1];
+    if (next && Math.abs(acc - total / 2) < 1e-9 && next.tier !== v.tier) {
+      const mid = (v.tier + next.tier) / 2;
+      const rounded = current === undefined || Number.isInteger(mid) ? Math.round(mid) : current > mid ? Math.ceil(mid) : Math.floor(mid);
+      return Math.max(MIN_TIER, rounded);
+    }
+    return Math.max(MIN_TIER, Math.round(v.tier));
   }
   return Math.max(MIN_TIER, Math.round(sorted[sorted.length - 1]!.tier));
 }
@@ -450,7 +539,11 @@ export interface TierVote {
 export interface VoteSummary {
   /** Votes that count (from players who have cleared it). */
   count: number;
-  /** Weighted median of those votes; it only moves the star once there are `VOTES.minVotes` and the tier isn't locked. */
+  /** Their total weight. */
+  weight: number;
+  /** The weight the star needs before the votes move it (weightNeeded). */
+  needed: number;
+  /** Weighted median of those votes; it only moves the star once `weight` reaches `needed` and the tier isn't locked. */
   consensus: number | null;
 }
 
@@ -471,6 +564,9 @@ export interface VoteForReview extends TierVote {
 export interface StarVotesForReview {
   star: VoteStar & { tierLocked: boolean; anchor: boolean };
   consensus: number | null;
+  /** Total weight of the counted votes, and what the star needs before they move it. */
+  weight: number;
+  needed: number;
   /** Strong votes whose brackets don't overlap. */
   flagged: boolean;
   votes: VoteForReview[];
@@ -514,14 +610,12 @@ export type SiteHeaders = Partial<Record<SiteHeaderSlot, HeaderImage>>;
 export const tierHeaderSlot = (tier: number): TierHeaderSlot => `tier-${tier}`;
 export const isSiteHeaderSlot = (s: string): s is SiteHeaderSlot => SITE_HEADER_SLOTS.some((x) => x.key === s) || /^tier-[1-9]\d?$/.test(s);
 export const siteHeaderLabel = (slot: string) =>
-  SITE_HEADER_SLOTS.find((s) => s.key === slot)?.label ?? (slot.startsWith("tier-") ? `tier ${slot.slice(5)} list page` : slot);
+  SITE_HEADER_SLOTS.find((s) => s.key === slot)?.label ?? (slot.startsWith("tier-") ? `${tierLabel(Number(slot.slice(5)))} list page` : slot);
 /** The slot holding a list page's own header: the hardest tier in the page that has one. */
 export function pageHeaderSlot(headers: SiteHeaders, page: Pick<TierPage, "from" | "to">): TierHeaderSlot | null {
   for (let t = page.to; t >= page.from; t--) if (headers[tierHeaderSlot(t)]) return tierHeaderSlot(t);
   return null;
 }
-/** A list page's tab: "t12-22" or "t7". */
-export const pageTab = (p: Pick<TierPage, "from" | "to">) => (p.from === p.to ? `t${p.from}` : `t${p.from}-${p.to}`);
 
 /** Image uploads: what the API accepts. The site converts pictures to WebP before uploading. */
 export const IMAGE_UPLOAD = { maxBytes: 4 * 1024 * 1024, types: ["image/webp", "image/jpeg", "image/png"] } as const;

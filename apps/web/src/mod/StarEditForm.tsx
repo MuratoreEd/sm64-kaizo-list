@@ -1,5 +1,6 @@
 import type { StarInput } from "@kaizo/shared";
 import { useState } from "react";
+import { TierSelect } from "../components";
 import { HackPicker } from "./HackPicker";
 
 const EMPTY: StarInput = { stage: "", name: "", tier: 1, hacks: [], description: null, videoUrl: null };
@@ -52,9 +53,9 @@ export function StarEditForm({
       </label>
       <label>
         Tier
-        <input type="number" step={1} min={1} value={tier} onChange={(e) => setTier(e.target.value)} required />
+        <TierSelect value={tier} onChange={setTier} />
         <span className="muted small-inline">
-          A whole number from 1 up. Tier votes move unlocked stars once enough people vote; lock the tier on the star page to keep it.
+          The low, mid or high third of a sheet tier. Tier votes move unlocked stars once they weigh enough; lock the tier on the star page to keep it.
         </span>
       </label>
       <div>

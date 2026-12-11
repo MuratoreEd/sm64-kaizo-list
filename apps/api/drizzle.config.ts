@@ -1,7 +1,8 @@
 import { defineConfig } from "drizzle-kit";
-import { loadEnv } from "./src/load-env";
+import { scriptEnv } from "./scripts/guard";
 
-const env = loadEnv();
+// local.db: generating migrations needs no database, and nothing here should reach the live one.
+const env = scriptEnv();
 
 export default defineConfig({
   schema: "./src/db/schema.ts",

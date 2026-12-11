@@ -99,6 +99,13 @@
       "when": 1796875050176,
       "tag": "0013_no_video",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796951634233,
+      "tag": "0014_thirds_legacy_tier",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,5 @@
 // Loads data/import.json into the database, REPLACING all list data (hacks, stars, players, records).
-// Local SQLite runs freely; a remote (Turso) database needs --yes.
+// Uses local.db; the live database (apps/api/.env) needs --live --yes.
 //
 // This is for the initial import only. Once people log in and submit records on the new site,
 // re-running it would wipe their data — it will need to become an upsert before then.
@@ -9,11 +9,10 @@ import { clearCache } from "../../src/cache";
 import { createDb } from "../../src/db/client";
 import { isNotNull } from "drizzle-orm";
 import { claimRequests, hacks, playerAliases, players, records, starHacks, stars, users } from "../../src/db/schema";
-import { loadEnv } from "../../src/load-env";
-import { requireConfirmationForRemote } from "../guard";
+import { requireConfirmationForRemote, scriptEnv } from "../guard";
 import { IMPORT_FILE, siteTier, slugify, type ImportFile } from "./common";
 
-const env = loadEnv();
+const env = scriptEnv();
 requireConfirmationForRemote(env.TURSO_DATABASE_URL, "replace all list data in");
 
 const data = JSON.parse(readFileSync(IMPORT_FILE, "utf8")) as ImportFile;
@@ -65,6 +64,7 @@ try {
           stage: s.stage,
           name: s.name,
           tier: siteTier(s.tier),
+          legacyTier: s.tier,
           description: s.description,
           sourceUrl: s.sourceUrl,
         })),

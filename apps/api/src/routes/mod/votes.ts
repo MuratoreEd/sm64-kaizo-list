@@ -15,6 +15,8 @@ export const modVotesRoute = new Hono<AppEnv>().get("/", async (c) => {
     .map((e) => ({
       star: { id: e.star.id, slug: e.star.slug, stage: e.star.stage, name: e.star.name, tier: e.star.tier, tierLocked: e.star.tierLocked, anchor: e.star.isAnchor },
       consensus: e.consensus,
+      weight: e.weight,
+      needed: e.needed,
       flagged: e.flagged,
       votes: e.votes,
     }))

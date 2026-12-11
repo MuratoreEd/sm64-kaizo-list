@@ -5,12 +5,13 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { api } from "../api";
 import { useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
-import { formatHacks, plural } from "../format";
+import { formatHacks, formatRating, formatTier, plural, tierName } from "../format";
 import { HackFilter } from "../HackFilter";
 import { heroStyle, useLoadedHeader } from "../headers";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
 import { InRail, StarPreview } from "../rail";
+import { useSettings } from "../settings";
 import { allHacks, starMatcher } from "../starFilter";
 import { setTopTier, tierStyle } from "../tiers";
 
@@ -63,8 +64,8 @@ export function ListPage() {
   const tierParam = Number(params.get("tier")) || null;
   const page: TierPage | undefined =
     (tierParam && (pages.find((p) => tierParam >= p.from && tierParam <= p.to) ?? nearestPage(pages, tierParam))) || pages[0];
-  // Only a tier too big for a page by itself is split into sub-pages.
-  const subpages = page && page.from === page.to && page.count > LIST_PAGE.oversize ? Math.ceil(page.count / LIST_PAGE.rowsPerSubpage) : 1;
+  // A page too big to show at once is split into sub-pages.
+  const subpages = page && page.count > LIST_PAGE.oversize ? Math.ceil(page.count / LIST_PAGE.rowsPerSubpage) : 1;
   const subpage = Math.min(subpages, Math.max(1, Number(params.get("p")) || 1));
 
   // Search and hack filter: done here on the list already loaded, so they cost no requests.
@@ -214,7 +215,8 @@ export function ListPage() {
   const showHack = !hackFilter;
   // The last column is an empty filler that takes the spare width on wide screens, so the numbers sit
   // beside the star names instead of a long way off at the far edge.
-  const columns = 3 + (showHack ? 1 : 0) + (cleared ? 1 : 0);
+  const { legacyColumn } = useSettings();
+  const columns = 3 + (showHack ? 1 : 0) + (cleared ? 1 : 0) + (legacyColumn ? 1 : 0);
   const point = (id: number, now = false) => {
     clearTimeout(hoverTimer.current);
     // A short wait while hovering, so sweeping the mouse across rows doesn't load every star.
@@ -311,10 +313,10 @@ export function ListPage() {
                 goTo(t);
                 scrollToTier(t); // also when it's already the tier in the link, after scrolling away
               }}
-              title={`Tier ${t} · ${plural(counts.get(t) ?? 0, "star")}`}
-              aria-label={`Tier ${t}, ${plural(counts.get(t) ?? 0, "star")}`}
+              title={`${tierName(t)} · ${plural(counts.get(t) ?? 0, "star")}`}
+              aria-label={`${tierName(t)}, ${plural(counts.get(t) ?? 0, "star")}`}
             >
-              {t}
+              {formatTier(t)}
             </button>
           ))}
           <Link to="/resources#how-tiers-work" className="tier-help">
@@ -372,6 +374,11 @@ export function ListPage() {
                   <tr>
                     <th>Star</th>
                     {showHack && <th className="hide-narrow">Hack</th>}
+                    {legacyColumn && (
+                      <th className="num legacy" title="The star's rating in the Google Sheet, before tiers were split into thirds">
+                        Legacy
+                      </th>
+                    )}
                     <th className="num">Clears</th>
                     {cleared && (
                       <th className="check" title="Stars you've cleared">
@@ -388,9 +395,9 @@ export function ListPage() {
                       {(i === 0 || shown[i - 1]!.tier !== s.tier) && (
                         <tr className={(counts.get(s.tier) ?? 0) <= 2 ? "tier-row sparse" : "tier-row"} id={`tier-${s.tier}`} style={tierStyle(s.tier)}>
                           <td colSpan={columns}>
-                            <span className="tier-numeral">{s.tier}</span>
+                            <span className="tier-numeral">{formatTier(s.tier)}</span>
                             <span>
-                              Tier {s.tier} <span className="muted">· {plural(counts.get(s.tier) ?? 0, "star")}</span>
+                              {tierName(s.tier)} <span className="muted">· {plural(counts.get(s.tier) ?? 0, "star")}</span>
                               {s.points !== null && <span className="muted tier-points"> · {formatPoints(s.points)} points each</span>}
                               {!filtering && subpages > 1 && (
                                 <span className="muted">
@@ -435,6 +442,7 @@ export function ListPage() {
                             <HackLinks hacks={s.hacks} />
                           </td>
                         )}
+                        {legacyColumn && <td className="num legacy">{formatRating(s.legacyTier)}</td>}
                         <td className="num clears">{s.clearCount}</td>
                         {cleared && (
                           <td className="check">
@@ -493,7 +501,7 @@ const countIn = (counts: Map<number, number>, p: TierPage) => {
 
 function SubpageNav({ page, subpage, subpages, goTo }: { page: TierPage; subpage: number; subpages: number; goTo: (tier: number, p?: number) => void }) {
   return (
-    <div role="navigation" className="row subpages" aria-label={`Pages of tier ${page.from}`}>
+    <div role="navigation" className="row subpages" aria-label={`Pages of ${pageLabel(page)}`}>
       <button className="secondary tiny" disabled={subpage === 1} onClick={() => goTo(page.from, subpage - 1)}>
         ‹ Prev
       </button>

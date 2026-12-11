@@ -8,6 +8,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Big+Shoulders+Display:wght@700;800;900&display=swap" rel="stylesheet" />
     <title>Kaizo64</title>
     <script>
+      // Theme before the first paint (src/settings.ts keeps it after): dark unless the visitor picked light.
+      try {
+        var theme = JSON.parse(localStorage.getItem("kaizo64.settings") || "{}").theme;
+        document.documentElement.dataset.theme = theme === "light" ? "light" : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <script>
       // GitHub Pages SPA deep-link trick, part 2: 404.html sent us here as /?p=/real/path
       (function () {
         var params = new URLSearchParams(location.search);

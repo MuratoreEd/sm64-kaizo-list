@@ -10,6 +10,7 @@ import { fail, intParam, jsonBody, nowIso } from "../http";
 import { loadMe } from "./auth";
 import { suggestPlayers } from "../claimMatch";
 import { playerNames, toSummary } from "./players";
+import { recount } from "../votes";
 
 export const claimsRoute = new Hono<AppEnv>()
   /** Players whose names look like this account's names, for the "claim your player" prompt. */
@@ -124,6 +125,13 @@ export const claimsRoute = new Hono<AppEnv>()
     if (claim.userId === mod.id && !hasRole(mod.role, "admin")) fail(403, "Another mod has to approve your own claim");
 
     await db.transaction(async (tx) => {
+      // Take the claim first: if another mod decided it meanwhile, this matches nothing and stops.
+      const taken = await tx
+        .update(claimRequests)
+        .set({ status: "approved", decidedBy: mod.id, decidedAt: nowIso() })
+        .where(and(eq(claimRequests.id, id), eq(claimRequests.status, "pending")))
+        .returning({ id: claimRequests.id });
+      if (!taken.length) fail(409, "Another mod has just decided this claim");
       // Whoever held this player before loses it.
       const previous = await tx
         .update(users)
@@ -135,7 +143,6 @@ export const claimsRoute = new Hono<AppEnv>()
       }
       const [before] = await tx.select({ playerId: users.playerId }).from(users).where(eq(users.id, claim.userId));
       await tx.update(users).set({ playerId: claim.playerId }).where(eq(users.id, claim.userId));
-      await tx.update(claimRequests).set({ status: "approved", decidedBy: mod.id, decidedAt: nowIso() }).where(eq(claimRequests.id, id));
       // Other pending claims for the same player, or by the same user, are now moot.
       const moot = await tx
         .update(claimRequests)
@@ -147,6 +154,8 @@ export const claimsRoute = new Hono<AppEnv>()
         playerId: claim.playerId,
         closedClaims: moot.map((m) => m.id),
       });
+      // The claimer's votes now count with this player's clears; the previous holder's stop counting.
+      await recount(tx, { playerIds: [claim.playerId, before?.playerId ?? 0], userIds: [claim.userId, ...previous.map((p) => p.id)] }, mod.id);
     });
     return c.json({ ok: true });
   })

@@ -3,8 +3,8 @@
 // safe to run on the live site after people have signed up and mods have made edits.
 //
 //   npm run import:extend                      preview only (writes data/extend-report.md)
-//   npm run import:extend -- --apply           do it (local file)
-//   npm run import:extend -- --apply --yes     do it on a remote (Turso) database
+//   npm run import:extend -- --apply           do it (local.db)
+//   npm run import:extend -- --apply --live --yes   do it on the live database (apps/api/.env)
 //
 // Players are matched to existing ones by name or old name (case-insensitive); anyone not found
 // is created. Check the "new players" list in the report for people who are already on the
@@ -14,14 +14,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { clearCache } from "../../src/cache";
 import { createDb } from "../../src/db/client";
 import { auditLog, hacks, playerAliases, players, records, starHacks, stars } from "../../src/db/schema";
-import { loadEnv } from "../../src/load-env";
 import { eq } from "drizzle-orm";
 import { slugify } from "../../src/slug";
-import { requireConfirmationForRemote } from "../guard";
+import { requireConfirmationForRemote, scriptEnv } from "../guard";
 import { IMPORT_FILE, dataPath, looseKey, siteTier, type ImportFile } from "./common";
 
 const APPLY = process.argv.includes("--apply");
-const env = loadEnv();
+const env = scriptEnv();
 if (APPLY) requireConfirmationForRemote(env.TURSO_DATABASE_URL, "add stars to");
 
 const data = JSON.parse(readFileSync(IMPORT_FILE, "utf8")) as ImportFile;
@@ -140,6 +139,7 @@ try {
               stage: s.stage,
               name: s.name,
               tier: siteTier(s.tier),
+              legacyTier: s.tier,
               description: s.description,
               sourceUrl: s.sourceUrl,
             })),

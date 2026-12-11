@@ -7,13 +7,11 @@
 //   npm run import:raters -- --new-players      also create players for raters the site doesn't know
 //   --gid=123 / --file=x.csv                    another tab, or a CSV you downloaded (as import:sheet)
 //
-// Uses TURSO_DATABASE_URL like the other scripts. To work on local.db while .env names the live
-// database, set it in the shell: TURSO_DATABASE_URL=file:local.db npm run import:raters -- --apply.
-// Writing to a database that isn't a local file also needs --live.
+// Uses local.db, or the live database (apps/api/.env) with --live, like the other scripts.
 import { createClient, type InStatement } from "@libsql/client";
 import { writeFileSync } from "node:fs";
-import { loadEnv } from "../../src/load-env";
 import { clean, dataPath, looseKey, readSheet, slugify } from "./common";
+import { scriptEnv } from "../guard";
 
 const REPORT = dataPath("raters-report.md");
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -71,12 +69,7 @@ for (const s of sheet) bySheetKey.set(keyOf(s.stage, s.name), [...(bySheetKey.ge
 
 // ---------- the site ----------
 
-const env = loadEnv();
-const isLocal = env.TURSO_DATABASE_URL.startsWith("file:");
-if (apply && !isLocal && !flag("live")) {
-  console.error(`${env.TURSO_DATABASE_URL} is the live database. Add --live to write to it, or set TURSO_DATABASE_URL=file:local.db.`);
-  process.exit(1);
-}
+const env = scriptEnv();
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 const zero = (
   await client.execute(

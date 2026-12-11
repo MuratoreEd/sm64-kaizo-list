@@ -10,44 +10,18 @@
 // same stage and name in different hacks are separate stars. Writes data/sheet-report.md.
 import { createClient } from "@libsql/client";
 import { writeFileSync } from "node:fs";
-import { loadEnv } from "../../src/load-env";
-import { clean, dataPath, looseKey, readSheet, similarity, siteTier } from "./common";
+import { tierLabel } from "@kaizo/shared";
+import { dataPath, looseKey, matchSheet, readSheet, sheetRows, similarity, siteTier } from "./common";
+import { scriptEnv } from "../guard";
 
 export const SHEET_NEW_FILE = dataPath("sheet-new.tsv");
 const REPORT = dataPath("sheet-report.md");
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
 
-interface SheetRow {
-  rank: string;
-  stage: string;
-  name: string;
-  course: string;
-  starNo: string;
-  hack: string;
-  rating: number | null;
-}
+const sheet = sheetRows(await readSheet(arg("gid"), arg("file")));
 
-const rows = await readSheet(arg("gid"), arg("file"));
-const headerAt = rows.findIndex((r) => r[0]?.trim() === "Rank" && /level/i.test(r[2] ?? ""));
-if (headerAt < 0) throw new Error('No "Rank, , Level name, Star name, …" header row found in the sheet.');
-const sheet: SheetRow[] = rows
-  .slice(headerAt + 1)
-  .map((r) => {
-    const rating = Number.parseFloat(r[7] ?? "");
-    return {
-      rank: clean(r[0] ?? ""),
-      stage: clean(r[2] ?? ""),
-      name: clean(r[3] ?? ""),
-      course: clean(r[4] ?? ""),
-      starNo: clean(r[5] ?? ""),
-      hack: clean(r[6] ?? ""),
-      rating: Number.isFinite(rating) ? rating : null,
-    };
-  })
-  .filter((s) => s.stage && s.name && s.stage !== "-");
-
-const env = loadEnv();
+const env = scriptEnv();
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 const dbStars = (
   await client.execute(
@@ -57,51 +31,33 @@ const dbStars = (
 ).rows.map((r) => ({
   stage: String(r.stage),
   name: String(r.name),
-  tier: r.tier == null ? null : Number(r.tier),
+  tier: Number(r.tier),
   archived: r.archived_at != null,
   hacks: String(r.hacks ?? ""),
 }));
 client.close();
 
 const keyOf = (stage: string, name: string) => looseKey(`${stage} - ${name}`);
-const hackSet = (h: string) => new Set(h.split("/").map((x) => looseKey(x)).filter(Boolean));
 const label = (s: { stage: string; name: string }) => `${s.stage} - ${s.name}`;
 
-// Group the sheet by star; the same stage/name in different hacks are different stars.
-const groups = new Map<string, SheetRow[]>();
-const sheetDuplicates: string[] = [];
-for (const s of sheet) {
-  const group = groups.get(keyOf(s.stage, s.name)) ?? [];
-  if (group.some((g) => looseKey(g.hack) === looseKey(s.hack))) {
-    sheetDuplicates.push(`#${s.rank} ${label(s)} [${s.hack}]`);
-    continue;
-  }
-  group.push(s);
-  groups.set(keyOf(s.stage, s.name), group);
-}
-
-const matched = new Set<SheetRow>();
+const { pairs, unused: fresh, duplicates } = matchSheet(sheet, dbStars);
+const sheetDuplicates = duplicates.map((s) => `#${s.rank} ${label(s)} [${s.hack}]`);
 const spellingDiffers: string[] = [];
 const tierDiffers: string[] = [];
 const notInSheet: string[] = [];
 for (const d of dbStars) {
-  const group = groups.get(keyOf(d.stage, d.name)) ?? [];
-  const dbHacks = hackSet(d.hacks);
-  const free = group.filter((g) => !matched.has(g));
-  const hit = free.find((g) => dbHacks.has(looseKey(g.hack))) ?? (group.length === 1 ? free[0] : undefined);
+  const hit = pairs.get(d);
   if (!hit) {
-    notInSheet.push(`t${d.tier} ${label(d)} [${d.hacks}]${d.archived ? " (archived)" : ""}`);
+    notInSheet.push(`${tierLabel(d.tier)} ${label(d)} [${d.hacks}]${d.archived ? " (archived)" : ""}`);
     continue;
   }
-  matched.add(hit);
   if (label(hit).toLowerCase() !== label(d).toLowerCase()) spellingDiffers.push(`sheet \`${label(hit)}\`, site \`${label(d)}\``);
-  // The sheet rates on the old decimal scale; compare after converting it.
-  if (hit.rating != null && d.tier != null && siteTier(hit.rating) !== d.tier) {
-    tierDiffers.push(`${label(d)}: site ${d.tier}, sheet ${hit.rating} (tier ${siteTier(hit.rating)})`);
+  // The sheet rates on its decimal scale; compare after converting it to a third.
+  if (hit.rating != null && siteTier(hit.rating) !== d.tier) {
+    tierDiffers.push(`${label(d)}: site ${tierLabel(d.tier)}, sheet ${hit.rating} (${tierLabel(siteTier(hit.rating))})`);
   }
 }
 
-const fresh = sheet.filter((s) => !matched.has(s) && groups.get(keyOf(s.stage, s.name))!.includes(s));
 // Names close to a star already on the site: usually a different star of the same level, but a typo shows up here too.
 const nearMisses = fresh.flatMap((s) => {
   const k = keyOf(s.stage, s.name);
@@ -130,11 +86,11 @@ const report = [
   ``,
   `- ${sheet.length} stars in the sheet, ${dbStars.length} on the site`,
   `- **${fresh.length} new stars** written to \`data/sheet-new.tsv\``,
-  `- ${matched.size} sheet stars are already on the site (left alone)`,
+  `- ${pairs.size} sheet stars are already on the site (left alone)`,
   ``,
   `Next: \`npm run import:scrape\` (finds their clears on the archive), then \`npm run import:extend\`.`,
   ``,
-  list("New stars", "In sheet order, with the sheet's rating (old scale) and the tier it becomes.", fresh.map((s) => `#${s.rank} ${label(s)} [${s.hack}] ${s.rating ?? "?"} → tier ${siteTier(s.rating)}`)),
+  list("New stars", "In sheet order, with the sheet's rating and the third it becomes.", fresh.map((s) => `#${s.rank} ${label(s)} [${s.hack}] ${s.rating ?? "?"} → ${tierLabel(siteTier(s.rating))}`)),
   list("Close to a star already on the site", "Added as new stars. If one is really the same star spelled differently, remove it from sheet-new.tsv.", nearMisses),
   list("Spelled differently on the site", "Treated as the same star.", spellingDiffers),
   list("Listed twice in the sheet", "Same stage, star and hack. Only the first is used.", sheetDuplicates),

@@ -1,4 +1,4 @@
-import { siteHeaderLabel, type AuditEntry } from "@kaizo/shared";
+import { siteHeaderLabel, tierLabel, type AuditEntry } from "@kaizo/shared";
 
 const FIELD: Record<string, string> = {
   stage: "stage",
@@ -41,7 +41,9 @@ function fieldChanges(e: AuditEntry): string {
           ? "moved the header focal point"
           : k === "description" || k === "playerId"
             ? `changed ${FIELD[k]}`
-            : `${FIELD[k]} ${show(before[k])} → ${show(after[k])}`,
+            : k === "tier" && Number.isInteger(before[k] ?? 0) && Number.isInteger(after[k])
+              ? `tier ${before[k] == null ? "—" : tierLabel(before[k] as number)} → ${tierLabel(after[k] as number)}`
+              : `${FIELD[k]} ${show(before[k])} → ${show(after[k])}`,
     )
     .filter((s, i, all) => all.indexOf(s) === i)
     .join(", ");
@@ -83,7 +85,7 @@ export function describe(e: AuditEntry): string {
     case "star.move":
       return `Moved ${String(e.after?.direction ?? "")} among stars with the same tier (old manual order)`;
     case "star.consensus":
-      return `Tier votes moved it from tier ${show(e.before?.tier)} to ${show(e.after?.tier)} (${show(e.after?.votes)} votes)`;
+      return `Tier votes moved it from ${typeof e.before?.tier === "number" ? tierLabel(e.before.tier) : "—"} to ${typeof e.after?.tier === "number" ? tierLabel(e.after.tier) : "—"} (${show(e.after?.votes)} votes)`;
     case "vote.set":
       return `Voted tier ${show(e.after?.pickedTier)}`;
     case "vote.clear":

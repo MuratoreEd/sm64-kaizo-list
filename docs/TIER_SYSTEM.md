@@ -1,5 +1,7 @@
 # Tier system redesign
 
+> **Update 2026-12-10: tiers in thirds.** The half-tier scale below was replaced by the sheet's own whole tiers split into low, mid and high thirds. See [Thirds](#thirds-2026-12-10) at the end; where it and the sections above disagree, it wins.
+
 Status: **built** (migration `0012_tier_votes`; see "Decisions made while building" at the end). The import of easier stars is done. Afterwards the 46 easiest stars (old tier below 0.75) were archived, so that the tier 1 floor is a full-sized group and not a thin tail. They can be restored from the mod Archived page, and each archive is in the audit log. The live list now has **1,264 active stars and 317 players with clears** (2026-12-09). Everything below was checked against that data.
 
 ## Why
@@ -191,3 +193,17 @@ Position becomes derived (tier first, then the neutral order) or goes away. Plac
 - **List page headers:** each list page can have its own picture (mod page "Header images", or "Page header" on the list). Pictures are stored per tier (`site_headers.slot = "tier-N"`), and a page shows the one on its hardest tier that has one, else the list's, so they survive pages regrouping. Mods can upload one or reuse a level's header. Tabs read `t12-22 (106)`.
 - **Order inside a tier:** most clears first, then stage and name.
 - **Recent activity:** tier changes from before the migration (old decimal scale) are left out; changes made by votes say so.
+
+## Thirds (2026-12-10)
+
+Migration `0014_thirds_legacy_tier` and `npm run import:legacy`.
+
+- **Scale.** Tiers are the Google Sheet's whole tiers again. Whole tier N covers sheet ratings N − 0.5 to N + 0.49, cut into thirds: Low N (N−0.5 to N−0.17), Mid N (to N+0.17) and High N (to N+0.49). For example 5.5–5.83 is Low 6, 5.84–6.16 Mid 6 and 6.17–6.49 High 6. `stars.tier` stores one integer step, `3·(N − 1) + third + 1`: Low 1 = 1, Mid 1 = 2, High 1 = 3, Low 2 = 4, … Low 12 = 34. The labels are "Low 6 / Mid 6 / High 6", or "6− / 6 / 6+" where space is tight (`tierLabel`, `tierShort` in `packages/shared`).
+- **Legacy tier.** `stars.legacy_tier` keeps the sheet's decimal rating. `import:legacy` downloads the sorted tab, matches stars as `import:sheet` does (including the renamed stars in `SHEET_NAMES`), sets `legacy_tier` and re-bins `tier` from it (`tierFromRating`), then re-applies votes that weigh enough. It writes `data/legacy-report.md`, which lists the stars the sheet doesn't rate (they keep their tier). The site shows the rating in an optional **Legacy** column (and on star pages), turned on under Account → Settings.
+- **Migration 0014** converts everything already stored on the half-tier scale to the step holding the middle of that half tier, `floor(1.5·t) + 1`: star tiers, picked tiers of votes (stored and in submissions), per-tier header slots and tier changes in the audit log. That keeps a database consistent between deploying and running `import:legacy`.
+- **Points** keep the same curve, measured from the middle of each third: `starValue = 2000 × 1.5625^(tierCenter − 1)`, so Mid 1 = 2,000 and each third is about 1.16× the one below.
+- **Votes, re-scaled to steps.** Distance factor: full weight up to 12 steps (4 whole tiers) below the voter's level and 6 steps (2 whole tiers) above, half to 18 and 12. Span weight: `min(1, √(1.5 / span))`, the same weight per width of bracket as before (one third or two weigh about 1, one whole tier 0.71, two whole tiers 0.5, which is the strong-vote line).
+- **Weight threshold instead of 3 votes.** 486 of the 1,264 active stars have only one or two clears, so "3 counted votes" could never move them. A star now moves once its counted votes weigh **1.4** (two decent votes; no single vote can reach it), or **0.7 per clear** when it has fewer than two clears, so the only person who has cleared a star can still move it with one decent vote (`VOTES.minWeight`, `minWeightPerClear`, `weightNeeded`).
+- **Even splits.** When the weight splits exactly in half between two tiers, the consensus is their middle rounded toward the star's current tier, not the lower of the two.
+- **List pages** are cut at whole tiers: each whole tier is one block, or its thirds are separate blocks once it has over 200 stars. Blocks are grouped greedily toward 100 stars, and a page under 50 joins its smaller neighbour (`groupPages`, `LIST_PAGE`). Tabs and page titles read "T7 – T12", "T5", "T3 – T3+", "T2+" (`pageLabel`); pages over 200 stars get sub-pages. With today's data: T7–T12 (89), T6 (87), T5 (89), T4 (152), T3–T3+ (113), T3− (105), T2+ (109), T2 (111), T2− (99), T1+ (125), T1−–T1 (185).
+- **Settings.** Account → Settings has the theme (dark by default; the site no longer follows the OS) and the Legacy column. Both are kept in the browser (`apps/web/src/settings.ts`); `index.html` applies the theme before the first paint.

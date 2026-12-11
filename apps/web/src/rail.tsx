@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
 import { api } from "./api";
-import { formatHacks, formatTier } from "./format";
+import { formatHacks, formatTier, tierName } from "./format";
 import { heroStyle } from "./headers";
 import { tierStyle } from "./tiers";
 import { youtubeId } from "./video";
@@ -53,18 +53,18 @@ export function StarPreview({ star }: { star: StarSummary }) {
       {/* Only stars with a picture get the picture block; the rest show their rank beside the title. */}
       {picture && (
         <Link to={`/stars/${star.slug}`} className="preview-picture" style={picture} tabIndex={-1} aria-hidden>
-          <span className="preview-rank" title={`Tier ${star.tier}`}>{star.tier}</span>
+          <span className="preview-rank" title={tierName(star.tier)}>{formatTier(star.tier)}</span>
         </Link>
       )}
       <div className="preview-body">
         <h2 className={picture ? undefined : "with-rank"}>
-          {!picture && <span className="preview-rank" title={`Tier ${star.tier}`}>{star.tier}</span>}
+          {!picture && <span className="preview-rank" title={tierName(star.tier)}>{formatTier(star.tier)}</span>}
           <Link to={`/stars/${star.slug}`}>
             <span className="stage">{star.stage}</span> {star.name}
           </Link>
         </h2>
         <p className="preview-facts">
-          <span className="tier-chip">Tier {formatTier(star.tier)}</span>
+          <span className="tier-chip">{tierName(star.tier)}</span>
           <span>{formatHacks(star.hacks)}</span>
           {star.anchor && <span className="anchor-badge">anchor</span>}
           {star.points !== null && <span>{formatPoints(star.points)} pts</span>}
@@ -134,16 +134,16 @@ function ActivityLine({ item }: { item: ActivityItem }) {
     case "star":
       return (
         <>
-          New on the list: <StarRef star={item.star} /> at tier {formatTier(item.star.tier)}
+          New on the list: <StarRef star={item.star} /> at {tierName(item.star.tier)}
         </>
       );
     case "tier": {
       const up = item.to > item.from;
       return (
         <>
-          <StarRef star={item.star} /> {up ? "moved up" : "moved down"} to tier {formatTier(item.to)}{" "}
+          <StarRef star={item.star} /> {up ? "moved up" : "moved down"} to {tierName(item.to)}{" "}
           <span className="muted">
-            (was {formatTier(item.from)}
+            (was {tierName(item.from)}
             {item.byVotes ? ", by votes" : ""})
           </span>
         </>
@@ -172,7 +172,7 @@ export function RecentActivity() {
         <ol className="plain activity-list">
           {query.data.map((item, i) => (
             <li key={i} className={`activity-${item.kind}`} style={tierStyle(item.star.tier)}>
-              <span className="tier-num" title={`Tier ${formatTier(item.star.tier)}`}>
+              <span className="tier-num" title={tierName(item.star.tier)}>
                 {formatTier(item.star.tier)}
               </span>
               <p>

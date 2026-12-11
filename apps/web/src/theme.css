@@ -29,24 +29,22 @@
   font-family: "Atkinson Hyperlegible", "Noto Sans JP", system-ui, sans-serif;
   line-height: 1.5;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0c1020;
-    --surface: #141a2e;
-    --fg: #eef1f8;
-    --muted: #a4adc4;
-    --line: #263049;
-    --row: #182036;
-    --accent: #ffd966;
-    --bar-alpha: 17%;
-    --rank-mix: white;
-    --rank-amount: 30%;
-  }
+:root:not([data-theme="light"]) {
+  --bg: #0c1020;
+  --surface: #141a2e;
+  --fg: #eef1f8;
+  --muted: #a4adc4;
+  --line: #263049;
+  --row: #182036;
+  --accent: #ffd966;
+  --bar-alpha: 17%;
+  --rank-mix: white;
+  --rank-amount: 30%;
 }
 
 /* ---------- page texture: flat-shaded low-poly night (generated tile), shown where the level slideshow isn't ---------- */
 :root { --tile: url("/textures/haze.svg"); }
-@media (prefers-color-scheme: dark) { :root { --tile: url("/textures/night.svg"); } }
+:root:not([data-theme="light"]) { --tile: url("/textures/night.svg"); }
 :root body {
   position: relative; z-index: 0;
   background: var(--tile) 0 0 / 720px 720px repeat, var(--bg);
@@ -73,11 +71,9 @@
 }
 :root .brand:hover { text-decoration: none; }
 /* on the light page the gold logo washes out, so it turns indigo with a gold extrusion */
-@media not (prefers-color-scheme: dark) {
-  :root .brand {
-    background: none; color: #141a2a;
-    filter: drop-shadow(0 1px 0 #ffcf33) drop-shadow(0 1px 0 #e0a400) drop-shadow(0 1px 0 #9a5d00);
-  }
+:root[data-theme="light"] .brand {
+  background: none; color: #141a2a;
+  filter: drop-shadow(0 1px 0 #ffcf33) drop-shadow(0 1px 0 #e0a400) drop-shadow(0 1px 0 #9a5d00);
 }
 :root nav { gap: 0.25rem; flex-wrap: wrap; }
 :root nav a { color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 4px; }
@@ -172,8 +168,8 @@
 :root .tab.active { background: var(--gold); color: #141a2a; font-weight: 700; }
 :root .tab.active .muted { color: rgb(20 26 42 / 0.7); }
 :root .tab:active:not(:disabled) { transform: none; box-shadow: none; }
-:root main > .tabs .tab { color: var(--muted); }
-:root main > .tabs .tab.active { color: #141a2a; }
+:root main > .tabs .tab, :root .narrow > .tabs .tab { color: var(--muted); }
+:root main > .tabs .tab.active, :root .narrow > .tabs .tab.active { color: #141a2a; }
 
 /* ---------- the list ---------- */
 :root table.list th {
@@ -533,10 +529,8 @@ table.votes tr.muted td { opacity: 0.65; }
 :root .hero a.tab.active { color: #141a2a; }
 
 /* light theme: tier numerals and tier underlines use the tier colour darkened to read on the pale page */
-@media not (prefers-color-scheme: dark) {
-  :root .tier-numeral { color: var(--tc-light, var(--tc)); }
-  :root table.list tr.tier-row td { border-bottom-color: color-mix(in srgb, var(--tc-light, var(--tc)) 75%, transparent); }
-}
+:root[data-theme="light"] .tier-numeral { color: var(--tc-light, var(--tc)); }
+:root[data-theme="light"] table.list tr.tier-row td { border-bottom-color: color-mix(in srgb, var(--tc-light, var(--tc)) 75%, transparent); }
 
 /* ---------- list layout: headers that stay, numbers beside the names ---------- */
 :root table.stars thead th {
@@ -575,10 +569,8 @@ table.votes tr.muted td { opacity: 0.65; }
 /* the tab labels name their tiers in full ("Tiers 12–22 · 106"); tighter sides keep all ten on one row on a laptop */
 :root .hero .tab { padding-inline: 0.7rem; }
 /* gold reads at about 1.4:1 on the light page; ink keeps the focus ring visible there. The hero stays dark, so it keeps gold. */
-@media not (prefers-color-scheme: dark) {
-  :root :focus-visible { outline-color: #141a2a; }
-  :root .hero :focus-visible { outline-color: var(--gold); }
-}
+:root[data-theme="light"] :focus-visible { outline-color: #141a2a; }
+:root[data-theme="light"] .hero :focus-visible { outline-color: var(--gold); }
 
 /* ---------- re-critique fixes ---------- */
 /* the badge is a link inside the table, so it must outrank the table's link colour to keep its chip ink */

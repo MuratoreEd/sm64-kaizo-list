@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { type AnySQLiteColumn, index, integer, primaryKey, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import type { NewStarProposal, TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
@@ -16,8 +16,10 @@ export const hacks = sqliteTable("hacks", {
 });
 
 /**
- * One entry on the list. `tier` is a whole number from 1 (the floor) up; stars in one tier are ties.
- * Votes (tier_votes) move the tier unless a mod locked it.
+ * One entry on the list. `tier` is a step on the thirds scale (Low 1 = 1, Mid 1 = 2, High 1 = 3, Low 2 =
+ * 4…; see tierLabel in packages/shared); stars in one step are ties. Votes (tier_votes) move the tier
+ * unless a mod locked it. `legacy_tier` is the star's rating in the Google Sheet (decimal, e.g. 6.35),
+ * set by `npm run import:legacy`; null for stars the sheet doesn't have.
  */
 export const stars = sqliteTable(
   "stars",
@@ -27,6 +29,7 @@ export const stars = sqliteTable(
     stage: text("stage").notNull(),
     name: text("name").notNull(),
     tier: integer("tier").notNull().default(1),
+    legacyTier: real("legacy_tier"),
     /** Votes are still stored for a locked star but don't move it (anchors, mod decisions). */
     tierLocked: integer("tier_locked", { mode: "boolean" }).notNull().default(false),
     /** A well-known star that shows voters what its tier feels like. */

@@ -1,4 +1,4 @@
-import { compareStars, hasRole, starValue, type HackSummary, type StarDetail, type StarSummary, type TierVote } from "@kaizo/shared";
+import { compareStars, hasRole, starValue, weightNeeded, type HackSummary, type StarDetail, type StarSummary, type TierVote } from "@kaizo/shared";
 import { and, count, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
@@ -72,6 +72,7 @@ function withDetails(rows: StarRow[], hacksByStar: Map<number, HackSummary[]>, c
     stage: s.stage,
     name: s.name,
     tier: s.tier,
+    legacyTier: s.legacyTier,
     hacks: hacksByStar.get(s.id) ?? [],
     clearCount: clears.get(s.id) ?? 0,
     points: s.archivedAt ? null : starValue(s.tier),
@@ -194,7 +195,7 @@ export const starsRoute = new Hono<AppEnv>()
       sourceUrl: star.sourceUrl,
       headerImage: header ? headerImage(c, header.imageId, header.key, header.focusX, header.focusY) : null,
       levelStarCount: list.filter((s) => levelKey(s.stage, s.hacks.map((h) => h.id)) === level).length,
-      votes: votes[star.id] ?? { count: 0, consensus: null },
+      votes: votes[star.id] ?? { count: 0, weight: 0, needed: weightNeeded(summary.clearCount), consensus: null },
       records: recs.map(({ record, player }) => ({
         id: record.id,
         videoUrl: record.videoUrl,

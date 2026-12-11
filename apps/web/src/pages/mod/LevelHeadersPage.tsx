@@ -5,6 +5,7 @@ import { Link, useSearchParams } from "react-router";
 import { api } from "../../api";
 import { RequireRole } from "../../auth";
 import { QueryView } from "../../components";
+import { formatTier } from "../../format";
 import { heroStyle } from "../../headers";
 import { HeaderImageEditor } from "../../mod/HeaderImageEditor";
 import { useEdit } from "../../mod/useEdit";
@@ -133,7 +134,7 @@ function LevelCard({ level }: { level: LevelEntry }) {
               <span key={s.id}>
                 {i > 0 && " · "}
                 <Link to={`/stars/${s.slug}`}>
-                  T{s.tier} {s.name}
+                  {formatTier(s.tier)} {s.name}
                 </Link>
               </span>
             ))}

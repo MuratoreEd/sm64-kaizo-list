@@ -27,11 +27,11 @@ npm run import:load
 Into Turso (the live site). This **replaces all list data**, so it needs `--yes`:
 
 ```powershell
-npm run import:load -- --yes
+npm run import:load -- --live --yes
 ```
 
-> Scripts use `apps/api/.env` if it exists, which points at Turso. To run one against the local file instead,
-> prefix it in Git Bash with `TURSO_DATABASE_URL=file:local.db`. (`npm run dev` always uses `local.db`; refresh it
+> Scripts use the local file `apps/api/local.db` unless you pass `--live`, which uses the database in
+> `apps/api/.env` (Turso). To use another local file, prefix it in Git Bash with `TURSO_DATABASE_URL=file:other.db`. (`npm run dev` always uses `local.db`; refresh it
 > from the live site with `npm run db:pull`. `npm run dev:live` runs the local site against Turso.)
 
 ## overrides.json
@@ -84,10 +84,10 @@ That's a preview: it writes `extend-report.md` (new stars, new players) and chan
 players for people already on the list under another name. Then:
 
 ```powershell
-npm run import:extend -- --apply --yes
+npm run import:extend -- --apply --live --yes
 ```
 
-(`--yes` is needed for Turso; a local `file:` database only needs `--apply`.) Re-running is harmless:
+(`--live --yes` writes to Turso; without them it writes to local.db.) Re-running is harmless:
 stars already there are skipped. On the site the list is split by position into Main (#1–120),
 Extended (#121–240) and Ultra Extended (#241+), set in `LIST_SECTIONS` in `packages/shared`.
 
@@ -100,7 +100,8 @@ that the site doesn't:
 npm run import:sheet
 ```
 
-This downloads the sorted tab, compares it with the database, and writes the stars the site doesn't have
+This downloads the sorted tab, compares it with the database (local.db; add `-- --live` to compare with the
+live site), and writes the stars the site doesn't have
 yet to `sheet-new.tsv` (same columns as `top 120-360.txt`, with the sheet's rating as the tier), plus
 `sheet-report.md`. Matching ignores case, punctuation and accents. A star with the same stage and name in a
 different hack counts as a different star. Nothing on the site is changed, including tiers that differ
@@ -108,3 +109,15 @@ from the sheet (the report lists those). Pass `--gid=<number>` to use another ta
 
 Then run `import:scrape` (it reads `sheet-new.tsv` after the other two files and finds clears on the
 archive), and `import:extend` as above.
+
+## Legacy tiers (the sheet's ratings, in thirds)
+
+```powershell
+npm run import:legacy
+```
+
+Downloads the sheet's sorted tab, gives every star it rates that rating as its legacy tier, and re-bins the star
+into the low, mid or high third of its whole tier (docs/TIER_SYSTEM.md, "Thirds"). A dry run writes
+`legacy-report.md`, which lists the stars the sheet doesn't rate. `-- --apply` writes it to local.db; add
+`--live --yes` for Turso. Re-running it resets rated stars to the sheet's tier, so mod edits to them are lost.
+Stars named differently on the site and in the sheet go in `SHEET_NAMES` in `apps/api/scripts/import/common.ts`.

@@ -1,27 +1,29 @@
+import { TIER_STEPS, tierCenter } from "@kaizo/shared";
 import type { CSSProperties } from "react";
 
 /**
- * Tier of the hardest star on the list; the row bars and the difficulty scale are measured against it.
- * The scale has no fixed top, so this follows the loaded list (setTopTier); 22 until then.
+ * Tier step of the hardest star on the list; the row bars and the difficulty scale are measured
+ * against it. The scale has no fixed top, so this follows the loaded list (setTopTier); Low 12 until then.
  */
-let topTier = 22;
+let topTier = 34;
 
 /**
- * Difficulty relative to the top tier. Difficulty doubles every 4 tiers (two old half-tiers each),
- * so 1 at the top tier, ½ four tiers below, ¼ eight below.
+ * Difficulty relative to the top tier. Difficulty about doubles every 2 whole tiers (6 steps), so 1 at
+ * the top tier, ½ two whole tiers below, ¼ four below.
  */
-export const difficulty = (tier: number | null) => (tier == null ? 0 : Math.min(1, 2 ** ((tier - topTier) / 4)));
+export const difficulty = (tier: number | null) => (tier == null ? 0 : Math.min(1, 2 ** ((tier - topTier) / (2 * TIER_STEPS))));
 
 /**
  * Each tier's colour: a sweep right round the colour wheel that heats up as it climbs. The easy tiers
  * are quiet (dusty sage, then green, teal, sky); the middle turns electric (blue, violet, magenta);
  * the hard tiers burn (crimson, red, orange) up to gold, and the hardest go white-hot. Chroma rises
  * with the tier too, so easy stars look calm and hard ones loud. Points are [tier, lightness,
- * chroma, hue] in OKLCH; tiers between points are interpolated, about 15–20° of hue apart, so
- * neighbours are easy to tell apart.
+ * chroma, hue] in OKLCH, keyed by half tiers (1 = sheet rating 1.0, 2 = 1.5, … 23 = 12.0); a tier step
+ * takes the colour at the middle of its third, so the three thirds of a whole tier are close cousins
+ * and whole tiers are about 25–40° of hue apart.
  *
- * Past the last point the scale goes "beyond white-hot": pale, glowing colours whose hue jumps on
- * by 47° a tier, so whatever new top tier appears gets a colour no other tier has.
+ * Past the last point the scale goes "beyond white-hot": pale, glowing colours whose hue moves on
+ * by 47° every half tier, so whatever new top tier appears gets a colour no other tier has.
  */
 const RAMP: [tier: number, l: number, c: number, h: number][] = [
   [1, 0.7, 0.045, 150],
@@ -39,8 +41,8 @@ const RAMP: [tier: number, l: number, c: number, h: number][] = [
 ];
 const BEYOND = { l: 0.9, c: 0.13, step: 47 };
 
-function tierLch(tier: number): [number, number, number] {
-  const t = Math.max(RAMP[0]![0], tier);
+function tierLch(step: number): [number, number, number] {
+  const t = Math.max(RAMP[0]![0], 2 * tierCenter(step) - 1);
   const last = RAMP[RAMP.length - 1]!;
   if (t > last[0]) return [BEYOND.l, BEYOND.c, (last[3] + BEYOND.step * (t - last[0])) % 360];
   const i = RAMP.findIndex((p) => p[0] >= t);

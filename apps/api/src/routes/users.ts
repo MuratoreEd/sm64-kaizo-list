@@ -8,6 +8,7 @@ import { requireRole } from "../auth/session";
 import type { Db } from "../db/client";
 import { players, userIdentities, users } from "../db/schema";
 import { fail, intParam, jsonBody } from "../http";
+import { recount } from "../votes";
 
 async function summarize(db: Db, ids: number[]): Promise<UserSummary[]> {
   if (!ids.length) return [];
@@ -83,8 +84,12 @@ export const usersRoute = new Hono<AppEnv>()
         if (owner && owner.id !== id) fail(409, `That player is already linked to ${owner.displayName}. Unlink them first.`);
       }
       if (playerId !== target.playerId) {
-        await db.update(users).set({ playerId }).where(eq(users.id, id));
-        await logAction(db, actor.id, playerId ? "user.link_player" : "user.unlink_player", { type: "user", id }, { playerId: target.playerId }, { playerId });
+        await db.transaction(async (tx) => {
+          await tx.update(users).set({ playerId }).where(eq(users.id, id));
+          await logAction(tx, actor.id, playerId ? "user.link_player" : "user.unlink_player", { type: "user", id }, { playerId: target.playerId }, { playerId });
+          // The account's votes now count (or stop counting) with another player's clears.
+          await recount(tx, { playerIds: [playerId ?? 0, target.playerId ?? 0], userIds: [id] }, actor.id);
+        });
       }
     }
 

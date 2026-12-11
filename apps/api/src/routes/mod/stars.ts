@@ -9,6 +9,7 @@ import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { parsePlacement } from "../../images/headers";
 import { applyLevelHeader, loadLevelHeader, starLevel } from "../../levels";
 import { uniqueSlug } from "../../slug";
+import { recount } from "../../votes";
 import { bool, diff, text, tier, url, type Tx } from "./common";
 
 /** Editable star fields as stored in the audit log. `hacks` is a sorted list of abbreviations. */
@@ -158,6 +159,9 @@ export const modStarsRoute = new Hono<AppEnv>()
     await db.transaction(async (tx) => {
       await applyStarFields(tx, starId, after, actor.id);
       await logAction(tx, actor.id, "star.update", { type: "star", id: starId }, before, after);
+      // A new tier changes the spans of votes bracketed by this star and its clearers' skill levels.
+      // The star itself stays where the mod put it until its next vote.
+      if ("tier" in after) await recount(tx, { movedStarIds: [starId], skipStarIds: [starId] }, actor.id);
     });
     return c.json({ ok: true, changed: true });
   })
@@ -193,6 +197,8 @@ export const modStarsRoute = new Hono<AppEnv>()
     await db.transaction(async (tx) => {
       await setArchived(tx, starId, true);
       await logAction(tx, actor.id, "star.archive", { type: "star", id: starId }, { archived: false, tier: s.tier }, { archived: true });
+      // Its clears stop counting toward skill levels.
+      await recount(tx, { movedStarIds: [starId], skipStarIds: [starId] }, actor.id);
     });
     return c.json({ ok: true });
   })
@@ -207,6 +213,7 @@ export const modStarsRoute = new Hono<AppEnv>()
     await db.transaction(async (tx) => {
       await setArchived(tx, starId, false);
       await logAction(tx, actor.id, "star.restore", { type: "star", id: starId }, { archived: true }, { archived: false });
+      await recount(tx, { movedStarIds: [starId] }, actor.id);
     });
     return c.json({ ok: true });
   });

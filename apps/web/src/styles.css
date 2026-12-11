@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --bg: #fafafa;
   --fg: #1a1a1a;
   --muted: #6b6b6b;
@@ -9,15 +9,14 @@
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   line-height: 1.5;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #121212;
-    --fg: #e8e8e8;
-    --muted: #9a9a9a;
-    --line: #2c2c2c;
-    --accent: #ff6b5b;
-    --row: #1b1b1b;
-  }
+:root[data-theme="light"] { color-scheme: light; }
+:root:not([data-theme="light"]) {
+  --bg: #121212;
+  --fg: #e8e8e8;
+  --muted: #9a9a9a;
+  --line: #2c2c2c;
+  --accent: #ff6b5b;
+  --row: #1b1b1b;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); }
@@ -102,7 +101,7 @@ button.link-button { background: none; border: none; padding: 0; color: var(--ac
 .edit-form label { display: flex; flex-direction: column; gap: 0.25rem; }
 /* a checkbox sits before its text, on the same line */
 .edit-form label.check, label.check { display: flex; flex-direction: row; align-items: baseline; gap: 0.5rem; }
-label.check input[type="checkbox"] { width: auto; flex: none; margin: 0; }
+label.check input[type="checkbox"], label.check input[type="radio"] { width: auto; flex: none; margin: 0; }
 .edit-form input:not([type="date"]) { width: 100%; }
 .edit-form .row input { width: auto; flex: 1 1 12rem; }
 .chip { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }

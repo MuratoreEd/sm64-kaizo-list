@@ -6,6 +6,7 @@ import { logAction } from "../../audit";
 import { claimRequests, playerAliases, players, records, users } from "../../db/schema";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { uniqueSlug } from "../../slug";
+import { recount } from "../../votes";
 import { diff, id, text, type Tx } from "./common";
 
 export async function createPlayer(tx: Tx, actorId: number, displayName: string, country: string | null) {
@@ -66,8 +67,12 @@ export const modPlayersRoute = new Hono<AppEnv>()
     if (account?.id === actor.id) fail(400, "You can't ban yourself");
     if (account && hasRole(account.role, "mod") && !hasRole(actor.role, "admin")) fail(403, "Only an admin can ban a mod's player");
     const bannedAt = nowIso();
-    await db.update(players).set({ bannedAt, banReason: reason, bannedBy: actor.id }).where(eq(players.id, playerId));
-    await logAction(db, actor.id, "player.ban", { type: "player", id: playerId }, undefined, { reason });
+    await db.transaction(async (tx) => {
+      await tx.update(players).set({ bannedAt, banReason: reason, bannedBy: actor.id }).where(eq(players.id, playerId));
+      await logAction(tx, actor.id, "player.ban", { type: "player", id: playerId }, undefined, { reason });
+      // A banned player's votes and clears stop counting.
+      await recount(tx, { playerIds: [playerId] }, actor.id);
+    });
     return c.json({ ok: true });
   })
 
@@ -78,8 +83,11 @@ export const modPlayersRoute = new Hono<AppEnv>()
     const [p] = await db.select().from(players).where(eq(players.id, playerId));
     if (!p) fail(404, "Player not found");
     if (!p.bannedAt) fail(409, "That player isn't banned");
-    await db.update(players).set({ bannedAt: null, banReason: null, bannedBy: null }).where(eq(players.id, playerId));
-    await logAction(db, actor.id, "player.unban", { type: "player", id: playerId }, { reason: p.banReason, bannedAt: p.bannedAt }, undefined);
+    await db.transaction(async (tx) => {
+      await tx.update(players).set({ bannedAt: null, banReason: null, bannedBy: null }).where(eq(players.id, playerId));
+      await logAction(tx, actor.id, "player.unban", { type: "player", id: playerId }, { reason: p.banReason, bannedAt: p.bannedAt }, undefined);
+      await recount(tx, { playerIds: [playerId] }, actor.id);
+    });
     return c.json({ ok: true });
   })
 
@@ -184,6 +192,8 @@ export const modPlayersRoute = new Hono<AppEnv>()
         { source, sourceAliases, sourceRecords, droppedRecords },
         { intoPlayerId: targetId, intoName: target.displayName },
       );
+      // The merged player's clears and votes now count together.
+      await recount(tx, { playerIds: [targetId] }, actor.id);
     });
     return c.json({ ok: true, slug: target.slug });
   });

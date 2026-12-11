@@ -1,7 +1,21 @@
-import type { IdentityProvider, PlayerSummary } from "@kaizo/shared";
+import { tierLabel, tierRange, type IdentityProvider, type PlayerSummary } from "@kaizo/shared";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
 import { api } from "./api";
+
+/** Picks a tier step, hardest first ("High 12" … "Low 1"), up to a few steps past the hardest on the list. */
+export function TierSelect({ value, onChange }: { value: string; onChange: (tier: string) => void }) {
+  const top = Math.max(36, (Number(value) || 1) + 3);
+  return (
+    <select value={value} onChange={(e) => onChange(e.target.value)} required>
+      {tierRange(1, top).map((t) => (
+        <option key={t} value={t}>
+          {tierLabel(t)}
+        </option>
+      ))}
+    </select>
+  );
+}
 
 /** Renders loading / error states for a query, then `children(data)`. */
 export function QueryView<T>({ query, children }: { query: UseQueryResult<T>; children: (data: T) => ReactNode }) {

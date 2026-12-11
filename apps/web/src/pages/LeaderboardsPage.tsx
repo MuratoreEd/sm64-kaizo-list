@@ -1,10 +1,11 @@
-import { formatPoints, POINTS, starValue } from "@kaizo/shared";
+import { formatPoints, POINTS, starValue, TIER_STEPS, tierFromRating } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { QueryView } from "../components";
+import { formatTier, tierName } from "../format";
 import { shareStyle, tierStyle } from "../tiers";
 import { heroStyle } from "../headers";
 
@@ -50,8 +51,8 @@ export function LeaderboardsPage() {
                     <td className="num">{e.clears}</td>
                     <td className="hack hide-narrow">
                       <Link to={`/stars/${e.hardest.slug}`}>
-                        <span className="tier-num" style={tierStyle(e.hardest.tier)}>
-                          {e.hardest.tier}
+                        <span className="tier-num" style={tierStyle(e.hardest.tier)} title={tierName(e.hardest.tier)}>
+                          {formatTier(e.hardest.tier)}
                         </span>{" "}
                         {e.hardest.stage} – {e.hardest.name}
                       </Link>
@@ -73,8 +74,9 @@ function HowPointsWork() {
     <details className="card how-points">
       <summary>How points work</summary>
       <p>
-        Every star is worth points by its tier: {formatPoints(POINTS.base)} for tier 1, and {POINTS.multiplier}× more for each tier up, so about
-        2.4× every four tiers. Stars in the same tier are worth the same.
+        Every star is worth points by its tier: {formatPoints(POINTS.base)} for Mid 1, and {POINTS.perTier}× more for each whole tier up, so about
+        2.4× every two tiers. Each third (low, mid, high) is about {(POINTS.perTier ** (1 / TIER_STEPS)).toFixed(2)}× the one below. Stars in the same
+        third are worth the same.
       </p>
       <p>
         A player’s score takes their clears from the most valuable down. The first counts in full, the next {POINTS.decay}× as much, the next{" "}
@@ -89,10 +91,12 @@ function HowPointsWork() {
           </tr>
         </thead>
         <tbody>
-          {[1, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25].map((t) => (
+          {[1, 2, 3, 4, 6, 8, 10, 12].map((t) => tierFromRating(t)).map((t) => (
             <tr key={t} style={tierStyle(t)}>
               <td className="num">
-                <span className="tier-num">{t}</span>
+                <span className="tier-num" title={tierName(t)}>
+                  {formatTier(t)}
+                </span>
               </td>
               <td className="num">{formatPoints(starValue(t))}</td>
             </tr>

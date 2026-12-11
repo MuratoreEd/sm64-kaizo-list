@@ -1,13 +1,14 @@
 import type { IdentityProvider, Me, PlayerSummary } from "@kaizo/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useSearchParams } from "react-router";
 import { api, authUrls, getToken } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../components";
 import { useClaimSuggestions } from "../ClaimPrompt";
 import { formatTier } from "../format";
 import { useEdit } from "../mod/useEdit";
+import { updateSettings, useSettings } from "../settings";
 
 const ALL_PROVIDERS: IdentityProvider[] = ["discord", "google"];
 
@@ -39,6 +40,8 @@ function Account() {
 
   const user = me!;
   const linked = new Set(user.identities.map((i) => i.provider));
+  const [params, setParams] = useSearchParams();
+  const tab = params.get("tab") === "settings" ? "settings" : "profile";
 
   return (
     <div className="narrow">
@@ -48,6 +51,27 @@ function Account() {
         {user.role !== "user" && <span className="badge">{user.role}</span>}
       </h1>
 
+      <div className="tabs" role="tablist" aria-label="Account">
+        {(["profile", "settings"] as const).map((t) => (
+          <button
+            key={t}
+            role="tab"
+            id={`account-tab-${t}`}
+            aria-selected={tab === t}
+            aria-controls="account-panel"
+            className={tab === t ? "tab active" : "tab"}
+            onClick={() => setParams(t === "profile" ? {} : { tab: t }, { replace: true })}
+          >
+            {t === "profile" ? "Profile" : "Settings"}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id="account-panel" aria-labelledby={`account-tab-${tab}`} className="stack">
+      {tab === "settings" ? (
+        <SettingsPanel />
+      ) : (
+      <>
       <section className="card">
         <h2>Display name</h2>
         <form
@@ -112,7 +136,41 @@ function Account() {
           Log out
         </button>
       </p>
+      </>
+      )}
+      </div>
     </div>
+  );
+}
+
+/** Display settings. They're kept in this browser, so they apply on this device only. */
+function SettingsPanel() {
+  const settings = useSettings();
+  return (
+    <>
+      <section className="card">
+        <h2>Theme</h2>
+        <div className="row" role="radiogroup" aria-label="Theme">
+          {(["dark", "light"] as const).map((t) => (
+            <label key={t} className="check">
+              <input type="radio" name="theme" checked={settings.theme === t} onChange={() => updateSettings({ theme: t })} />
+              {t === "dark" ? "Dark" : "Light"}
+            </label>
+          ))}
+        </div>
+      </section>
+      <section className="card">
+        <h2>List</h2>
+        <label className="check">
+          <input type="checkbox" checked={settings.legacyColumn} onChange={(e) => updateSettings({ legacyColumn: e.target.checked })} />
+          Show the legacy rating column
+        </label>
+        <p className="muted small-inline">
+          Each star’s rating in the community Google Sheet (for example 6.35), from before tiers were split into thirds. It also shows on star pages.
+        </p>
+      </section>
+      <p className="muted small-inline">Settings are saved in this browser.</p>
+    </>
   );
 }
 

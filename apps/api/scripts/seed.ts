@@ -1,13 +1,13 @@
-// Fills a LOCAL database with a small FAKE dataset for development without network access.
+// Fills a LOCAL database with a small FAKE dataset for development without network access (local.db
+// unless --live --yes, which you should never want).
 // Real data comes from `npm run import:scrape` + `npm run import:load`.
 import { createClient } from "@libsql/client";
 import { clearCache } from "../src/cache";
 import { createDb } from "../src/db/client";
 import { hacks, playerAliases, players, records, starHacks, stars } from "../src/db/schema";
-import { loadEnv } from "../src/load-env";
-import { requireConfirmationForRemote } from "./guard";
+import { requireConfirmationForRemote, scriptEnv } from "./guard";
 
-const env = loadEnv();
+const env = scriptEnv();
 requireConfirmationForRemote(env.TURSO_DATABASE_URL, "seed (and wipe)");
 const client = createClient({ url: env.TURSO_DATABASE_URL, authToken: env.TURSO_AUTH_TOKEN });
 const db = createDb(client);

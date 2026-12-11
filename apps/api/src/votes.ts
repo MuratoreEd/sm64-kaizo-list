@@ -6,12 +6,13 @@ import {
   consensusTier,
   skillLevel,
   voteWeight,
+  weightNeeded,
   type StarVotesForReview,
   type TierVote,
   type TierVoteInput,
   type VoteSummary,
 } from "@kaizo/shared";
-import { and, eq, inArray, isNull, max, sql } from "drizzle-orm";
+import { and, count, eq, inArray, isNull, max, or, sql } from "drizzle-orm";
 import type { Context } from "hono";
 import type { AppEnv } from "./app";
 import { logAction } from "./audit";
@@ -65,11 +66,26 @@ async function loadSkills(db: Tx, playerIds: number[]) {
   return out;
 }
 
+/** Approved clears of each star by players who aren't banned. */
+async function loadClearCounts(db: Tx, starIds: number[]): Promise<Map<number, number>> {
+  if (!starIds.length) return new Map();
+  const rows = await db
+    .select({ starId: records.starId, n: count() })
+    .from(records)
+    .innerJoin(players, eq(records.playerId, players.id))
+    .where(and(inArray(records.starId, [...new Set(starIds)]), eq(records.status, "approved"), isNull(players.bannedAt)))
+    .groupBy(records.starId);
+  return new Map(rows.map((r) => [r.starId, r.n]));
+}
+
 export interface Evaluated {
   star: VoteStarRow;
   consensus: number | null;
   /** Votes that count: the voter has an approved clear of the star and isn't banned. */
   counted: number;
+  /** Total weight of the counted votes, and what the star needs before they move it (weightNeeded). */
+  weight: number;
+  needed: number;
   flagged: boolean;
   votes: StarVotesForReview["votes"];
 }
@@ -96,17 +112,18 @@ export async function evaluateStars(db: Tx, starIds: number[] | null): Promise<M
     .where(starIds ? inArray(tierVotes.starId, [...new Set(starIds)]) : undefined);
   if (!rows.length) return out;
 
-  const [starMap, skills, top] = await Promise.all([
+  const [starMap, skills, top, clearCounts] = await Promise.all([
     loadStars(db, rows.flatMap((r) => [r.vote.starId, r.vote.lowerStarId, r.vote.upperStarId].filter((x): x is number => x !== null))),
     loadSkills(db, rows.flatMap((r) => (r.playerId ? [r.playerId] : []))),
     topTier(db),
+    loadClearCounts(db, rows.map((r) => r.vote.starId)),
   ]);
 
   for (const r of rows) {
     const star = starMap.get(r.vote.starId);
     if (!star) continue;
     let e = out.get(star.id);
-    if (!e) out.set(star.id, (e = { star, consensus: null, counted: 0, flagged: false, votes: [] }));
+    if (!e) out.set(star.id, (e = { star, consensus: null, counted: 0, weight: 0, needed: weightNeeded(clearCounts.get(star.id) ?? 0), flagged: false, votes: [] }));
     const lower = r.vote.lowerStarId === null ? null : (starMap.get(r.vote.lowerStarId) ?? null);
     const upper = r.vote.upperStarId === null ? null : (starMap.get(r.vote.upperStarId) ?? null);
     const { lo, hi } = bracketRange(lower?.tier ?? null, upper?.tier ?? null, top);
@@ -130,7 +147,8 @@ export async function evaluateStars(db: Tx, starIds: number[] | null): Promise<M
   for (const e of out.values()) {
     const counted = e.votes.filter((v) => v.counted);
     e.counted = counted.length;
-    e.consensus = consensusTier(counted.map((v) => ({ tier: v.pickedTier, weight: v.weight })));
+    e.weight = counted.reduce((sum, v) => sum + v.weight, 0);
+    e.consensus = consensusTier(counted.map((v) => ({ tier: v.pickedTier, weight: v.weight })), e.star.tier);
     const strong = counted.filter((v) => v.strong);
     e.flagged = strong.some((a, i) => strong.slice(i + 1).some((b) => a.hi < b.lo || b.hi < a.lo));
     e.votes.sort((a, b) => Number(b.counted) - Number(a.counted) || b.weight - a.weight);
@@ -156,38 +174,78 @@ export async function describeVote(db: Tx, v: Pick<TierVoteInput, "lowerStarId" 
 export function voteSummaries(c: Context<AppEnv>): Promise<Record<number, VoteSummary>> {
   return cached(c, "vote-summaries", async () => {
     const all = await evaluateStars(c.var.db, null);
-    return Object.fromEntries([...all].map(([id, e]) => [id, { count: e.counted, consensus: e.consensus }]));
+    return Object.fromEntries([...all].map(([id, e]) => [id, { count: e.counted, weight: e.weight, needed: e.needed, consensus: e.consensus }]));
   });
 }
 
 /**
  * Moves stars to their consensus tier where it differs, unless the tier is locked, the star is
- * archived, or fewer than VOTES.minVotes votes count. Logged as star.consensus.
+ * archived, or the counted votes weigh less than the star needs (weightNeeded). Logged as star.consensus.
  */
 export async function applyConsensus(tx: Tx, starIds: number[], actorId: number | null) {
   const evaluated = await evaluateStars(tx, starIds);
   for (const e of evaluated.values()) {
     const s = e.star;
-    if (s.archivedAt || s.tierLocked || e.counted < VOTES.minVotes || e.consensus === null || e.consensus === s.tier) continue;
+    if (s.archivedAt || s.tierLocked || e.weight < e.needed - 1e-9 || e.consensus === null || e.consensus === s.tier) continue;
     await tx.update(stars).set({ tier: e.consensus, updatedAt: sql`(CURRENT_TIMESTAMP)` }).where(eq(stars.id, s.id));
-    await logAction(tx, actorId, "star.consensus", { type: "star", id: s.id }, { tier: s.tier }, { tier: e.consensus, votes: e.counted });
+    await logAction(tx, actorId, "star.consensus", { type: "star", id: s.id }, { tier: s.tier }, { tier: e.consensus, votes: e.counted, weight: Math.round(e.weight * 100) / 100 });
   }
 }
 
+/** What changed, for recount(): every star whose votes may now weigh or count differently is recounted. */
+export interface RecountScope {
+  /** Players whose clears, ban or account changed: the stars their accounts voted on, and the stars they cleared (clear counts set the weight a star needs). */
+  playerIds?: number[];
+  /** Accounts that lost or changed their player: the stars they voted on. */
+  userIds?: number[];
+  /** Stars whose tier changed by hand, or that were archived or restored: votes bracketed by them (span) and votes by their clearers (skill level). */
+  movedStarIds?: number[];
+  /** Recounted as well. */
+  alsoStarIds?: number[];
+  /** Left where they are (a mod just set their tier by hand; the next vote on them recounts them). */
+  skipStarIds?: number[];
+}
+
 /**
- * After a player's clears change, their skill level and which of their votes count may change, so
- * the stars they voted on are recounted (plus `alsoStarIds`, e.g. the star just cleared).
+ * Recounts the stars a change can affect (RecountScope) and moves them to their consensus. One level
+ * only: a star this moves doesn't recount the votes bracketed by it; the next vote there does.
+ */
+export async function recount(tx: Tx, scope: RecountScope, actorId: number | null) {
+  const ids = (xs?: number[]) => [...new Set((xs ?? []).filter((x) => Number.isInteger(x) && x > 0))];
+  const playerIds = ids(scope.playerIds);
+  const userIds = ids(scope.userIds);
+  const moved = ids(scope.movedStarIds);
+  if (moved.length) {
+    const clearers = await tx.select({ playerId: records.playerId }).from(records).where(inArray(records.starId, moved));
+    playerIds.push(...ids(clearers.map((r) => r.playerId)).filter((id) => !playerIds.includes(id)));
+  }
+  const found = new Set(ids(scope.alsoStarIds));
+  const add = (rows: { starId: number }[]) => rows.forEach((r) => found.add(r.starId));
+  if (playerIds.length) {
+    add(await tx.select({ starId: tierVotes.starId }).from(tierVotes).innerJoin(users, eq(tierVotes.userId, users.id)).where(inArray(users.playerId, playerIds)));
+    add(
+      await tx
+        .selectDistinct({ starId: tierVotes.starId })
+        .from(tierVotes)
+        .innerJoin(records, eq(records.starId, tierVotes.starId))
+        .where(inArray(records.playerId, playerIds)),
+    );
+  }
+  if (userIds.length) add(await tx.select({ starId: tierVotes.starId }).from(tierVotes).where(inArray(tierVotes.userId, userIds)));
+  if (moved.length) {
+    add(await tx.select({ starId: tierVotes.starId }).from(tierVotes).where(or(inArray(tierVotes.lowerStarId, moved), inArray(tierVotes.upperStarId, moved))));
+  }
+  const skip = new Set(ids(scope.skipStarIds));
+  await applyConsensus(tx, [...found].filter((id) => !skip.has(id)), actorId);
+}
+
+/**
+ * After a player's clears change, their skill level, which of their votes count and how much weight
+ * the stars they cleared need may change, so those stars are recounted (plus `alsoStarIds`, e.g. the
+ * star just cleared).
  */
 export async function recountForPlayers(tx: Tx, playerIds: number[], actorId: number | null, alsoStarIds: number[] = []) {
-  const ids = playerIds.filter(Boolean);
-  const voted = ids.length
-    ? await tx
-        .select({ starId: tierVotes.starId })
-        .from(tierVotes)
-        .innerJoin(users, eq(tierVotes.userId, users.id))
-        .where(inArray(users.playerId, ids))
-    : [];
-  await applyConsensus(tx, [...new Set([...voted.map((v) => v.starId), ...alsoStarIds])], actorId);
+  await recount(tx, { playerIds, alsoStarIds }, actorId);
 }
 
 /**

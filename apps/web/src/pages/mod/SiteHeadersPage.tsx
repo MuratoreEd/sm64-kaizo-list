@@ -2,9 +2,9 @@ import {
   groupPages,
   pageHeaderSlot,
   pageLabel,
-  pageTab,
   SITE_HEADER_SLOTS,
   tierHeaderSlot,
+  tierLabel,
   type HeaderImage,
   type HeaderImageInput,
   type SiteHeaderSlot,
@@ -74,11 +74,11 @@ function SiteHeaders() {
                     slot={owner ?? tierHeaderSlot(p.to)}
                     title={
                       <h3>
-                        {pageTab(p)} <span className="muted">· {pageLabel(p)} · {plural(p.count, "star")}</span>
+                        {pageLabel(p)} <span className="muted">· {plural(p.count, "star")}</span>
                       </h3>
                     }
                     current={owner ? headers[owner]! : null}
-                    note={owner && owner !== tierHeaderSlot(p.to) ? `Set on tier ${owner.slice(5)}.` : undefined}
+                    note={owner && owner !== tierHeaderSlot(p.to) ? `Set on ${tierLabel(Number(owner.slice(5)))}.` : undefined}
                     fallback="Using the List picture."
                     levels
                   />

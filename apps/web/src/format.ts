@@ -1,6 +1,11 @@
-import type { HackSummary } from "@kaizo/shared";
+import { tierLabel, tierShort, type HackSummary } from "@kaizo/shared";
 
-export const formatTier = (tier: number | null) => (tier == null ? "—" : String(tier));
+/** Compact: "6−", "6", "6+" (low, mid, high third of tier 6). */
+export const formatTier = (tier: number | null) => (tier == null ? "—" : tierShort(tier));
+/** In words: "Low 6", "Mid 6", "High 6". */
+export const tierName = (tier: number | null) => (tier == null ? "—" : tierLabel(tier));
+/** A sheet rating as the sheet writes it: 6.35, 7.5. */
+export const formatRating = (rating: number | null) => (rating == null ? "—" : String(Math.round(rating * 100) / 100));
 /** "1 star", "2 stars". */
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

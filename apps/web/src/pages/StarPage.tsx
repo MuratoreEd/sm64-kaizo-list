@@ -1,11 +1,11 @@
-import { formatPoints, VOTES, type StarDetail, type TierVoteInput } from "@kaizo/shared";
+import { formatPoints, type StarDetail, type TierVoteInput } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { api } from "../api";
 import { rememberReturnPath, useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
-import { formatTier, starTitle } from "../format";
+import { formatRating, starTitle, tierName } from "../format";
 import { CompletionsEditor } from "../mod/CompletionsEditor";
 import { HistoryList } from "../mod/HistoryList";
 import { StarEditForm } from "../mod/StarEditForm";
@@ -13,6 +13,7 @@ import { useEdit } from "../mod/useEdit";
 import { heroStyle } from "../headers";
 import { StarVotes } from "./mod/VotesPage";
 import { TierVoteForm } from "../TierVote";
+import { useSettings } from "../settings";
 import { tierStyle } from "../tiers";
 
 export function StarPage() {
@@ -28,6 +29,7 @@ function Star({ star }: { star: StarDetail }) {
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [showVotes, setShowVotes] = useState(false);
+  const { legacyColumn } = useSettings();
   const update = useEdit(api.mod.updateStar.bind(null, star.id), () => setEditing(false));
   const flags = useEdit((patch: { tierLocked?: boolean; isAnchor?: boolean }) => api.mod.updateStar(star.id, patch));
   const archive = useEdit(() => (star.archived ? api.mod.restoreStar(star.id) : api.mod.archiveStar(star.id)));
@@ -35,7 +37,7 @@ function Star({ star }: { star: StarDetail }) {
   return (
     <>
       <p className="muted">
-        <Link to={star.archived ? "/" : `/?tier=${star.tier}`}>← {star.archived ? "The list" : `Tier ${star.tier}`}</Link>
+        <Link to={star.archived ? "/" : `/?tier=${star.tier}`}>← {star.archived ? "The list" : tierName(star.tier)}</Link>
       </p>
       {star.archived && <p className="banner">This star has been removed from the list.</p>}
 
@@ -61,22 +63,23 @@ function Star({ star }: { star: StarDetail }) {
             <h1>{starTitle(star)}</h1>
             <p className="star-facts" style={tierStyle(star.tier)}>
               {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}{" "}
-              <span className="tier-chip">Tier {formatTier(star.tier)}</span>
+              <span className="tier-chip">{tierName(star.tier)}</span>
               {star.anchor && (
                 <span className="anchor-badge" title="A well-known star that shows what this tier feels like">
                   anchor
                 </span>
               )}
               {star.points !== null && <span className="muted"> · {formatPoints(star.points)} points</span>}
+              {legacyColumn && star.legacyTier !== null && <span className="muted"> · legacy rating {formatRating(star.legacyTier)}</span>}
             </p>
             <p className="muted small-inline">
               {star.votes.count === 0
                 ? "No tier votes yet."
-                : `${star.votes.count} tier vote${star.votes.count === 1 ? "" : "s"} · consensus tier ${star.votes.consensus}`}
+                : `${star.votes.count} tier vote${star.votes.count === 1 ? "" : "s"} · consensus ${tierName(star.votes.consensus)}`}
               {star.tierLocked
                 ? " · tier locked by the mods"
-                : star.votes.count > 0 && star.votes.count < VOTES.minVotes
-                  ? ` · it moves with ${VOTES.minVotes} votes`
+                : star.votes.count > 0 && star.votes.weight < star.votes.needed
+                  ? ` · votes weigh ${star.votes.weight.toFixed(2)} of the ${star.votes.needed.toFixed(1)} needed to move it`
                   : ""}
             </p>
           </header>
