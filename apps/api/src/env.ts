@@ -6,12 +6,14 @@ export interface Env {
 
   DISCORD_CLIENT_ID?: string;
   DISCORD_CLIENT_SECRET?: string;
-  GOOGLE_CLIENT_ID?: string;
-  GOOGLE_CLIENT_SECRET?: string;
-  /** Comma-separated logins that are always admin, e.g. "discord:123456789,google:1098…". */
+  /** Comma-separated logins that are always admin, e.g. "discord:123456789,email:you@example.com". */
   ADMINS?: string;
   /** "true" enables GET /auth/dev (local testing only — never set this in production). */
   ALLOW_DEV_LOGIN?: string;
+  /** Resend API key for sending login emails. Without it (and with ALLOW_DEV_LOGIN) emails are printed to the console. */
+  RESEND_API_KEY?: string;
+  /** Sender for login emails, e.g. "Kaizo64 <login@kaizo64.org>". Its domain must be verified in Resend. */
+  EMAIL_FROM?: string;
   /** Public origin of this API, used for OAuth callback URLs. Defaults to the request's origin. */
   API_ORIGIN?: string;
 
@@ -28,7 +30,9 @@ export interface Env {
   /** Identifies the deployed code (the git commit), so stored results from older code are ignored. */
   BUILD_ID?: string;
   /** Worker: per-address request limit (wrangler.toml [[ratelimits]]). */
-  RATE_LIMITER?: { limit(options: { key: string }): Promise<{ success: boolean }> };
+  RATE_LIMITER?: RateLimiter;
+  /** Worker: tighter limit for password guesses and sent emails (wrangler.toml [[ratelimits]]). */
+  AUTH_LIMITER?: RateLimiter;
 
   /** Admin usage page (src/usage.ts). A Turso *platform* API token (`turso auth api-tokens mint`), not the database token. */
   TURSO_PLATFORM_TOKEN?: string;
@@ -38,4 +42,8 @@ export interface Env {
   CF_ANALYTICS_TOKEN?: string;
   /** The Cloudflare account id the Worker and R2 bucket live in. */
   CF_ACCOUNT_ID?: string;
+}
+
+export interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }

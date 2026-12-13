@@ -24,7 +24,11 @@ export function QueryView<T>({ query, children }: { query: UseQueryResult<T>; ch
   return <>{children(query.data)}</>;
 }
 
-export const PROVIDER_LABEL: Record<IdentityProvider, string> = { discord: "Discord", google: "Google / YouTube" };
+export const PROVIDER_LABEL: Record<IdentityProvider, string> = { discord: "Discord", email: "Email" };
+
+/** "Discord: name", or just "Email" where the address is hidden (mods don't see it). */
+export const identityLabel = (i: { provider: IdentityProvider; username: string | null }) =>
+  i.username ? `${PROVIDER_LABEL[i.provider]}: ${i.username}` : PROVIDER_LABEL[i.provider];
 
 export function Avatar({ url, name, size = 24 }: { url: string | null; name: string; size?: number }) {
   return url ? (

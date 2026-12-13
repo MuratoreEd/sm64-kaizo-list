@@ -112,7 +112,7 @@ export const records = sqliteTable(
 // ---------- accounts & moderation ----------
 
 export const ROLES = ["user", "mod", "admin"] as const;
-export const PROVIDERS = ["discord", "google"] as const;
+export const PROVIDERS = ["discord", "email"] as const;
 
 /**
  * A login account. Separate from `players`: mods may have no clears, and a player
@@ -129,7 +129,10 @@ export const users = sqliteTable("users", {
   createdAt: createdAt(),
 });
 
-/** External logins (Discord, Google/YouTube) attached to an account. */
+/**
+ * Logins attached to an account: Discord, or an email address and password. For email,
+ * `providerUserId` is the address (lowercased) and `providerUsername` stays null, so mods don't see it.
+ */
 export const userIdentities = sqliteTable(
   "user_identities",
   {
@@ -138,6 +141,8 @@ export const userIdentities = sqliteTable(
     provider: text("provider", { enum: PROVIDERS }).notNull(),
     providerUserId: text("provider_user_id").notNull(),
     providerUsername: text("provider_username"),
+    /** Email logins only: see src/auth/password.ts for the format. */
+    passwordHash: text("password_hash"),
     linkedAt: createdAt(),
   },
   (t) => [
@@ -160,17 +165,28 @@ export const sessions = sqliteTable(
   (t) => [index("sessions_user_idx").on(t.userId)],
 );
 
-/** Short-lived OAuth `state` values (and link tickets), so callbacks can be verified. */
+/**
+ * Short-lived OAuth `state` values, link tickets, and the tokens in emailed links. For the emailed
+ * kinds `state` holds the token's SHA-256, so a database leak doesn't hand out working links.
+ */
 export const authStates = sqliteTable("auth_states", {
   state: text("state").primaryKey(),
-  /** "login" state for an OAuth round trip, or "link-ticket" handed to the site. */
-  kind: text("kind", { enum: ["login", "link-ticket"] }).notNull(),
+  /**
+   * "login": an OAuth round trip. "link-ticket": handed to the site to link another login.
+   * "signup" / "link-email": waiting for the address to be confirmed. "reset-password": a reset link.
+   */
+  kind: text("kind", { enum: ["login", "link-ticket", "signup", "link-email", "reset-password"] }).notNull(),
   provider: text("provider", { enum: PROVIDERS }),
   redirect: text("redirect"),
   /** Set when linking another login to an existing account. */
   linkUserId: integer("link_user_id").references(() => users.id, { onDelete: "cascade" }),
+  /** Emailed kinds: the address the link went to. */
+  email: text("email"),
+  /** "signup" / "link-email": JSON with the password hash (and display name for signups). */
+  data: text("data"),
+  createdAt: text("created_at"),
   expiresAt: text("expires_at").notNull(),
-});
+}, (t) => [index("auth_states_email_idx").on(t.email)]);
 
 /** "I am this player" requests, approved or rejected by a mod. */
 export const claimRequests = sqliteTable(

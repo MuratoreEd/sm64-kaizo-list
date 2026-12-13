@@ -6,6 +6,7 @@ import { AuthProvider } from "./auth";
 import { Layout } from "./Layout";
 import { AccountPage } from "./pages/AccountPage";
 import { AuthCallbackPage } from "./pages/AuthCallbackPage";
+import { EmailLinkPage } from "./pages/EmailLinkPage";
 import { LoginPage } from "./pages/LoginPage";
 import { ArchivedStarsPage } from "./pages/mod/ArchivedStarsPage";
 import { BannedPlayersPage } from "./pages/mod/BannedPlayersPage";
@@ -47,6 +48,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="auth/callback" element={<AuthCallbackPage />} />
+            <Route path="auth/email" element={<EmailLinkPage />} />
             <Route path="account" element={<AccountPage />} />
             <Route path="mod" element={<ModHomePage />} />
             <Route path="submit" element={<SubmitPage />} />

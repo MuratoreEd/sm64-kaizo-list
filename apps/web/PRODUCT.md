@@ -13,7 +13,7 @@ Weighted about **85% experienced players, 15% newcomers**:
 - **Experienced players** of Super Mario 64 kaizo romhacks (primary). They come back often to check where stars sit in the tiers, pick what to attempt next, submit clears with video proof, vote on tiers, and follow their rank and points on the leaderboards. Nothing unnecessary should stand between a returning player and the list.
 - **Newcomers** to the scene (secondary). They browse the list to learn which hacks and stars exist, how hard they are, and where to start. Help for them should be light and out of the way, never extra elements in a returning player's path.
 
-Secondary roles: **moderators** review submissions, claims, votes, players and star data; **admins** watch usage. Most visitors are logged out; logging in (Discord or Google) is needed only to submit, vote or claim a player.
+Secondary roles: **moderators** review submissions, claims, votes, players and star data; **admins** watch usage. Most visitors are logged out; logging in (email or Discord) is needed only to submit, vote or claim a player.
 
 ## Product Purpose
 

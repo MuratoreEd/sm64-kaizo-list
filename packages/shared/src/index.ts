@@ -1,7 +1,9 @@
 // API response shapes shared by apps/api and apps/web.
 
 export type RecordStatus = "pending" | "approved" | "rejected";
-export type IdentityProvider = "discord" | "google";
+export type IdentityProvider = "discord" | "email";
+/** Logins that go through another site (everything but email + password). */
+export type OAuthProvider = Exclude<IdentityProvider, "email">;
 
 export interface HackSummary {
   id: number;
@@ -107,6 +109,7 @@ export type ClaimStatus = "pending" | "approved" | "rejected";
 
 export interface LinkedIdentity {
   provider: IdentityProvider;
+  /** The Discord username, or for an email login the address (shown only to its owner; mods get null). */
   username: string | null;
   linkedAt: string;
 }

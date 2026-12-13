@@ -21,6 +21,7 @@ import type {
   ClaimStatus,
   IdentityProvider,
   Me,
+  OAuthProvider,
   PlayerDetail,
   PlayerSummary,
   Role,
@@ -77,12 +78,22 @@ export const api = {
   clearMyVote: (starId: number) => request<void>("DELETE", `/stars/${starId}/my-vote`),
   searchPlayers: (search: string) => request<PlayerSummary[]>("GET", `/players?${q({ search })}`),
 
-  providers: () => request<{ providers: IdentityProvider[]; devLogin: boolean }>("GET", "/auth/providers"),
+  providers: () => request<{ providers: OAuthProvider[]; email: boolean; devLogin: boolean }>("GET", "/auth/providers"),
   me: () => request<Me>("GET", "/auth/me"),
   updateMe: (displayName: string) => request<Me>("PATCH", "/auth/me", { displayName }),
   logout: () => request<void>("DELETE", "/auth/session"),
   linkTicket: () => request<{ ticket: string }>("POST", "/auth/link-ticket"),
   unlinkIdentity: (provider: IdentityProvider) => request<Me>("DELETE", `/auth/identities/${provider}`),
+  email: {
+    signup: (input: { email: string; password: string; displayName: string }) => request<{ sent: true }>("POST", "/auth/email/signup", input),
+    login: (email: string, password: string) => request<{ token: string }>("POST", "/auth/email/login", { email, password }),
+    forgot: (email: string) => request<{ sent: true }>("POST", "/auth/email/forgot", { email }),
+    /** The link from a confirmation email: a new account's session, or `linked` when it added a login to an account. */
+    verify: (token: string) => request<{ token?: string; linked?: true }>("POST", "/auth/email/verify", { token }),
+    reset: (token: string, password: string) => request<{ token: string }>("POST", "/auth/email/reset", { token, password }),
+    link: (email: string, password: string) => request<{ sent: true }>("POST", "/auth/email/link", { email, password }),
+    changePassword: (current: string, password: string) => request<{ ok: true }>("POST", "/auth/email/password", { current, password }),
+  },
 
   claimSuggestions: () => request<PlayerSummary[]>("GET", "/claims/suggestions"),
   createClaim: (playerId: number, note: string) => request<Me>("POST", "/claims", { playerId, note }),
@@ -150,8 +161,8 @@ export const api = {
 
 /** Full-page navigation URLs for OAuth (these leave the site and come back to /auth/callback). */
 export const authUrls = {
-  login: (provider: IdentityProvider) => `${API_URL}/auth/${provider}/start?${q({ redirect: location.origin })}`,
-  link: (provider: IdentityProvider, ticket: string) =>
+  login: (provider: OAuthProvider) => `${API_URL}/auth/${provider}/start?${q({ redirect: location.origin })}`,
+  link: (provider: OAuthProvider, ticket: string) =>
     `${API_URL}/auth/${provider}/start?${q({ redirect: location.origin, ticket })}`,
   dev: (name: string, role: Role) => `${API_URL}/auth/dev?${q({ name, role, redirect: location.origin })}`,
 };

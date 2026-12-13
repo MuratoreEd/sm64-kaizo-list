@@ -26,7 +26,7 @@ Schema changes: edit `apps/api/src/db/schema.ts`, then `npm run db:generate` and
 
 ## Identity model
 
-`players` is one row per real person; every record points at a player. Logins (Discord, Google/YouTube)
+`players` is one row per real person; every record points at a player. Logins (email + password, Discord)
 live in `player_identities` and attach to a player, so one person with several logins still has one
 player row. Players with no login are managed by moderators. Old names go in `player_aliases`.
 Auth itself is not built yet.

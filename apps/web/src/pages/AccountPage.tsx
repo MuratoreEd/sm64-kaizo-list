@@ -1,4 +1,4 @@
-import type { IdentityProvider, Me, PlayerSummary } from "@kaizo/shared";
+import type { Me, OAuthProvider, PlayerSummary } from "@kaizo/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
@@ -10,7 +10,7 @@ import { formatTier } from "../format";
 import { useEdit } from "../mod/useEdit";
 import { updateSettings, useSettings } from "../settings";
 
-const ALL_PROVIDERS: IdentityProvider[] = ["discord", "google"];
+const OAUTH_PROVIDERS: OAuthProvider[] = ["discord"];
 
 export function AccountPage() {
   return (
@@ -32,7 +32,7 @@ function Account() {
   const rename = useMutation({ mutationFn: () => api.updateMe(name), onSuccess: setMe });
   const unlink = useMutation({ mutationFn: api.unlinkIdentity, onSuccess: setMe });
   const link = useMutation({
-    mutationFn: async (p: IdentityProvider) => {
+    mutationFn: async (p: OAuthProvider) => {
       const { ticket } = await api.linkTicket();
       window.location.href = authUrls.link(p, ticket);
     },
@@ -107,7 +107,8 @@ function Account() {
       <section className="card">
         <h2>Logins</h2>
         <ul className="plain">
-          {ALL_PROVIDERS.map((p) => {
+          <EmailLogin me={user} onChange={setMe} canUnlink={linked.size > 1} />
+          {OAUTH_PROVIDERS.map((p) => {
             const identity = user.identities.find((i) => i.provider === p);
             return (
               <li key={p} className="row spread">
@@ -140,6 +141,117 @@ function Account() {
       )}
       </div>
     </div>
+  );
+}
+
+/** The account's email login: add one, change its password or address, or remove it. */
+function EmailLogin({ me, onChange, canUnlink }: { me: Me; onChange: (m: Me) => void; canUnlink: boolean }) {
+  const identity = me.identities.find((i) => i.provider === "email");
+  const [open, setOpen] = useState<"password" | "address" | null>(null);
+  const [email, setEmail] = useState("");
+  const [current, setCurrent] = useState("");
+  const [password, setPassword] = useState("");
+  const close = () => {
+    setOpen(null);
+    setCurrent("");
+    setPassword("");
+  };
+  const link = useMutation({ mutationFn: () => api.email.link(email, password), onSuccess: close });
+  const change = useMutation({ mutationFn: () => api.email.changePassword(current, password), onSuccess: close });
+  const unlink = useMutation({ mutationFn: () => api.unlinkIdentity("email"), onSuccess: onChange });
+  const toggle = (which: "password" | "address") => {
+    for (const m of [link, change, unlink]) m.reset();
+    if (open === which) close();
+    else {
+      setOpen(which);
+      setCurrent("");
+      setPassword("");
+    }
+  };
+
+  return (
+    <li className="stack">
+      <div className="row spread">
+        <span>
+          <strong>Email</strong>
+          <span className="muted"> · {identity ? identity.username : "not linked"}</span>
+        </span>
+        <span className="row login-actions">
+          {identity && (
+            <button className="secondary" onClick={() => toggle("password")} aria-expanded={open === "password"}>
+              Change password
+            </button>
+          )}
+          <button className="secondary" onClick={() => toggle("address")} aria-expanded={open === "address"}>
+            {identity ? "Change email" : "Add"}
+          </button>
+          {identity && (
+            <button className="secondary" disabled={!canUnlink || unlink.isPending} onClick={() => unlink.mutate()}>
+              Unlink
+            </button>
+          )}
+        </span>
+      </div>
+
+      {open === "password" && (
+        <form
+          className="edit-form stack card"
+          onSubmit={(e) => {
+            e.preventDefault();
+            change.mutate();
+          }}
+        >
+          <label>
+            Current password
+            <input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} required autoFocus />
+          </label>
+          <label>
+            New password
+            <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required />
+            <span className="muted small-inline">At least 8 characters. Other devices get logged out.</span>
+          </label>
+          <div>
+            <button type="submit" disabled={change.isPending}>
+              Save password
+            </button>
+          </div>
+          {change.isError && <p className="error">{change.error.message}</p>}
+        </form>
+      )}
+
+      {open === "address" && (
+        <form
+          className="edit-form stack card"
+          onSubmit={(e) => {
+            e.preventDefault();
+            link.mutate();
+          }}
+        >
+          <label>
+            {identity ? "New email" : "Email"}
+            <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoFocus />
+          </label>
+          <label>
+            {identity ? "Password (a new one, or your current one)" : "Password"}
+            <input type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} minLength={8} required />
+          </label>
+          <div>
+            <button type="submit" disabled={link.isPending}>
+              Send confirmation email
+            </button>
+          </div>
+          {link.isError && <p className="error">{link.error.message}</p>}
+        </form>
+      )}
+
+      {link.isSuccess && (
+        <p className="flash">
+          We sent a link to <strong>{email}</strong>. Open it to {identity ? "switch to that address" : "add it as a login"}. It works for 24 hours.
+        </p>
+      )}
+      {change.isSuccess && <p className="flash">Password changed.</p>}
+      {unlink.isError && <p className="error">{unlink.error.message}</p>}
+    </li>
   );
 }
 

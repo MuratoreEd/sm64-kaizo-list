@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
-import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../../components";
+import { Avatar, PlayerPicker, identityLabel, QueryView } from "../../components";
 
 export function UsersPage() {
   return (
@@ -57,7 +57,7 @@ function UserRow({ user }: { user: UserSummary }) {
         <span className="with-avatar">
           <Avatar url={user.avatarUrl} name={user.displayName} />
           <strong>{user.displayName}</strong>
-          <span className="muted">{user.identities.map((i) => `${PROVIDER_LABEL[i.provider]}: ${i.username}`).join(", ")}</span>
+          <span className="muted">{user.identities.map(identityLabel).join(", ")}</span>
         </span>
         {isAdmin && user.id !== me?.id ? (
           <select value={user.role} onChange={(e) => update.mutate({ role: e.target.value as Role })} disabled={update.isPending}>

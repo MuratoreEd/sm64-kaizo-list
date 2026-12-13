@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
-import { Avatar, PROVIDER_LABEL, QueryView } from "../../components";
+import { Avatar, identityLabel, QueryView } from "../../components";
 
 export function ClaimsPage() {
   return (
@@ -48,7 +48,7 @@ function Claims() {
                       <Avatar url={c.user.avatarUrl} name={c.user.displayName} />
                       <strong>{c.user.displayName}</strong>
                       <span className="muted">
-                        ({c.user.identities.map((i) => `${PROVIDER_LABEL[i.provider]}: ${i.username}`).join(", ")})
+                        ({c.user.identities.map(identityLabel).join(", ")})
                       </span>
                     </span>
                     <span className="muted">{c.createdAt.slice(0, 10)}</span>

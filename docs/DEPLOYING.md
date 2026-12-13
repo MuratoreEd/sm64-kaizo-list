@@ -200,7 +200,7 @@ workflow also applies any new database migrations before deploying.
 - [ ] Clicking a star opens its page, and clicking a player opens theirs
 - [ ] **Deep link:** open a star, copy its address and paste it into a fresh tab. It should load that star,
       not a GitHub 404. This tests the `404.html` trick, which only matters on Pages.
-- [ ] Logging in with Discord and Google works (see [Setting up login](#setting-up-login-discord--google))
+- [ ] Making an account with email, and logging in with Discord, both work (see [Setting up login](#setting-up-login-email--discord))
 - [ ] `https://charafest.com` still shows your existing site
 
 ## Troubleshooting
@@ -214,50 +214,62 @@ workflow also applies any new database migrations before deploying.
 | `npm ci` fails in Actions complaining about the lockfile | Run `npm install` locally, commit `package-lock.json`, push. |
 | Pages custom domain stuck on "DNS check in progress", or the certificate never arrives | Make sure the kaizo64.org records are **DNS only** (grey cloud). Check with `nslookup kaizo64.org`: it should list the `185.199.x.153` addresses, not Cloudflare ones. |
 | API deploy fails on `api.kaizo64.org` with a permissions error | The `CLOUDFLARE_API_TOKEN` can't edit the kaizo64.org zone. Give it *Zone Resources: All zones* (step 4), or add the custom domain once by hand: Workers & Pages → `sm64-kaizo-api` → Settings → Domains & Routes → Add → Custom domain. |
-| Login says the redirect is invalid | The `https://api.kaizo64.org/auth/…/callback` addresses are missing from the Discord or Google app (see below). |
+| Login says the redirect is invalid | The `https://api.kaizo64.org/auth/discord/callback` address is missing from the Discord app (see below). |
+| Signing up says email login isn't set up | The `RESEND_API_KEY` secret is missing (see below). |
+| The confirmation email never arrives | In Resend, check **Emails** for the message and **Domains** that kaizo64.org is still verified. Also check spam. |
 
-## Setting up login (Discord + Google)
+## Setting up login (email + Discord)
 
-Login needs an "app" registered with Discord and with Google, so they know where to send people back to.
-Each takes about 5 minutes. Both are free. You can do one now and the other later: the login page only shows
-buttons that are configured.
+People log in with an email address and password, or with Discord. Each needs a free account
+somewhere, and each takes about 5 minutes. You can do one now and the other later: the login page only
+offers the ones that are set up.
 
-Callback addresses you'll paste in below (the second is for local testing):
+### Email (Resend)
+
+The API sends the confirmation and password-reset emails through [Resend](https://resend.com). Its free
+plan sends 100 emails a day, far more than signups need.
+
+1. Sign up at <https://resend.com>.
+2. **Domains → Add Domain**, type `kaizo64.org`, pick the region nearest your players, and **Add**.
+3. Resend lists a few DNS records. If it offers to set them up in Cloudflare for you, use that.
+   Otherwise add each one in Cloudflare (**kaizo64.org → DNS → Records → Add record**) exactly as
+   listed, with the proxy turned off (**DNS only**). They don't touch the website's records.
+4. Back in Resend, click **Verify DNS Records**. It usually turns green within a few minutes.
+5. **API Keys → Create API Key**: name it "Kaizo64 API", permission **Sending access**, domain
+   `kaizo64.org`. Copy the key (shown once).
+
+Emails come from `Kaizo64 <login@kaizo64.org>`. To use another sender on the same domain, set the
+`EMAIL_FROM` secret too, e.g. `Kaizo64 <noreply@kaizo64.org>`.
+
+Locally you don't need Resend: with `ALLOW_DEV_LOGIN=true` in `apps/api/.env`, the API prints each email
+(with its link) in the terminal instead of sending it.
+
+### Discord
+
+Discord needs to know where to send people back to after they log in. You'll paste these addresses
+below (the second is for local testing):
 
 ```
 https://api.kaizo64.org/auth/discord/callback
 http://localhost:8787/auth/discord/callback
-https://api.kaizo64.org/auth/google/callback
-http://localhost:8787/auth/google/callback
 ```
 
-The API builds each callback from the address it was reached at, so a login started through the
+The API builds the callback from the address it was reached at, so a login started through the
 `workers.dev` address would need that address registered too. The site only uses `api.kaizo64.org`.
-
-### Discord
 
 1. Go to <https://discord.com/developers/applications> → **New Application**. Name it "Kaizo64".
 2. **OAuth2** in the left menu:
    - Copy the **Client ID**.
    - **Reset Secret** → copy the **Client Secret** (shown once).
-   - **Redirects → Add Redirect**: add the two `/auth/discord/callback` addresses above. **Save Changes**.
-
-### Google (also covers YouTube accounts)
-
-1. Go to <https://console.cloud.google.com/> → project picker (top left) → **New Project**, name it, create, and select it.
-2. **APIs & Services → OAuth consent screen** (may be called **Google Auth Platform**) → **Get started**:
-   app name, your support email, Audience **External**, contact email, agree, **Create**.
-3. **Audience** → **Publish app** → confirm. (Until it's published, only test users you list can log in.
-   We only ask for name and profile picture, so Google doesn't need to review it.)
-4. **Clients** (or **Credentials → Create credentials → OAuth client ID**) → type **Web application**:
-   - **Authorized redirect URIs**: add the two `/auth/google/callback` addresses above.
-   - Under **Branding → Authorized domains**, add `kaizo64.org`.
-   - **Create**, then copy the **Client ID** and **Client secret**.
+   - **Redirects → Add Redirect**: add the two addresses above. **Save Changes**.
 
 ### Make yourself admin
 
-Discord → User Settings → Advanced → turn on **Developer Mode**. Then right-click your own name anywhere →
-**Copy User ID**. Your admin entry is `discord:<that number>`.
+`ADMINS` lists the logins that are always admin, separated by commas. Use either:
+
+- `email:<your address>`, e.g. `email:you@example.com`
+- `discord:<your user id>`. To find it: Discord → User Settings → Advanced → turn on **Developer Mode**,
+  then right-click your own name anywhere → **Copy User ID**.
 
 ### Give the values to the API
 
@@ -272,11 +284,7 @@ npx -w apps/api wrangler secret put DISCORD_CLIENT_SECRET
 ```
 
 ```powershell
-npx -w apps/api wrangler secret put GOOGLE_CLIENT_ID
-```
-
-```powershell
-npx -w apps/api wrangler secret put GOOGLE_CLIENT_SECRET
+npx -w apps/api wrangler secret put RESEND_API_KEY
 ```
 
 ```powershell
@@ -285,7 +293,7 @@ npx -w apps/api wrangler secret put ADMINS
 
 For local testing, add the same lines to `apps/api/.env` (see `apps/api/.env.example`).
 
-Then log in on the site with Discord. You'll be admin straight away. Promote mods from **Mod → Accounts**.
+Then make an account (or log in with Discord) on the site with the login you put in `ADMINS`. You'll be admin straight away. Promote mods from **Mod → Accounts**.
 
 ## Header images (uploads)
 
@@ -436,8 +444,8 @@ its `workers.dev` address too, so the live site is unaffected.
 
 ### Part 3: Add the new login addresses
 
-Logins will go through `api.kaizo64.org` once the site switches, so Discord and Google have to accept it.
-Add the new addresses **alongside** the old `workers.dev` ones; don't remove anything yet.
+Logins will go through `api.kaizo64.org` once the site switches, so Discord has to accept it.
+Add the new address **alongside** the old `workers.dev` one; don't remove anything yet.
 
 **Discord:**
 
@@ -448,23 +456,6 @@ Add the new addresses **alongside** the old `workers.dev` ones; don't remove any
    https://api.kaizo64.org/auth/discord/callback
    ```
 4. Click **Save Changes** at the bottom of the page.
-
-**Google:**
-
-1. Go to <https://console.cloud.google.com/> and make sure your project is selected in the project picker
-   (top left).
-2. Open the menu (☰) → **APIs & Services** → **Credentials** (or **Google Auth Platform** → **Clients**).
-3. Click your **Web application** client.
-4. Under **Authorized redirect URIs**, click **Add URI** and paste:
-   ```
-   https://api.kaizo64.org/auth/google/callback
-   ```
-5. Click **Save**. Google says changes can take a few minutes to apply.
-6. Go to **Google Auth Platform** → **Branding** (on older screens: **OAuth consent screen** → **Edit app**).
-   Under **Authorized domains**, click **Add domain**, type `kaizo64.org` and click **Save**.
-   If Google asks you to verify that you own the domain, follow its link to Search Console, choose the
-   **Domain** option, and add the `TXT` record it gives you in Cloudflare (**kaizo64.org → DNS → Records →
-   Add record**, Type `TXT`, Name `@`). Then come back and save again.
 
 ### Part 4: Add the DNS records for the website
 
@@ -531,7 +522,7 @@ nslookup kaizo64.org 1.1.1.1
 - [ ] Header pictures show on the list and on star pages
 - [ ] **Log in** with Discord works. You'll have to log in again: logins are saved per site address,
       so everyone has to log in once on kaizo64.org.
-- [ ] Log out, then log in with Google
+- [ ] Log out, then make an account with your email
 - [ ] The mod tools still show (you're still admin)
 - [ ] <https://charafest.com> still shows your existing site
 
@@ -565,7 +556,6 @@ Once Part 6 all passes:
    git push
    ```
 
-5. **Remove the old login addresses.** In Discord (**OAuth2 → Redirects**) delete
-   `https://sm64-kaizo-api.muratoreed.workers.dev/auth/discord/callback`, and in Google (your Web client →
-   **Authorized redirect URIs**) delete `https://sm64-kaizo-api.muratoreed.workers.dev/auth/google/callback`.
-   Save both. Keep the `localhost` ones for local testing.
+5. **Remove the old login address.** In Discord (**OAuth2 → Redirects**) delete
+   `https://sm64-kaizo-api.muratoreed.workers.dev/auth/discord/callback` and save. Keep the `localhost` one
+   for local testing.

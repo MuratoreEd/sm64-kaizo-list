@@ -1,4 +1,4 @@
-import type { IdentityProvider } from "@kaizo/shared";
+import type { OAuthProvider } from "@kaizo/shared";
 import type { Env } from "../env";
 
 export interface ProviderProfile {
@@ -22,7 +22,7 @@ async function getJson<T>(url: string, accessToken: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-export const PROVIDERS: Record<IdentityProvider, Provider> = {
+export const PROVIDERS: Record<OAuthProvider, Provider> = {
   discord: {
     label: "Discord",
     credentials: (env) =>
@@ -46,25 +46,9 @@ export const PROVIDERS: Record<IdentityProvider, Provider> = {
       };
     },
   },
-  google: {
-    label: "Google",
-    credentials: (env) =>
-      env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET ? { id: env.GOOGLE_CLIENT_ID, secret: env.GOOGLE_CLIENT_SECRET } : null,
-    authorizeUrl: (clientId, redirectUri, state) =>
-      "https://accounts.google.com/o/oauth2/v2/auth?" +
-      new URLSearchParams({ response_type: "code", client_id: clientId, redirect_uri: redirectUri, scope: "openid profile", state, prompt: "select_account" }),
-    tokenUrl: "https://oauth2.googleapis.com/token",
-    async profile(accessToken) {
-      const u = await getJson<{ sub: string; name?: string; picture?: string }>(
-        "https://openidconnect.googleapis.com/v1/userinfo",
-        accessToken,
-      );
-      return { id: u.sub, username: u.name ?? "Google user", displayName: u.name ?? "Player", avatarUrl: u.picture ?? null };
-    },
-  },
 };
 
-export const isProvider = (p: string): p is IdentityProvider => p in PROVIDERS;
+export const isProvider = (p: string): p is OAuthProvider => p in PROVIDERS;
 
 /** Swaps an authorization code for an access token. */
 export async function exchangeCode(

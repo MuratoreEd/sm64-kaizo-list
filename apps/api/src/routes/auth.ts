@@ -1,15 +1,16 @@
-import type { IdentityProvider, Me } from "@kaizo/shared";
+import type { Me, OAuthProvider } from "@kaizo/shared";
 import { and, count, eq, lt } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
-import { logAction } from "../audit";
 import { randomToken } from "../auth/crypto";
 import { PROVIDERS, exchangeCode, isProvider, type ProviderProfile } from "../auth/providers";
+import { checkOrigin, promoteIfConfiguredAdmin } from "../auth/login";
 import { createSession, requireUser } from "../auth/session";
 import type { Db } from "../db/client";
 import { authStates, claimRequests, players, sessions, userIdentities, users } from "../db/schema";
 import { fail, isoIn, jsonBody, nowIso } from "../http";
-import { isAllowedOrigin } from "../origins";
+import { emailEnabled } from "../email";
+import { emailAuthRoute } from "./auth-email";
 
 const STATE_MS = 10 * 60 * 1000;
 
@@ -21,26 +22,8 @@ function toSite(c: Context<AppEnv>, origin: string, params: Record<string, strin
   return c.redirect(`${origin}/auth/callback#${new URLSearchParams(params)}`, 302);
 }
 
-function checkOrigin(c: Context<AppEnv>, value: string | undefined): string {
-  let origin: string;
-  try {
-    origin = new URL(value ?? "").origin;
-  } catch {
-    fail(400, "Missing or invalid redirect");
-  }
-  if (!isAllowedOrigin(c.env, origin)) fail(400, "Redirect origin not allowed");
-  return origin;
-}
-
-function isConfiguredAdmin(c: Context<AppEnv>, provider: IdentityProvider, providerUserId: string) {
-  return (c.env.ADMINS ?? "")
-    .split(",")
-    .map((s) => s.trim())
-    .includes(`${provider}:${providerUserId}`);
-}
-
 /** Finds or creates the account for a provider login. */
-async function upsertUserForLogin(db: Db, provider: IdentityProvider, profile: ProviderProfile): Promise<number> {
+async function upsertUserForLogin(db: Db, provider: OAuthProvider, profile: ProviderProfile): Promise<number> {
   const [existing] = await db
     .select()
     .from(userIdentities)
@@ -58,16 +41,6 @@ async function upsertUserForLogin(db: Db, provider: IdentityProvider, profile: P
     await tx.insert(userIdentities).values({ userId: user!.id, provider, providerUserId: profile.id, providerUsername: profile.username });
     return user!.id;
   });
-}
-
-async function promoteIfConfiguredAdmin(c: Context<AppEnv>, userId: number, provider: IdentityProvider, providerUserId: string) {
-  if (!isConfiguredAdmin(c, provider, providerUserId)) return;
-  const db = c.var.db;
-  const [u] = await db.select({ role: users.role }).from(users).where(eq(users.id, userId));
-  if (u && u.role !== "admin") {
-    await db.update(users).set({ role: "admin" }).where(eq(users.id, userId));
-    await logAction(db, null, "role.set", { type: "user", id: userId }, { role: u.role }, { role: "admin", via: "ADMINS" });
-  }
 }
 
 export async function loadMe(db: Db, userId: number): Promise<Me | null> {
@@ -94,7 +67,11 @@ export async function loadMe(db: Db, userId: number): Promise<Me | null> {
     role: row.user.role,
     player: row.player ? toPlayer(row.player) : null,
     banned: !!row.player?.bannedAt,
-    identities: identities.map((i) => ({ provider: i.provider, username: i.providerUsername, linkedAt: i.linkedAt })),
+    identities: identities.map((i) => ({
+      provider: i.provider,
+      username: i.provider === "email" ? i.providerUserId : i.providerUsername,
+      linkedAt: i.linkedAt,
+    })),
     pendingClaim: claim
       ? {
           id: claim.claim.id,
@@ -109,13 +86,16 @@ export async function loadMe(db: Db, userId: number): Promise<Me | null> {
 }
 
 export const authRoute = new Hono<AppEnv>()
-  /** Which login buttons to show. */
+  /** Which logins to offer. */
   .get("/providers", (c) =>
     c.json({
-      providers: (Object.keys(PROVIDERS) as IdentityProvider[]).filter((p) => PROVIDERS[p].credentials(c.env)),
+      providers: (Object.keys(PROVIDERS) as OAuthProvider[]).filter((p) => PROVIDERS[p].credentials(c.env)),
+      email: emailEnabled(c.env),
       devLogin: c.env.ALLOW_DEV_LOGIN === "true",
     }),
   )
+
+  .route("/email", emailAuthRoute)
 
   .get("/me", async (c) => {
     const me = await loadMe(c.var.db, requireUser(c.var.user).id);
@@ -149,7 +129,7 @@ export const authRoute = new Hono<AppEnv>()
   .delete("/identities/:provider", async (c) => {
     const user = requireUser(c.var.user);
     const provider = c.req.param("provider");
-    if (!isProvider(provider)) fail(404, "Unknown provider");
+    if (!isProvider(provider) && provider !== "email") fail(404, "Unknown provider");
     const db = c.var.db;
     const [{ n }] = (await db.select({ n: count() }).from(userIdentities).where(eq(userIdentities.userId, user.id))) as [{ n: number }];
     if (n <= 1) fail(400, "You can't remove your only login");

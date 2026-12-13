@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
-import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView, TierSelect } from "../../components";
+import { Avatar, PlayerPicker, identityLabel, QueryView, TierSelect } from "../../components";
 import { formatTier } from "../../format";
 import { VoteText } from "../../TierVote";
 import { HackPicker } from "../../mod/HackPicker";
@@ -115,7 +115,7 @@ function Review({ sub }: { sub: SubmissionForReview }) {
           )}
         </span>
         <span className="muted small-inline">
-          account {sub.user.displayName} ({sub.user.identities.map((i) => `${PROVIDER_LABEL[i.provider]}: ${i.username}`).join(", ")})
+          account {sub.user.displayName} ({sub.user.identities.map(identityLabel).join(", ")})
         </span>
       </div>
       {proposal && (

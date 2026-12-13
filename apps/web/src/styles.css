@@ -74,7 +74,10 @@ button.secondary, .button.secondary { background: transparent; color: var(--fg);
 button.link-button { background: none; border: none; padding: 0; color: var(--accent); }
 .button.provider { padding: 0.7rem 1rem; font-weight: 600; }
 .button.provider.discord { background: #5865f2; border-color: #5865f2; }
-.button.provider.google { background: #fff; border-color: #ccc; color: #222; }
+/* stays on the right when it wraps under the login's name */
+.login-actions { margin-left: auto; }
+.or-divider { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); margin: 1.25rem 0; }
+.or-divider::before, .or-divider::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .dev-login { margin-top: 1.5rem; border-style: dashed; }
 .dev-login .row { margin-top: 0.5rem; }
 .small-inline { font-size: 0.85rem; }
