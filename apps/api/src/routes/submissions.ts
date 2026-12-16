@@ -1,5 +1,5 @@
-import { hasRole, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus, type TierVote, type TierVoteInput } from "@kaizo/shared";
-import { and, count, desc, eq, inArray, isNull, sql } from "drizzle-orm";
+import { hasRole, type HackClear, type HackSummary, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus, type TierVote, type TierVoteInput } from "@kaizo/shared";
+import { and, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
 import { listUnchanged } from "../cache";
@@ -7,9 +7,10 @@ import type { AppEnv } from "../app";
 import { logAction } from "../audit";
 import { requireRole, requireUser } from "../auth/session";
 import type { Db } from "../db/client";
-import { claimRequests, playerAliases, players, records, stars, submissions, userIdentities, users } from "../db/schema";
+import { claimRequests, hacks, playerAliases, players, records, stars, submissions, userIdentities, users } from "../db/schema";
+import { addHackClears, forgetSpotChecks, hackPlan, parseHackClear } from "../hackClear";
 import { fail, intParam, jsonBody, nowIso } from "../http";
-import { date, text, tier, url } from "./mod/common";
+import { date, text, tier, url, type Tx } from "./mod/common";
 import { createPlayer } from "./mod/players";
 import { createStar, parseHacks } from "./mod/stars";
 import { applyConsensus, parseVote, recountForPlayers, saveVote } from "../votes";
@@ -52,15 +53,102 @@ async function findPlayerByName(db: Db, name: string) {
   return byAlias ?? null;
 }
 
+/** The submitting account's player (null if not on the list yet), refusing banned players. */
+async function submitterPlayer(db: Db, userId: number) {
+  const [account] = await db
+    .select({ playerId: users.playerId, bannedAt: players.bannedAt })
+    .from(users)
+    .leftJoin(players, eq(users.playerId, players.id))
+    .where(eq(users.id, userId));
+  if (account?.bannedAt) fail(403, "You're banned from the list, so you can't submit.");
+  return account?.playerId ?? null;
+}
+
+/**
+ * For an account with no player: refuses while a claim waits, and (when the submission adds a
+ * clear) returns the name the player is created with on approval.
+ */
+async function newPlayerName(db: Db, userId: number, body: Record<string, unknown>, addsClear: boolean) {
+  const [claim] = await db
+    .select({ id: claimRequests.id })
+    .from(claimRequests)
+    .where(and(eq(claimRequests.userId, userId), eq(claimRequests.status, "pending")));
+  if (claim) fail(409, "Your player claim is still waiting for a mod. You can submit once it's approved.");
+  if (!addsClear) return null;
+  const name = text(body, "newPlayerName", { max: 60, required: true })!;
+  const existing = await findPlayerByName(db, name);
+  if (existing) fail(409, `“${existing.displayName}” is already on the list. If that's you, claim that player from your account page first.`);
+  return name;
+}
+
+async function checkPendingLimit(db: Db, userId: number) {
+  const [{ n }] = (await db
+    .select({ n: count() })
+    .from(submissions)
+    .where(and(eq(submissions.userId, userId), eq(submissions.status, "pending")))) as [{ n: number }];
+  if (n >= MAX_PENDING) fail(429, `You have ${MAX_PENDING} submissions waiting already. Wait for a mod to review them.`);
+}
+
+/**
+ * The player an approved clear goes to: the submitter's linked player, or else the existing player
+ * the mod picked (`body.playerId`) or a new one named as submitted, which the account is then linked to.
+ */
+async function playerForApproval(tx: Tx, modId: number, sub: typeof submissions.$inferSelect, body: { playerId?: unknown } | null) {
+  const [account] = await tx.select({ playerId: users.playerId }).from(users).where(eq(users.id, sub.userId));
+  if (account?.playerId) return account.playerId;
+  let playerId: number;
+  const chosen = Number(body?.playerId);
+  if (Number.isInteger(chosen) && chosen > 0) {
+    const [p] = await tx.select({ id: players.id, bannedAt: players.bannedAt }).from(players).where(eq(players.id, chosen));
+    if (!p) fail(404, "Player not found");
+    if (p.bannedAt) fail(409, "That player is banned. Reject this submission instead.");
+    const [owner] = await tx.select({ id: users.id }).from(users).where(eq(users.playerId, chosen));
+    if (owner) fail(409, "That player is already linked to another account");
+    playerId = chosen;
+  } else {
+    playerId = (await createPlayer(tx, modId, sub.newPlayerName ?? fail(400, "Pick a player for this submission"), null)).id;
+  }
+  await tx.update(users).set({ playerId }).where(eq(users.id, sub.userId));
+  await logAction(tx, modId, "user.link_player", { type: "user", id: sub.userId }, { playerId: null }, { playerId, reason: `submission ${sub.id}` });
+  return playerId;
+}
+
 type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect | null };
 type StarRef = NonNullable<TierVote["lower"]>;
 
-/** The bracket stars of the given submissions' votes, by id. */
-async function voteStars(db: Db, rows: Row[]): Promise<Map<number, StarRef>> {
-  const ids = [...new Set(rows.flatMap((r) => [r.sub.vote?.lowerStarId, r.sub.vote?.upperStarId]).filter((x): x is number => typeof x === "number"))];
-  if (!ids.length) return new Map();
-  const found = await db.select({ id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name, tier: stars.tier }).from(stars).where(inArray(stars.id, ids));
-  return new Map(found.map((s) => [s.id, s]));
+type Refs = { stars: Map<number, StarRef>; hacks: Map<number, HackSummary> };
+
+/** The stars and hacks the given submissions point at besides their own star: vote brackets, full-hack stars. */
+async function loadRefs(db: Db, rows: Row[]): Promise<Refs> {
+  const ids = [
+    ...new Set(
+      rows
+        .flatMap((r) => [r.sub.vote?.lowerStarId, r.sub.vote?.upperStarId, ...(r.sub.hackClear?.stars.map((s) => s.starId) ?? [])])
+        .filter((x): x is number => typeof x === "number"),
+    ),
+  ];
+  const hackIds = [...new Set(rows.map((r) => r.sub.hackClear?.hackId).filter((x): x is number => typeof x === "number"))];
+  const found = ids.length
+    ? await db.select({ id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name, tier: stars.tier }).from(stars).where(inArray(stars.id, ids))
+    : [];
+  const hackRows = hackIds.length
+    ? await db.select({ id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name }).from(hacks).where(inArray(hacks.id, hackIds))
+    : [];
+  return { stars: new Map(found.map((s) => [s.id, s])), hacks: new Map(hackRows.map((h) => [h.id, h])) };
+}
+
+function toHackClear(sub: typeof submissions.$inferSelect, refs: Refs): HackClear | null {
+  const data = sub.hackClear;
+  if (!data) return null;
+  return {
+    hack: refs.hacks.get(data.hackId) ?? { id: data.hackId, abbreviation: "?", name: "Deleted hack" },
+    videoUrls: data.videoUrls,
+    stars: data.stars.flatMap((s) => {
+      const star = refs.stars.get(s.starId);
+      // A star deleted since is left out.
+      return star ? [{ star, videoUrl: s.videoUrl, spotCheck: s.spotCheck, approved: s.approved ?? null }] : [];
+    }),
+  };
 }
 
 function toVote(v: TierVoteInput | null, starMap: Map<number, StarRef>, at: string): TierVote | null {
@@ -69,13 +157,14 @@ function toVote(v: TierVoteInput | null, starMap: Map<number, StarRef>, at: stri
   return { lower: ref(v.lowerStarId), upper: ref(v.upperStarId), pickedTier: v.pickedTier, updatedAt: at };
 }
 
-function toSubmission({ sub, star }: Row, starMap: Map<number, StarRef>): Submission {
+function toSubmission({ sub, star }: Row, refs: Refs): Submission {
   return {
     id: sub.id,
     status: sub.status,
     star: star && { id: star.id, slug: star.slug, stage: star.stage, name: star.name, tier: star.tier },
-    vote: toVote(sub.vote ?? null, starMap, sub.createdAt),
+    vote: toVote(sub.vote ?? null, refs.stars, sub.createdAt),
     newStar: sub.newStar ?? null,
+    hackClear: toHackClear(sub, refs),
     newPlayerName: sub.newPlayerName,
     videoUrl: sub.videoUrl,
     noVideoReason: sub.noVideoReason,
@@ -99,13 +188,7 @@ export const submissionsRoute = new Hono<AppEnv>()
     if (!videoUrl && (body.newStar || !noVideoReason)) fail(400, body.newStar ? "A video link is required" : "Add a video link, or explain why there's no video");
     const note = text(body, "note", { max: 500 });
     const db = c.var.db;
-    const [account] = await db
-      .select({ playerId: users.playerId, bannedAt: players.bannedAt })
-      .from(users)
-      .leftJoin(players, eq(users.playerId, players.id))
-      .where(eq(users.id, user.id));
-    if (account?.bannedAt) fail(403, "You're banned from the list, so you can't submit.");
-    const playerId = account?.playerId ?? null;
+    const playerId = await submitterPlayer(db, user.id);
 
     let starId: number | null = null;
     let newStar: NewStarProposal | null = null;
@@ -130,40 +213,32 @@ export const submissionsRoute = new Hono<AppEnv>()
     const addsClear = !newStar || newStar.ownClear;
     const achievedAt = addsClear ? date(body, "achievedAt") : null;
 
-    let newPlayerName: string | null = null;
+    let newPlayer: string | null = null;
     if (playerId) {
       if (starId !== null) {
         const [dup] = await db.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
         if (dup) fail(409, "You already have a clear on this star");
       }
     } else {
-      const [claim] = await db
-        .select({ id: claimRequests.id })
-        .from(claimRequests)
-        .where(and(eq(claimRequests.userId, user.id), eq(claimRequests.status, "pending")));
-      if (claim) fail(409, "Your player claim is still waiting for a mod. You can submit once it's approved.");
-      if (addsClear) {
-        newPlayerName = text(body, "newPlayerName", { max: 60, required: true });
-        const existing = await findPlayerByName(db, newPlayerName!);
-        if (existing)
-          fail(409, `“${existing.displayName}” is already on the list. If that's you, claim that player from your account page first.`);
-      }
+      newPlayer = await newPlayerName(db, user.id, body, addsClear);
     }
 
     // The tier vote: null is "no opinion" (not allowed for a new star, checked above).
     const vote: TierVoteInput | null = body.vote ? await parseVote(db, body.vote, { starId, playerId }) : null;
 
-    const [{ n: pendingCount }] = (await db
-      .select({ n: count() })
-      .from(submissions)
-      .where(and(eq(submissions.userId, user.id), eq(submissions.status, "pending")))) as [{ n: number }];
-    if (pendingCount >= MAX_PENDING) fail(429, `You have ${MAX_PENDING} submissions waiting already. Wait for a mod to review them.`);
+    await checkPendingLimit(db, user.id);
     if (starId !== null) {
       const [same] = await db
         .select({ id: submissions.id })
         .from(submissions)
         .where(and(eq(submissions.userId, user.id), eq(submissions.starId, starId), eq(submissions.status, "pending")));
       if (same) fail(409, "You already submitted a clear for this star. It's waiting for a mod.");
+      const inRun = await db
+        .select({ hackClear: submissions.hackClear })
+        .from(submissions)
+        .where(and(eq(submissions.userId, user.id), eq(submissions.status, "pending"), isNotNull(submissions.hackClear)));
+      if (inRun.some((r) => r.hackClear!.stars.some((s) => s.starId === starId)))
+        fail(409, "This star is in your full-hack submission that's waiting for a mod.");
     } else {
       const waiting = await db
         .select({ newStar: submissions.newStar })
@@ -174,17 +249,51 @@ export const submissionsRoute = new Hono<AppEnv>()
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, starId, newStar, newPlayerName, videoUrl, noVideoReason, achievedAt, note, vote })
+      .values({ userId: user.id, starId, newStar, newPlayerName: newPlayer, videoUrl, noVideoReason, achievedAt, note, vote })
       .returning({ id: submissions.id });
     await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, {
       starId,
       newStar,
       playerId,
-      newPlayerName,
+      newPlayerName: newPlayer,
       videoUrl,
       noVideoReason,
       vote,
     });
+    return c.json({ id: sub!.id }, 201);
+  })
+
+  /** What the Full hack form shows for a hack: its stars, which ones you'd submit, and the ones to link (new spot checks each time). */
+  .get("/hack/:hackId", async (c) => {
+    listUnchanged(c); // stores the new spot checks; nothing on the list changes
+    const user = requireUser(c.var.user);
+    const db = c.var.db;
+    const playerId = await submitterPlayer(db, user.id);
+    return c.json(await hackPlan(db, user.id, playerId, intParam(c, "hackId"), "draw"));
+  })
+
+  /** Submit a full-hack clear: every listed star of the hack you haven't cleared or submitted yet. */
+  .post("/hack", async (c) => {
+    listUnchanged(c); // waits for a mod; nothing on the list changes
+    const user = requireUser(c.var.user);
+    const body = await jsonBody(c);
+    const db = c.var.db;
+    const playerId = await submitterPlayer(db, user.id);
+    const newPlayer = playerId ? null : await newPlayerName(db, user.id, body, true);
+    const hackId = Number(body.hackId);
+    if (!Number.isInteger(hackId)) fail(400, "Pick a hack");
+    const hackClear = parseHackClear(body, await hackPlan(db, user.id, playerId, hackId, "check"));
+    const achievedAt = date(body, "achievedAt");
+    const note = text(body, "note", { max: 500 });
+    await checkPendingLimit(db, user.id);
+
+    const [sub] = await db
+      .insert(submissions)
+      .values({ userId: user.id, hackClear, newPlayerName: newPlayer, videoUrl: hackClear.videoUrls[0]!, achievedAt, note })
+      .returning({ id: submissions.id });
+    // Used up: submitting again needs a fresh page load.
+    await forgetSpotChecks(db, user.id, hackId);
+    await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, { hackClear, playerId, newPlayerName: newPlayer });
     return c.json({ id: sub!.id }, 201);
   })
 
@@ -198,8 +307,8 @@ export const submissionsRoute = new Hono<AppEnv>()
       .where(eq(submissions.userId, user.id))
       .orderBy(desc(submissions.id))
       .limit(200);
-    const starMap = await voteStars(c.var.db, rows);
-    return c.json(rows.map((r) => toSubmission(r, starMap)));
+    const refs = await loadRefs(c.var.db, rows);
+    return c.json(rows.map((r) => toSubmission(r, refs)));
   })
 
   /** Withdraw your own pending submission. */
@@ -233,10 +342,10 @@ export const submissionsRoute = new Hono<AppEnv>()
       .limit(100);
     const userIds = [...new Set(rows.map((r) => r.user.id))];
     const identities = userIds.length ? await db.select().from(userIdentities).where(inArray(userIdentities.userId, userIds)) : [];
-    const starMap = await voteStars(db, rows);
+    const refs = await loadRefs(db, rows);
 
     const body: SubmissionForReview[] = rows.map((r) => ({
-      ...toSubmission(r, starMap),
+      ...toSubmission(r, refs),
       user: {
         id: r.user.id,
         displayName: r.user.displayName,
@@ -287,6 +396,15 @@ export const submissionsRoute = new Hono<AppEnv>()
         .where(and(eq(submissions.id, id), eq(submissions.status, "pending")))
         .returning({ id: submissions.id });
       if (!taken.length) fail(409, "Another mod has just decided this submission");
+      if (sub.hackClear) {
+        // A full-hack clear: a clear for every star the mod left ticked (`starIds`; all when not given).
+        const only = Array.isArray(body?.starIds) ? (body.starIds as unknown[]).map(Number) : null;
+        const playerId = await playerForApproval(tx, mod.id, sub, body);
+        const added = await addHackClears(tx, mod.id, id, sub.hackClear, playerId, sub.achievedAt, only);
+        await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { hackId: sub.hackClear.hackId, playerId, starIds: added });
+        await recountForPlayers(tx, [playerId], mod.id, added);
+        return null;
+      }
       let starId = sub.starId;
       if (starId === null) {
         const proposal = sub.newStar ?? fail(500, "Submission has no star");
@@ -303,23 +421,7 @@ export const submissionsRoute = new Hono<AppEnv>()
         }
       }
 
-      const [account] = await tx.select({ playerId: users.playerId }).from(users).where(eq(users.id, sub.userId));
-      let playerId = account?.playerId ?? null;
-      if (!playerId) {
-        const chosen = Number(body?.playerId);
-        if (Number.isInteger(chosen) && chosen > 0) {
-          const [p] = await tx.select({ id: players.id, bannedAt: players.bannedAt }).from(players).where(eq(players.id, chosen));
-          if (!p) fail(404, "Player not found");
-          if (p.bannedAt) fail(409, "That player is banned. Reject this submission instead.");
-          const [owner] = await tx.select({ id: users.id }).from(users).where(eq(users.playerId, chosen));
-          if (owner) fail(409, "That player is already linked to another account");
-          playerId = chosen;
-        } else {
-          playerId = (await createPlayer(tx, mod.id, sub.newPlayerName ?? fail(400, "Pick a player for this submission"), null)).id;
-        }
-        await tx.update(users).set({ playerId }).where(eq(users.id, sub.userId));
-        await logAction(tx, mod.id, "user.link_player", { type: "user", id: sub.userId }, { playerId: null }, { playerId, reason: `submission ${id}` });
-      }
+      const playerId = await playerForApproval(tx, mod.id, sub, body);
 
       const [dup] = await tx.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
       if (dup) fail(409, "That player already has a clear on this star. Reject this submission instead.");

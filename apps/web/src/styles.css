@@ -208,3 +208,11 @@ table.list th.check, table.list td.check { text-align: center; width: 3rem; }
 .level-pictures { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 0.6rem; }
 .level-picture { display: flex; flex-direction: column; gap: 0.3rem; width: 100%; padding: 0.35rem; text-align: left; font-weight: 400; }
 .level-picture .preview { display: block; }
+
+/* Full-hack submissions */
+.hack-link { gap: 0.3rem; }
+.hack-link .chip.small { margin-top: 0; }
+.hack-run-stars li { padding: 0.15rem 0; }
+.hack-run-stars label.check { align-items: center; }
+.hack-run-line { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 0.5rem; }
+.hack-run-line .chip.small { margin: 0; }

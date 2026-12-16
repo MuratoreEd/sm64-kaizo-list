@@ -8,6 +8,8 @@ import type {
   ClaimForReview,
   LeaderboardEntry,
   HackDetail,
+  HackClearInput,
+  HackClearPlan,
   HeaderImageInput,
   SiteHeaders,
   SiteHeaderSlot,
@@ -107,8 +109,11 @@ export const api = {
   withdrawSubmission: (id: number) => request<void>("DELETE", `/submissions/${id}`),
   submissions: (status: SubmissionStatus) => request<SubmissionForReview[]>("GET", `/submissions?${q({ status })}`),
   pendingSubmissionCount: () => request<{ count: number }>("GET", "/submissions/pending-count"),
-  approveSubmission: (id: number, playerId?: number, star?: NewStarApproval) =>
-    request<{ ok: true }>("POST", `/submissions/${id}/approve`, { playerId, star }),
+  hackClearPlan: (hackId: number) => request<HackClearPlan>("GET", `/submissions/hack/${hackId}`),
+  submitHack: (input: HackClearInput) => request<{ id: number }>("POST", "/submissions/hack", input),
+  /** `starIds`: for a full-hack clear, the stars to add clears for (all when left out). */
+  approveSubmission: (id: number, playerId?: number, star?: NewStarApproval, starIds?: number[]) =>
+    request<{ ok: true }>("POST", `/submissions/${id}/approve`, { playerId, star, starIds }),
   rejectSubmission: (id: number, reason: string) => request<{ ok: true }>("POST", `/submissions/${id}/reject`, { reason }),
 
   users: (search: string) => request<UserSummary[]>("GET", `/users?${q({ search })}`),

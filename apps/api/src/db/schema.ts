@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import type { NewStarProposal, TierVoteInput } from "@kaizo/shared";
+import type { HackClearData, NewStarProposal, TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -249,6 +249,8 @@ export const submissions = sqliteTable(
     reason: text("reason"),
     decidedBy: integer("decided_by").references(() => users.id, { onDelete: "set null" }),
     decidedAt: text("decided_at"),
+    /** A full-hack clear: the hack, the run's video parts and a timed link per star where given. Null otherwise. */
+    hackClear: text("hack_clear", { mode: "json" }).$type<HackClearData>(),
     /** The submitter's tier vote (bracket stars and picked tier), copied to tier_votes on approval. Null: no opinion. */
     vote: text("vote", { mode: "json" }).$type<TierVoteInput>(),
     /** The clear created on approval. */
@@ -256,6 +258,22 @@ export const submissions = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId)],
+);
+
+/**
+ * The spot-check stars a user was last shown for a hack's full-hack form. Picked anew at random on
+ * every page load, replacing the last ones, so nobody can prepare for them; a submission must link
+ * the ones stored here, the ones its own page load showed.
+ */
+export const hackSpotChecks = sqliteTable(
+  "hack_spot_checks",
+  {
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    hackId: integer("hack_id").notNull().references(() => hacks.id, { onDelete: "cascade" }),
+    starIds: text("star_ids", { mode: "json" }).notNull().$type<number[]>(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.hackId] })],
 );
 
 /**

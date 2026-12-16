@@ -391,7 +391,19 @@ function MySubmissions() {
               <li key={s.id}>
                 <div className="row spread">
                   <span>
-                    {s.star ? (
+                    {s.hackClear ? (
+                      <>
+                        Full run of {s.hackClear.hack.name ?? s.hackClear.hack.abbreviation}
+                        <span className="chip small">full hack</span>
+                        <span className="muted">
+                          {" "}
+                          ·{" "}
+                          {s.status === "approved"
+                            ? `${s.hackClear.stars.filter((x) => x.approved).length} of ${s.hackClear.stars.length} stars added`
+                            : `${s.hackClear.stars.length} stars`}
+                        </span>
+                      </>
+                    ) : s.star ? (
                       <Link to={`/stars/${s.star.slug}`}>
                         {s.star.stage} – {s.star.name}
                       </Link>
@@ -401,7 +413,7 @@ function MySubmissions() {
                       </>
                     )}
                     {s.newStar && <span className="chip small">new star</span>}
-                    <span className="muted"> · tier {formatTier(s.star?.tier ?? s.newStar?.tier ?? null)}</span>
+                    {!s.hackClear && <span className="muted"> · tier {formatTier(s.star?.tier ?? s.newStar?.tier ?? null)}</span>}
                   </span>
                   <span className={`status ${s.status}`}>{STATUS_LABEL[s.status]}</span>
                 </div>

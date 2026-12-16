@@ -14,10 +14,14 @@ export function HackFilter({
   hacks,
   value,
   onChange,
+  label = "Filter by hack",
+  placeholder = "All hacks",
 }: {
   hacks: (HackSummary & { count: number })[];
   value: string;
   onChange: (abbreviation: string) => void;
+  label?: string;
+  placeholder?: string;
 }) {
   const id = useId();
   const [text, setText] = useState<string | null>(null); // null: not typing, show the picked hack
@@ -66,13 +70,13 @@ export function HackFilter({
           ref={input}
           role="combobox"
           aria-autocomplete="list"
-          aria-label="Filter by hack"
+          aria-label={label}
           aria-expanded={open}
           aria-controls={`${id}-list`}
           aria-activedescendant={
             open && matches[active] ? `${id}-${matches[active]!.id}` : undefined
           }
-          placeholder="All hacks"
+          placeholder={placeholder}
           value={
             text ??
             (picked
@@ -121,7 +125,7 @@ export function HackFilter({
           <button
             type="button"
             className="combobox-clear"
-            aria-label="Show all hacks"
+            aria-label={value ? `Clear ${label.toLowerCase()}` : undefined}
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => choose(null)}
           >

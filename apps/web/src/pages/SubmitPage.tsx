@@ -1,11 +1,11 @@
-import { type StarSummary, type TierVoteInput } from "@kaizo/shared";
+import { HACK_LINK_TIER, type HackClearPlan, type StarSummary, type TierVoteInput } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { api } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { QueryView } from "../components";
-import { formatHacks, formatTier } from "../format";
+import { formatHacks, formatTier, plural, tierName } from "../format";
 import { HackFilter } from "../HackFilter";
 import { HackPicker } from "../mod/HackPicker";
 import { useEdit } from "../mod/useEdit";
@@ -21,17 +21,19 @@ export function SubmitPage() {
   );
 }
 
-type Kind = "clear" | "star";
+type Kind = "clear" | "star" | "hack";
+
+const TITLES: Record<Kind, string> = { clear: "Submit a clear", star: "Submit a new star", hack: "Submit a full hack" };
 
 function Submit() {
   const { me } = useAuth();
   const [params, setParams] = useSearchParams();
-  const kind: Kind = params.get("new") === "star" ? "star" : "clear";
+  const kind: Kind = params.get("new") === "star" ? "star" : params.get("new") === "hack" ? "hack" : "clear";
   const setKind = (k: Kind) =>
     setParams(
       (prev) => {
         const next = new URLSearchParams(prev);
-        if (k === "star") next.set("new", "star");
+        if (k !== "clear") next.set("new", k);
         else next.delete("new");
         return next;
       },
@@ -60,10 +62,13 @@ function Submit() {
 
   return (
     <div className="narrow">
-      <h1>{kind === "clear" ? "Submit a clear" : "Submit a new star"}</h1>
+      <h1>{TITLES[kind]}</h1>
       <div className="tabs">
         <button className={kind === "clear" ? "tab active" : "tab"} onClick={() => setKind("clear")}>
           Clear of a listed star
+        </button>
+        <button className={kind === "hack" ? "tab active" : "tab"} onClick={() => setKind("hack")}>
+          Full hack
         </button>
         <button className={kind === "star" ? "tab active" : "tab"} onClick={() => setKind("star")}>
           New star
@@ -71,7 +76,7 @@ function Submit() {
       </div>
       {sent && (
         <p className="flash">
-          Submitted {sent.kind === "star" ? "the new star " : ""}
+          Submitted {sent.kind === "star" ? "the new star " : sent.kind === "hack" ? "your full run of " : ""}
           {sent.title}. A mod will check it; you can follow it on <Link to="/account">your account page</Link>.
         </p>
       )}
@@ -86,6 +91,8 @@ function Submit() {
       </p>
       {kind === "clear" ? (
         <ClearForm onSent={(title) => setSent({ kind: "clear", title })} />
+      ) : kind === "hack" ? (
+        <FullHackForm onSent={(title) => setSent({ kind: "hack", title })} />
       ) : (
         <NewStarForm onSent={(title) => setSent({ kind: "star", title })} />
       )}
@@ -416,5 +423,223 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
         </button>
       </div>
     </form>
+  );
+}
+
+/** Picks the hack, then the run's details for it. */
+function FullHackForm({ onSent }: { onSent: (title: string) => void }) {
+  const stars = useQuery({ queryKey: ["stars"], queryFn: api.stars });
+  const [hack, setHack] = useState("");
+  return (
+    <QueryView query={stars}>
+      {(list) => {
+        const hacks = allHacks(list);
+        const picked = hacks.find((h) => h.abbreviation === hack);
+        return (
+          <div className="card stack edit-form">
+            <p className="muted small-inline">
+              Beat a whole hack in one run? Submit every listed star of it at once instead of one by one. Link the full
+              run, then give the exact time of the stars it asks for.
+            </p>
+            <div className="stack">
+              Hack
+              <HackFilter hacks={hacks} value={hack} onChange={setHack} label="Hack" placeholder="Search hacks…" />
+            </div>
+            {picked && <HackRunForm key={picked.id} hackId={picked.id} onSent={onSent} />}
+          </div>
+        );
+      }}
+    </QueryView>
+  );
+}
+
+type PlanStar = HackClearPlan["stars"][number];
+
+function StarLine({ star }: { star: PlanStar["star"] }) {
+  return (
+    <span style={tierStyle(star.tier)}>
+      <span className="tier-num">{formatTier(star.tier)}</span> {star.stage} – {star.name}
+    </span>
+  );
+}
+
+function HackRunForm({ hackId, onSent }: { hackId: number; onSent: (title: string) => void }) {
+  const { me } = useAuth();
+  // Every fetch draws new spot checks and only the latest can be submitted, so fetch once per visit:
+  // never again in the background (that would swap the stars mid-fill), and nothing kept for next time.
+  const plan = useQuery({
+    queryKey: ["hack-plan", hackId],
+    queryFn: () => api.hackClearPlan(hackId),
+    staleTime: Infinity,
+    gcTime: 0,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
+    retry: false,
+  });
+  const [parts, setParts] = useState([""]);
+  const [links, setLinks] = useState<Record<number, string>>({});
+  const [achievedAt, setAchievedAt] = useState("");
+  const [note, setNote] = useState("");
+  const [newPlayerName, setNewPlayerName] = useState(me!.displayName);
+
+  const submit = useEdit(
+    (p: HackClearPlan) =>
+      api.submitHack({
+        hackId,
+        videoUrls: parts.map((u) => u.trim()).filter(Boolean),
+        links: Object.entries(links)
+          .filter(([, u]) => u.trim())
+          .map(([starId, u]) => ({ starId: Number(starId), videoUrl: u.trim() })),
+        spotCheck: p.spotCheck,
+        achievedAt: achievedAt || null,
+        note: note.trim() || null,
+        newPlayerName: me!.player ? null : newPlayerName.trim(),
+      }).then(() => p),
+    (p) => {
+      onSent(`${p.hack.abbreviation} (${plural(p.stars.filter((s) => s.state === "open").length, "star")})`);
+      setParts([""]);
+      setLinks({});
+      setAchievedAt("");
+      setNote("");
+    },
+  );
+
+  const linkInput = (s: PlanStar, required: boolean, spotCheck = false) => (
+    <li key={s.star.id} className="stack hack-link">
+      <span>
+        <StarLine star={s.star} />
+        {spotCheck && <span className="chip small">spot check</span>}
+      </span>
+      <input
+        type="url"
+        value={links[s.star.id] ?? ""}
+        onChange={(e) => setLinks((l) => ({ ...l, [s.star.id]: e.target.value }))}
+        required={required}
+        placeholder="https://youtu.be/…?t=1h02m30s"
+        aria-label={`Timed link for ${s.star.stage} – ${s.star.name}`}
+      />
+    </li>
+  );
+
+  return (
+    <QueryView query={plan}>
+      {(p) => {
+        const open = p.stars.filter((s) => s.state === "open");
+        const done = p.stars.filter((s) => s.state !== "open");
+        const hard = open.filter((s) => s.star.tier >= HACK_LINK_TIER);
+        const spot = open.filter((s) => s.star.tier < HACK_LINK_TIER && p.spotCheck.includes(s.star.id));
+        const rest = open.filter((s) => s.star.tier < HACK_LINK_TIER && !p.spotCheck.includes(s.star.id));
+
+        if (!open.length)
+          return (
+            <p className="muted">
+              Every listed star of {p.hack.abbreviation} is already on your clears or waiting for a mod. Nothing to submit.
+            </p>
+          );
+
+        return (
+          <form
+            className="stack"
+            onSubmit={(e) => {
+              e.preventDefault();
+              submit.mutate(p);
+            }}
+          >
+            <p>
+              This submits <strong>{plural(open.length, "star")}</strong> of {p.hack.name ?? p.hack.abbreviation}
+              {done.length > 0 && <span className="muted"> ({done.length} already on your clears or waiting for a mod)</span>}.
+            </p>
+
+            <div className="stack">
+              <span>Full run</span>
+              {parts.map((u, i) => (
+                <div key={i} className="row">
+                  <input
+                    type="url"
+                    value={u}
+                    onChange={(e) => setParts((ps) => ps.map((x, j) => (j === i ? e.target.value : x)))}
+                    required={i === 0}
+                    placeholder={parts.length > 1 ? `Part ${i + 1}: https://youtu.be/…` : "https://youtu.be/…"}
+                    aria-label={parts.length > 1 ? `Part ${i + 1}` : "Full run video link"}
+                  />
+                  {parts.length > 1 && (
+                    <button type="button" className="secondary tiny" onClick={() => setParts((ps) => ps.filter((_, j) => j !== i))}>
+                      Remove
+                    </button>
+                  )}
+                </div>
+              ))}
+              <span className="muted small-inline">
+                The whole run, or at least every listed star in it. Split over several videos?{" "}
+                <button type="button" className="link-button" onClick={() => setParts((ps) => [...ps, ""])}>
+                  Add a part
+                </button>
+              </span>
+            </div>
+
+            <div className="stack">
+              <span>Timed links</span>
+              <span className="muted small-inline">
+                Link the moment each of these stars starts in your video (e.g. <code>?t=1h02m30s</code>).{" "}
+                {hard.length > 0 && <>Stars from {tierName(HACK_LINK_TIER)} up always need one. </>}
+                {spot.length > 0 && (
+                  <>
+                    The <strong>spot checks</strong> are picked at random from the rest of the hack, new ones every time this page
+                    loads, so have the whole run ready.
+                  </>
+                )}
+              </span>
+              <ul className="plain stack">
+                {hard.map((s) => linkInput(s, true))}
+                {spot.map((s) => linkInput(s, true, true))}
+              </ul>
+            </div>
+
+            {rest.length > 0 && (
+              <details>
+                <summary>Link other stars (optional)</summary>
+                <span className="muted small-inline">
+                  Stars without their own link point to the full run on your clears.
+                </span>
+                <ul className="plain stack">{rest.map((s) => linkInput(s, false))}</ul>
+              </details>
+            )}
+
+            {done.length > 0 && (
+              <details>
+                <summary className="muted">Already on your clears or waiting ({done.length})</summary>
+                <ul className="plain">
+                  {done.map((s) => (
+                    <li key={s.star.id}>
+                      <StarLine star={s.star} /> <span className="muted small-inline">· {s.state === "cleared" ? "cleared" : "waiting for a mod"}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
+
+            <label>
+              <span>
+                Date finished <span className="muted small-inline">(optional)</span>
+              </span>
+              <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} />
+            </label>
+            {!me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
+            <label>
+              <span>
+                Note for the mods <span className="muted small-inline">(optional)</span>
+              </span>
+              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={500} />
+            </label>
+            {submit.isError && <p className="error">{submit.error.message}</p>}
+            <div>
+              <button type="submit" disabled={submit.isPending}>
+                Submit {plural(open.length, "star")}
+              </button>
+            </div>
+          </form>
+        );
+      }}
+    </QueryView>
   );
 }

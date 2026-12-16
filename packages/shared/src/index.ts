@@ -224,6 +224,34 @@ export interface NewStarProposal {
   ownClear: boolean;
 }
 
+/** The stored form of a full-hack clear (submissions.hack_clear). */
+export interface HackClearData {
+  hackId: number;
+  /** The whole run: one link, or one per part when it's split into several videos. */
+  videoUrls: string[];
+  stars: {
+    starId: number;
+    /** A timed link to this star; null means it's somewhere in the full video. */
+    videoUrl: string | null;
+    /** One of the stars the site picked for the submitter to link, to show they really have the run. */
+    spotCheck: boolean;
+    /** Set on approval: whether the mod added this star's clear. */
+    approved?: boolean;
+  }[];
+}
+
+/** A full-hack clear: every listed star of one hack the submitter hasn't cleared yet, from one run. */
+export interface HackClear {
+  hack: HackSummary;
+  videoUrls: string[];
+  stars: {
+    star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier">;
+    videoUrl: string | null;
+    spotCheck: boolean;
+    approved: boolean | null;
+  }[];
+}
+
 export interface Submission {
   id: number;
   status: SubmissionStatus;
@@ -233,6 +261,8 @@ export interface Submission {
   vote: TierVote | null;
   /** Set when this submission asks for a new star (approved ones also have `star`, the star it became). */
   newStar: NewStarProposal | null;
+  /** Set for a full-hack clear (then `star` and `newStar` are null, and `videoUrl` is its first part). */
+  hackClear: HackClear | null;
   /** Set when the submitter isn't on the list yet; the player is created on approval. */
   newPlayerName: string | null;
   /** Null for a clear submitted without a video; `noVideoReason` then says why. */
@@ -268,6 +298,34 @@ export interface SubmissionInput {
   vote?: TierVoteInput | null;
 }
 
+/** What the Full hack form needs: the hack's listed stars and which ones the submitter must link. */
+export interface HackClearPlan {
+  hack: HackSummary;
+  stars: {
+    star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier">;
+    /** open: this submission covers it. cleared / pending: already on your clears, or waiting in another submission. */
+    state: "open" | "cleared" | "pending";
+  }[];
+  /**
+   * Stars picked at random from the easier ones that you must give timed links to, besides every
+   * star from HACK_LINK_TIER up. Picked anew on every load: a submission must link the latest ones.
+   */
+  spotCheck: number[];
+}
+
+export interface HackClearInput {
+  hackId: number;
+  videoUrls: string[];
+  /** Timed links, required for the spot checks and stars from HACK_LINK_TIER up, optional for the rest. */
+  links: { starId: number; videoUrl: string }[];
+  /** The spot checks the form showed (HackClearPlan.spotCheck), to catch a page that's been re-rolled since. */
+  spotCheck: number[];
+  achievedAt?: string | null;
+  note?: string | null;
+  /** Only for accounts not linked to a player yet. */
+  newPlayerName?: string | null;
+}
+
 /** What a mod can change about a proposed star when approving it. */
 export interface NewStarApproval {
   stage: string;
@@ -299,6 +357,8 @@ export const wholeTier = (tier: number) => Math.floor((Math.max(MIN_TIER, tier) 
 /** 0 low, 1 mid, 2 high. */
 export const tierThird = (tier: number) => (Math.max(MIN_TIER, tier) - 1) % TIER_STEPS;
 /** "Low 6", "Mid 6", "High 6". */
+/** In a full-hack clear, every star from this tier up (Mid 7) needs its own timed link. */
+export const HACK_LINK_TIER = 20;
 export const tierLabel = (tier: number) => `${THIRDS[tierThird(tier)]} ${wholeTier(tier)}`;
 /** Compact form for numerals and tight spots: "6−", "6", "6+". */
 export const tierShort = (tier: number) => `${wholeTier(tier)}${THIRD_MARKS[tierThird(tier)]}`;
