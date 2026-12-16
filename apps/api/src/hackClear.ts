@@ -3,8 +3,8 @@
 // stars the site picks at random (the spot checks) to show the run is really theirs; any other star
 // may be linked too.
 import { HACK_LINK_TIER, type HackClearData, type HackClearPlan } from "@kaizo/shared";
-import { and, asc, desc, eq, inArray, isNotNull, isNull } from "drizzle-orm";
-import { logAction } from "./audit";
+import { and, asc, desc, eq, inArray, isNull, max } from "drizzle-orm";
+import { logActions } from "./audit";
 import type { Db } from "./db/client";
 import { hackSpotChecks, hacks, records, starHacks, stars, submissions } from "./db/schema";
 import { fail } from "./http";
@@ -168,6 +168,9 @@ export function parseHackClear(body: Record<string, unknown>, plan: HackClearPla
  * Adds the clears of an approved full-hack submission for `playerId`: the stars in `only` (all of
  * them when it's not given), each last in its star's completion order. Skips stars that were
  * archived or that the player has cleared since. Returns the stars that got a clear.
+ *
+ * A fixed handful of statements however many stars there are: on Workers each statement is a
+ * request to the database, and one API request may make only 50.
  */
 export async function addHackClears(
   tx: Tx,
@@ -189,31 +192,43 @@ export async function addHackClears(
       (r) => r.starId,
     ),
   );
-  const added: number[] = [];
-  for (const s of wanted) {
-    if (!live.has(s.starId) || had.has(s.starId)) continue;
-    const [last] = await tx
-      .select({ order: records.completionOrder })
-      .from(records)
-      .where(and(eq(records.starId, s.starId), isNotNull(records.completionOrder)))
-      .orderBy(desc(records.completionOrder))
-      .limit(1);
-    const [record] = await tx
-      .insert(records)
-      .values({
-        starId: s.starId,
-        playerId,
-        videoUrl: s.videoUrl ?? data.videoUrls[0]!,
-        achievedAt,
-        completionOrder: (last?.order ?? 0) + 1,
-        status: "approved",
-        verifiedBy: modId,
-      })
-      .returning();
-    await logAction(tx, modId, "record.create", { type: "record", id: record!.id }, undefined, record);
-    added.push(s.starId);
+  const toAdd = wanted.filter((s) => live.has(s.starId) && !had.has(s.starId));
+  if (!toAdd.length) fail(409, "That player already has a clear on every ticked star. Reject this submission instead.");
+  const added = toAdd.map((s) => s.starId);
+  const lastOrder = new Map(
+    (
+      await tx
+        .select({ starId: records.starId, order: max(records.completionOrder) })
+        .from(records)
+        .where(inArray(records.starId, added))
+        .groupBy(records.starId)
+    ).map((r) => [r.starId, r.order ?? 0]),
+  );
+  const created = [];
+  // 50 rows × 7 values each stays far below SQLite's limit on values per statement.
+  for (let i = 0; i < toAdd.length; i += 50) {
+    created.push(
+      ...(await tx
+        .insert(records)
+        .values(
+          toAdd.slice(i, i + 50).map((s) => ({
+            starId: s.starId,
+            playerId,
+            videoUrl: s.videoUrl ?? data.videoUrls[0]!,
+            achievedAt,
+            completionOrder: (lastOrder.get(s.starId) ?? 0) + 1,
+            status: "approved" as const,
+            verifiedBy: modId,
+          })),
+        )
+        .returning()),
+    );
   }
-  if (!added.length) fail(409, "That player already has a clear on every ticked star. Reject this submission instead.");
+  await logActions(
+    tx,
+    modId,
+    created.map((record) => ({ action: "record.create", entity: { type: "record", id: record.id }, before: undefined, after: record })),
+  );
   const approved: HackClearData = { ...data, stars: data.stars.map((s) => ({ ...s, approved: added.includes(s.starId) })) };
   await tx.update(submissions).set({ hackClear: approved }).where(eq(submissions.id, submissionId));
   return added;
