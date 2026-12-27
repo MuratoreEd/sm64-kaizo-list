@@ -50,6 +50,8 @@ export interface StarDetail extends StarSummary {
   description: string | null;
   videoUrl: string | null;
   sourceUrl: string | null;
+  /** Where to get the star's hacks, for those with a link. Hacks sharing a link are one entry. */
+  downloads: { name: string; url: string }[];
   /** Header picture of the star's level (its stage in its hacks), if a mod set one. Shared by the level's stars. */
   headerImage: HeaderImage | null;
   /** Stars on the list in the same level, which share the header picture. */

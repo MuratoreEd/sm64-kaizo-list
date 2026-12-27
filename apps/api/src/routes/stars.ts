@@ -181,11 +181,22 @@ export const starsRoute = new Hono<AppEnv>()
     const summary = (star.archivedAt === null ? list.find((s) => s.id === star.id) : undefined) ?? (await summarize(db, [star]))[0]!;
     // The header picture belongs to the level (stage + hacks), shared by its stars.
     const level = levelKey(summary.stage, summary.hacks.map((h) => h.id));
-    const [header] = await db
-      .select({ imageId: levelHeaders.imageId, key: images.key, focusX: levelHeaders.focusX, focusY: levelHeaders.focusY })
-      .from(levelHeaders)
-      .innerJoin(images, eq(levelHeaders.imageId, images.id))
-      .where(eq(levelHeaders.level, level));
+    const [[header], links] = await Promise.all([
+      db
+        .select({ imageId: levelHeaders.imageId, key: images.key, focusX: levelHeaders.focusX, focusY: levelHeaders.focusY })
+        .from(levelHeaders)
+        .innerJoin(images, eq(levelHeaders.imageId, images.id))
+        .where(eq(levelHeaders.level, level)),
+      db
+        .select({ abbreviation: hacks.abbreviation, name: hacks.name, url: hacks.url })
+        .from(hacks)
+        .where(inArray(hacks.id, summary.hacks.map((h) => h.id)))
+        .orderBy(hacks.abbreviation),
+    ]);
+    const downloads: StarDetail["downloads"] = [];
+    for (const h of links) {
+      if (h.url && !downloads.some((d) => d.url === h.url)) downloads.push({ name: h.name ?? h.abbreviation, url: h.url });
+    }
 
     const body: StarDetail = {
       ...summary,
@@ -193,6 +204,7 @@ export const starsRoute = new Hono<AppEnv>()
       description: star.description,
       videoUrl: star.videoUrl,
       sourceUrl: star.sourceUrl,
+      downloads,
       headerImage: header ? headerImage(c, header.imageId, header.key, header.focusX, header.focusY) : null,
       levelStarCount: list.filter((s) => levelKey(s.stage, s.hacks.map((h) => h.id)) === level).length,
       votes: votes[star.id] ?? { count: 0, weight: 0, needed: weightNeeded(summary.clearCount), consensus: null },

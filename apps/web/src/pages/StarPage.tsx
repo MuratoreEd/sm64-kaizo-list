@@ -23,6 +23,8 @@ export function StarPage() {
 }
 
 function Star({ star }: { star: StarDetail }) {
+  // Absent only while the site is newer than the API, during a deploy.
+  const downloads = star.downloads ?? [];
   const isMod = useIsMod();
   const { me } = useAuth();
   const myClear = me?.player && star.records.some((r) => r.player.id === me.player!.id);
@@ -83,9 +85,14 @@ function Star({ star }: { star: StarDetail }) {
                   : ""}
             </p>
           </header>
-          {star.videoUrl && (
-            <p>
-              <a href={star.videoUrl}>Showcase video</a>
+          {(star.videoUrl || downloads.length > 0) && (
+            <p className="row">
+              {star.videoUrl && <a href={star.videoUrl}>Showcase video</a>}
+              {downloads.map((d) => (
+                <a key={d.url} href={d.url}>
+                  Download {d.name}
+                </a>
+              ))}
             </p>
           )}
           {star.description && <p className="description">{star.description}</p>}

@@ -44,7 +44,7 @@ function ModHome() {
         </li>
         <li className="card">
           <Link to="/mod/hacks">Hacks</Link>
-          <p className="muted">Full names, creators and links for each hack.</p>
+          <p className="muted">Remove or merge hacks, and edit their names, creators and download links.</p>
         </li>
         <li className="card">
           <Link to="/mod/levels">Level headers</Link>
