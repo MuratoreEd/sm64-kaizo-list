@@ -1,0 +1,57 @@
+{
+ "base": "http://localhost:5175",
+ "viewport": [
+  1300,
+  900
+ ],
+ "findings": [
+  {
+   "id": "tint-orig",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"none\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"none: \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  },
+  {
+   "id": "tint-blue",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"hue-rotate(180deg)\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"hue-rotate(180deg): \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  },
+  {
+   "id": "tint-green",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"hue-rotate(80deg)\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"hue-rotate(80deg): \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  },
+  {
+   "id": "tint-purple",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"hue-rotate(230deg)\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"hue-rotate(230deg): \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  },
+  {
+   "id": "tint-red",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"hue-rotate(310deg)\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"hue-rotate(310deg): \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  },
+  {
+   "id": "tint-grey",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero-star",
+   "pad": 8,
+   "script": "const m = await import(\"/src/titleColor.ts\");\nconst img = new Image(); img.crossOrigin = \"anonymous\"; img.src = \"http://localhost:8789/images/img/26e36f86-97a6-445f-b920-3df7b81eb887.webp\"; await img.decode();\nconst big = document.createElement(\"canvas\"); big.width = img.naturalWidth; big.height = img.naturalHeight;\nconst bx = big.getContext(\"2d\"); bx.filter = \"grayscale(1)\"; bx.drawImage(img, 0, 0);\nconst data = big.toDataURL(\"image/jpeg\", 0.85);\nconst h = document.querySelector(\".hero-star\"); h.style.setProperty(\"--hero-img\", \"url(\" + data + \")\");\nconst cv = document.createElement(\"canvas\"); cv.width = cv.height = 48; const x = cv.getContext(\"2d\"); x.drawImage(big, 0, 0, 48, 48);\nconst t = m.dominantTint(x.getImageData(0, 0, 48, 48).data);\nconst st = t && m.tintStyle(t);\nif (st) { h.classList.add(\"tinted\"); for (const [k, v] of Object.entries(st)) h.style.setProperty(k, v); }\nh.querySelector(\"p.muted\").textContent = \"grayscale(1): \" + (t ? \"picture hue \" + t.hue.toFixed(0) : \"no colour\") + (st ? \", rotate \" + st[\"--title-rotate\"] : \", stays gold\");",
+   "wait": 2500
+  }
+ ]
+}

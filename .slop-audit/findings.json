@@ -1,0 +1,20 @@
+{
+  "base": "http://localhost:5175",
+  "viewport": [1600, 1000],
+  "findings": [
+    { "id": "K1-preview-card", "path": "/", "selector": ".star-preview", "pad": 20 },
+    { "id": "K1-activity-bars", "path": "/", "selector": ".activity-list", "pad": 12, "maxHeight": 520 },
+    { "id": "K1-nav-active", "path": "/", "selector": ".topbar nav", "pad": 14 },
+    { "id": "K1-description", "path": "/stars/strange-sands-100-coins", "selector": ".description", "pad": 16 },
+    { "id": "E2-hero-tabs", "path": "/", "selector": ".hero .tabs", "pad": 10 },
+    { "id": "E2-glass-panels", "path": "/", "full": true },
+    { "id": "E3-hero-shadow", "path": "/leaderboards", "selector": ".hero", "pad": 48 },
+    { "id": "E3-star-hero", "path": "/stars/strange-sands-100-coins", "selector": ".hero", "pad": 40 },
+    { "id": "E4-pills", "path": "/", "selector": ".tier-jump", "pad": 12 },
+    { "id": "K2-badges", "path": "/", "selector": "table.list tbody", "pad": 0, "maxHeight": 330 },
+    { "id": "C1-indigo", "path": "/resources", "full": true },
+    { "id": "E6-smoulder", "path": "/", "selector": "tr.tier-row", "index": 0, "pad": 12 },
+    { "id": "T3-gold-text", "path": "/", "selector": ".hero-list h1", "pad": 16 },
+    { "id": "M-mobile-list", "path": "/", "full": true, "viewport": [390, 844] }
+  ]
+}

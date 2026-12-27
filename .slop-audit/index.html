@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaizo64 AI slop audit</title>
+<meta name="claude:search" content="An audit of the Kaizo64 web app for AI slop design tells, with a screenshot of each one. Each finding has a label, a severity, the source file and a suggested fix, plus Keep, Remove or Unsure buttons and a notes field. A Copy choices button turns the picks into a short list to paste back. Also called a design review, a de-slop checklist or a UI audit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a working audit sheet, plain and exact; the screenshots do the talking.
+IDEA: a proof sheet from a print shop: each frame marked keep or cut in the margin.
+PICTURE: the real screenshots, large, one per finding; the tally figure on a yellow slab.
+COLOUR and TYPE: white and ink #101418, warm yellow #ffd84a only behind the tally; Manrope 800 + Manrope.
+LAYOUT: tally first, then findings by severity, each screenshot beside its verdict controls.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--muted:light-dark(#56606b,#9aa4ae);--line:light-dark(#e3e6ea,#262d35);--soft:light-dark(#f4f5f7,#171d24);--yellow:#ffd84a;--keep:#1f8a4c;--cut:#c42b2b;--maybe:#a06a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.1;margin:40px 0 4px;font-weight:800}
+h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:800}
+p{margin:0 0 10px;max-width:68ch}
+.lede{color:var(--muted);font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.tally{background:var(--yellow);color:#101418;border-radius:6px;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:baseline}
+.tally b{font-size:52px;line-height:1;font-weight:800}
+.tally span{font-weight:600}
+.tally .row{display:contents}
+.howto{margin-top:22px;padding:16px 18px;background:var(--soft);border-radius:6px}
+.howto ol{margin:6px 0 0;padding-left:1.2em}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:12px 20px;align-items:center;flex-wrap:wrap}
+.counts{color:var(--muted);font-size:15px}
+.counts b{color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.f{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);padding:28px 0;border-top:1px solid var(--line)}
+.f figure{margin:0;background:var(--soft);border-radius:6px;padding:10px;display:grid;place-items:center}
+.f img{display:block;max-width:100%;max-height:560px;width:auto;height:auto;border-radius:3px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:8px;font-size:14px}
+.id{font-weight:800;font-variant-numeric:tabular-nums}
+.sev{font-weight:700}
+.sev.Strong{color:var(--cut)}.sev.Moderate{color:var(--maybe)}.sev.Mild{color:var(--muted)}
+.intent{font-weight:700;color:var(--keep)}
+.lbl{font-weight:700;margin:12px 0 2px;font-size:14px;color:var(--muted)}
+code{font-size:14px;overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:3px}
+.pick{display:flex;gap:6px;margin:16px 0 8px;flex-wrap:wrap}
+.pick button{flex:1 1 0}
+.pick button[aria-pressed=true][data-v=keep]{background:var(--keep);border-color:var(--keep);color:#fff}
+.pick button[aria-pressed=true][data-v=remove]{background:var(--cut);border-color:var(--cut);color:#fff}
+.pick button[aria-pressed=true][data-v=unsure]{background:var(--maybe);border-color:var(--maybe);color:#fff}
+textarea{width:100%;font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);resize:vertical}
+.rec{font-size:14px;color:var(--muted)}
+.good li{margin-bottom:6px}
+#out{display:none;margin-top:12px;white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:6px;font-size:14px}
+.toast{font-size:14px;color:var(--keep);font-weight:700}
+@media(max-width:760px){.top,.f{grid-template-columns:1fr}.tally b{font-size:40px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="top">
+    <div>
+      <h1>Kaizo64 AI slop audit</h1>
+      <p class="lede">Each card below is a pattern from the AI-design-tells research that I found in the running site, with a screenshot taken logged out at 1600 px wide (and one at phone width). Mark each one Keep, Remove or Unsure, add a note if you like, then copy your choices back to me.</p>
+    </div>
+    <div class="tally" aria-label="Findings by severity">
+      <div class="row"><b id="tStrong">0</b><span>strong: reads as AI on sight</span></div>
+      <div class="row"><b id="tModerate">0</b><span>moderate: generic, adds up</span></div>
+      <div class="row"><b id="tMild">0</b><span>mild: only matters in a crowd</span></div>
+    </div>
+  </div>
+  <div class="howto">
+    <strong>How to use this</strong>
+    <ol>
+      <li>Read the card and look at the screenshot. Cards marked <span class="intent">Chosen in DESIGN.md</span> are deliberate parts of your design system; they match a tell, but you may well want to keep them.</li>
+      <li>Pick Keep, Remove or Unsure. Your picks are saved in this browser.</li>
+      <li>Press <b>Copy choices</b> and paste the result into the chat. I'll only change what you mark Remove.</li>
+    </ol>
+  </div>
+</header>
+
+<div class="bar"><div class="in">
+  <span class="counts" id="counts"></span>
+  <button class="primary" id="copy">Copy choices</button>
+  <button id="reset">Clear picks</button>
+  <span class="toast" id="toast" role="status"></span>
+</div></div>
+
+<main class="band" id="list"></main>
+
+<section class="band">
+  <h2>Already reads as yours</h2>
+  <p class="lede">I checked these against the same list and found nothing generic. They're what keeps the site from looking machine-made, so they should stay whatever you pick above.</p>
+  <ul class="good">
+    <li><b>Type.</b> Big Shoulders Display with Atkinson Hyperlegible. No Inter, no Geist, and real contrast between display and body.</li>
+    <li><b>The tier heat map.</b> Numeral size, glow, bar length and chip colour all carry difficulty. That's a point of view, not decoration.</li>
+    <li><b>Copy.</b> Resources, the login page, the list headers and the 404 are plain and specific to kaizo. There are no "unlock" or "seamless" phrases, no made-up stats and no filler.</li>
+    <li><b>Real imagery.</b> In-game level screenshots and player quotes instead of icons and gradients.</li>
+    <li><b>Gold pressable buttons</b> with a hard ledge, the gold low-poly leaderboard hero and the extruded top-3 ranks.</li>
+  </ul>
+  <p class="rec">One dead-code note, not a tell: <code>theme.css:55</code> paints an indigo radial glow on the body, but the background slideshow covers it on every page. You can delete it whatever you decide.</p>
+  <div id="out" aria-live="polite"></div>
+</section>
+
+<script>
+{
+const F = [
+ {id:"K1-a", tell:"K1", sev:"Strong", title:"Coloured stripe across the top of the rounded preview card", img:"shots/K1-preview-card.png",
+  where:"theme.css:385 (border-top: 4px solid var(--tc)) on the 16px-radius card at theme.css:362-365",
+  why:"A thick accent border on one edge of a rounded card is the single most-cited AI UI signature. Here it also bends around the 16px corners, which is the giveaway look. The tier colour is already said three times in the card: the big numeral, the Tier 22 chip and the picture's tint.",
+  fix:"Drop the stripe. Let the numeral and chip carry the tier, or square off the card's top corners if you want an edge colour."},
+ {id:"E2-a", tell:"E2", sev:"Strong", title:"Frosted glass sidebar and rail over a blurred photo", img:"shots/E2-glass-panels.png",
+  where:"theme.css:277-278 (sidebar), 351-352 (rail), 315; blurred slideshow at 293; translucent main panel at 304-307",
+  why:"A blurred photo behind semi-transparent backdrop-blur panels is the stock glassmorphism look. Three frosted columns over a blurred background make the page read as an effect rather than a place.",
+  fix:"Make the sidebar and rail solid --surface. Let the slideshow show only in the page gutters, or unblur it and dim it harder so it reads as a real level picture."},
+ {id:"K1-b", tell:"K1", sev:"Moderate", title:"Active nav item: tinted rounded block plus a gold bar on its left", img:"shots/K1-nav-active.png",
+  where:"theme.css:283-284 (nav a rounded 10px, a.active inset 3px gold); same treatment on the previewed list row at theme.css:355-358",
+  why:"A left accent bar inside a rounded highlight is the default 'selected' state of every generated admin sidebar. It uses two signals for one state.",
+  fix:"Pick one signal: gold text with no block, or a flat full-width highlight with square ends. Do the same for the previewed row."},
+ {id:"K1-c", tell:"K1", sev:"Moderate", title:"Colour bar down the left of every activity item", img:"shots/K1-activity-bars.png",
+  where:"theme.css:402-404 (.activity-list li::before, 4px rounded bar in tier colour)",
+  why:"The same side-accent pattern repeated down a feed. The colour is information (the tier), but a bar shows only a hue, so you have to know the ramp to read it.",
+  fix:"Swap the bar for the tier chip used in the list (the number on its colour), so the feed says the tier outright."},
+ {id:"E2-b", tell:"E2", sev:"Moderate", title:"Frosted strip under the hero, with a pill for the active tab", img:"shots/E2-hero-tabs.png",
+  where:"theme.css:159-163 (backdrop-filter: blur(10px) strip), 164-171 (999px pill tabs)",
+  why:"The blur shows only a smear of the hero image. Rounded pill tabs on a glass strip are a stock pattern for segmented controls.",
+  fix:"Use a solid near-black strip and square tabs with a gold underline or a full-height gold block, more like a 64-era menu."},
+ {id:"C1", tell:"C1", sev:"Moderate", intent:true, title:"Indigo and periwinkle palette", img:"shots/C1-indigo.png",
+  where:"theme.css:33-46 (--bg #10123a, --surface #171a4a, --accent #a9b6ff); DESIGN.md 'void-indigo'",
+  why:"Indigo with periwinkle links is the exact hue family people associate with AI-generated sites (Tailwind indigo-500 / violet). Gold and the tier ramp save it, but on text-heavy pages like Resources it's mostly indigo.",
+  fix:"If removing: push the void toward a less violet blue-black (around #0b0f1e), and make links white or gold instead of periwinkle. DESIGN.md chose 'night void', so this is a tuning, not a rethink."},
+ {id:"E4", tell:"E4", sev:"Moderate", title:"Radius soup: seven different corner radii", img:"shots/E3-hero-shadow.png",
+  where:"theme.css: 5px chips (247), 6px (390), 8px controls (416, 423), 10px nav/votes (283, 469), 12px cards (424), 16px preview (363), 20px hero (100), 999px pills (165, 410, 442)",
+  why:"Soft, large radii on everything is a default. Here every component picked its own, so nothing feels drawn by one hand.",
+  fix:"Pick two radii, for example 4px for controls and chips and 8px for panels. Keep pills only where something is a true tag."},
+ {id:"E3", tell:"E3", sev:"Mild", title:"Soft drop shadows and glows under panels", img:"shots/E3-hero-shadow.png",
+  where:"theme.css:102 (hero 0 18px 40px), 306 (main panel 60px glow), 364 (preview card), 333 (peek bar)",
+  why:"Big blurry shadows make every panel float at the same height. On a dark page they mostly read as a vague glow.",
+  fix:"Flat panels with a 1px line, or a hard offset ledge like the gold buttons already use."},
+ {id:"L1", tell:"L1", sev:"Mild", title:"Tall image hero on the star page with little in it", img:"shots/E3-star-hero.png",
+  where:"theme.css:122-137 (.hero-star, padding-top up to 8rem, dark fade gradient)",
+  why:"A big rounded image card with a bottom fade and the title in the lower left is the generic hero. On a star with no picture yet it's a large dark gradient around 'No video yet'.",
+  fix:"Shrink the hero when there's no image, or lead with the facts (tier, clears, points) beside the title."},
+ {id:"K2", tell:"K2", sev:"Mild", title:"Pill badges: 'anchor' and 'First clear'", img:"shots/K2-badges.png",
+  where:"theme.css:441-444 (.anchor-badge), 409-412 (.first-clear)",
+  why:"Tinted pill tags after a title are a common default. These carry real meaning, so they're a light tell.",
+  fix:"Keep the meaning; try a small anchor glyph or a squared tag in the tier chip style."},
+ {id:"E6", tell:"E6", sev:"Mild", intent:true, title:"Tier numerals pulse forever", img:"shots/E6-smoulder.png",
+  where:"theme.css:232-240 (tier-smoulder, 2.6s infinite)",
+  why:"Constant ambient animation is a decoration tell, and a screen of slowly pulsing glows is the 'alive' effect generated pages add. DESIGN.md says glow is earned by difficulty, so this is deliberate.",
+  fix:"Keep the static glow and pulse only the top tier, or only on hover."},
+ {id:"T3", tell:"T3", sev:"Mild", intent:true, title:"Textured gold headline (background-clip: text)", img:"shots/T3-gold-text.png",
+  where:"theme.css:66-72, 128-134",
+  why:"Gradient-filled headline text is a known tell, but this is a low-poly gold texture with an extruded edge, a 1996 title-screen idea, not a purple-to-pink gradient. I'd keep it.",
+  fix:"None suggested."},
+ {id:"E8", tell:"E1", sev:"Mild", intent:true, title:"Low-poly triangle texture and film grain behind everything", img:"shots/M-mobile-list.png",
+  where:"theme.css:50-63 (night.svg tile, fractal-noise grain overlay)",
+  why:"A noise-grain overlay and a faceted background are both trendy atmosphere defaults. On a phone the triangles show through strongly around every panel.",
+  fix:"Keep the low-poly (it's N64), drop the grain, and dim the tile on small screens."}
+];
+const KEY="kaizo-slop-audit-v1";
+let picks={};try{picks=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(picks))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=["Strong","Moderate","Mild"];
+for(const s of order)document.getElementById("t"+s).textContent=F.filter(f=>f.sev===s).length;
+const list=document.getElementById("list");
+list.innerHTML=order.map(s=>`<h2>${s}</h2>`+F.filter(f=>f.sev===s).map(f=>`
+<article class="f" id="f-${esc(f.id)}">
+  <figure><img src="${esc(f.img)}" alt="Screenshot: ${esc(f.title)}" loading="lazy"></figure>
+  <div>
+    <div class="meta"><span class="id">${esc(f.id)}</span><span class="sev ${esc(f.sev)}">${esc(f.sev)}</span>${f.intent?'<span class="intent">Chosen in DESIGN.md</span>':''}</div>
+    <h3>${esc(f.title)}</h3>
+    <p>${esc(f.why)}</p>
+    <div class="lbl">Where</div><p><code>${esc(f.where)}</code></p>
+    <div class="lbl">Suggested fix</div><p>${esc(f.fix)}</p>
+    <div class="pick" role="group" aria-label="Verdict for ${esc(f.id)}">
+      ${["keep","remove","unsure"].map(v=>`<button data-id="${esc(f.id)}" data-v="${v}" aria-pressed="${picks[f.id]?.v===v}">${v[0].toUpperCase()+v.slice(1)}</button>`).join("")}
+    </div>
+    <textarea data-note="${esc(f.id)}" rows="1" placeholder="Note (optional)" aria-label="Note for ${esc(f.id)}">${esc(picks[f.id]?.n||"")}</textarea>
+  </div>
+</article>`).join("")).join("");
+const counts=document.getElementById("counts");
+const tally=()=>{const c={keep:0,remove:0,unsure:0};for(const f of F){const v=picks[f.id]?.v;if(v)c[v]++}
+  const left=F.length-c.keep-c.remove-c.unsure;
+  counts.innerHTML=`<b>${c.remove}</b> remove · <b>${c.keep}</b> keep · <b>${c.unsure}</b> unsure · <b>${left}</b> left`};
+tally();
+list.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;
+  const id=b.dataset.id,v=b.dataset.v;picks[id]={...(picks[id]||{}),v:picks[id]?.v===v?undefined:v};
+  for(const x of list.querySelectorAll(`button[data-id="${CSS.escape(id)}"]`))x.setAttribute("aria-pressed",String(picks[id].v===x.dataset.v));
+  save();tally()});
+list.addEventListener("input",e=>{const t=e.target.closest("textarea[data-note]");if(!t)return;
+  const id=t.dataset.note;picks[id]={...(picks[id]||{}),n:t.value};save()});
+const toast=document.getElementById("toast");
+document.getElementById("copy").addEventListener("click",async()=>{
+  const lines=F.map(f=>{const p=picks[f.id]||{};return `${f.id} ${p.v||"(no pick)"}${p.n?` (${p.n.trim()})`:""}`});
+  const text="Kaizo64 slop audit choices:\n"+lines.join("\n");
+  const out=document.getElementById("out");
+  try{await navigator.clipboard.writeText(text);toast.textContent="Copied. Paste it into the chat."}
+  catch(e){toast.textContent="Couldn't copy; select the text below.";}
+  out.style.display="block";out.textContent=text;
+});
+document.getElementById("reset").addEventListener("click",()=>{picks={};save();
+  for(const x of list.querySelectorAll("button[data-v]"))x.setAttribute("aria-pressed","false");
+  for(const t of list.querySelectorAll("textarea"))t.value="";tally();toast.textContent=""});
+}
+</script>
+</body>
+</html>

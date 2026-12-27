@@ -1,0 +1,476 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T00:00:00Z",
+  "title": "Design System: Kaizo64",
+  "extensions": {
+    "colorMeta": {
+      "star-gold": {
+        "role": "primary",
+        "displayName": "Star Gold",
+        "canonical": "#ffcf33",
+        "tonalRamp": [
+          "oklch(15% 0.03 85)",
+          "oklch(28% 0.06 80)",
+          "oklch(42% 0.1 75)",
+          "oklch(56% 0.13 75)",
+          "oklch(70% 0.16 80)",
+          "oklch(86% 0.17 88)",
+          "oklch(91% 0.11 90)",
+          "oklch(95% 0.05 92)"
+        ]
+      },
+      "star-gold-deep": {
+        "role": "primary",
+        "displayName": "Star Gold Deep",
+        "canonical": "#9a5d00"
+      },
+      "star-gold-ledge": {
+        "role": "primary",
+        "displayName": "Star Gold Ledge",
+        "canonical": "#b07800"
+      },
+      "void-indigo": {
+        "role": "neutral",
+        "displayName": "Void Indigo",
+        "canonical": "#10123a",
+        "tonalRamp": [
+          "oklch(15% 0.05 275)",
+          "oklch(22% 0.08 275)",
+          "oklch(32% 0.1 275)",
+          "oklch(45% 0.1 275)",
+          "oklch(58% 0.08 275)",
+          "oklch(72% 0.06 275)",
+          "oklch(85% 0.035 275)",
+          "oklch(95% 0.015 275)"
+        ]
+      },
+      "void-surface": {
+        "role": "neutral",
+        "displayName": "Void Surface",
+        "canonical": "#171a4a"
+      },
+      "void-row": {
+        "role": "neutral",
+        "displayName": "Void Row",
+        "canonical": "#1a1e52"
+      },
+      "void-line": {
+        "role": "neutral",
+        "displayName": "Void Line",
+        "canonical": "#272c68"
+      },
+      "moonlight": {
+        "role": "neutral",
+        "displayName": "Moonlight",
+        "canonical": "#eef0ff"
+      },
+      "dusk-muted": {
+        "role": "neutral",
+        "displayName": "Dusk Muted",
+        "canonical": "#a2a8d6"
+      },
+      "periwinkle": {
+        "role": "neutral",
+        "displayName": "Periwinkle",
+        "canonical": "#a9b6ff"
+      },
+      "haze": {
+        "role": "neutral",
+        "displayName": "Haze",
+        "canonical": "#eceffa"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff"
+      },
+      "haze-row": {
+        "role": "neutral",
+        "displayName": "Haze Row",
+        "canonical": "#e2e6f6"
+      },
+      "haze-line": {
+        "role": "neutral",
+        "displayName": "Haze Line",
+        "canonical": "#d4d7ea"
+      },
+      "ink-indigo": {
+        "role": "neutral",
+        "displayName": "Ink Indigo",
+        "canonical": "#161a46"
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#555c8a"
+      },
+      "deep-indigo-link": {
+        "role": "neutral",
+        "displayName": "Deep Indigo Link",
+        "canonical": "#3a43a8",
+        "tonalRamp": [
+          "oklch(15% 0.06 275)",
+          "oklch(25% 0.11 275)",
+          "oklch(36% 0.15 275)",
+          "oklch(45% 0.17 275)",
+          "oklch(58% 0.15 275)",
+          "oklch(72% 0.11 275)",
+          "oklch(84% 0.07 275)",
+          "oklch(95% 0.02 275)"
+        ]
+      },
+      "hero-night": {
+        "role": "neutral",
+        "displayName": "Hero Night",
+        "canonical": "#0a0b26"
+      },
+      "danger-crimson": {
+        "role": "tertiary",
+        "displayName": "Danger Crimson",
+        "canonical": "#c02040"
+      },
+      "approved-green": {
+        "role": "tertiary",
+        "displayName": "Approved Green",
+        "canonical": "#2e9e5b"
+      },
+      "pending-amber": {
+        "role": "tertiary",
+        "displayName": "Pending Amber",
+        "canonical": "#c58a00"
+      }
+    },
+    "typographyMeta": {
+      "hero-display": {
+        "displayName": "Hero Display",
+        "purpose": "The page title inside a hero banner, in extruded gold."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1 outside a hero."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "The Kaizo64 wordmark."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2s and rail headings."
+      },
+      "rank": {
+        "displayName": "Rank / Tier numeral",
+        "purpose": "Leaderboard ranks and tier numerals; tier numerals scale with --d."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text and table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Table headers and captions, sentence case."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Points and counts, tabular and right-aligned."
+      }
+    },
+    "tierRamp": {
+      "source": "apps/web/src/tiers.ts",
+      "space": "oklch",
+      "points": [
+        [
+          1,
+          0.7,
+          0.045,
+          150
+        ],
+        [
+          3,
+          0.74,
+          0.11,
+          158
+        ],
+        [
+          5,
+          0.77,
+          0.12,
+          190
+        ],
+        [
+          7,
+          0.74,
+          0.13,
+          228
+        ],
+        [
+          9,
+          0.66,
+          0.17,
+          262
+        ],
+        [
+          11,
+          0.6,
+          0.22,
+          295
+        ],
+        [
+          13,
+          0.63,
+          0.26,
+          330
+        ],
+        [
+          15,
+          0.6,
+          0.24,
+          8
+        ],
+        [
+          17,
+          0.63,
+          0.23,
+          30
+        ],
+        [
+          19,
+          0.72,
+          0.19,
+          55
+        ],
+        [
+          21,
+          0.83,
+          0.17,
+          85
+        ],
+        [
+          23,
+          0.95,
+          0.07,
+          100
+        ]
+      ],
+      "beyond": {
+        "l": 0.9,
+        "c": 0.13,
+        "hueStep": 47
+      },
+      "variables": {
+        "--tc": "tier colour",
+        "--tink": "text on --tchip: #15112b or #fff, whichever measures higher",
+        "--d": "difficulty, 1 at top tier, halves every 4 tiers",
+        "--t": "row bar length, tier / top tier",
+        "--tchip": "chip background: the tier colour, lightness nudged until --tink reaches 4.5:1",
+        "--tc-light": "tier colour darkened to 3:1 on #eceffa, for light-theme numerals and underlines"
+      }
+    },
+    "shadows": [
+      {
+        "name": "ledge",
+        "value": "0 3px 0 #b07800",
+        "purpose": "Under gold buttons; pressed state is 0 1px 0 with a 2px translateY."
+      },
+      {
+        "name": "hero-drop",
+        "value": "0 1px 0 rgb(255 255 255 / 0.08) inset, 0 18px 40px -18px rgb(5 6 30 / 0.7)",
+        "purpose": "Hero banners."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 0 0 1px var(--line), 0 14px 30px -18px rgb(5 6 30 / 0.6)",
+        "purpose": "The star preview card."
+      },
+      {
+        "name": "menu",
+        "value": "0 12px 30px -10px rgb(0 0 0 / 0.35)",
+        "purpose": "Dropdowns such as the hack combobox."
+      },
+      {
+        "name": "extrusion",
+        "value": "drop-shadow(0 1px 0 #9a5d00) drop-shadow(0 1px 0 #9a5d00) drop-shadow(0 1px 0 #5a3300) drop-shadow(0 4px 6px rgb(0 0 0 / 0.35))",
+        "purpose": "Gold lettering (filter, not box-shadow)."
+      },
+      {
+        "name": "difficulty-glow",
+        "value": "0 0 calc(var(--d) * var(--d) * var(--d) * 14px) color-mix(in srgb, var(--tc) 75%, transparent)",
+        "purpose": "Tier chips; grows with difficulty."
+      }
+    ],
+    "motion": [
+      {
+        "name": "descent-grow",
+        "value": "1.1s cubic-bezier(0.2, 0.7, 0.2, 1)",
+        "purpose": "Row bars grow in on load; off under reduced motion."
+      },
+      {
+        "name": "tier-smoulder",
+        "value": "2.6s ease-in-out infinite alternate",
+        "purpose": "Glow pulse on tier numerals, stronger on harder tiers; only with no-preference."
+      },
+      {
+        "name": "backdrop-fade",
+        "value": "opacity 2.4s ease",
+        "purpose": "Background slideshow crossfade."
+      },
+      {
+        "name": "peek",
+        "value": "0.35s ease",
+        "purpose": "Page hide/show and the peek bar entrance."
+      },
+      {
+        "name": "hover-fade",
+        "value": "opacity 0.15s",
+        "purpose": "Star row bar brightening on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "600px"
+      },
+      {
+        "name": "hide-narrow",
+        "value": "700px"
+      },
+      {
+        "name": "editor-stack",
+        "value": "760px"
+      },
+      {
+        "name": "sidebar",
+        "value": "900px"
+      },
+      {
+        "name": "rail",
+        "value": "1500px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold, tactile primary action that presses down.",
+      "html": "<button class=\"ds-btn-primary\">Submit clear</button>",
+      "css": ".ds-btn-primary { font: 700 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; background: #ffcf33; color: #161a46; border: 1px solid #ffcf33; border-radius: 8px; padding: 0.45rem 0.9rem; box-shadow: 0 3px 0 #b07800; cursor: pointer; } .ds-btn-primary:hover { filter: brightness(1.1); } .ds-btn-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #b07800; } .ds-btn-primary:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet alternative action on the surface colour.",
+      "html": "<button class=\"ds-btn-secondary\">Cancel</button>",
+      "css": ".ds-btn-secondary { font: 700 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; background: #171a4a; color: #eef0ff; border: 1px solid #272c68; border-radius: 8px; padding: 0.45rem 0.9rem; box-shadow: 0 2px 0 #272c68; cursor: pointer; } .ds-btn-secondary:hover { filter: brightness(1.1); } .ds-btn-secondary:active { transform: translateY(2px); box-shadow: none; } .ds-btn-secondary:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive mod actions only.",
+      "html": "<button class=\"ds-btn-danger\">Reject</button>",
+      "css": ".ds-btn-danger { font: 700 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; background: #c02040; color: #fff; border: 1px solid #c02040; border-radius: 8px; padding: 0.45rem 0.9rem; box-shadow: 0 3px 0 #7a1028; cursor: pointer; } .ds-btn-danger:hover { filter: brightness(1.1); } .ds-btn-danger:active { transform: translateY(2px); box-shadow: 0 1px 0 #7a1028; } .ds-btn-danger:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; }"
+    },
+    {
+      "name": "Hero Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Pill tabs on the frosted strip at the bottom of a hero.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">t12-22 <span class=\"ds-count\">(106)</span></button><button class=\"ds-tab\">t10-11 <span class=\"ds-count\">(85)</span></button><button class=\"ds-tab\">t8-9 <span class=\"ds-count\">(110)</span></button></div>",
+      "css": ".ds-tabs { display: flex; gap: 0.25rem; padding: 0.4rem 1rem; background: rgb(10 11 40 / 0.85); border-top: 1px solid rgb(255 255 255 / 0.12); } .ds-tab { font: 400 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; background: none; border: 0; border-radius: 999px; padding: 0.4rem 0.85rem; color: rgb(255 255 255 / 0.78); cursor: pointer; } .ds-tab:hover { background: rgb(255 255 255 / 0.1); } .ds-tab:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; } .ds-tab-active, .ds-tab-active:hover { background: #ffcf33; color: #161a46; font-weight: 700; } .ds-count { font-size: 0.72em; opacity: 0.7; }"
+    },
+    {
+      "name": "Sidebar Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Vertical nav with a gold bar on the active link.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-link ds-active\" href=\"#\">List</a><a class=\"ds-nav-link\" href=\"#\">Leaderboards</a><a class=\"ds-nav-link\" href=\"#\">Resources</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 2px; width: 200px; padding: 0.5rem; background: #171a4a; } .ds-nav-link { font: 400 1.05rem 'Atkinson Hyperlegible', system-ui, sans-serif; color: #a2a8d6; text-decoration: none; padding: 0.55rem 0.8rem; border-radius: 10px; } .ds-nav-link:hover { color: #eef0ff; background: #1a1e52; } .ds-nav-link:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; } .ds-active { color: #eef0ff; font-weight: 700; background: #1a1e52; box-shadow: inset 3px 0 0 #ffcf33; }"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Search and form fields.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Search stars or hacks…\">",
+      "css": ".ds-input { font: 400 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; color: #eef0ff; background: #171a4a; border: 1px solid #272c68; border-radius: 8px; padding: 0.45rem 0.6rem; width: 280px; } .ds-input::placeholder { color: #a2a8d6; } .ds-input:focus-visible { outline: 3px solid #ffcf33; outline-offset: 2px; }"
+    },
+    {
+      "name": "Tier Chips",
+      "kind": "chip",
+      "refersTo": "tier-chip",
+      "description": "Tier numbers in their tier colour; harder tiers glow.",
+      "html": "<span class=\"ds-tier\" style=\"--tc: oklch(0.7 0.045 150); --tink: #15112b; --d: 0.03\">1</span> <span class=\"ds-tier\" style=\"--tc: oklch(0.66 0.17 262); --tink: #fff; --d: 0.09\">9</span> <span class=\"ds-tier\" style=\"--tc: oklch(0.63 0.26 330); --tink: #fff; --d: 0.18\">13</span> <span class=\"ds-tier\" style=\"--tc: oklch(0.63 0.23 30); --tink: #fff; --d: 0.35\">17</span> <span class=\"ds-tier\" style=\"--tc: oklch(0.83 0.17 85); --tink: #15112b; --d: 0.84\">21</span>",
+      "css": ".ds-tier { display: inline-block; min-width: 2.2em; padding: 0.05rem 0.4rem; border-radius: 5px; text-align: center; font: 700 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; color: var(--tink); background: var(--tc); box-shadow: inset 0 0 0 1px rgb(238 240 255 / 0.1), 0 0 calc(var(--d) * var(--d) * var(--d) * 14px) color-mix(in srgb, var(--tc) 75%, transparent); }"
+    },
+    {
+      "name": "Tier Header Row",
+      "kind": "custom",
+      "description": "Signature: the large tier numeral that opens each tier in the list.",
+      "html": "<div class=\"ds-tier-row\" style=\"--tc: oklch(0.83 0.17 85); --d: 0.84\"><span class=\"ds-numeral\">21</span><strong>Tier 21</strong> <span class=\"ds-muted\">· 1 star</span></div>",
+      "css": ".ds-tier-row { font: 700 1rem 'Atkinson Hyperlegible', system-ui, sans-serif; color: #eef0ff; background: #10123a; padding: 1.1rem 0.6rem 0.35rem; border-bottom: 2px solid color-mix(in srgb, var(--tc) 55%, transparent); } .ds-numeral { font-family: 'Big Shoulders Display', sans-serif; font-weight: 900; line-height: 0.95; margin-right: 0.6rem; font-size: calc(1.6rem + var(--d) * 3rem); color: color-mix(in oklch, var(--tc), white 30%); text-shadow: 0 0.05em 0 color-mix(in srgb, var(--tc) 45%, black), 0 0 calc(var(--d) * var(--d) * 1.4rem) color-mix(in srgb, var(--tc) 70%, transparent); } .ds-muted { color: #a2a8d6; font-weight: 400; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Panels for forms, account and mod tools.",
+      "html": "<div class=\"ds-card\"><h2 class=\"ds-card-title\">Claim your player name</h2><p>Already on the list? Claim your player so your clears are tied to this account.</p></div>",
+      "css": ".ds-card { font: 400 1rem/1.5 'Atkinson Hyperlegible', system-ui, sans-serif; color: #eef0ff; background: #171a4a; border: 1px solid #272c68; border-radius: 12px; padding: 0.9rem 1rem; max-width: 480px; } .ds-card-title { font: 800 1.7rem 'Big Shoulders Display', sans-serif; margin: 0 0 0.5rem; } .ds-card p { margin: 0; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Heat Map",
+    "overview": "Difficulty is the hero. Every star on Kaizo64 carries its tier as colour, length and size at once: a numeral that grows and glows as tiers climb, a bar behind each row as long as the tier is high, and a chip in a colour that runs from quiet dusty sage at tier 1, through teal, sky, electric blue, violet and magenta, to crimson, orange and gold, and on to white-hot at the top. A visitor should feel how hard a star is before they read a number.\n\nAround that heat map sits a night setting: a deep indigo void textured with flat-shaded low-poly triangles and fine grain, with blurred in-game level screenshots drifting behind the page. Headlines are tall, condensed and set in chunky extruded gold, in the spirit of a 1996 title screen, while body text stays in a plain, highly legible sans so the long tables read easily. Both light (a pale indigo haze) and dark (the void) themes are first-class; dark is where the look is at its fullest.\n\nThe look rejects two things outright: the **generic SaaS template** (flat white cards, grey text and a lone blue button) and **esports neon** (gamer-RGB glow, aggressive angles, hype styling). Glow on this site is earned by difficulty, never sprinkled for excitement.",
+    "keyCharacteristics": [
+      "Tier colour is information: hue, chroma and glow all rise with difficulty.",
+      "Indigo low-poly night behind everything; text always sits on a near-solid panel.",
+      "Condensed, extruded gold display type; plain legible body type.",
+      "Tactile controls: gold buttons with a hard ledge underneath that press down.",
+      "Dense, table-first layouts that favour scanning over decoration."
+    ],
+    "rules": [
+      {
+        "name": "The Heat Rule",
+        "body": "Tier colours mean difficulty and nothing else. Never use a tier hue for a status, a category or decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Gold Rule",
+        "body": "Star Gold marks the one thing that matters most in view: the primary action, the active tab, a top rank, focus. If two golds compete in one area, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sized-by-Difficulty Rule",
+        "body": "A tier numeral's size and glow come from `--d`; never hard-code a size for a particular tier.",
+        "section": "typography"
+      },
+      {
+        "name": "The Readable Panel Rule",
+        "body": "Text never sits directly on a photo. The content column, hero gradients (fading to `rgb(8 9 36 / 0.92)`) and frosted strips exist so every line has a solid ground.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Readable Chip Rule",
+        "body": "Text on a tier colour always uses `--tchip` with `--tink`, never `--tc` with a guessed text colour.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do let difficulty drive colour, size and glow through `--tc`, `--d` and `--t` from `tierStyle()`.",
+      "Do use Star Gold (#ffcf33) with Ink Indigo (#161a46) text for the single most important action or state in view.",
+      "Do put new look rules in `theme.css` with the `:root` prefix; `styles.css` holds structure and the superseded base palette.",
+      "Do set numbers in tabular figures and right-align them.",
+      "Do give every animation a `prefers-reduced-motion: reduce` fallback, as the bar growth, smoulder, backdrop fade and peek bar already have.",
+      "Do keep both light and dark themes working for every new component."
+    ],
+    "donts": [
+      "Don't drift into the generic SaaS look: flat white cards, grey text and a lone blue button.",
+      "Don't use esports neon: gamer-RGB glow, aggressive angles or hype styling. Glow belongs only to hard tiers.",
+      "Don't use a tier colour for anything except that tier's difficulty.",
+      "Don't put text straight onto a level screenshot without a gradient or panel behind it.",
+      "Don't use uppercase or tracked-out labels; headers are sentence case at 0.85rem."
+    ]
+  }
+}

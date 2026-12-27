@@ -1,0 +1,39 @@
+{
+ "base": "http://localhost:5175",
+ "viewport": [
+  1600,
+  1000
+ ],
+ "findings": [
+  {
+   "id": "K1-preview-card",
+   "path": "/",
+   "selector": ".star-preview",
+   "pad": 20
+  },
+  {
+   "id": "E2-glass-panels",
+   "path": "/",
+   "full": true
+  },
+  {
+   "id": "E3-star-hero",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero",
+   "pad": 40
+  },
+  {
+   "id": "light-list",
+   "path": "/",
+   "full": true,
+   "theme": "light"
+  },
+  {
+   "id": "light-star",
+   "path": "/stars/strange-sands-100-coins",
+   "full": true,
+   "theme": "light"
+  }
+ ],
+ "script": "const u = \"http://localhost:8789/images/img/245ab199-0697-4dfb-955e-c25b4182887a.webp\";\nconst u2 = \"http://localhost:8789/images/img/263b548e-9f11-4b07-95b4-40358977c0af.webp\";\nlet b = document.querySelector(\".backdrop\");\nif (!b) { b = document.createElement(\"div\"); b.className = \"backdrop\"; document.body.prepend(b); }\nconst s = document.createElement(\"div\"); s.className = \"backdrop-slide on\"; s.style.setProperty(\"--hero-img\", `url(${u})`); b.appendChild(s);\nfor (const el of document.querySelectorAll(\".hero-star, .preview-picture\")) el.style.setProperty(\"--hero-img\", `url(${u2})`);\n"
+}

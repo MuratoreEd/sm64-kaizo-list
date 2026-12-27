@@ -1,0 +1,88 @@
+{
+ "base": "http://localhost:5175",
+ "viewport": [
+  1600,
+  1000
+ ],
+ "findings": [
+  {
+   "id": "K1-preview-card",
+   "path": "/",
+   "selector": ".star-preview",
+   "pad": 20
+  },
+  {
+   "id": "K1-activity-bars",
+   "path": "/",
+   "selector": ".activity-list",
+   "pad": 12,
+   "maxHeight": 520
+  },
+  {
+   "id": "K1-nav-active",
+   "path": "/",
+   "selector": ".topbar nav",
+   "pad": 14
+  },
+  {
+   "id": "E2-hero-tabs",
+   "path": "/",
+   "selector": ".hero .tabs",
+   "pad": 10
+  },
+  {
+   "id": "E2-glass-panels",
+   "path": "/",
+   "full": true
+  },
+  {
+   "id": "E3-star-hero",
+   "path": "/stars/strange-sands-100-coins",
+   "selector": ".hero",
+   "pad": 40
+  },
+  {
+   "id": "K2-badges",
+   "path": "/",
+   "selector": "table.list tbody",
+   "pad": 0,
+   "maxHeight": 330
+  },
+  {
+   "id": "C1-indigo",
+   "path": "/resources",
+   "full": true
+  },
+  {
+   "id": "M-mobile-list",
+   "path": "/",
+   "full": true,
+   "viewport": [
+    390,
+    844
+   ]
+  },
+  {
+   "id": "light-list",
+   "path": "/",
+   "full": true,
+   "theme": "light"
+  },
+  {
+   "id": "light-star",
+   "path": "/stars/strange-sands-100-coins",
+   "full": true,
+   "theme": "light"
+  },
+  {
+   "id": "light-mobile",
+   "path": "/",
+   "full": true,
+   "viewport": [
+    390,
+    844
+   ],
+   "theme": "light"
+  }
+ ]
+}
