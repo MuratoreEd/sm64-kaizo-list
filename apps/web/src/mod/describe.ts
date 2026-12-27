@@ -89,6 +89,12 @@ export function describe(e: AuditEntry): string {
       return `Tier votes moved it from ${typeof e.before?.tier === "number" ? tierLabel(e.before.tier) : "—"} to ${typeof e.after?.tier === "number" ? tierLabel(e.after.tier) : "—"} (${show(e.after?.votes)} votes)`;
     case "vote.set":
       return `Voted tier ${show(e.after?.pickedTier)}`;
+    case "event.set":
+      return `Made it the ${show(e.after?.kind)} star for ${String(e.after?.startsAt ?? "").slice(0, 10)}`;
+    case "coins.adjust": {
+      const coins = Number(e.after?.coins);
+      return `${coins < 0 ? "Took" : "Gave"} ${Math.abs(coins)} coins: “${show(e.after?.reason)}”`;
+    }
     case "vote.clear":
       return "Withdrew a tier vote";
     case "player.ban":

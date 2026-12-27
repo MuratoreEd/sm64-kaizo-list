@@ -7,10 +7,16 @@ import { RequireRole, useAuth } from "../auth";
 import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../components";
 import { useClaimSuggestions } from "../ClaimPrompt";
 import { formatTier } from "../format";
+import { useFeature } from "../features";
+import { CoinHistory } from "../games/CoinHistory";
+import { eventName } from "../games/events";
 import { useEdit } from "../mod/useEdit";
 import { updateSettings, useSettings } from "../settings";
 
 const OAUTH_PROVIDERS: OAuthProvider[] = ["discord"];
+
+const TABS = ["profile", "coins", "settings"] as const;
+const TAB_LABEL = { profile: "Profile", coins: "Coins", settings: "Settings" };
 
 export function AccountPage() {
   return (
@@ -41,7 +47,9 @@ function Account() {
   const user = me!;
   const linked = new Set(user.identities.map((i) => i.provider));
   const [params, setParams] = useSearchParams();
-  const tab = params.get("tab") === "settings" ? "settings" : "profile";
+  const games = useFeature("games");
+  const tabs = TABS.filter((t) => t !== "coins" || games);
+  const tab = tabs.find((t) => t === params.get("tab")) ?? "profile";
 
   return (
     <div className="narrow">
@@ -52,7 +60,7 @@ function Account() {
       </h1>
 
       <div className="tabs" role="tablist" aria-label="Account">
-        {(["profile", "settings"] as const).map((t) => (
+        {tabs.map((t) => (
           <button
             key={t}
             role="tab"
@@ -62,7 +70,7 @@ function Account() {
             className={tab === t ? "tab active" : "tab"}
             onClick={() => setParams(t === "profile" ? {} : { tab: t }, { replace: true })}
           >
-            {t === "profile" ? "Profile" : "Settings"}
+            {TAB_LABEL[t]}
           </button>
         ))}
       </div>
@@ -70,6 +78,8 @@ function Account() {
       <div role="tabpanel" id="account-panel" aria-labelledby={`account-tab-${tab}`} className="stack">
       {tab === "settings" ? (
         <SettingsPanel />
+      ) : tab === "coins" ? (
+        <CoinHistory />
       ) : (
       <>
       <section className="card">
@@ -413,6 +423,7 @@ function MySubmissions() {
                       </>
                     )}
                     {s.newStar && <span className="chip small">new star</span>}
+                    {s.event && <span className="chip small">{eventName(s.event)}</span>}
                     {!s.hackClear && <span className="muted"> · tier {formatTier(s.star?.tier ?? s.newStar?.tier ?? null)}</span>}
                   </span>
                   <span className={`status ${s.status}`}>{STATUS_LABEL[s.status]}</span>

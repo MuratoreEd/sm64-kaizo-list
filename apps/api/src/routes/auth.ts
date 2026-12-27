@@ -1,4 +1,4 @@
-import type { Me, OAuthProvider } from "@kaizo/shared";
+import { ROLES, type Me, type OAuthProvider } from "@kaizo/shared";
 import { and, count, eq, lt } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
@@ -141,12 +141,12 @@ export const authRoute = new Hono<AppEnv>()
   .get("/dev", async (c) => {
     if (c.env.ALLOW_DEV_LOGIN !== "true") fail(404, "Not found");
     const name = (c.req.query("name") ?? "dev").slice(0, 40);
-    const role = c.req.query("role");
+    const role = ROLES.find((r) => r === c.req.query("role"));
     const redirect = c.req.query("redirect");
     const origin = redirect ? checkOrigin(c, redirect) : null; // validate before creating anything
     const db = c.var.db;
     const userId = await upsertUserForLogin(db, "discord", { id: `dev-${name}`, username: name, displayName: name, avatarUrl: null });
-    if (role === "user" || role === "mod" || role === "admin") await db.update(users).set({ role }).where(eq(users.id, userId));
+    if (role) await db.update(users).set({ role }).where(eq(users.id, userId));
     const token = await createSession(db, userId);
     return origin ? toSite(c, origin, { token }) : c.json({ token });
   })

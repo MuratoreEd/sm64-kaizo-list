@@ -30,13 +30,17 @@ function ModHome() {
           <p className="muted">Every star with votes, weighed against today’s tiers. Flagged stars (strong votes that disagree) come first; lock or anchor them from the star page.</p>
         </li>
         <li className="card">
+          <Link to="/mod/games">Daily and weekly stars</Link>
+          <p className="muted">See which stars are coming up, and swap one that doesn’t work.</p>
+        </li>
+        <li className="card">
           <Link to="/mod/claims">Player claims</Link>
           {pending.data && pending.data.length > 0 && <span className="badge">{pending.data.length} pending</span>}
           <p className="muted">People asking to be linked to a player on the list.</p>
         </li>
         <li className="card">
           <Link to="/mod/users">Accounts</Link>
-          <p className="muted">Everyone who has logged in: link them to players, and (admins) set roles.</p>
+          <p className="muted">Everyone who has logged in: link them to players, give or take coins, and (admins) set roles.</p>
         </li>
         <li className="card">
           <Link to="/mod/history">History</Link>

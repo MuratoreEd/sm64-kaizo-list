@@ -6,6 +6,7 @@ import { api } from "../../api";
 import { RequireRole, useAuth } from "../../auth";
 import { Avatar, PlayerPicker, identityLabel, QueryView, TierSelect } from "../../components";
 import { formatTier, plural, tierName } from "../../format";
+import { eventName } from "../../games/events";
 import { tierStyle } from "../../tiers";
 import { VoteText } from "../../TierVote";
 import { HackPicker } from "../../mod/HackPicker";
@@ -105,10 +106,14 @@ function Review({ sub }: { sub: SubmissionForReview }) {
             </>
           )}
           {sub.newStar && <span className="chip small">new star</span>}
+          {sub.event && <span className="chip small">{eventName(sub.event)}</span>}
         </span>
         <span className="muted">{sub.createdAt.slice(0, 10)}</span>
       </div>
-      {!sub.hackClear && (
+      {sub.event?.repeat && (
+        <p>They’ve cleared this before, so check that the video is new. Approving counts for the event and adds no second clear.</p>
+      )}
+      {!sub.hackClear && !sub.event?.repeat && (
         <p className="small-inline">
           Tier vote: {sub.vote ? <VoteText vote={sub.vote} /> : <span className="muted">no opinion</span>}
           {sub.vote && <span className="muted"> (counted once the clear is approved)</span>}

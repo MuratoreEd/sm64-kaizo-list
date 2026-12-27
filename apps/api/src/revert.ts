@@ -4,6 +4,7 @@ import { and, eq, sql } from "drizzle-orm";
 import { logAction } from "./audit";
 import type { Db } from "./db/client";
 import { auditLog, hacks, images, playerAliases, players, records, starHacks, stars } from "./db/schema";
+import { resettleClear, revokeClears } from "./games/settle";
 import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
 import { undoDeleteHack, undoMergeHack } from "./hacks";
 import { fail, nowIso } from "./http";
@@ -76,6 +77,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
     case "record.create": {
       const deleted = await tx.delete(records).where(eq(records.id, id)).returning();
       if (!deleted.length) fail(409, "That clear was already removed");
+      await revokeClears(tx, [id]);
       return;
     }
     case "record.delete": {
@@ -91,6 +93,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
       const [p] = await tx.select({ id: players.id }).from(players).where(eq(players.id, row.playerId));
       if (!s || !p) fail(409, "The star or player for that clear no longer exists");
       await tx.insert(records).values(row);
+      await resettleClear(tx, id);
       return;
     }
     case "record.update": {
@@ -98,6 +101,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
       if (!r) fail(409, "That clear no longer exists");
       const restore = checkFields(r as unknown as Json, before, after, ["videoUrl", "achievedAt", "playerId"]);
       await tx.update(records).set(restore).where(eq(records.id, id));
+      if ("playerId" in restore || "achievedAt" in restore) await resettleClear(tx, id);
       return;
     }
     case "records.reorder": {

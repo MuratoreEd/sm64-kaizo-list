@@ -5,6 +5,12 @@ import type {
   LevelEntry,
   BackgroundSlide,
   AuditPage,
+  Badge,
+  EventPick,
+  MyGames,
+  RewardEntry,
+  SeasonBoard,
+  StarEvents,
   ClaimForReview,
   LeaderboardEntry,
   HackDetail,
@@ -124,6 +130,13 @@ export const api = {
   backgrounds: () => request<BackgroundSlide[]>("GET", "/backgrounds"),
   activity: () => request<ActivityItem[]>("GET", "/activity"),
   leaderboard: () => request<LeaderboardEntry[]>("GET", "/leaderboard"),
+  games: {
+    events: () => request<StarEvents>("GET", "/games/events"),
+    season: (season?: string) => request<SeasonBoard>("GET", `/games/season${season ? `?${q({ season })}` : ""}`),
+    me: () => request<MyGames>("GET", "/games/me"),
+    rewards: () => request<RewardEntry[]>("GET", "/games/rewards"),
+    badges: (playerId: number) => request<Badge[]>("GET", `/games/players/${playerId}/badges`),
+  },
   mod: {
     createStar: (input: StarInput) => request<{ id: number; slug: string }>("POST", "/mod/stars", input),
     updateStar: (id: number, patch: Partial<StarInput> & { tierLocked?: boolean; isAnchor?: boolean }) => request<{ ok: true }>("PATCH", `/mod/stars/${id}`, patch),
@@ -157,6 +170,12 @@ export const api = {
     levels: () => request<LevelEntry[]>("GET", "/mod/levels"),
     setStarHeader: (starId: number, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/stars/${starId}/header`, input),
     setSiteHeader: (slot: SiteHeaderSlot, input: HeaderImageInput) => request<{ ok: true }>("PUT", `/mod/site-headers/${slot}`, input),
+
+    events: () => request<EventPick[]>("GET", "/mod/games/events"),
+    /** `starId` null: another random star. */
+    setEvent: (id: number, starId: number | null) => request<{ ok: true }>("PUT", `/mod/games/events/${id}`, { starId }),
+    /** Gives coins, or takes them when negative. Returns the new balance. */
+    adjustCoins: (input: { userId: number; coins: number; reason: string }) => request<{ coins: number }>("POST", "/mod/games/coins", input),
 
     audit: (filter: Record<string, string>) => request<AuditPage>("GET", `/mod/audit?${q(filter)}`),
     revert: (entryId: number) => request<{ ok: true }>("POST", `/mod/audit/${entryId}/revert`),

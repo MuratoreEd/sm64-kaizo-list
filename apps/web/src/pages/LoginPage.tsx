@@ -1,4 +1,4 @@
-import type { Role } from "@kaizo/shared";
+import { ROLES, type Role } from "@kaizo/shared";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router";
@@ -44,9 +44,11 @@ export function LoginPage() {
                 <div className="row">
                   <input value={devName} onChange={(e) => setDevName(e.target.value)} aria-label="Name" />
                   <select value={devRole} onChange={(e) => setDevRole(e.target.value as Role)} aria-label="Role">
-                    <option value="user">user</option>
-                    <option value="mod">mod</option>
-                    <option value="admin">admin</option>
+                    {ROLES.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
                   </select>
                   <button type="submit">Log in</button>
                 </div>

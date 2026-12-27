@@ -20,7 +20,7 @@ export function spotCheckCount(open: number) {
   return open === 0 ? 0 : Math.min(3, Math.max(1, Math.floor(open / 2)));
 }
 
-function randomPick<T>(from: T[], n: number): T[] {
+export function randomPick<T>(from: T[], n: number): T[] {
   const a = [...from];
   const r = new Uint32Array(1);
   for (let i = a.length - 1; i > 0; i--) {
@@ -167,7 +167,7 @@ export function parseHackClear(body: Record<string, unknown>, plan: HackClearPla
 /**
  * Adds the clears of an approved full-hack submission for `playerId`: the stars in `only` (all of
  * them when it's not given), each last in its star's completion order. Skips stars that were
- * archived or that the player has cleared since. Returns the stars that got a clear.
+ * archived or that the player has cleared since. Returns the new clears.
  *
  * A fixed handful of statements however many stars there are: on Workers each statement is a
  * request to the database, and one API request may make only 50.
@@ -180,7 +180,7 @@ export async function addHackClears(
   playerId: number,
   achievedAt: string | null,
   only: number[] | null,
-): Promise<number[]> {
+): Promise<(typeof records.$inferSelect)[]> {
   const wanted = data.stars.filter((s) => !only || only.includes(s.starId));
   if (!wanted.length) fail(400, "Tick at least one star, or reject the submission");
   const ids = wanted.map((s) => s.starId);
@@ -204,7 +204,7 @@ export async function addHackClears(
         .groupBy(records.starId)
     ).map((r) => [r.starId, r.order ?? 0]),
   );
-  const created = [];
+  const created: (typeof records.$inferSelect)[] = [];
   // 50 rows × 7 values each stays far below SQLite's limit on values per statement.
   for (let i = 0; i < toAdd.length; i += 50) {
     created.push(
@@ -231,5 +231,5 @@ export async function addHackClears(
   );
   const approved: HackClearData = { ...data, stars: data.stars.map((s) => ({ ...s, approved: added.includes(s.starId) })) };
   await tx.update(submissions).set({ hackClear: approved }).where(eq(submissions.id, submissionId));
-  return added;
+  return created;
 }

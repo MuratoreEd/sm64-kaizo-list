@@ -6,6 +6,7 @@ import { rememberReturnPath, useAuth } from "./auth";
 import { Avatar } from "./components";
 import { Backdrop } from "./Backdrop";
 import { ClaimPrompt } from "./ClaimPrompt";
+import { useFeature } from "./features";
 import { RAIL_QUERY, RailSlot, RecentActivity, useMediaQuery } from "./rail";
 import { useCallback, useEffect, useState } from "react";
 
@@ -13,6 +14,7 @@ export function Layout() {
   const { me, loading } = useAuth();
   const location = useLocation();
   const isMod = hasRole(me?.role, "mod");
+  const games = useFeature("games");
   // Mods see how many submissions are waiting, so the queue doesn't get forgotten.
   const waiting = useQuery({
     queryKey: ["submissions", "count"],
@@ -48,6 +50,7 @@ export function Layout() {
             List
           </NavLink>
           <NavLink to="/leaderboards">Leaderboards</NavLink>
+          {games && <NavLink to="/games">Games</NavLink>}
           <NavLink to="/resources">Resources</NavLink>
           {me && <NavLink to="/submit">Submit</NavLink>}
           {isMod && (

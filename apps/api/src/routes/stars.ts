@@ -7,6 +7,7 @@ import { requireUser } from "../auth/session";
 import { cached } from "../cache";
 import type { Db } from "../db/client";
 import { hacks, images, levelHeaders, players, records, starHacks, stars, tierVotes, users } from "../db/schema";
+import { settleVote } from "../games/settle";
 import { fail, intParam, jsonBody } from "../http";
 import { headerImage } from "../images/headers";
 import { levelKey } from "../levels";
@@ -137,7 +138,12 @@ export const starsRoute = new Hono<AppEnv>()
     if (!clear) fail(403, "You can vote on a star's tier once your clear of it is on the list.");
     const vote = await parseVote(db, await jsonBody(c), { starId, playerId });
     await db.transaction(async (tx) => {
+      const [before] = await tx
+        .select({ id: tierVotes.id })
+        .from(tierVotes)
+        .where(and(eq(tierVotes.userId, user.id), eq(tierVotes.starId, starId)));
       await saveVote(tx, user.id, starId, vote);
+      if (!before) await settleVote(tx, user.id, starId, clear.id);
       await logAction(tx, user.id, "vote.set", { type: "star", id: starId }, undefined, vote);
       await applyConsensus(tx, [starId], user.id);
     });

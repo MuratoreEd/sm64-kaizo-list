@@ -1,4 +1,4 @@
-import type { Role, UserSummary } from "@kaizo/shared";
+import { ROLES, type Role, type UserSummary } from "@kaizo/shared";
 import { desc, eq, inArray, like, or } from "drizzle-orm";
 import { Hono } from "hono";
 import { listUnchanged } from "../cache";
@@ -65,7 +65,7 @@ export const usersRoute = new Hono<AppEnv>()
 
     if ("role" in body) {
       const role = body.role as Role;
-      if (!["user", "mod", "admin"].includes(role)) fail(400, "Invalid role");
+      if (!ROLES.includes(role)) fail(400, "Invalid role");
       if (actor.role !== "admin") fail(403, "Only admins can change roles");
       if (target.id === actor.id) fail(400, "You can't change your own role");
       if (role !== target.role) {

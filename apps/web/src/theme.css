@@ -620,3 +620,76 @@ table.votes tr.muted td { opacity: 0.65; }
 :root dl.tier-guide dd { margin: 0; }
 :root dl.tier-guide a.tier-num { text-decoration: none; }
 :root .resources-section table.list.compact { width: auto; min-width: 12rem; margin-bottom: 1rem; }
+
+/* ---------- games ---------- */
+:root .beta-note { margin: 0 0 1rem; font-size: 0.9rem; }
+:root .games-head { align-items: baseline; }
+:root .games-head p { margin: 0; font-variant-numeric: tabular-nums; }
+:root .games-list { border-top: 1px solid var(--line); }
+:root .game-row {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto 9rem; gap: 0.25rem 1rem; align-items: baseline;
+  margin: 0; padding: 0.65rem 0.25rem; border-bottom: 1px solid var(--line);
+}
+:root .game-label { font-weight: 700; }
+:root .game-main a { color: var(--fg); }
+:root .event-row .game-main { display: flex; align-items: baseline; gap: 0.6rem; }
+:root .event-row .game-main .tier-num { flex: none; }
+:root .game-facts { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+:root .game-action { text-align: right; }
+:root .game-wide { grid-column: 2 / -1; }
+:root .event-done { font-weight: 700; }
+@media (max-width: 1100px) {
+  :root .game-row { grid-template-columns: minmax(0, 1fr) auto; }
+  :root .game-label, :root .game-main, :root .game-wide { grid-column: 1 / -1; }
+  :root .event-row .game-label { font-weight: 400; font-size: 0.85rem; color: var(--muted); }
+}
+
+:root .roulette-options { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+:root .roulette-options > label { display: flex; flex-direction: column; gap: 0.25rem; }
+:root .roulette-options select, :root .roulette-options input:not([type="checkbox"]) { height: 2.5rem; }
+:root .roulette-checks { display: flex; flex-direction: column; justify-content: center; gap: 0.15rem; min-height: 2.5rem; }
+:root .roulette-go { margin-bottom: 1rem; }
+:root .roulette-go button { min-width: 7.5rem; }
+:root .roulette { display: grid; gap: 1.25rem; align-items: start; }
+:root .roulette-result > p:first-child { margin: 0; }
+:root .roulette-links { gap: 0.4rem 1rem; font-weight: 700; }
+@media (min-width: 1100px) {
+  :root .roulette { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+}
+/* the reel shows five rows and stops with its star in the middle one */
+:root .reel {
+  --reel-row: 3.25rem; position: relative; height: calc(var(--reel-row) * 5); overflow: hidden;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+}
+:root .reel ol { margin: 0; padding: 0; list-style: none; }
+:root .reel li {
+  position: relative; z-index: 0; display: flex; align-items: center; gap: 0.75rem; height: var(--reel-row); padding: 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+:root .reel li::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 auto 0 0; width: calc(var(--t) * 100%); opacity: 0.26;
+  background: linear-gradient(90deg, transparent, var(--tc) 70%, transparent);
+}
+:root .reel .tier-num { flex: none; }
+:root .reel-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root .reel-hack { flex: none; max-width: 30%; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root .reel .ended { transform: translateY(calc(var(--reel-row) * -1 * var(--reel-end))); }
+:root .reel .moving { animation: reel-spin 2s cubic-bezier(0.12, 0.7, 0.15, 1) both; will-change: transform; }
+@keyframes reel-spin { from { transform: none; } to { transform: translateY(calc(var(--reel-row) * -1 * var(--reel-end))); } }
+:root .reel::after {
+  content: ""; position: absolute; inset: calc(var(--reel-row) * 2) 0; border-block: 2px solid var(--line); pointer-events: none;
+}
+:root .reel.stopped::after { border-color: var(--fg); }
+:root .reel.stopped li { opacity: 0.45; }
+:root .reel.stopped li:nth-child(34) { opacity: 1; font-weight: 700; }
+
+:root .event-intro { max-width: 42rem; }
+:root .event-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.5rem; }
+:root .event-card > p { margin: 0.6rem 0; }
+:root .event-card h3 { margin: 1rem 0 0.25rem; font-size: 1rem; }
+:root .event-card .records { margin: 0; }
+:root .event-date { white-space: nowrap; }
+:root .reward-line { flex-wrap: nowrap; align-items: baseline; }
+:root .reward-coins { font-variant-numeric: tabular-nums; }
+:root .player-badges { flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0; }
+:root .player-badges .chip { margin: 0; border-radius: 4px; }

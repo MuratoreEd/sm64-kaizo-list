@@ -1,6 +1,6 @@
 # Games
 
-A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Nothing is built yet.
+A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1, 4 and 5 are built.
 
 ## How to use this document
 
@@ -16,11 +16,11 @@ Suggested order. Items 1–3 need no database changes, so the tab can go live ea
 
 | | # | Item | For | Needs | Size |
 |---|---|---|---|---|---|
-| [ ] | 1 | Games tab + Star roulette | everyone | – | S |
+| [x] | 1 | Games tab + Star roulette | everyone | – | S |
 | [ ] | 2 | Alphabet challenge | everyone | 1 | S |
 | [ ] | 3 | Endless Stairs | new and mid players | 1 | S |
-| [ ] | 4 | Coins, season points and badges | (foundation) | 1 | L |
-| [ ] | 5 | Daily and weekly star | everyone | 4 | L |
+| [x] | 4 | Coins, season points and badges | (foundation) | 1 | L |
+| [x] | 5 | Daily and weekly star | everyone | 4 | L |
 | [ ] | 6 | Community star packs | everyone | 4 | L |
 | [ ] | 7 | First Steps | new players | 4 | M |
 | [ ] | 8 | Guess the Tier | everyone, no emulator | 4 | M |
@@ -66,6 +66,12 @@ From a copy of the live database, 2026-12-26.
 
 **Time.** Days start at 00:00 UTC and weeks on Monday 00:00 UTC. Seasons are calendar quarters (*default*), named like `2027-Q1`. Show times in the visitor's own time zone with a countdown.
 
+**Beta first.** New features open to beta testers, mods and admins before everyone else. `FEATURES` in `packages/shared/src/index.ts` says who each one is open to. The API checks it with `requireFeature()` and `canUse()`, the site with `RequireFeature` and `useFeature()`. The whole Games tab is one feature, `games`, in beta now. Once it's public, give each new game its own entry. Accounts without access earn no coins, even for clears that would count.
+
+**Releasing.** Set the feature to `"everyone"`. For `games`, also:
+- Set `GAMES.launch` to the release day, or clears from the beta start paying everyone.
+- Decide whether testers keep their beta coins, season points and badges. Nothing resets them by itself.
+
 **Voice and look.** Follow `apps/web/DESIGN.md` and `PRODUCT.md`: plain and unofficial, no hype. Tier colours mean difficulty only, gold marks the one main thing in view, and both themes must work. No streaks that punish a missed day. The list itself gets no new elements, since returning players come first.
 
 **Returning players and visitors.** Every page must make sense logged out and with zero clears. Judge pages as a regular player, not as a mod.
@@ -110,7 +116,7 @@ Only show rows for games that exist. Reuse the star row look from the list (`tie
 - **Rules** go in a new `packages/shared/src/games.ts`, exported from `index.ts`, as pure functions with tests in `packages/shared/test/`. All tunable numbers sit in one `GAMES` constant there.
 - **API:** routes in `apps/api/src/routes/games/`, mounted at `/games` in `app.ts`; logic in `apps/api/src/games/`. Mod routes go under `routes/mod/games.ts`.
 - **Web:** pages in `apps/web/src/pages/games/`, shared pieces in `apps/web/src/games/`.
-- Move `StarChooser` out of `SubmitPage.tsx` into its own file the first time another page needs it (packs, bounties, duels).
+- `StarChooser` has its own file now, `apps/web/src/StarChooser.tsx`.
 
 ### Reuse
 
@@ -155,6 +161,10 @@ Options: "Only stars I haven't cleared" (on by default with a player), "Only sta
 **Watch out.** Ranges with no matching star need a clear message, not a dead button. The hub page is part of this item, showing just roulette for now.
 
 **Done when** the Games tab is in the nav, the hub shows, and a spin always lands inside the chosen filters.
+
+**Built 2026-12-27.** Different from the plan:
+- The hub has two lists, "On now" (daily and weekly stars) and "Any time" (roulette, season board). New always-open games go in the second.
+- "Only stars I haven't cleared" is kept in the URL as `cleared=1` when it's turned off, so a shared link follows the other person's own clears.
 
 ## 2. Alphabet challenge
 
@@ -264,6 +274,14 @@ Give `cached()` an optional `"games"` scope with its own counter row (`__epoch:g
 
 **Done when** approving a dated clear pays exactly once and removing it takes the coins back.
 
+**Built 2026-12-27.** Different from the plan:
+- The first season is `2027-Q1`, and the launch days in December 2026 count toward it, so there's no four-day season. The launch date is `GAMES.launch`.
+- Season badges are given 14 days after a season ends, so late approvals still count. The nightly job does it.
+- The daily limits for clears go by the day of the submission, not the day a mod approved it.
+- `rewards.record_id` has no foreign key on purpose: a removed clear can come back with the same id, and its reward comes back with it.
+- A vote's coins are tied to the clear, so they are taken back and restored with it.
+- `spend()` exists and is tested, but nothing uses it until the coin shop. The Coins tab says there's nothing to spend them on yet: change that line in `CoinHistory.tsx` in item 9 or 10, whichever comes first.
+
 ## 5. Daily and weekly star
 
 **What it is.** Everyone plays the same star, at the same time. The Resources page draft says the old list ran these too.
@@ -293,6 +311,14 @@ Give `cached()` an optional `"games"` scope with its own counter row (`__epoch:g
 **Watch out.** Mods should check that the video is new. No tier vote is asked for on a repeat.
 
 **Done when** a first clear and a repeat both pay once, a repeat adds no clear, and a new day gets its star with nobody doing anything.
+
+**Built 2026-12-27.** Different from the plan:
+- Entries are read from the rewards that still stand, not from approved submissions, so removing a clear also takes the player off the event's list.
+- Stars are picked 7 days ahead. Mods see and swap them at `/mod/games`, until someone submits a clear for that pick.
+- Rewards count for the season the event started in.
+- A clear with no date, or with a date outside the event, is saved as an ordinary clear. The Submit page says so.
+- A repeat needs a date and a video that differs from the one on the list.
+- A full hack submission that includes an event star counts for the event too.
 
 ## 6. Community star packs
 

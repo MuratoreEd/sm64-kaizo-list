@@ -1,17 +1,21 @@
-import { HACK_LINK_TIER, type HackClearPlan, type StarSummary, type TierVoteInput } from "@kaizo/shared";
+import { HACK_LINK_TIER, inEvent, utcDay, type HackClearPlan, type TierVoteInput } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { api } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { QueryView } from "../components";
-import { formatHacks, formatTier, plural, tierName } from "../format";
+import { DateField } from "../DateField";
+import { formatTier, plural, tierName } from "../format";
+import { eventName, rewardText, useMyGames, useOpenEvent } from "../games/events";
 import { HackFilter } from "../HackFilter";
 import { HackPicker } from "../mod/HackPicker";
 import { useEdit } from "../mod/useEdit";
-import { allHacks, starMatcher } from "../starFilter";
-import { TierVoteForm, type Clear } from "../TierVote";
+import { StarChooser } from "../StarChooser";
+import { allHacks } from "../starFilter";
+import { TierVoteForm } from "../TierVote";
 import { tierStyle } from "../tiers";
+import { useMyClears } from "../useMyClears";
 
 export function SubmitPage() {
   return (
@@ -100,15 +104,6 @@ function Submit() {
   );
 }
 
-/** Your clears, to compare stars with in the tier vote (none when you're not on the list yet). */
-function useMyClears(): Clear[] | undefined {
-  const { me } = useAuth();
-  const slug = me?.player?.slug;
-  const query = useQuery({ queryKey: ["player", slug], queryFn: () => api.player(slug!), enabled: !!slug });
-  if (!slug) return [];
-  return query.data?.records.map((r) => r.star);
-}
-
 /** Player name field, for accounts that aren't linked to a player yet. */
 function NewPlayerName({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   return (
@@ -136,20 +131,26 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   const [newPlayerName, setNewPlayerName] = useState(me!.displayName);
   const [vote, setVote] = useState<TierVoteInput | null>(null);
   const clears = useMyClears();
+  const myGames = useMyGames();
 
   const preselected = stars.data?.find((s) => s.slug === params.get("star"))?.id ?? null;
   const chosen = starId ?? preselected;
   const chosenStar = stars.data?.find((s) => s.id === chosen);
+  // The daily or a weekly star can be submitted again by someone who has already cleared it.
+  const event = useOpenEvent(chosen);
+  const entered = !!event && !!myGames.data?.events[event.id];
+  const repeat = !!event && !!clears?.some((c) => c.id === chosen);
+  const withoutVideo = noVideo && !repeat;
   const submit = useEdit(
     () =>
       api.submit({
         starId: chosen!,
-        videoUrl: noVideo ? null : videoUrl.trim(),
-        noVideoReason: noVideo ? noVideoReason.trim() : null,
+        videoUrl: withoutVideo ? null : videoUrl.trim(),
+        noVideoReason: withoutVideo ? noVideoReason.trim() : null,
         achievedAt: achievedAt || null,
         note: note.trim() || null,
         newPlayerName: me!.player ? null : newPlayerName.trim(),
-        vote,
+        vote: repeat ? null : vote,
       }),
     () => {
       onSent(chosenStar ? `${chosenStar.stage} – ${chosenStar.name}` : "your clear");
@@ -181,18 +182,30 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
               setVote(null);
             }}
           />
-          {!noVideo && (
+          {event && (
+            <p className="flash">
+              This is {event.kind === "daily" ? "the" : "a"} <Link to="/games/star">{eventName(event)}</Link>.{" "}
+              {entered
+                ? "You’ve already submitted a clear for it."
+                : repeat
+                  ? `You’ve cleared it before, so beat it again and send the new video. You get ${rewardText(event)}, and your clear on the list stays as it is.`
+                  : `You get ${rewardText(event)} for it if you add the date.`}
+            </p>
+          )}
+          {!withoutVideo && (
             <label>
               Video link
               <input type="url" value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} required placeholder="https://youtu.be/…" />
               <span className="muted small-inline">The full clear, start to finish. YouTube, Twitch, Bilibili, etc.</span>
             </label>
           )}
-          <label className="check">
-            <input type="checkbox" checked={noVideo} onChange={(e) => setNoVideo(e.target.checked)} />
-            <span>No video</span>
-          </label>
-          {noVideo && (
+          {!repeat && (
+            <label className="check">
+              <input type="checkbox" checked={noVideo} onChange={(e) => setNoVideo(e.target.checked)} />
+              <span>No video</span>
+            </label>
+          )}
+          {withoutVideo && (
             <label>
               Why is there no video?
               <textarea
@@ -206,14 +219,18 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
               <span className="muted small-inline">A mod reads this to decide whether to accept the clear without a video.</span>
             </label>
           )}
-          <label>
-            <span>
-              Date cleared <span className="muted small-inline">(optional)</span>
-            </span>
-            <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} />
-          </label>
+          <DateField
+            value={achievedAt}
+            onChange={setAchievedAt}
+            required={repeat}
+            hint={
+              event && achievedAt && !inEvent(event, achievedAt, utcDay(Date.now()))
+                ? `This star wasn’t the ${eventName(event)} on that day, so it won’t count for it.`
+                : undefined
+            }
+          />
           {!me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
-          {chosenStar && clears && (
+          {chosenStar && clears && !repeat && (
             <TierVoteForm
               key={chosenStar.id}
               clears={clears}
@@ -238,82 +255,6 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
         </form>
       )}
     </QueryView>
-  );
-}
-
-/** Most search results listed at once; type more to narrow it down. */
-const PICKER_RESULTS = 20;
-
-/**
- * Picks a star by searching (stage, name or hack) and an optional hack filter, never one long
- * dropdown. Runs on the loaded list: no requests.
- */
-function StarChooser({ list, chosen, onChoose }: { list: StarSummary[]; chosen: number | null; onChoose: (id: number | null) => void }) {
-  const [search, setSearch] = useState("");
-  const [hack, setHack] = useState("");
-  const hackOptions = useMemo(() => allHacks(list), [list]);
-  const filtering = search.trim() !== "" || hack !== "";
-  const matches = useMemo(() => (filtering ? list.filter(starMatcher(search, hack)) : []), [list, filtering, search, hack]);
-  const picked = list.find((s) => s.id === chosen);
-
-  if (picked)
-    return (
-      <div className="stack star-chooser">
-        <span>Star</span>
-        <div className="row chosen-star" style={tierStyle(picked.tier)}>
-          <span className="tier-num">{formatTier(picked.tier)}</span>
-          <strong>
-            {picked.stage} – {picked.name}
-          </strong>
-          <span className="muted">{formatHacks(picked.hacks)}</span>
-          <button type="button" className="secondary tiny" onClick={() => onChoose(null)}>
-            Change
-          </button>
-        </div>
-      </div>
-    );
-
-  return (
-    <div className="stack star-chooser">
-      <span>Star</span>
-      <div className="row list-filters">
-        <input
-          type="search"
-          className="star-search"
-          placeholder="Search stars or hacks…"
-          aria-label="Search stars by stage, name or hack"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          // Enter picks the first match instead of submitting the form.
-          onKeyDown={(e) => {
-            if (e.key !== "Enter") return;
-            e.preventDefault();
-            if (matches[0]) onChoose(matches[0].id);
-          }}
-        />
-        <HackFilter hacks={hackOptions} value={hack} onChange={setHack} />
-      </div>
-      {!filtering ? (
-        <span className="muted small-inline">Type part of the stage, star or hack name, e.g. “strange sands sm74”.</span>
-      ) : matches.length === 0 ? (
-        <span className="muted small-inline">No star on the list matches. If it isn’t on the list yet, submit it as a new star.</span>
-      ) : (
-        <ul className="plain picker-results">
-          {matches.slice(0, PICKER_RESULTS).map((s) => (
-            <li key={s.id} style={tierStyle(s.tier)}>
-              <button type="button" className="picker-result" onClick={() => onChoose(s.id)}>
-                <span className="tier-num">{formatTier(s.tier)}</span> {s.stage} – {s.name} <span className="muted">{formatHacks(s.hacks)}</span>
-              </button>
-            </li>
-          ))}
-          {matches.length > PICKER_RESULTS && (
-            <li className="muted small-inline">
-              {matches.length - PICKER_RESULTS} more match. Type more to narrow it down.
-            </li>
-          )}
-        </ul>
-      )}
-    </div>
   );
 }
 
@@ -398,12 +339,7 @@ function NewStarForm({ onSent }: { onSent: (title: string) => void }) {
         <span>This is my own clear: add it to my clears when the star is approved.</span>
       </label>
       {ownClear && (
-        <label>
-          <span>
-            Date cleared <span className="muted small-inline">(optional)</span>
-          </span>
-          <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} />
-        </label>
+        <DateField value={achievedAt} onChange={setAchievedAt} />
       )}
       {ownClear && !me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
       <label>
@@ -618,12 +554,7 @@ function HackRunForm({ hackId, onSent }: { hackId: number; onSent: (title: strin
               </details>
             )}
 
-            <label>
-              <span>
-                Date finished <span className="muted small-inline">(optional)</span>
-              </span>
-              <input type="date" value={achievedAt} onChange={(e) => setAchievedAt(e.target.value)} />
-            </label>
+            <DateField label="Date finished" value={achievedAt} onChange={setAchievedAt} />
             {!me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
             <label>
               <span>

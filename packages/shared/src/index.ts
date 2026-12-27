@@ -1,4 +1,7 @@
 // API response shapes shared by apps/api and apps/web.
+import type { SubmissionEvent } from "./games";
+
+export * from "./games";
 
 export type RecordStatus = "pending" | "approved" | "rejected";
 export type IdentityProvider = "discord" | "email";
@@ -103,9 +106,26 @@ export interface ApiError {
 
 // ---------- accounts ----------
 
-export type Role = "user" | "mod" | "admin";
-export const ROLE_RANK: Record<Role, number> = { user: 0, mod: 1, admin: 2 };
+/** Lowest first: each role can do everything the ones before it can. Beta testers see unfinished features (FEATURES). */
+export const ROLES = ["user", "beta", "mod", "admin"] as const;
+export type Role = (typeof ROLES)[number];
+export const ROLE_RANK: Record<Role, number> = { user: 0, beta: 1, mod: 2, admin: 3 };
 export const hasRole = (role: Role | undefined | null, needed: Role) => !!role && ROLE_RANK[role] >= ROLE_RANK[needed];
+
+/**
+ * Who each feature is open to: "everyone" includes visitors who aren't logged in, and a role means
+ * that role and up. Both the API and the site check this. To release a feature, set it to "everyone"
+ * (for games, see "Releasing" in docs/GAMES.md first).
+ */
+export const FEATURES = {
+  /** The Games tab, coins, season points, badges, and the daily and weekly stars. */
+  games: "beta",
+} satisfies Record<string, Role | "everyone"> as Record<"games", Role | "everyone">;
+export type Feature = keyof typeof FEATURES;
+export const canUse = (role: Role | undefined | null, feature: Feature) => {
+  const audience = FEATURES[feature];
+  return audience === "everyone" || hasRole(role, audience);
+};
 
 export type ClaimStatus = "pending" | "approved" | "rejected";
 
@@ -286,6 +306,8 @@ export interface Submission {
   note: string | null;
   /** Why it was rejected, shown to the submitter. */
   reason: string | null;
+  /** The daily or weekly star it counts for. */
+  event?: SubmissionEvent | null;
   createdAt: string;
   decidedAt: string | null;
 }

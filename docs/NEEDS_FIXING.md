@@ -69,8 +69,3 @@ bracket at the top. Harmless, but the mod votes page can show a pick outside the
 
 See `apps/api/src/origins.ts`. A crafted login link could hand a fresh session token to whatever is
 listening on that port on the victim's machine. Low risk. Only allow it when `ALLOW_DEV_LOGIN` is on.
-
-### Expired sessions and login states are never deleted
-
-`sessions` and old `auth_states` rows pile up. Expired login states are only removed when someone
-starts a login. Delete expired rows on a schedule (a Cloudflare cron trigger) or now and then on login.

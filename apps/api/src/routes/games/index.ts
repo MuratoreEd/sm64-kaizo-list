@@ -1,0 +1,74 @@
+import { isSeason, seasonDays, seasonOf, seasonsUpTo, utcDay, type Badge, type MyGames, type RewardEntry, type SeasonBoard } from "@kaizo/shared";
+import { desc, eq } from "drizzle-orm";
+import { Hono, type Context } from "hono";
+import type { AppEnv } from "../../app";
+import { requireFeature, requireUser } from "../../auth/session";
+import { cached } from "../../cache";
+import { badges, rewards, users } from "../../db/schema";
+import { myEventSubmissions, starEventList } from "../../games/events";
+import { closeSeason, seasonEntries } from "../../games/seasons";
+import { balance } from "../../games/settle";
+import { fail, intParam } from "../../http";
+
+function seasonBoard(c: Context<AppEnv>, season: string): Promise<SeasonBoard> {
+  const current = seasonOf(utcDay(Date.now()));
+  return cached(
+    c,
+    `season:${season}:${current}`,
+    async () => {
+      await closeSeason(c.var.db); // in case the nightly job didn't run
+      const { from, until } = seasonDays(season);
+      const entries = (await seasonEntries(c.var.db, season)).map(({ userId: _, ...e }) => e);
+      return { season, from, until, seasons: seasonsUpTo(current), entries };
+    },
+    "games",
+  );
+}
+
+export const gamesRoute = new Hono<AppEnv>()
+  .use("*", requireFeature("games"))
+
+  /** The daily and weekly stars: the ones on now, and past ones. */
+  .get("/events", async (c) => c.json(await starEventList(c)))
+
+  /** The season board. ?season=2027-Q1 for a past one. */
+  .get("/season", async (c) => {
+    const current = seasonOf(utcDay(Date.now()));
+    const season = c.req.query("season") ?? current;
+    if (!isSeason(season) || season > current) fail(404, "No such season");
+    return c.json(await seasonBoard(c, season));
+  })
+
+  /** Your coins, season points and event submissions. */
+  .get("/me", async (c) => {
+    const user = requireUser(c.var.user);
+    const season = seasonOf(utcDay(Date.now()));
+    const [coins, events, board] = await Promise.all([balance(c.var.db, user.id), myEventSubmissions(c.var.db, user.id), seasonBoard(c, season)]);
+    const mine = board.entries.find((e) => e.player.id === user.playerId);
+    return c.json({
+      coins,
+      season: { id: season, points: mine?.points ?? 0, rank: mine?.rank ?? null },
+      events: Object.fromEntries(events),
+    } satisfies MyGames);
+  })
+
+  /** Your coin history, newest first. */
+  .get("/rewards", async (c) => {
+    const user = requireUser(c.var.user);
+    const rows = await c.var.db.select().from(rewards).where(eq(rewards.userId, user.id)).orderBy(desc(rewards.id)).limit(200);
+    return c.json(
+      rows.map(
+        (r): RewardEntry => ({ id: r.id, kind: r.kind, coins: r.coins, points: r.points, note: r.note ?? null, createdAt: r.createdAt, revoked: !!r.revokedAt }),
+      ),
+    );
+  })
+
+  .get("/players/:id/badges", async (c) => {
+    const rows = await c.var.db
+      .select({ key: badges.key, season: badges.season })
+      .from(badges)
+      .innerJoin(users, eq(badges.userId, users.id))
+      .where(eq(users.playerId, intParam(c, "id")))
+      .orderBy(desc(badges.season), badges.key);
+    return c.json(rows satisfies Badge[]);
+  });

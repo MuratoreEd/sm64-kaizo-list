@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import type { HackClearData, NewStarProposal, TierVoteInput } from "@kaizo/shared";
+import { ROLES, type BadgeKey, type EventKind, type EventSlot, type HackClearData, type NewStarProposal, type RewardEntry, type RewardKind, type TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -111,7 +111,6 @@ export const records = sqliteTable(
 
 // ---------- accounts & moderation ----------
 
-export const ROLES = ["user", "mod", "admin"] as const;
 export const PROVIDERS = ["discord", "email"] as const;
 
 /**
@@ -255,9 +254,11 @@ export const submissions = sqliteTable(
     vote: text("vote", { mode: "json" }).$type<TierVoteInput>(),
     /** The clear created on approval. */
     recordId: integer("record_id").references(() => records.id, { onDelete: "set null" }),
+    /** The daily or weekly star this counts for, set by the server when it was submitted. */
+    eventId: integer("event_id").references((): AnySQLiteColumn => starEvents.id, { onDelete: "set null" }),
     createdAt: createdAt(),
   },
-  (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId)],
+  (t) => [index("submissions_status_idx").on(t.status), index("submissions_user_idx").on(t.userId), index("submissions_star_idx").on(t.starId), index("submissions_event_idx").on(t.eventId)],
 );
 
 /**
@@ -349,10 +350,75 @@ export const backgroundSlides = sqliteTable("background_slides", {
 /**
  * Stored results of expensive reads (the list, the leaderboards), so a page view reads one row
  * instead of thousands. Row `__epoch` holds a counter that every write bumps; entries made under an
- * older epoch are ignored and deleted. See src/cache.ts.
+ * older epoch are ignored and deleted. Games have a counter of their own, `__epoch:games`. See src/cache.ts.
  */
 export const computedCache = sqliteTable("computed_cache", {
   key: text("key").primaryKey(),
   value: text("value").notNull(),
   epoch: integer("epoch").notNull(),
 });
+
+// ---------- games (docs/GAMES.md) ----------
+
+/** The daily star and the three weekly stars, picked about a week ahead (src/games/events.ts). */
+export const starEvents = sqliteTable(
+  "star_events",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    kind: text("kind").notNull().$type<EventKind>(),
+    /** easy, medium or hard for a weekly star, else empty. */
+    slot: text("slot").notNull().default("").$type<EventSlot>(),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    /** The star's tier when it was picked, so a later vote doesn't change what it pays. */
+    tier: integer("tier").notNull(),
+    startsAt: text("starts_at").notNull(),
+    endsAt: text("ends_at").notNull(),
+    /** The mod who chose it; null when the site picked it. */
+    pickedBy: integer("picked_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [uniqueIndex("star_events_slot_uq").on(t.kind, t.slot, t.startsAt), index("star_events_starts_idx").on(t.startsAt)],
+);
+
+/**
+ * Every payment of coins and season points; a balance is the sum of the rows that aren't revoked.
+ * `key` says what it was for ("clear:123", "daily:2027-01-05"), so the same thing never pays twice.
+ * Spending is a negative row.
+ */
+export const rewards = sqliteTable(
+  "rewards",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    key: text("key").notNull(),
+    kind: text("kind").notNull().$type<RewardKind>(),
+    coins: integer("coins").notNull().default(0),
+    points: integer("points").notNull().default(0),
+    /** The season the points count in, e.g. "2027-Q1". */
+    season: text("season").notNull(),
+    /** The clear it was paid for. No foreign key: a removed clear can come back with the same id, and its rewards with it. */
+    recordId: integer("record_id"),
+    submissionId: integer("submission_id").references(() => submissions.id, { onDelete: "set null" }),
+    note: text("note", { mode: "json" }).$type<NonNullable<RewardEntry["note"]>>(),
+    createdAt: createdAt(),
+    /** Set when the clear it was paid for is removed. */
+    revokedAt: text("revoked_at"),
+  },
+  (t) => [
+    uniqueIndex("rewards_user_key_uq").on(t.userId, t.key),
+    index("rewards_season_idx").on(t.season),
+    index("rewards_record_idx").on(t.recordId),
+    index("rewards_submission_idx").on(t.submissionId),
+  ],
+);
+
+/** Badges for one-time things, like a season's top 3. Badges for collections are worked out from clears instead. */
+export const badges = sqliteTable(
+  "badges",
+  {
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    key: text("key").notNull().$type<BadgeKey>(),
+    season: text("season").notNull().default(""),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.key, t.season] }), index("badges_season_idx").on(t.season)],
+);

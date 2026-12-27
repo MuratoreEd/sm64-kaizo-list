@@ -1,14 +1,16 @@
-import { hasRole, type HackClear, type HackSummary, type NewStarProposal, type Submission, type SubmissionForReview, type SubmissionStatus, type TierVote, type TierVoteInput } from "@kaizo/shared";
+import { canUse, hasRole, inEvent, utcDay, type HackClear, type HackSummary, type NewStarProposal, type Submission, type SubmissionEvent, type SubmissionForReview, type SubmissionStatus, type TierVote, type TierVoteInput } from "@kaizo/shared";
 import { and, count, desc, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { alias } from "drizzle-orm/sqlite-core";
 import { Hono } from "hono";
-import { listUnchanged } from "../cache";
+import { gamesChanged, listUnchanged } from "../cache";
 import type { AppEnv } from "../app";
 import { logAction } from "../audit";
 import { requireRole, requireUser } from "../auth/session";
 import type { Db } from "../db/client";
-import { claimRequests, hacks, playerAliases, players, records, stars, submissions, userIdentities, users } from "../db/schema";
+import { claimRequests, hacks, playerAliases, players, records, starEvents, stars, submissions, userIdentities, users } from "../db/schema";
 import { addHackClears, forgetSpotChecks, hackPlan, parseHackClear } from "../hackClear";
+import { openEvents } from "../games/events";
+import { settleClears, settleVote } from "../games/settle";
 import { fail, intParam, jsonBody, nowIso } from "../http";
 import { date, text, tier, url, type Tx } from "./mod/common";
 import { createPlayer } from "./mod/players";
@@ -113,12 +115,15 @@ async function playerForApproval(tx: Tx, modId: number, sub: typeof submissions.
   return playerId;
 }
 
-type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect | null };
+type Row = { sub: typeof submissions.$inferSelect; star: typeof stars.$inferSelect | null; event: typeof starEvents.$inferSelect | null };
 type StarRef = NonNullable<TierVote["lower"]>;
 
-type Refs = { stars: Map<number, StarRef>; hacks: Map<number, HackSummary> };
+type Refs = { stars: Map<number, StarRef>; hacks: Map<number, HackSummary>; repeats: Set<number> };
 
-/** The stars and hacks the given submissions point at besides their own star: vote brackets, full-hack stars. */
+/**
+ * The stars and hacks the given submissions point at besides their own star (vote brackets, full-hack
+ * stars), and which pending ones are for an event star the submitter has already cleared.
+ */
 async function loadRefs(db: Db, rows: Row[]): Promise<Refs> {
   const ids = [
     ...new Set(
@@ -134,7 +139,16 @@ async function loadRefs(db: Db, rows: Row[]): Promise<Refs> {
   const hackRows = hackIds.length
     ? await db.select({ id: hacks.id, abbreviation: hacks.abbreviation, name: hacks.name }).from(hacks).where(inArray(hacks.id, hackIds))
     : [];
-  return { stars: new Map(found.map((s) => [s.id, s])), hacks: new Map(hackRows.map((h) => [h.id, h])) };
+  const forEvent = rows.filter((r) => r.sub.status === "pending" && r.sub.eventId && r.sub.starId).map((r) => r.sub.id);
+  const repeats = forEvent.length
+    ? await db
+        .select({ id: submissions.id })
+        .from(submissions)
+        .innerJoin(users, eq(submissions.userId, users.id))
+        .innerJoin(records, and(eq(records.starId, submissions.starId), eq(records.playerId, users.playerId)))
+        .where(inArray(submissions.id, forEvent))
+    : [];
+  return { stars: new Map(found.map((s) => [s.id, s])), hacks: new Map(hackRows.map((h) => [h.id, h])), repeats: new Set(repeats.map((r) => r.id)) };
 }
 
 function toHackClear(sub: typeof submissions.$inferSelect, refs: Refs): HackClear | null {
@@ -157,7 +171,13 @@ function toVote(v: TierVoteInput | null, starMap: Map<number, StarRef>, at: stri
   return { lower: ref(v.lowerStarId), upper: ref(v.upperStarId), pickedTier: v.pickedTier, updatedAt: at };
 }
 
-function toSubmission({ sub, star }: Row, refs: Refs): Submission {
+function toEvent({ sub, event }: Row, refs: Refs): SubmissionEvent | null {
+  if (!event) return null;
+  return { kind: event.kind, slot: event.slot, startsAt: event.startsAt, repeat: refs.repeats.has(sub.id) };
+}
+
+function toSubmission(row: Row, refs: Refs): Submission {
+  const { sub, star } = row;
   return {
     id: sub.id,
     status: sub.status,
@@ -171,6 +191,7 @@ function toSubmission({ sub, star }: Row, refs: Refs): Submission {
     achievedAt: sub.achievedAt,
     note: sub.note,
     reason: sub.reason,
+    event: toEvent(row, refs),
     createdAt: sub.createdAt,
     decidedAt: sub.decidedAt,
   };
@@ -213,18 +234,34 @@ export const submissionsRoute = new Hono<AppEnv>()
     const addsClear = !newStar || newStar.ownClear;
     const achievedAt = addsClear ? date(body, "achievedAt") : null;
 
+    // The daily or a weekly star, while it takes submissions. Without a date that fits it, a clear is just a clear.
+    const event = starId === null || !canUse(user.role, "games") ? undefined : (await openEvents(db)).find((e) => e.starId === starId);
+    const eventId = event && inEvent(event, achievedAt, utcDay(Date.now())) ? event.id : null;
+
     let newPlayer: string | null = null;
+    let repeat = false;
     if (playerId) {
       if (starId !== null) {
-        const [dup] = await db.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
-        if (dup) fail(409, "You already have a clear on this star");
+        const [dup] = await db.select({ videoUrl: records.videoUrl }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
+        if (dup) {
+          if (!event) fail(409, "You already have a clear on this star");
+          const star = event.kind === "daily" ? "daily star" : "weekly star";
+          const [entered] = await db
+            .select({ id: submissions.id })
+            .from(submissions)
+            .where(and(eq(submissions.userId, user.id), eq(submissions.eventId, event.id), eq(submissions.status, "approved")));
+          if (entered) fail(409, `You already have this ${star}`);
+          if (!eventId) fail(400, `You've cleared this one before, so add the date you beat it again. It has to be while it was the ${star}.`);
+          if (!videoUrl || videoUrl === dup.videoUrl) fail(400, `You've cleared this one before, so the ${star} needs a new video`);
+          repeat = true;
+        }
       }
     } else {
       newPlayer = await newPlayerName(db, user.id, body, addsClear);
     }
 
     // The tier vote: null is "no opinion" (not allowed for a new star, checked above).
-    const vote: TierVoteInput | null = body.vote ? await parseVote(db, body.vote, { starId, playerId }) : null;
+    const vote: TierVoteInput | null = body.vote && !repeat ? await parseVote(db, body.vote, { starId, playerId }) : null;
 
     await checkPendingLimit(db, user.id);
     if (starId !== null) {
@@ -249,7 +286,7 @@ export const submissionsRoute = new Hono<AppEnv>()
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, starId, newStar, newPlayerName: newPlayer, videoUrl, noVideoReason, achievedAt, note, vote })
+      .values({ userId: user.id, starId, newStar, newPlayerName: newPlayer, videoUrl, noVideoReason, achievedAt, note, vote, eventId })
       .returning({ id: submissions.id });
     await logAction(db, user.id, "submission.create", { type: "submission", id: sub!.id }, undefined, {
       starId,
@@ -259,6 +296,7 @@ export const submissionsRoute = new Hono<AppEnv>()
       videoUrl,
       noVideoReason,
       vote,
+      eventId,
     });
     return c.json({ id: sub!.id }, 201);
   })
@@ -286,10 +324,13 @@ export const submissionsRoute = new Hono<AppEnv>()
     const achievedAt = date(body, "achievedAt");
     const note = text(body, "note", { max: 500 });
     await checkPendingLimit(db, user.id);
+    // A run that includes the daily or a weekly star counts for it too.
+    const events = canUse(user.role, "games") ? await openEvents(db) : [];
+    const event = events.find((e) => hackClear.stars.some((s) => s.starId === e.starId) && inEvent(e, achievedAt, utcDay(Date.now())));
 
     const [sub] = await db
       .insert(submissions)
-      .values({ userId: user.id, hackClear, newPlayerName: newPlayer, videoUrl: hackClear.videoUrls[0]!, achievedAt, note })
+      .values({ eventId: event?.id, userId: user.id, hackClear, newPlayerName: newPlayer, videoUrl: hackClear.videoUrls[0]!, achievedAt, note })
       .returning({ id: submissions.id });
     // Used up: submitting again needs a fresh page load.
     await forgetSpotChecks(db, user.id, hackId);
@@ -301,9 +342,10 @@ export const submissionsRoute = new Hono<AppEnv>()
   .get("/mine", async (c) => {
     const user = requireUser(c.var.user);
     const rows = await c.var.db
-      .select({ sub: submissions, star: stars })
+      .select({ sub: submissions, star: stars, event: starEvents })
       .from(submissions)
       .leftJoin(stars, eq(submissions.starId, stars.id))
+      .leftJoin(starEvents, eq(submissions.eventId, starEvents.id))
       .where(eq(submissions.userId, user.id))
       .orderBy(desc(submissions.id))
       .limit(200);
@@ -331,9 +373,10 @@ export const submissionsRoute = new Hono<AppEnv>()
     if (!["pending", "approved", "rejected"].includes(status)) fail(400, "Invalid status");
     const db = c.var.db;
     const rows = await db
-      .select({ sub: submissions, star: stars, user: users, player: players, decider: { id: decider.id, displayName: decider.displayName } })
+      .select({ sub: submissions, star: stars, event: starEvents, user: users, player: players, decider: { id: decider.id, displayName: decider.displayName } })
       .from(submissions)
       .leftJoin(stars, eq(submissions.starId, stars.id))
+      .leftJoin(starEvents, eq(submissions.eventId, starEvents.id))
       .innerJoin(users, eq(submissions.userId, users.id))
       .leftJoin(players, eq(users.playerId, players.id))
       .leftJoin(decider, eq(submissions.decidedBy, decider.id))
@@ -370,7 +413,8 @@ export const submissionsRoute = new Hono<AppEnv>()
    * the list, creates their player (or uses `playerId` if the mod picks an existing one) and
    * links their account to it. A new-star submission first creates the star, from `star` (the
    * mod's final stage, name, tier and hacks) or else as proposed, with the video as its showcase;
-   * the clear is only added when the video is the submitter's own.
+   * the clear is only added when the video is the submitter's own. A daily or weekly star they had
+   * already cleared adds no second clear: it only pays the reward.
    */
   .post("/:id/approve", requireRole("mod"), async (c) => {
     const mod = c.var.user!;
@@ -401,8 +445,9 @@ export const submissionsRoute = new Hono<AppEnv>()
         const only = Array.isArray(body?.starIds) ? (body.starIds as unknown[]).map(Number) : null;
         const playerId = await playerForApproval(tx, mod.id, sub, body);
         const added = await addHackClears(tx, mod.id, id, sub.hackClear, playerId, sub.achievedAt, only);
-        await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { hackId: sub.hackClear.hackId, playerId, starIds: added });
-        await recountForPlayers(tx, [playerId], mod.id, added);
+        await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { hackId: sub.hackClear.hackId, playerId, starIds: added.map((r) => r.starId) });
+        await recountForPlayers(tx, [playerId], mod.id, added.map((r) => r.starId));
+        await settleClears(tx, playerId, added.map((r) => ({ recordId: r.id, starId: r.starId, achievedAt: r.achievedAt })), sub);
         return null;
       }
       let starId = sub.starId;
@@ -424,6 +469,12 @@ export const submissionsRoute = new Hono<AppEnv>()
       const playerId = await playerForApproval(tx, mod.id, sub, body);
 
       const [dup] = await tx.select({ id: records.id }).from(records).where(and(eq(records.starId, starId), eq(records.playerId, playerId)));
+      if (dup && sub.eventId) {
+        await logAction(tx, mod.id, "submission.approve", { type: "submission", id }, undefined, { starId, playerId, recordId: null, eventId: sub.eventId });
+        await settleClears(tx, playerId, [{ recordId: null, starId, achievedAt: sub.achievedAt }], sub);
+        gamesChanged(c); // no new clear, so the list stays as it is
+        return null;
+      }
       if (dup) fail(409, "That player already has a clear on this star. Reject this submission instead.");
       const [{ maxOrder }] = (await tx
         .select({ maxOrder: sql<number>`coalesce(max(${records.completionOrder}), 0)` })
@@ -451,6 +502,8 @@ export const submissionsRoute = new Hono<AppEnv>()
       // player's skill level, so every star they voted on is recounted.
       if (sub.vote) await saveVote(tx, sub.userId, starId, sub.vote);
       await recountForPlayers(tx, [playerId], mod.id, [starId]);
+      await settleClears(tx, playerId, [{ recordId: record!.id, starId, achievedAt: sub.achievedAt }], sub);
+      if (sub.vote) await settleVote(tx, sub.userId, starId, record!.id);
       return record!.id;
     });
     return c.json({ ok: true, recordId });

@@ -1,8 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
+import { BrowserRouter, Outlet, Route, Routes } from "react-router";
 import { AuthProvider } from "./auth";
+import { RequireFeature } from "./features";
 import { Layout } from "./Layout";
 import { AccountPage } from "./pages/AccountPage";
 import { AuthCallbackPage } from "./pages/AuthCallbackPage";
@@ -14,8 +15,13 @@ import { LevelHeadersPage } from "./pages/mod/LevelHeadersPage";
 import { ClaimsPage } from "./pages/mod/ClaimsPage";
 import { HacksPage } from "./pages/mod/HacksPage";
 import { HistoryPage } from "./pages/mod/HistoryPage";
+import { ModGamesPage } from "./pages/mod/ModGamesPage";
 import { ModHomePage } from "./pages/mod/ModHomePage";
 import { UsersPage } from "./pages/mod/UsersPage";
+import { EventStarPage } from "./pages/games/EventStarPage";
+import { GamesPage } from "./pages/games/GamesPage";
+import { RoulettePage } from "./pages/games/RoulettePage";
+import { SeasonPage } from "./pages/games/SeasonPage";
 import { LeaderboardsPage } from "./pages/LeaderboardsPage";
 import { ListPage } from "./pages/ListPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -45,6 +51,19 @@ createRoot(document.getElementById("root")!).render(
             <Route path="stars/:slug" element={<StarPage />} />
             <Route path="players/:slug" element={<PlayerPage />} />
             <Route path="leaderboards" element={<LeaderboardsPage />} />
+            <Route
+              path="games"
+              element={
+                <RequireFeature feature="games">
+                  <Outlet />
+                </RequireFeature>
+              }
+            >
+              <Route index element={<GamesPage />} />
+              <Route path="roulette" element={<RoulettePage />} />
+              <Route path="star" element={<EventStarPage />} />
+              <Route path="season" element={<SeasonPage />} />
+            </Route>
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="login" element={<LoginPage />} />
             <Route path="auth/callback" element={<AuthCallbackPage />} />
@@ -61,6 +80,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="mod/banned" element={<BannedPlayersPage />} />
             <Route path="mod/levels" element={<LevelHeadersPage />} />
             <Route path="mod/headers" element={<SiteHeadersPage />} />
+            <Route path="mod/games" element={<ModGamesPage />} />
             <Route path="mod/votes" element={<VotesPage />} />
             <Route path="admin/usage" element={<UsagePage />} />
             <Route path="*" element={<NotFoundPage />} />

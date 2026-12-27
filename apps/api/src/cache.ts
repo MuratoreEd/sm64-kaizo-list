@@ -8,6 +8,9 @@
 // was made under the current epoch. A read that was computing while a write landed can't store its
 // now-outdated result, because the store only happens if the epoch hasn't moved.
 //
+// Games have a counter of their own (row `__epoch:games`): a game write only throws away the stored
+// games results, never the list, which is expensive to rebuild. A write to the list throws away both.
+//
 // Keys include the build, so a deploy that changes the shape of a response never serves old JSON.
 import { sql } from "drizzle-orm";
 import type { Context } from "hono";
@@ -15,6 +18,11 @@ import type { AppEnv } from "./app";
 import type { Db } from "./db/client";
 
 const EPOCH = "__epoch";
+const GAMES_EPOCH = "__epoch:games";
+/** Stored games results have keys starting with this, so they can be deleted on their own. */
+const GAMES_PREFIX = "games|";
+
+type Scope = "list" | "games";
 
 /**
  * Rebuilds running in this instance, by key and epoch. Right after an edit every stored result is
@@ -27,13 +35,14 @@ const building = new Map<string, Promise<unknown>>();
 const SHARED_WAIT_MS = 15_000;
 
 /** Reads `key` from the cache, or computes it, stores it and returns it. Costs 2 rows on a hit. */
-export async function cached<T>(c: Context<AppEnv>, key: string, compute: () => Promise<T>): Promise<T> {
+export async function cached<T>(c: Context<AppEnv>, key: string, compute: () => Promise<T>, scope: Scope = "list"): Promise<T> {
   const db = c.var.db;
-  const fullKey = `${c.env.BUILD_ID ?? "dev"}:${key}`;
+  const epochKey = scope === "games" ? GAMES_EPOCH : EPOCH;
+  const fullKey = `${scope === "games" ? GAMES_PREFIX : ""}${c.env.BUILD_ID ?? "dev"}:${key}`;
   const rows = await db.all<{ key: string; value: string; epoch: number }>(
-    sql`select key, value, epoch from computed_cache where key in (${EPOCH}, ${fullKey})`,
+    sql`select key, value, epoch from computed_cache where key in (${epochKey}, ${fullKey})`,
   );
-  const epoch = rows.find((r) => r.key === EPOCH)?.epoch ?? 0;
+  const epoch = rows.find((r) => r.key === epochKey)?.epoch ?? 0;
   const hit = rows.find((r) => r.key === fullKey);
   if (hit && hit.epoch === epoch) return JSON.parse(hit.value) as T;
 
@@ -53,7 +62,7 @@ export async function cached<T>(c: Context<AppEnv>, key: string, compute: () => 
       await db.run(sql`
         insert into computed_cache (key, value, epoch)
         select ${fullKey}, ${JSON.stringify(value)}, ${epoch}
-        where coalesce((select epoch from computed_cache where key = ${EPOCH}), 0) = ${epoch}
+        where coalesce((select epoch from computed_cache where key = ${epochKey}), 0) = ${epoch}
         on conflict (key) do update set value = excluded.value, epoch = excluded.epoch`);
     } catch (err) {
       // Serving the answer matters more than storing it.
@@ -92,11 +101,26 @@ export function listUnchanged(c: Context<AppEnv>) {
   c.set("keepCache", true);
 }
 
-/** Throws away every stored result. Call after anything that changes list data. */
+/** Marks a write that only changes games (coins, event picks): the list and leaderboard stay stored. */
+export function gamesChanged(c: Context<AppEnv>) {
+  c.set("keepCache", "games");
+}
+
+/** Throws away every stored result, the games' too. Call after anything that changes list data. */
 export async function clearCache(db: Db) {
   await db.batch([
-    db.run(sql`insert into computed_cache (key, value, epoch) values (${EPOCH}, '', 1)
+    db.run(sql`insert into computed_cache (key, value, epoch) values (${EPOCH}, '', 1), (${GAMES_EPOCH}, '', 1)
                on conflict (key) do update set epoch = epoch + 1`),
-    db.run(sql`delete from computed_cache where key != ${EPOCH}`),
+    db.run(sql`delete from computed_cache where key not in (${EPOCH}, ${GAMES_EPOCH})`),
+  ]);
+}
+
+/** Throws away the stored games results only. */
+export async function clearGamesCache(db: Db) {
+  await db.batch([
+    db.run(sql`insert into computed_cache (key, value, epoch) values (${GAMES_EPOCH}, '', 1)
+               on conflict (key) do update set epoch = epoch + 1`),
+    // "}" is the character after "|".
+    db.run(sql`delete from computed_cache where key >= ${GAMES_PREFIX} and key < 'games}'`),
   ]);
 }

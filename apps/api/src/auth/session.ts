@@ -1,4 +1,4 @@
-import { hasRole, type Role } from "@kaizo/shared";
+import { FEATURES, hasRole, type Feature, type Role } from "@kaizo/shared";
 import { and, eq, gt } from "drizzle-orm";
 import { createMiddleware } from "hono/factory";
 import type { AppEnv } from "../app";
@@ -68,3 +68,9 @@ export const requireRole = (role: Role) =>
     if (!hasRole(user.role, role)) fail(403, `Requires ${role} role`);
     await next();
   });
+
+/** Route guard for a feature that may still be in beta (FEATURES in shared). */
+export const requireFeature = (feature: Feature) => {
+  const audience = FEATURES[feature];
+  return audience === "everyone" ? createMiddleware<AppEnv>((_c, next) => next()) : requireRole(audience);
+};

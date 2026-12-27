@@ -8,6 +8,7 @@ import { players, records, stars } from "../../db/schema";
 import { fail, intParam, jsonBody } from "../../http";
 import { date, diff, text, url, type Tx } from "./common";
 import { createPlayer } from "./players";
+import { resettleClear, revokeClears, settleClears } from "../../games/settle";
 import { recountForPlayers } from "../../votes";
 
 export type RecordRow = typeof records.$inferSelect;
@@ -82,6 +83,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
       await logAction(tx, actor.id, "record.create", { type: "record", id: row!.id }, undefined, row);
       // A new clear changes which votes count and the player's skill level.
       await recountForPlayers(tx, [playerId], actor.id, [starId]);
+      await settleClears(tx, playerId, [{ recordId: row!.id, starId, achievedAt }]);
       return row!;
     });
     return c.json(record, 201);
@@ -132,6 +134,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
       // starId is included for history filtering; it is not an edited field.
       await logAction(tx, actor.id, "record.update", { type: "record", id: recordId }, { ...before, starId: row.starId }, { ...after, starId: row.starId });
       if (after.playerId) await recountForPlayers(tx, [row.playerId, after.playerId], actor.id, [row.starId]);
+      if (after.playerId || "achievedAt" in after) await resettleClear(tx, recordId);
       return u;
     });
     return c.json(updated);
@@ -147,6 +150,7 @@ export const modRecordsRoute = new Hono<AppEnv>()
       await tx.delete(records).where(eq(records.id, recordId));
       await logAction(tx, actor.id, "record.delete", { type: "record", id: recordId }, row, undefined);
       await recountForPlayers(tx, [row.playerId], actor.id, [row.starId]);
+      await revokeClears(tx, [recordId]);
     });
     return c.body(null, 204);
   });

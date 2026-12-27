@@ -9,6 +9,11 @@ workers_dev = false
 # The API's real address. kaizo64.org's DNS is on Cloudflare, which creates this record on deploy.
 routes = [{ pattern = "api.kaizo64.org", custom_domain = true }]
 
+# Just after midnight UTC: picks the coming daily and weekly stars, gives out season badges and deletes
+# expired logins (src/games/nightly.ts).
+[triggers]
+crons = ["2 0 * * *"]
+
 [vars]
 # Comma-separated list of site origins allowed to call the API. Must match the site URL exactly.
 # kaizo.charafest.com is the old test address: remove it once it no longer serves the site.

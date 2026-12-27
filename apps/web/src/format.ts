@@ -6,6 +6,8 @@ export const formatTier = (tier: number | null) => (tier == null ? "—" : tierS
 export const tierName = (tier: number | null) => (tier == null ? "—" : tierLabel(tier));
 /** A sheet rating as the sheet writes it: 6.35, 7.5. */
 export const formatRating = (rating: number | null) => (rating == null ? "—" : String(Math.round(rating * 100) / 100));
+/** "1st", "2nd", "11th". */
+export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : (["th", "st", "nd", "rd"][n % 10] ?? "th")}`;
 /** "1 star", "2 stars". */
 export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 

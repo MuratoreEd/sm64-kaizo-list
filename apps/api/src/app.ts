@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { sessionMiddleware, type SessionUser } from "./auth/session";
-import { clearCache } from "./cache";
+import { clearCache, clearGamesCache } from "./cache";
 import type { Db } from "./db/client";
 import type { Env } from "./env";
 import type { ImageStore } from "./images/store";
@@ -13,6 +13,7 @@ import { backgroundsRoute } from "./routes/backgrounds";
 import { isAllowedOrigin } from "./origins";
 import { authRoute } from "./routes/auth";
 import { claimsRoute } from "./routes/claims";
+import { gamesRoute } from "./routes/games";
 import { hacksRoute } from "./routes/hacks";
 import { leaderboardRoute } from "./routes/leaderboard";
 import { modRoute } from "./routes/mod";
@@ -25,8 +26,8 @@ import { usersRoute } from "./routes/users";
 
 export type AppEnv = {
   Bindings: Env;
-  /** keepCache: set by listUnchanged() (src/cache.ts) on writes that can't change stored results. */
-  Variables: { db: Db; images: ImageStore; user: SessionUser | null; keepCache?: boolean };
+  /** keepCache: set by listUnchanged() (src/cache.ts) on writes that can't change stored results; "games" by gamesChanged(). */
+  Variables: { db: Db; images: ImageStore; user: SessionUser | null; keepCache?: boolean | "games" };
 };
 
 /** Builds the app. Each runtime supplies its own libSQL client and image storage. */
@@ -66,9 +67,9 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
     await next();
     const method = c.req.method;
     if (method === "GET" || method === "HEAD" || method === "OPTIONS" || c.req.path.startsWith("/auth")) return;
-    if (c.res.status >= 400 || c.var.keepCache) return;
+    if (c.res.status >= 400 || c.var.keepCache === true) return;
     try {
-      await clearCache(c.var.db);
+      await (c.var.keepCache === "games" ? clearGamesCache : clearCache)(c.var.db);
     } catch (err) {
       console.error("cache clear failed", err);
     }
@@ -90,6 +91,7 @@ export function createApp(getDb: (env: Env) => Db, getImages: (env: Env) => Imag
   app.route("/site-headers", siteHeadersRoute);
   app.route("/backgrounds", backgroundsRoute);
   app.route("/activity", activityRoute);
+  app.route("/games", gamesRoute);
 
   app.notFound((c) => c.json({ error: "Not found" }, 404));
   app.onError((err, c) => {
