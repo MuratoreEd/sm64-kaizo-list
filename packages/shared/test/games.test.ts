@@ -2,11 +2,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  alphabetBoard,
+  collectionBadges,
   eventOpen,
   eventReward,
   eventsDue,
   eventTiers,
   inEvent,
+  firstLetter,
   isFresh,
   mondayOf,
   previousSeason,
@@ -15,6 +18,10 @@ import {
   seasonDays,
   seasonOf,
   seasonsUpTo,
+  stairs,
+  starLetters,
+  starValue,
+  stepSuggestions,
 } from "../src/index";
 
 const daily = { kind: "daily" as const, startsAt: "2027-01-05T00:00:00.000Z", endsAt: "2027-01-06T00:00:00.000Z" };
@@ -94,5 +101,50 @@ describe("roulette", () => {
     assert.deepEqual(ids({}), [2, 3, 4]);
     assert.deepEqual(ids({ hack: "B" }), [3, 4]);
     assert.deepEqual(ids({ oneClear: true, without: new Set([2]) }), [4]);
+  });
+});
+
+describe("alphabet", () => {
+  const star = (stage: string, name: string, tier: number) => ({ stage, name, tier });
+  it("uses the first letter, past digits and accents, of the star and its level", () => {
+    assert.equal(firstLetter("15 Zesty Gyatts"), "Z");
+    assert.equal(firstLetter("Élan"), "E");
+    assert.equal(firstLetter("120!"), null);
+    assert.deepEqual(starLetters(star("Xishuangbanna Rainforest", "Red Coins", 4)), ["R", "X"]);
+    assert.deepEqual(starLetters(star("Bowser", "Big Bob", 4)), ["B"]);
+  });
+  it("shows the hardest star for each letter and adds up their points", () => {
+    const easy = star("Alpha", "Bob", 1);
+    const hard = star("Alpha", "Cat", 9);
+    const board = alphabetBoard([easy, hard]);
+    assert.equal(board.stars.get("A"), hard);
+    assert.equal(board.stars.get("B"), easy);
+    assert.equal(board.missing.length, 23);
+    assert.equal(board.points, 2 * starValue(9) + starValue(1));
+    assert.equal(alphabetBoard([]).missing.length, 26);
+  });
+});
+
+describe("stairs", () => {
+  it("skips tiers without stars and finds the lowest gap", () => {
+    const s = stairs([1, 2, 5, 7, 7, 6], [7, 5, 2, 1, 4]); // 6 has no star any more
+    assert.deepEqual(s.steps, [1, 2, 4, 5, 7]);
+    assert.equal(s.lit.size, 4);
+    assert.equal(s.run, 2);
+    assert.equal(s.next, 4);
+  });
+  it("starts at the bottom without clears, and ends when all are lit", () => {
+    assert.deepEqual([stairs([], [1, 2]).run, stairs([], [1, 2]).next], [0, 1]);
+    assert.deepEqual([stairs([1, 2], [1, 2]).run, stairs([1, 2], [1, 2]).next], [2, null]);
+  });
+  it("suggests an anchor first, then the most cleared", () => {
+    const at = (id: number, clearCount: number, anchor = false, tier = 3) => ({ id, tier, clearCount, anchor });
+    const picks = stepSuggestions([at(1, 5), at(2, 9), at(3, 2, true), at(4, 7), at(5, 99, false, 4)], 3);
+    assert.deepEqual(picks.map((s) => s.id), [3, 2, 4]);
+  });
+  it("gives a badge for the most steps reached", () => {
+    const clears = (n: number) => Array.from({ length: n }, (_, i) => ({ stage: "A", name: "B", tier: i + 1 }));
+    assert.deepEqual(collectionBadges(clears(9)), { alphabet: false, stairs: null });
+    assert.equal(collectionBadges(clears(29)).stairs, 20);
   });
 });

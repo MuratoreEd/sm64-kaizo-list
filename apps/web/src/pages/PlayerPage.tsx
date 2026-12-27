@@ -6,6 +6,7 @@ import { api } from "../api";
 import { useIsMod } from "../auth";
 import { QueryView } from "../components";
 import { formatTier, starTitle } from "../format";
+import { AlphabetStrip } from "../games/AlphabetStrip";
 import { Badges } from "../games/Badges";
 import { HistoryList } from "../mod/HistoryList";
 import { PlayerEditPanel } from "../mod/PlayerEditPanel";
@@ -39,7 +40,8 @@ function Player({ player }: { player: PlayerDetail }) {
           <Link to="/leaderboards">#{player.rank}</Link> on the leaderboard · <strong>{formatPoints(player.points)}</strong> points
         </p>
       )}
-      <Badges playerId={player.id} />
+      <Badges playerId={player.id} clears={player.records.map((r) => r.star)} />
+      <AlphabetStrip clears={player.records.map((r) => r.star)} />
       {player.aliases.length > 0 && <p className="muted">Also known as {player.aliases.join(", ")}</p>}
 
       {isMod && (

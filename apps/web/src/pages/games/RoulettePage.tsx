@@ -7,7 +7,7 @@ import { useAuth } from "../../auth";
 import { QueryView } from "../../components";
 import { formatHacks, formatTier, plural, starTitle } from "../../format";
 import { HackFilter } from "../../HackFilter";
-import { StarPreview } from "../../rail";
+import { StarPick } from "../../games/StarPick";
 import { allHacks } from "../../starFilter";
 import { tierStyle } from "../../tiers";
 import { useMyPlayer } from "../../useMyClears";
@@ -160,7 +160,7 @@ function Roulette({ list, clears }: { list: StarSummary[]; clears: { id: number;
               </ol>
             </div>
             <div className="roulette-result">
-              {pick ? <Result star={pick} cleared={cleared.has(pick.id)} /> : <p className="muted">{spin ? "Spinning…" : "Your star shows up here."}</p>}
+              {pick ? <StarPick star={pick} cleared={cleared.has(pick.id)} /> : <p className="muted">{spin ? "Spinning…" : "Your star shows up here."}</p>}
             </div>
           </div>
           <p className="visually-hidden" role="status">
@@ -168,25 +168,6 @@ function Roulette({ list, clears }: { list: StarSummary[]; clears: { id: number;
           </p>
         </>
       )}
-    </>
-  );
-}
-
-function Result({ star, cleared }: { star: StarSummary; cleared: boolean }) {
-  const { me } = useAuth();
-  // The same request the preview card makes, so it costs nothing extra.
-  const detail = useQuery({ queryKey: ["star", star.slug], queryFn: () => api.star(star.slug) });
-  return (
-    <>
-      <StarPreview star={star} />
-      <p className="row roulette-links">
-        {(detail.data?.downloads ?? []).map((d) => (
-          <a key={d.url} href={d.url}>
-            Download {d.name}
-          </a>
-        ))}
-        {me && !cleared && <Link to={`/submit?star=${star.slug}`}>Submit your clear</Link>}
-      </p>
     </>
   );
 }

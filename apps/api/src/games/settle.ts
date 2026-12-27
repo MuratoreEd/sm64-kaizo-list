@@ -1,6 +1,6 @@
 // Paying out coins and season points (docs/GAMES.md, item 4). Call settleClears() in the transaction
 // that adds clears, and revokeClears() in the one that removes them.
-import { canUse, eventReward, GAMES, inEvent, isFresh, parseUtc, seasonOf, utcDay, type RewardEntry, type RewardKind } from "@kaizo/shared";
+import { canUse, eventReward, GAMES, inEvent, isFresh, parseUtc, seasonOf, starLetters, utcDay, type RewardEntry, type RewardKind } from "@kaizo/shared";
 import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { records, rewards, starEvents, stars, submissions, users } from "../db/schema";
 import { nowIso } from "../http";
@@ -64,9 +64,34 @@ export async function settleClears(tx: Tx, playerId: number, clears: SettledClea
       owe({ key: `clear:${x.recordId}`, kind: "clear", coins, recordId: x.recordId, submissionId: submission?.id }, x.starId);
     }
 
-    // A vote paid for a clear that was removed and is back.
-    for (const { key, coins, recordId, ...r } of before)
-      if (r.kind === "vote" && r.revokedAt) owe({ key, kind: "vote", coins, recordId }, added.find((x) => x.recordId === recordId)!.starId);
+    // What else a clear paid before it was removed, now that it's back: its vote, and while it's
+    // still fresh its letters and steps, even if the star has moved to another tier since.
+    for (const { key, kind, coins, recordId, revokedAt } of before) {
+      if (!revokedAt || (kind !== "vote" && kind !== "letter" && kind !== "stairs")) continue;
+      const x = added.find((a) => a.recordId === recordId)!;
+      if (kind === "vote" || fresh.includes(x)) owe({ key, kind, coins, recordId }, x.starId);
+    }
+
+    // Letters and steps that only fresh clears fill.
+    if (fresh.length) {
+      const listed = await tx
+        .select({ recordId: records.id, stage: stars.stage, name: stars.name, tier: stars.tier })
+        .from(records)
+        .innerJoin(stars, eq(records.starId, stars.id))
+        .where(and(eq(records.playerId, playerId), eq(records.status, "approved"), isNull(stars.archivedAt)));
+      const starByRecord = new Map(listed.map((r) => [r.recordId, r]));
+      const freshIds = new Set(fresh.map((x) => x.recordId));
+      const others = listed.filter((r) => !freshIds.has(r.recordId));
+      const filled = new Set([...owed.map((r) => r.key), ...others.flatMap(placesOf).map((p) => p.key)]);
+      for (const x of fresh) {
+        const star = starByRecord.get(x.recordId); // none when it's archived
+        for (const place of star ? placesOf(star) : []) {
+          if (filled.has(place.key)) continue;
+          filled.add(place.key);
+          owe({ ...place, coins: GAMES.rewards[place.kind].coins, recordId: x.recordId, submissionId: submission?.id }, x.starId);
+        }
+      }
+    }
   }
 
   // The daily or weekly star.
@@ -93,7 +118,7 @@ export async function settleClears(tx: Tx, playerId: number, clears: SettledClea
   const excluded = (column: string) => sql.raw(`excluded.${column}`);
   await tx
     .insert(rewards)
-    .values(owed.map((r) => ({ ...r, note: notes.get(starOf.get(r)!) })))
+    .values(owed.map((r) => ({ ...r, note: { ...notes.get(starOf.get(r)!), ...placeNote(r.key) } })))
     .onConflictDoUpdate({
       target: [rewards.userId, rewards.key],
       set: {
@@ -107,6 +132,17 @@ export async function settleClears(tx: Tx, playerId: number, clears: SettledClea
       },
       setWhere: isNotNull(rewards.revokedAt),
     });
+}
+
+/** What a clear of this star fills: its letters of the alphabet and its step of the stairs. */
+const placesOf = (s: { stage: string; name: string; tier: number }): { key: string; kind: "letter" | "stairs" }[] => [
+  ...starLetters(s).map((l) => ({ key: `letter:${l}`, kind: "letter" as const })),
+  { key: `stairs:${s.tier}`, kind: "stairs" },
+];
+/** The letter or step in such a key, for the coin history. */
+function placeNote(key: string): { letter?: string; step?: number } {
+  const [kind, at] = key.split(":");
+  return kind === "letter" ? { letter: at } : kind === "stairs" ? { step: Number(at) } : {};
 }
 
 /** Coins already paid for clears submitted (or, without a submission, added) on a UTC day. */

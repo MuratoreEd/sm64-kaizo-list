@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { addDays, FEATURES, seasonOf, utcDay, type MyGames, type RewardEntry, type SeasonBoard, type StarEvents, type SubmissionForReview } from "@kaizo/shared";
+import { addDays, FEATURES, seasonOf, utcDay, type AlphabetEntry, type MyGames, type RewardEntry, type SeasonBoard, type StairsEntry, type StarEvents, type SubmissionForReview } from "@kaizo/shared";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
@@ -47,7 +47,11 @@ const PLAYER = 2; // user ids
 const MOD = 1;
 let tokens: Record<number, string>;
 
-/** 100 stars in hack 1 (ids 1–100, tiers going round 1–21), each cleared by two old players. Account 2 is player 1. */
+/**
+ * 100 stars in hack 1 (ids 1–100, tiers going round 1–21), each cleared by two old players. Account 2 is player 1.
+ * Ann and Bob have old clears of 21 more stars, one per tier, so the letter S and every step are filled
+ * already and a clear pays only for itself. noOldClears() removes them.
+ */
 beforeEach(async () => {
   const clears = Array.from({ length: 100 }, (_, i) => `(${i + 1}, 3, 'https://youtu.be/a${i}', 1, 'approved'), (${i + 1}, 4, 'https://youtu.be/b${i}', 2, 'approved')`);
   await client.executeMultiple(`
@@ -58,6 +62,8 @@ beforeEach(async () => {
     insert into hacks (id, abbreviation, url) values (1, 'H', 'https://example.com');
     insert into stars (id, slug, stage, name, tier) values ${Array.from({ length: 100 }, (_, i) => `(${i + 1}, 's${i + 1}', 'Stage', 'Star ${i + 1}', ${(i % 21) + 1})`).join()};
     insert into star_hacks (star_id, hack_id) select id, 1 from stars;
+    insert into stars (id, slug, stage, name, tier) values ${Array.from({ length: 21 }, (_, i) => `(${i + 101}, 'old${i + 1}', 'Stage', 'Star', ${i + 1})`).join()};
+    insert into records (star_id, player_id, status) select id, 1, 'approved' from stars where id > 100 union all select id, 2, 'approved' from stars where id > 100;
     insert into records (star_id, player_id, video_url, completion_order, status) values ${clears.join()};
   `);
   tokens = { 1: await createSession(db, 1), 2: await createSession(db, 2), 3: await createSession(db, 3) };
@@ -74,6 +80,7 @@ async function call<T = unknown>(as: number | null, method: string, path: string
   );
   return { status: res.status, body: (res.status === 204 ? null : await res.json()) as T };
 }
+const noOldClears = () => client.execute("delete from records where star_id > 100");
 const coins = () => balance(db, PLAYER);
 const games = async () => (await call<MyGames>(PLAYER, "GET", "/games/me")).body;
 let video = 0;
@@ -139,7 +146,7 @@ test("a clear a mod adds pays, and clears pay at most 100 a day", async () => {
 });
 
 test("a 78-star full hack pays 50 coins in under 50 statements", async () => {
-  await client.execute("update stars set archived_at = '2026-01-01' where id > 78");
+  await client.execute("update stars set archived_at = '2026-01-01' where id between 79 and 100");
   const plan = (await call<{ spotCheck: number[]; stars: { star: { id: number } }[] }>(PLAYER, "GET", "/submissions/hack/1")).body;
   assert.equal(plan.stars.length, 78);
   const links = plan.stars.map((s) => ({ starId: s.star.id, videoUrl: `https://youtu.be/run?t=${s.star.id}` }));
@@ -149,7 +156,70 @@ test("a 78-star full hack pays 50 coins in under 50 statements", async () => {
   await approve(sub.body.id);
   assert.ok(statements < 45, `${statements} statements`);
   assert.equal(await coins(), 50);
-  assert.equal((await client.execute("select count(*) as n from records where player_id = 1")).rows[0]!.n, 78);
+  assert.equal((await client.execute("select count(*) as n from records where player_id = 1 and star_id <= 100")).rows[0]!.n, 78);
+});
+
+test("a fresh clear pays for each empty letter and dark step it fills, once", async () => {
+  await noOldClears();
+  await client.execute("update stars set name = '15 Zesty Gyatts' where id = 10");
+  await approve((await submit(10)).id); // Z and S (Stage), Low 4
+  assert.equal(await coins(), 10 + 5 + 5 + 10);
+  await approve((await submit(31)).id); // S again, the same step
+  assert.equal(await coins(), 40);
+  await approve((await submit(11)).id); // S again, a new step
+  assert.equal(await coins(), 60);
+  const history = (await call<RewardEntry[]>(PLAYER, "GET", "/games/rewards")).body;
+  assert.deepEqual(history.filter((r) => r.kind === "letter").map((r) => r.note?.letter).sort(), ["S", "Z"]);
+  assert.deepEqual(history.filter((r) => r.kind === "stairs").map((r) => r.note?.step).sort((a, b) => a! - b!), [10, 11]);
+});
+
+test("an undated clear fills its letter and step without paying, and later clears don't pay for them", async () => {
+  await noOldClears();
+  await approve((await submit(10, { achievedAt: null })).id);
+  assert.equal(await coins(), 0);
+  await approve((await submit(31)).id);
+  assert.equal(await coins(), 10);
+});
+
+test("letters and steps go with a removed clear and come back with it, even after others filled them", async () => {
+  await noOldClears();
+  const record = await approve((await submit(10)).id);
+  assert.equal(await coins(), 25);
+  await approve((await submit(31)).id);
+  assert.equal(await coins(), 35);
+  // Fixing the date keeps what the clear paid, and so does a tier change.
+  await client.execute("update stars set tier = 12 where id = 10");
+  await call(MOD, "PATCH", `/mod/records/${record}`, { achievedAt: addDays(today, 1) });
+  assert.equal(await coins(), 35 + 10, "the new step pays, the old one stays paid");
+  await call(MOD, "PATCH", `/mod/records/${record}`, { achievedAt: "2020-01-01" });
+  assert.equal(await coins(), 10);
+});
+
+test("a full hack that fills every step stays under 50 statements", async () => {
+  await noOldClears();
+  await client.execute("update stars set archived_at = '2026-01-01' where id > 78");
+  const plan = (await call<{ spotCheck: number[]; stars: { star: { id: number } }[] }>(PLAYER, "GET", "/submissions/hack/1")).body;
+  const links = plan.stars.map((s) => ({ starId: s.star.id, videoUrl: `https://youtu.be/run?t=${s.star.id}` }));
+  const sub = await call<{ id: number }>(PLAYER, "POST", "/submissions/hack", { hackId: 1, videoUrls: ["https://youtu.be/run"], links, spotCheck: plan.spotCheck, achievedAt: today });
+  statements = 0;
+  await approve(sub.body.id);
+  assert.ok(statements < 45, `${statements} statements`);
+  assert.equal(await coins(), 50 + 5 + 21 * 10);
+});
+
+test("the alphabet and stairs rankings follow the clears, without banned players", async () => {
+  await noOldClears();
+  await client.execute("update stars set name = 'Quartz' where id = 5");
+  const alphabet = async () => (await call<AlphabetEntry[]>(PLAYER, "GET", "/games/alphabet")).body.map((e) => [e.rank, e.player.slug, e.letters]);
+  const climbs = async () => (await call<StairsEntry[]>(PLAYER, "GET", "/games/stairs")).body.map((e) => [e.rank, e.player.slug, e.steps, e.run]);
+  assert.deepEqual(await alphabet(), [[1, "old", 2], [1, "older", 2]]);
+  assert.deepEqual(await climbs(), [[1, "old", 21, 21], [1, "older", 21, 21]]);
+  await approve((await submit(1)).id);
+  await approve((await submit(3)).id);
+  assert.deepEqual(await alphabet(), [[1, "old", 2], [1, "older", 2], [3, "ann", 1]]);
+  assert.deepEqual((await climbs())[2], [3, "ann", 2, 1]);
+  await client.executeMultiple("update players set banned_at = '2027-01-01' where id = 3; delete from computed_cache;");
+  assert.deepEqual(await alphabet(), [[1, "older", 2], [2, "ann", 1]]);
 });
 
 test("a first vote pays 2 coins, once", async () => {
@@ -308,7 +378,7 @@ test("a finished season gives its badges once, without banned players", async ()
 test("while games are in beta, only testers and up see them or get coins", { skip: FEATURES.games === "everyone" }, async () => {
   await fixEvents();
   await client.execute("update users set role = 'user' where id = 2");
-  const paths = ["/games/events", "/games/season", "/games/me", "/games/rewards", "/games/players/1/badges"];
+  const paths = ["/games/events", "/games/alphabet", "/games/stairs", "/games/season", "/games/me", "/games/rewards", "/games/players/1/badges"];
   for (const path of paths) {
     assert.equal((await call(null, "GET", path)).status, 401, path);
     assert.equal((await call(PLAYER, "GET", path)).status, 403, path);

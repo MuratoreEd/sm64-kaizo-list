@@ -1,10 +1,13 @@
-import type { StarEvent } from "@kaizo/shared";
+import { alphabetBoard, ALPHABET, stairs, type StarEvent } from "@kaizo/shared";
+import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
+import { api } from "../../api";
 import { useAuth } from "../../auth";
 import { formatTier, ordinal, plural, starTitle, tierName } from "../../format";
 import { clearedBy, Countdown, EventAction, slotName, useEvents, useMyGames } from "../../games/events";
 import { tierStyle } from "../../tiers";
+import { useMyPlayer } from "../../useMyClears";
 
 /** The Games tab: what's on now, then the games that are always open. */
 export function GamesPage() {
@@ -53,6 +56,7 @@ export function GamesPage() {
           <GameRow to="/games/roulette" name="Star roulette">
             Can’t decide what to play? Spin for a random star.
           </GameRow>
+          <CollectionRows />
           {events.isSuccess && (
             <GameRow to="/games/season" name="Season board">
               Who has the most points from the daily and weekly stars.
@@ -60,6 +64,29 @@ export function GamesPage() {
           )}
         </ul>
       </section>
+    </>
+  );
+}
+
+/** The alphabet and the stairs, with your progress once you have clears. */
+function CollectionRows() {
+  const player = useMyPlayer();
+  const clears = player.data?.records.map((r) => r.star) ?? [];
+  const list = useQuery({ queryKey: ["stars"], queryFn: api.stars, enabled: clears.length > 0 });
+  const board = alphabetBoard(clears);
+  const mine = clears.length > 0 && list.data ? stairs(clears.map((s) => s.tier), list.data.map((s) => s.tier)) : null;
+  return (
+    <>
+      <GameRow to="/games/stairs" name="Endless Stairs">
+        {mine
+          ? `${mine.lit.size} of ${mine.steps.length} steps${mine.next === null ? "" : ` · next: ${tierName(mine.next)}`}`
+          : "One step for every tier. Clear a star to light its step."}
+      </GameRow>
+      <GameRow to="/games/alphabet" name="Alphabet">
+        {clears.length > 0
+          ? `${board.stars.size} of ${ALPHABET.length} letters${board.missing.length ? ` · missing ${board.missing.join(" ")}` : ""}`
+          : "Clear a star for every letter from A to Z."}
+      </GameRow>
     </>
   );
 }

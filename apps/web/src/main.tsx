@@ -18,9 +18,11 @@ import { HistoryPage } from "./pages/mod/HistoryPage";
 import { ModGamesPage } from "./pages/mod/ModGamesPage";
 import { ModHomePage } from "./pages/mod/ModHomePage";
 import { UsersPage } from "./pages/mod/UsersPage";
+import { AlphabetPage } from "./pages/games/AlphabetPage";
 import { EventStarPage } from "./pages/games/EventStarPage";
 import { GamesPage } from "./pages/games/GamesPage";
 import { RoulettePage } from "./pages/games/RoulettePage";
+import { StairsPage } from "./pages/games/StairsPage";
 import { SeasonPage } from "./pages/games/SeasonPage";
 import { LeaderboardsPage } from "./pages/LeaderboardsPage";
 import { ListPage } from "./pages/ListPage";
@@ -62,6 +64,8 @@ createRoot(document.getElementById("root")!).render(
               <Route index element={<GamesPage />} />
               <Route path="roulette" element={<RoulettePage />} />
               <Route path="star" element={<EventStarPage />} />
+              <Route path="alphabet" element={<AlphabetPage />} />
+              <Route path="stairs" element={<StairsPage />} />
               <Route path="season" element={<SeasonPage />} />
             </Route>
             <Route path="resources" element={<ResourcesPage />} />

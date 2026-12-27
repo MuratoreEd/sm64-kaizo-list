@@ -1,5 +1,5 @@
 // Rules for the Games tab (docs/GAMES.md): every tunable number, and the pure functions built on them.
-import { skillLevel, tierCenter, TIER_STEPS, wholeTier, type PlayerSummary, type StarSummary } from "./index";
+import { skillLevel, starValue, tierCenter, TIER_STEPS, wholeTier, type PlayerSummary, type StarSummary } from "./index";
 
 export const GAMES = {
   /** Clears from before this day pay nothing. */
@@ -19,6 +19,9 @@ export const GAMES = {
     /** Season points are the star's rating (tierCenter) times pointsPerRating. */
     daily: { coins: 20, pointsPerRating: 2 },
     weekly: { coins: 50, pointsPerRating: 10 },
+    /** A fresh clear that fills an empty letter of the alphabet, or lights a dark step of the stairs. */
+    letter: { coins: 5 },
+    stairs: { coins: 10 },
   },
   events: {
     /** Whole tiers each kind of star is picked from. */
@@ -33,6 +36,12 @@ export const GAMES = {
     around: 1,
     /** Whole tiers for someone without clears. */
     newcomer: [1, 3],
+  },
+  stairs: {
+    /** Steps lit that give a badge. */
+    badges: [10, 20, 30],
+    /** Stars suggested for your next step. */
+    suggestions: 3,
   },
 } as const;
 
@@ -180,9 +189,94 @@ export function roulettePool<S extends Pick<StarSummary, "id" | "tier" | "clearC
   );
 }
 
+// ---------- alphabet ----------
+
+export const ALPHABET = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+
+/** The first letter A to Z in a name, without its accent: "15 Zesty Gyatts" is Z. Null without one. */
+export const firstLetter = (name: string) => name.normalize("NFD").match(/[a-z]/i)?.[0].toUpperCase() ?? null;
+
+/** The letters a star fits: its own name's and its level's. */
+export const starLetters = (s: Pick<StarSummary, "stage" | "name">): string[] => [
+  ...new Set([firstLetter(s.name), firstLetter(s.stage)].filter((l): l is string => l !== null)),
+];
+
+export interface AlphabetBoard<S> {
+  /** The hardest cleared star for each filled letter. A star can fill both of its letters. */
+  stars: Map<string, S>;
+  /** Unfilled letters, A to Z. */
+  missing: string[];
+  /** What the shown stars are worth together, which breaks ties in the ranking. */
+  points: number;
+}
+
+/** Someone's alphabet, from the listed stars they've cleared. */
+export function alphabetBoard<S extends Pick<StarSummary, "stage" | "name" | "tier">>(clears: S[]): AlphabetBoard<S> {
+  const stars = new Map<string, S>();
+  for (const s of clears)
+    for (const letter of starLetters(s)) {
+      const shown = stars.get(letter);
+      if (!shown || s.tier > shown.tier) stars.set(letter, s);
+    }
+  return {
+    stars,
+    missing: ALPHABET.filter((l) => !stars.has(l)),
+    points: [...stars.values()].reduce((sum, s) => sum + starValue(s.tier), 0),
+  };
+}
+
+// ---------- stairs ----------
+
+export interface Stairs {
+  /** Every step that has a star, easiest first. */
+  steps: number[];
+  lit: Set<number>;
+  /** Steps lit from the bottom up without a gap. */
+  run: number;
+  /** The lowest dark step; null when all are lit. */
+  next: number | null;
+}
+
+/** Someone's staircase: the tiers they've cleared, on the tiers that have stars. */
+export function stairs(clearTiers: Iterable<number>, tiersInUse: Iterable<number>): Stairs {
+  const steps = [...new Set(tiersInUse)].sort((a, b) => a - b);
+  const cleared = new Set(clearTiers);
+  const lit = new Set(steps.filter((t) => cleared.has(t)));
+  const gap = steps.findIndex((t) => !lit.has(t));
+  return { steps, lit, run: gap === -1 ? steps.length : gap, next: steps[gap] ?? null };
+}
+
+/** Good stars to light a step with: its best-known anchor if it has one, then the most cleared. */
+export function stepSuggestions<S extends Pick<StarSummary, "tier" | "anchor" | "clearCount">>(stars: S[], tier: number): S[] {
+  const onStep = stars.filter((s) => s.tier === tier).sort((a, b) => b.clearCount - a.clearCount);
+  const anchor = onStep.find((s) => s.anchor);
+  return (anchor ? [anchor, ...onStep.filter((s) => s !== anchor)] : onStep).slice(0, GAMES.stairs.suggestions);
+}
+
+/** The badges that come from clears alone, so they aren't stored: the whole alphabet, and the most steps reached. */
+export function collectionBadges(clears: Pick<StarSummary, "stage" | "name" | "tier">[]): { alphabet: boolean; stairs: number | null } {
+  const lit = new Set(clears.map((s) => s.tier)).size;
+  return { alphabet: alphabetBoard(clears).missing.length === 0, stairs: GAMES.stairs.badges.filter((n) => lit >= n).at(-1) ?? null };
+}
+
 // ---------- API shapes ----------
 
-export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "mod";
+/** GET /games/alphabet, best first. */
+export interface AlphabetEntry {
+  rank: number;
+  player: Pick<PlayerSummary, "id" | "slug" | "displayName">;
+  letters: number;
+  points: number;
+}
+/** GET /games/stairs, best first. */
+export interface StairsEntry {
+  rank: number;
+  player: Pick<PlayerSummary, "id" | "slug" | "displayName">;
+  steps: number;
+  run: number;
+}
+
+export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "letter" | "stairs" | "mod";
 
 /** GET /games/events. A pick that hasn't started is never in it. */
 export interface StarEvent extends EventTimes {
@@ -214,8 +308,8 @@ export interface RewardEntry {
   kind: RewardKind;
   coins: number;
   points: number;
-  /** The star it was for, or a mod's reason. */
-  note: { star?: string; slug?: string; reason?: string } | null;
+  /** The star it was for (and the letter it filled or the tier step it lit), or a mod's reason. */
+  note: { star?: string; slug?: string; letter?: string; step?: number; reason?: string } | null;
   createdAt: string;
   /** The clear was removed, so it no longer counts. */
   revoked: boolean;

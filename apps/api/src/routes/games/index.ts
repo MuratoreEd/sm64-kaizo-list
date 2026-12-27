@@ -5,6 +5,7 @@ import type { AppEnv } from "../../app";
 import { requireFeature, requireUser } from "../../auth/session";
 import { cached } from "../../cache";
 import { badges, rewards, users } from "../../db/schema";
+import { collections } from "../../games/collections";
 import { myEventSubmissions, starEventList } from "../../games/events";
 import { closeSeason, seasonEntries } from "../../games/seasons";
 import { balance } from "../../games/settle";
@@ -38,6 +39,12 @@ export const gamesRoute = new Hono<AppEnv>()
     if (!isSeason(season) || season > current) fail(404, "No such season");
     return c.json(await seasonBoard(c, season));
   })
+
+  /** Everyone's letters, most first. */
+  .get("/alphabet", async (c) => c.json((await collections(c)).alphabet))
+
+  /** Everyone's steps lit, most first. */
+  .get("/stairs", async (c) => c.json((await collections(c)).stairs))
 
   /** Your coins, season points and event submissions. */
   .get("/me", async (c) => {

@@ -1,6 +1,6 @@
 # Games
 
-A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1, 4 and 5 are built.
+A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1 to 5 are built.
 
 ## How to use this document
 
@@ -17,8 +17,8 @@ Suggested order. Items 1–3 need no database changes, so the tab can go live ea
 | | # | Item | For | Needs | Size |
 |---|---|---|---|---|---|
 | [x] | 1 | Games tab + Star roulette | everyone | – | S |
-| [ ] | 2 | Alphabet challenge | everyone | 1 | S |
-| [ ] | 3 | Endless Stairs | new and mid players | 1 | S |
+| [x] | 2 | Alphabet challenge | everyone | 1 | S |
+| [x] | 3 | Endless Stairs | new and mid players | 1 | S |
 | [x] | 4 | Coins, season points and badges | (foundation) | 1 | L |
 | [x] | 5 | Daily and weekly star | everyone | 4 | L |
 | [ ] | 6 | Community star packs | everyone | 4 | L |
@@ -186,6 +186,13 @@ Options: "Only stars I haven't cleared" (on by default with a player), "Only sta
 
 **Done when** board and ranking agree with each other and update after a clear is approved.
 
+**Built 2026-12-27.** Different from the plan:
+- Filled tiles open their list of stars too, with the ones you've cleared marked, so you can look for a harder one.
+- A star shown for two letters counts its points for both.
+- The rankings of this game and the stairs are built and stored together (`apps/api/src/games/collections.ts`), since both read every clear.
+- If the clear that paid for a letter or step is removed, its coins go, even when another clear still fills it. That other clear doesn't get paid instead.
+- The badges here and in item 3 are worked out on the player page from their clears (`collectionBadges`).
+
 ## 3. Endless Stairs
 
 **What it is.** A staircase with one step per tier third, from Low 1 to the top. Clear any star on a step to light it. This is the clearest answer on the site to "what should I play next?"
@@ -206,6 +213,11 @@ Options: "Only stars I haven't cleared" (on by default with a player), "Only sta
 **Watch out.** Tiers move with votes, so a step can go dark again. Coins already paid stay paid, and the same step never pays twice.
 
 **Done when** a player with no clears sees a friendly first step, and a top player sees their gaps.
+
+**Built 2026-12-27.** Different from the plan:
+- The staircase scrolls inside its own box, so opening it at your next step doesn't move the page. The next step and its suggested stars come above it.
+- Only the badge for the most steps shows, not all three.
+- Equal steps are ranked by the unbroken run from the bottom.
 
 ## 4. Coins, season points and badges
 
