@@ -598,3 +598,25 @@ table.votes tr.muted td { opacity: 0.65; }
   :root .tier-jump::-webkit-scrollbar { display: none; }
   :root .tier-jump > * { flex: none; }
 }
+
+/* ---------- resources page ---------- */
+:root nav.res-toc { display: flex; flex-direction: row; flex-wrap: wrap; flex: none; gap: 0.25rem 0.5rem; margin: 0 0 1.5rem; }
+:root nav.res-toc a { color: var(--muted); padding: 0.2rem 0.5rem; font-size: 0.95rem; }
+:root nav.res-toc > :last-child { margin-top: 0; }
+:root nav.res-toc a:hover, :root nav.res-toc a:focus-visible { color: var(--fg); }
+:root .resources-section h3 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
+:root .resources-section [id] { scroll-margin-top: 1rem; }
+:root ul.res-links { padding-left: 1.1rem; }
+:root ul.res-links > li + li { margin-top: 0.4rem; }
+:root ul.res-links a { font-weight: 700; }
+:root .res-warning { border-left: 3px solid var(--danger, #c02040); padding-left: 0.9rem; }
+:root pre.formula {
+  font-size: 0.9rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 8px;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+:root dl.tier-guide { margin: 0; }
+:root dl.tier-guide > div { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.75rem; align-items: baseline; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+:root dl.tier-guide dt { margin: 0; }
+:root dl.tier-guide dd { margin: 0; }
+:root dl.tier-guide a.tier-num { text-decoration: none; }
+:root .resources-section table.list.compact { width: auto; min-width: 12rem; margin-bottom: 1rem; }
