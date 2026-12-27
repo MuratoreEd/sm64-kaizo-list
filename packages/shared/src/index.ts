@@ -164,7 +164,19 @@ export interface HackDetail {
   name: string | null;
   creators: string | null;
   url: string | null;
+  /** Stars on the list. */
   starCount: number;
+  archivedStarCount: number;
+}
+
+/** What merging a hack into another did. */
+export interface HackMergeResult {
+  /** The kept hack. */
+  abbreviation: string;
+  /** Listed stars the merged hack had. */
+  movedStars: number;
+  /** Stars now listed twice in the kept hack ("Stage – Star"), once from each. */
+  duplicates: string[];
 }
 
 export interface ArchivedStar {

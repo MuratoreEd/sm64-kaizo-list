@@ -101,6 +101,7 @@ button.link-button { background: none; border: none; padding: 0; color: var(--ac
 .mod-bar { margin: 0.75rem 0; padding: 0.5rem 0; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); }
 .mod-bar .badge { margin-left: 0; }
 .banner { border: 1px solid #c58a00; color: #c58a00; border-radius: 4px; padding: 0.5rem 0.8rem; }
+.hack-tools { margin-bottom: 0.75rem; }
 .edit-form label { display: flex; flex-direction: column; gap: 0.25rem; }
 /* a checkbox sits before its text, on the same line */
 .edit-form label.check, label.check { display: flex; flex-direction: row; align-items: baseline; gap: 0.5rem; }
@@ -118,7 +119,7 @@ button.danger { background: #b3261e; border-color: #b3261e; }
 .history li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
 .history li.reverted > .row > span { text-decoration: line-through; color: var(--muted); }
 .stack > .card { margin-bottom: 0; }
-li.card.row { padding: 0.5rem 0.9rem; }
+li.card.row, li.card.hack-row { padding: 0.5rem 0.9rem; }
 
 /* ---------- submissions ---------- */
 .video { display: flex; flex-direction: column; gap: 0.3rem; }

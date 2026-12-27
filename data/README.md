@@ -121,3 +121,14 @@ into the low, mid or high third of its whole tier (docs/TIER_SYSTEM.md, "Thirds"
 `legacy-report.md`, which lists the stars the sheet doesn't rate. `-- --apply` writes it to local.db; add
 `--live --yes` for Turso. Re-running it resets rated stars to the sheet's tier, so mod edits to them are lost.
 Stars named differently on the site and in the sheet go in `SHEET_NAMES` in `apps/api/scripts/import/common.ts`.
+
+## Hack names and links
+
+```sh
+npm run import:hacks
+```
+
+Fills in blank hack names, creators and links from `hack-details.json`: matches with
+[sm64romhacks.com](https://sm64romhacks.com/api/v1/hacks) and romhacking.com, checked by hand, each with
+the reason it's believed. It never overwrites what a mod entered. That's a dry run; add `-- --apply` to
+write it to local.db, or `-- --apply --live --yes` for the live database.

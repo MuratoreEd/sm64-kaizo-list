@@ -9,6 +9,17 @@ export function levelKey(stage: string, hackIds: number[]): string {
   return `${stage.trim().toLowerCase()}|${[...hackIds].sort((a, b) => a - b).join(",")}`;
 }
 
+/**
+ * The level's key after its hack `from` is merged into `to`, or null if `from` isn't one of its hacks.
+ * (The stage may itself contain "|", so the hack ids are what follows the last one.)
+ */
+export function replaceHackInLevel(level: string, from: number, to: number): string | null {
+  const bar = level.lastIndexOf("|");
+  const ids = level.slice(bar + 1).split(",").filter(Boolean).map(Number);
+  if (!ids.includes(from)) return null;
+  return levelKey(level.slice(0, bar), [...new Set(ids.map((id) => (id === from ? to : id)))]);
+}
+
 /** The level of a star as stored now, or null if the star doesn't exist. */
 export async function starLevel(tx: Tx, starId: number): Promise<string | null> {
   const [star] = await tx.select({ stage: stars.stage }).from(stars).where(eq(stars.id, starId));

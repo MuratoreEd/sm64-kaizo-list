@@ -12,6 +12,7 @@
     "start": "tsx src/node.ts",
     "deploy": "wrangler deploy",
     "typecheck": "tsc -p .",
+    "test": "tsx --test test/*.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
@@ -20,7 +21,8 @@
     "import:extend": "tsx scripts/import/extend.ts",
     "import:sheet": "tsx scripts/import/sheet.ts",
     "import:raters": "tsx scripts/import/raters.ts",
-    "import:legacy": "tsx scripts/import/legacy.ts"
+    "import:legacy": "tsx scripts/import/legacy.ts",
+    "import:hacks": "tsx scripts/import/hacks.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

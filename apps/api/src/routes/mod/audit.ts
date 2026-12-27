@@ -61,7 +61,7 @@ async function labels(db: Db, entries: { entityType: string; entityId: number | 
       case "player":
         return playerName.get(e.entityId) ?? (e.before as { source?: { displayName?: string } })?.source?.displayName ?? null;
       case "hack":
-        return hackName.get(e.entityId) ?? null;
+        return hackName.get(e.entityId) ?? (e.before as { hack?: { abbreviation?: string } })?.hack?.abbreviation ?? null;
       case "user":
         return userName.get(e.entityId) ?? null;
       case "record": {

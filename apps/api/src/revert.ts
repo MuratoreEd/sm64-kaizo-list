@@ -5,6 +5,7 @@ import { logAction } from "./audit";
 import type { Db } from "./db/client";
 import { auditLog, hacks, images, playerAliases, players, records, starHacks, stars } from "./db/schema";
 import { applySlot, isSlot, loadSlot } from "./routes/site-headers";
+import { undoDeleteHack, undoMergeHack } from "./hacks";
 import { fail, nowIso } from "./http";
 import { applyLevelHeader, loadLevelHeader } from "./levels";
 import type { Tx } from "./routes/mod/common";
@@ -29,6 +30,8 @@ export const REVERTABLE = new Set([
   "player.alias_remove",
   "hack.create",
   "hack.update",
+  "hack.delete",
+  "hack.merge",
   "site_header.update",
   "level_header.update",
 ]);
@@ -144,6 +147,12 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
       await tx.update(hacks).set(restore).where(eq(hacks.id, id));
       return;
     }
+    case "hack.delete":
+      await undoDeleteHack(tx, before as unknown as Parameters<typeof undoDeleteHack>[1]);
+      return;
+    case "hack.merge":
+      await undoMergeHack(tx, id, before as unknown as Parameters<typeof undoMergeHack>[2], after);
+      return;
     case "site_header.update": {
       const slot = String(after.slot);
       if (!isSlot(slot)) fail(409, "That header no longer exists");

@@ -1,0 +1,80 @@
+[
+  {
+    "abbreviation": "FM",
+    "url": "https://sm64romhacks.com/hacks/fractured-multiverse",
+    "why": "Same name."
+  },
+  {
+    "abbreviation": "KBR",
+    "url": "https://sm64romhacks.com/hacks/super-mario-64-king-boos-revenge",
+    "why": "Same name and creator."
+  },
+  {
+    "abbreviation": "KTSSRM2024",
+    "url": "https://sm64romhacks.com/hacks/ssrm-2024-kaizo-tourney",
+    "why": "Same event and year."
+  },
+  {
+    "abbreviation": "TSMBSS64",
+    "name": "The Super Mario Bros. Super Show 64",
+    "creators": "PastaPower",
+    "url": "https://sm64romhacks.com/hacks/the-super-mario-bros-super-show-64",
+    "why": "The only hack with these initials, and all eight characters fit."
+  },
+  {
+    "abbreviation": "SM64LWRNE",
+    "name": "SM64 Lost Worlds Remake Nightmare Edition",
+    "creators": "NormalX71",
+    "url": "https://romhacking.com/hack/sm64-lost-worlds-remake-nightmare-edition",
+    "why": "Its star list has Bowser's Palace, our star's stage. sm64romhacks.com only has the older v0.5."
+  },
+  {
+    "abbreviation": "SNRR",
+    "name": "SNR reimagined",
+    "creators": "viper",
+    "url": "https://romhacking.com/hack/snr-reimagined",
+    "why": "Its star list has Trigonophobia and Math Level, our stars' stages. (SezNative Reminiscence Re-Imagined has neither.)"
+  },
+  {
+    "abbreviation": "QC",
+    "name": "Quicksand Challenge (QSLG Challenge)",
+    "creators": "viper",
+    "url": "https://romhacking.com/hack/quicksand-challenge--qslg-challenge-",
+    "why": "Our (archived) star's stage is Quicksand Challenge."
+  },
+  {
+    "abbreviation": "SM78CPS",
+    "name": "Super Mario 78 The Cute Pink Stars",
+    "creators": "AlessiaSM64",
+    "url": "https://romhacking.com/hack/super-mario-78-the-cute-pink-stars",
+    "why": "The only Super Mario 78 on either site, and CPS fits."
+  },
+  {
+    "abbreviation": "SBK64KBS",
+    "name": "Super Banned Kingcem 64 Kaizo Brown Stars",
+    "creators": "Hoshimiya_Ayamu",
+    "url": "https://romhacking.com/hack/super-banned-kingcem-64-kaizo-brown-stars",
+    "why": "The only hack with these initials."
+  },
+  {
+    "abbreviation": "SB3",
+    "name": "STUPID BALLZ 3: The Jank Bullshit",
+    "creators": "MorningStorm64",
+    "url": "https://romhacking.com/hack/stupid-ballz-3--the-jank-bullshit",
+    "why": "SB2 is STUPID BALLZ 2, and our star's stage is Dipid Ballzence."
+  },
+  {
+    "abbreviation": "SRPM",
+    "name": "Super Mario Star Road Peril Mode",
+    "creators": "Skelux",
+    "url": "https://romhacking.com/hack/super-mario-star-road-peril-mode",
+    "why": "The initials fit, and our star's stage, Starlight Runway, is a Star Road course."
+  },
+  {
+    "abbreviation": "KR3",
+    "name": "Kingcem's Revenge 3: Kingcem on An Saoire",
+    "creators": "Ozsef",
+    "url": "https://romhacking.com/hack/kingcem-s-revenge-3--kingcem-on-a-saoire",
+    "why": "KR2TVBA is Kingcem's Revenge 2, and our star's stage (the Third Sphere) follows its Miku Miku Sphere."
+  }
+]

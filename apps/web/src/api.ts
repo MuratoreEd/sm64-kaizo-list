@@ -8,6 +8,7 @@ import type {
   ClaimForReview,
   LeaderboardEntry,
   HackDetail,
+  HackMergeResult,
   HackClearInput,
   HackClearPlan,
   HeaderImageInput,
@@ -149,6 +150,8 @@ export const api = {
     createHack: (input: { abbreviation: string; name?: string; creators?: string; url?: string }) => request<unknown>("POST", "/mod/hacks", input),
     updateHack: (id: number, patch: { abbreviation?: string; name?: string | null; creators?: string | null; url?: string | null }) =>
       request<unknown>("PATCH", `/mod/hacks/${id}`, patch),
+    deleteHack: (id: number) => request<{ ok: true }>("DELETE", `/mod/hacks/${id}`),
+    mergeHack: (id: number, intoHackId: number) => request<HackMergeResult>("POST", `/mod/hacks/${id}/merge`, { intoHackId }),
 
     uploadImage: (image: Blob) => request<UploadedImage>("POST", "/mod/images", image),
     levels: () => request<LevelEntry[]>("GET", "/mod/levels"),

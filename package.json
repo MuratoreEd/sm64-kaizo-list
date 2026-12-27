@@ -21,7 +21,8 @@
     "import:load": "npm run import:load -w apps/api --",
     "import:extend": "npm run import:extend -w apps/api --",
     "import:sheet": "npm run import:sheet -w apps/api --",
-    "import:legacy": "npm run import:legacy -w apps/api --"
+    "import:legacy": "npm run import:legacy -w apps/api --",
+    "import:hacks": "npm run import:hacks -w apps/api --"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

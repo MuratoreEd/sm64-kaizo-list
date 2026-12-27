@@ -59,6 +59,7 @@ const SIMPLE: Record<string, string> = {
   "player.create": "Added player",
   "player.unban": "Unbanned player",
   "hack.create": "Added hack",
+  "hack.delete": "Removed hack",
   "submission.create": "Submitted a clear",
   "submission.approve": "Approved a submitted clear",
   "submission.reject": "Rejected a submitted clear",
@@ -99,6 +100,10 @@ export function describe(e: AuditEntry): string {
     case "player.merge": {
       const source = (e.before?.source as { displayName?: string } | undefined)?.displayName;
       return `Merged “${source ?? "?"}” into this player`;
+    }
+    case "hack.merge": {
+      const source = (e.before?.source as { abbreviation?: string } | undefined)?.abbreviation;
+      return `Merged “${source ?? "?"}” into this hack`;
     }
     case "level_header.update":
       return e.after?.imageId === null ? "Removed the level header image" : "Changed the level header image (shared by the level's stars)";
