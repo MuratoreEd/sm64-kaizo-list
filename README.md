@@ -31,6 +31,10 @@ live in `player_identities` and attach to a player, so one person with several l
 player row. Players with no login are managed by moderators. Old names go in `player_aliases`.
 Auth itself is not built yet.
 
+## Planned: games
+
+[docs/GAMES.md](docs/GAMES.md) is the plan for the Games tab: a checklist of games, each written up in enough detail to build on its own.
+
 ## Deploying
 
 See [docs/DEPLOYING.md](docs/DEPLOYING.md) for the full step-by-step guide. The site lives at
