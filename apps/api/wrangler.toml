@@ -10,9 +10,9 @@ workers_dev = false
 routes = [{ pattern = "api.kaizo64.org", custom_domain = true }]
 
 # Just after midnight UTC: picks the coming daily and weekly stars, gives out season badges and deletes
-# expired logins (src/games/nightly.ts).
+# expired logins. Ten minutes later: Bowser, bingo and duels (both in src/games/nightly.ts).
 [triggers]
-crons = ["2 0 * * *"]
+crons = ["2 0 * * *", "12 0 * * *"]
 
 [vars]
 # Comma-separated list of site origins allowed to call the API. Must match the site URL exactly.

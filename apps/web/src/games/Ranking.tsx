@@ -1,7 +1,7 @@
 import type { PlayerSummary } from "@kaizo/shared";
 import type { UseQueryResult } from "@tanstack/react-query";
 import { useState } from "react";
-import { Link } from "react-router";
+import { PlayerLink } from "./PlayerLink";
 import { useAuth } from "../auth";
 import { QueryView } from "../components";
 import { shareStyle } from "../tiers";
@@ -55,7 +55,7 @@ export function Ranking<E extends Entry>({
                       <tr key={e.player.id} className={e.player.id === me?.player?.id ? "me" : undefined} style={shareStyle(score.of(e), outOf)}>
                         <td className="num rank">{e.rank}</td>
                         <td>
-                          <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
+                          <PlayerLink player={e.player} />
                         </td>
                         <td className="num pts">{score.of(e)}</td>
                         <td className="num">{detail.of(e)}</td>

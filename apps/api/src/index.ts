@@ -1,9 +1,9 @@
-// Cloudflare Workers entry: the API, and the nightly job (the cron trigger in wrangler.toml).
+// Cloudflare Workers entry: the API, and the nightly jobs (the cron triggers in wrangler.toml).
 import { createClient } from "@libsql/client/web";
 import { createApp } from "./app";
 import { createDb, type Db } from "./db/client";
 import type { Env } from "./env";
-import { nightly } from "./games/nightly";
+import { LATER_CRON, nightly, nightlyLater } from "./games/nightly";
 import { missingStore, r2Store } from "./images/store";
 
 let cached: { url: string; db: Db } | undefined;
@@ -20,7 +20,7 @@ const app = createApp(getDb, (env) => (env.IMAGES ? r2Store(env.IMAGES) : missin
 
 export default {
   fetch: app.fetch,
-  scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
-    ctx.waitUntil(nightly(getDb(env)));
+  scheduled(event: { cron: string }, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    ctx.waitUntil((event.cron === LATER_CRON ? nightlyLater : nightly)(getDb(env)));
   },
 };

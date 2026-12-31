@@ -1,4 +1,4 @@
-import { addDays, GAMES, hasRole, seasonOf, utcDay, type EventPick, type GuessPick, type PackAction, type PackForReview } from "@kaizo/shared";
+import { addDays, GAMES, hasRole, isBingoLevel, monthOf, otherSquare, seasonOf, utcDay, type BingoCardForReview, type EventPick, type GuessPick, type PackAction, type PackForReview, type TitleAction, type TitleForReview } from "@kaizo/shared";
 import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, ne, or } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../../app";
@@ -6,9 +6,10 @@ import { logAction, logActions } from "../../audit";
 import { randomToken } from "../../auth/crypto";
 import { requireFeature } from "../../auth/session";
 import { gamesChanged, listUnchanged } from "../../cache";
-import { guessRounds, guessTotals, packReports, rewards, starEvents, starPacks, starPackStars, stars, submissions, users } from "../../db/schema";
+import { bingoCards, bossFights, guessRounds, guessTotals, packReports, players, rewards, starEvents, starPacks, starPackStars, stars, submissions, userLooks, users } from "../../db/schema";
 import { ensureEvents, pickStars } from "../../games/events";
 import { ensureGuessDays, pickClip, upcomingClips } from "../../games/guess";
+import { bingoStars, ensureCards } from "../../games/monthly";
 import { balance } from "../../games/wallet";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { diff, id as idField, text } from "./common";
@@ -224,6 +225,85 @@ export const modGamesRoute = new Hono<AppEnv>()
         log(s.id, before, after);
       }
       if (entries.length) await logActions(tx, actor.id, entries);
+    });
+    return c.json({ ok: true });
+  })
+
+  /** Sets this month's Bowser's health. If he has taken that much already, he falls. */
+  .put("/boss", async (c) => {
+    gamesChanged(c);
+    const actor = c.var.user!;
+    const { hp } = await jsonBody(c);
+    if (typeof hp !== "number" || !Number.isInteger(hp) || hp < 100 || hp > 100_000) fail(400, "Health must be a whole number from 100 to 100,000");
+    const month = monthOf(utcDay(Date.now()));
+    await c.var.db.transaction(async (tx) => {
+      const [fight] = await tx.select().from(bossFights).where(eq(bossFights.month, month));
+      if (!fight) fail(404, "This month's fight hasn't started. Open the Bowser page first.");
+      if (fight.defeatedAt) fail(409, "He has been beaten already");
+      await tx.update(bossFights).set({ hp }).where(eq(bossFights.month, month));
+      await logAction(tx, actor.id, "boss.set", { type: "boss", id: Number(month.replace("-", "")) }, { hp: fight.hp }, { hp, month });
+    });
+    return c.json({ ok: true });
+  })
+
+  /** Bingo cards of months that haven't started. */
+  .get("/bingo", async (c) => {
+    const today = utcDay(Date.now());
+    return c.json((await ensureCards(c.var.db, today)).filter((x) => x.month > monthOf(today)) satisfies BingoCardForReview[]);
+  })
+
+  /** Swaps a square for another random one, before the month starts. */
+  .post("/bingo/:month/:level/:index", async (c) => {
+    listUnchanged(c);
+    const actor = c.var.user!;
+    const month = c.req.param("month");
+    const level = c.req.param("level");
+    const index = Number(c.req.param("index")); // 0 is the first square
+    if (!isBingoLevel(level)) fail(404, "No such card");
+    if (month <= monthOf(utcDay(Date.now()))) fail(409, "This month has started, so its cards are fixed");
+    const db = c.var.db;
+    const [card] = await db.select().from(bingoCards).where(and(eq(bingoCards.month, month), eq(bingoCards.level, level)));
+    const old = card?.squares[index];
+    if (!card || !old || old.type === "free") fail(404, "No such square");
+    const square = otherSquare(level, card.squares, index, await bingoStars(db)) ?? fail(409, "No other square fits");
+    await db.transaction(async (tx) => {
+      await tx
+        .update(bingoCards)
+        .set({ squares: card.squares.map((s, i) => (i === index ? square : s)) })
+        .where(and(eq(bingoCards.month, month), eq(bingoCards.level, level)));
+      await logAction(tx, actor.id, "bingo.swap", { type: "bingo", id: Number(month.replace("-", "")) }, { square: old }, { square, month, level });
+    });
+    return c.json({ ok: true });
+  })
+
+  /** Titles players wrote, newest first, and who has been stopped from writing them. */
+  .get("/titles", async (c) => {
+    const rows = await c.var.db
+      .select({ look: userLooks, account: users.displayName, slug: players.slug, player: players.displayName })
+      .from(userLooks)
+      .innerJoin(users, eq(userLooks.userId, users.id))
+      .leftJoin(players, eq(users.playerId, players.id))
+      .where(or(isNotNull(userLooks.title), eq(userLooks.titleBlocked, true)))
+      .orderBy(desc(userLooks.titleSetAt))
+      .limit(100);
+    return c.json(
+      rows.map((r): TitleForReview => ({ userId: r.look.userId, name: r.player ?? r.account, slug: r.slug, title: r.look.title, setAt: r.look.titleSetAt, blocked: r.look.titleBlocked })),
+    );
+  })
+
+  /** Remove a title, or stop someone from setting any ("block" also removes it). What they bought stays theirs. */
+  .post("/titles/:userId", async (c) => {
+    gamesChanged(c);
+    const actor = c.var.user!;
+    const userId = intParam(c, "userId");
+    const action = (await jsonBody(c)).action as TitleAction;
+    if (!["remove", "block", "unblock"].includes(action)) fail(400, "Unknown action");
+    await c.var.db.transaction(async (tx) => {
+      const [look] = await tx.select().from(userLooks).where(eq(userLooks.userId, userId));
+      if (!look || (action === "remove" && !look.title)) fail(404, "That account has no title");
+      const change = action === "unblock" ? { titleBlocked: false } : { title: null, titleSetAt: null, ...(action === "block" ? { titleBlocked: true } : {}) };
+      await tx.update(userLooks).set(change).where(eq(userLooks.userId, userId));
+      await logAction(tx, actor.id, `title.${action}`, { type: "user", id: userId }, { title: look.title }, undefined);
     });
     return c.json({ ok: true });
   })

@@ -1,6 +1,7 @@
 import { eventClosesAt, eventOpen, GAMES, type StarEvent } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
+import { PlayerLink } from "../../games/PlayerLink";
 import { api } from "../../api";
 import { QueryView } from "../../components";
 import { formatTier, starTitle, tierName } from "../../format";
@@ -102,7 +103,7 @@ function Entries({ event }: { event: StarEvent }) {
     <ol className="records">
       {event.entries.map((e) => (
         <li key={e.player.slug}>
-          <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
+          <PlayerLink player={e.player} />
           {e.videoUrl && (
             <>
               {" · "}
@@ -157,7 +158,7 @@ function PastStars({ events }: { events: StarEvent[] }) {
                   e.entries.map((x, i) => (
                     <span key={x.player.slug}>
                       {i > 0 && ", "}
-                      <Link to={`/players/${x.player.slug}`}>{x.player.displayName}</Link>
+                      <PlayerLink player={x.player} />
                     </span>
                   ))
                 )}

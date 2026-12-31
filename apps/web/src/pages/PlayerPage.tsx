@@ -9,6 +9,8 @@ import { formatTier, starTitle } from "../format";
 import { AlphabetStrip } from "../games/AlphabetStrip";
 import { Badges } from "../games/Badges";
 import { StarterProgress } from "../games/firstSteps";
+import { Cap, useLook } from "../games/PlayerLink";
+import { heroStyle, useLoadedHeader } from "../headers";
 import { HistoryList } from "../mod/HistoryList";
 import { PlayerEditPanel } from "../mod/PlayerEditPanel";
 import { tierStyle } from "../tiers";
@@ -23,12 +25,23 @@ function Player({ player }: { player: PlayerDetail }) {
   const isMod = useIsMod();
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const look = useLook(player.slug);
+  const backdrop = useLoadedHeader(look?.backdrop);
   return (
     <>
-      <h1>
-        {player.displayName}
-        {player.country && <span className="muted"> ({player.country})</span>}
-      </h1>
+      <header className={backdrop ? "hero hero-star player-hero" : undefined} style={heroStyle(backdrop)}>
+        <h1>
+          {player.displayName}
+          {player.country && <span className="muted"> ({player.country})</span>}
+          {look?.cap && (
+            <>
+              {" "}
+              <Cap cap={look.cap} size={40} />
+            </>
+          )}
+        </h1>
+        {look?.title && <p className="player-title">{look.title}</p>}
+      </header>
       {player.ban && (
         <p className="ban-note">
           <strong>Banned</strong> on {player.ban.at.slice(0, 10)}

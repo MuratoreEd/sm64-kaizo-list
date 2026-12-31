@@ -1,4 +1,4 @@
-import type { EventPick, GuessPick, PackAction, PackForReview } from "@kaizo/shared";
+import { squareLabel, squareText, type BingoCardForReview, type EventPick, type GuessPick, type TitleAction, type TitleForReview, type PackAction, type PackForReview } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -7,6 +7,7 @@ import { RequireRole } from "../../auth";
 import { QueryView } from "../../components";
 import { formatTier, starTitle } from "../../format";
 import { formatDay, slotName } from "../../games/events";
+import { monthName, useBoss } from "../../games/monthly";
 import { StartersEditor } from "../../mod/StartersEditor";
 import { useEdit } from "../../mod/useEdit";
 import { StarChooser } from "../../StarChooser";
@@ -18,7 +19,10 @@ export function ModGamesPage() {
       <h1>Games</h1>
       <EventPicks />
       <GuessClips />
+      <Titles />
       <Packs />
+      <BossHealth />
+      <BingoCards />
       <Starters />
     </RequireRole>
   );
@@ -133,6 +137,138 @@ function Clip({ clip }: { clip: GuessPick }) {
       {choosing && list.data && <StarChooser list={list.data} chosen={null} onChoose={(id) => id !== null && swap.mutate(id)} />}
       {swap.isError && <p className="error">{swap.error.message}</p>}
     </li>
+  );
+}
+
+function Titles() {
+  const query = useQuery({ queryKey: ["mod", "titles"], queryFn: api.mod.titles, retry: false });
+  return (
+    <section>
+      <h2>Player titles</h2>
+      <p className="muted">
+        Lines players wrote for their own page, newest first. They show straight away; only slurs and hate speech are stopped. What they bought stays theirs when you
+        remove one.
+      </p>
+      <QueryView query={query}>
+        {(titles) =>
+          titles.length === 0 ? (
+            <p className="muted">Nobody has a title yet.</p>
+          ) : (
+            <ul className="plain history">
+              {titles.map((t) => (
+                <Title key={t.userId} title={t} />
+              ))}
+            </ul>
+          )
+        }
+      </QueryView>
+    </section>
+  );
+}
+
+function Title({ title: t }: { title: TitleForReview }) {
+  const act = useEdit((action: TitleAction) => api.mod.titleAction(t.userId, action));
+  const button = (action: TitleAction, label: string) => (
+    <button className="secondary small" disabled={act.isPending} onClick={() => act.mutate(action)}>
+      {label}
+    </button>
+  );
+  return (
+    <li>
+      <div className="row spread">
+        <span className="long-text">
+          {t.title && <>“{t.title}” </>}
+          <span className="muted">
+            {t.slug ? <Link to={`/players/${t.slug}`}>{t.name}</Link> : t.name}
+            {t.setAt && `, ${t.setAt.slice(0, 10)}`}
+          </span>
+          {t.blocked && <span className="badge">can’t set titles</span>}
+        </span>
+        <span className="row">
+          {t.title && button("remove", "Remove")}
+          {t.blocked ? button("unblock", "Allow titles again") : button("block", "Remove and stop them")}
+        </span>
+      </div>
+      {act.isError && <p className="error">{act.error.message}</p>}
+    </li>
+  );
+}
+
+function BossHealth() {
+  const query = useBoss();
+  return (
+    <section>
+      <h2>Bowser’s health</h2>
+      <p className="muted">
+        Set by the site each month from how much damage the last three did. Change it if it’s clearly off. <Link to="/games/bowser">This month’s fight</Link>
+      </p>
+      <QueryView query={query}>{(b) => (b.defeatedAt ? <p>He has been beaten this month.</p> : <HealthForm key={b.hp} hp={b.hp} damage={b.damage} />)}</QueryView>
+    </section>
+  );
+}
+
+function HealthForm({ hp, damage }: { hp: number; damage: number }) {
+  const [value, setValue] = useState(String(hp));
+  const save = useEdit(api.mod.setBossHealth);
+  return (
+    <form
+      className="row"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (Number(value) > damage || confirm("He has taken that much already, so he falls right away and everyone is paid. Go ahead?")) save.mutate(Number(value));
+      }}
+    >
+      <label className="row">
+        Health
+        <input type="number" min={100} max={100000} required value={value} onChange={(e) => setValue(e.target.value)} />
+      </label>
+      <button className="secondary" disabled={save.isPending || Number(value) === hp}>
+        Save
+      </button>
+      <span className="muted">{damage} damage so far</span>
+      {save.isError && <span className="error">{save.error.message}</span>}
+    </form>
+  );
+}
+
+function BingoCards() {
+  const query = useQuery({ queryKey: ["mod", "bingo"], queryFn: api.mod.bingo, retry: false });
+  return (
+    <section>
+      <h2>Next month’s bingo cards</h2>
+      <p className="muted">Made a week before the month starts. Until then you can swap any square, and only mods can see them.</p>
+      <QueryView query={query}>
+        {(cards) => (cards.length === 0 ? <p className="muted">Not made yet.</p> : cards.map((card) => <NextCard key={card.month + card.level} card={card} />))}
+      </QueryView>
+    </section>
+  );
+}
+
+function NextCard({ card }: { card: BingoCardForReview }) {
+  const swap = useEdit((index: number) => api.mod.swapSquare(card.month, card.level, index));
+  return (
+    <details>
+      <summary>
+        {monthName(card.month)}, {card.level}
+      </summary>
+      <ol className="history bingo-review">
+        {card.squares.map((s, i) => (
+          <li key={i}>
+            <div className="row spread">
+              <span>
+                <strong>{squareLabel(s)}</strong> <span className="muted">{squareText(s)}</span>
+              </span>
+              {s.type !== "free" && (
+                <button className="secondary small" disabled={swap.isPending} onClick={() => swap.mutate(i)}>
+                  Swap<span className="visually-hidden"> {squareLabel(s)}</span>
+                </button>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+      {swap.isError && <p className="error">{swap.error.message}</p>}
+    </details>
   );
 }
 

@@ -2,6 +2,10 @@
 import type { SubmissionEvent } from "./games";
 
 export * from "./games";
+export * from "./shop";
+export * from "./boss";
+export * from "./bingo";
+export * from "./duels";
 
 export type RecordStatus = "pending" | "approved" | "rejected";
 export type IdentityProvider = "discord" | "email";

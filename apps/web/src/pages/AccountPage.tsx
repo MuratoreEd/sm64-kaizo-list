@@ -2,6 +2,7 @@ import type { Me, OAuthProvider, PlayerSummary } from "@kaizo/shared";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useLocation, useSearchParams } from "react-router";
+import { PlayerLink } from "../games/PlayerLink";
 import { api, authUrls, getToken } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { Avatar, PlayerPicker, PROVIDER_LABEL, QueryView } from "../components";
@@ -316,7 +317,7 @@ function PlayerSection({
   if (me.player)
     return (
       <p>
-        You are <Link to={`/players/${me.player.slug}`}>{me.player.displayName}</Link> on the list. Ask a mod if that’s wrong.
+        You are <PlayerLink player={me.player} /> on the list. Ask a mod if that’s wrong.
       </p>
     );
 
@@ -324,7 +325,7 @@ function PlayerSection({
     return (
       <>
         <p>
-          You asked to be linked to <Link to={`/players/${me.pendingClaim.player.slug}`}>{me.pendingClaim.player.displayName}</Link>.
+          You asked to be linked to <PlayerLink player={me.pendingClaim.player} />.
           A mod will review it.
         </p>
         <button className="secondary" onClick={() => cancel.mutate()} disabled={cancel.isPending}>

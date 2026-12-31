@@ -168,14 +168,14 @@ async function answersFor(db: Tx, day: string, mine: { round: number; guess: num
  * Takes a guess and returns the answer. An account's first guess for a clip is final, and its last one
  * of the day pays. Yesterday's clips still work, for someone who was playing at midnight.
  */
-export async function takeGuess(db: Db, userId: number | null, day: string, round: number, guess: number): Promise<{ answer: GuessAnswer; paid: boolean }> {
+export async function takeGuess(db: Db, userId: number | null, day: string, round: number, guess: number): Promise<{ answer: GuessAnswer; finished: boolean }> {
   const today = utcDay(Date.now());
   if (day !== today && day !== addDays(today, -1)) fail(410, "That day is over. Reload the page for today's clips.");
   return db.transaction(async (tx) => {
     const rounds = await tx.select({ round: guessRounds.round, tier: guessRounds.tier }).from(guessRounds).where(eq(guessRounds.day, day));
     const clip = rounds.find((r) => r.round === round) ?? fail(404, "No such clip");
     let mine = { round, guess, score: guessScore(guess, clip.tier) };
-    let paid = false;
+    let finished = false;
     const first = userId === null || (await tx.insert(guesses).values({ userId, day, ...mine }).onConflictDoNothing().returning({ round: guesses.round })).length > 0;
     if (first)
       await tx
@@ -189,12 +189,12 @@ export async function takeGuess(db: Db, userId: number | null, day: string, roun
       if (first && all.length === rounds.length) {
         const score = all.reduce((sum, g) => sum + g.score, 0);
         const reward = guessReward(score);
-        paid = reward.coins > 0;
-        if (paid) await pay(tx, [{ userId, key: `guess:${day}`, kind: "guess", ...reward, season: seasonOf(day), note: { day, score } }]);
+        finished = true;
+        if (reward.coins > 0) await pay(tx, [{ userId, key: `guess:${day}`, kind: "guess", ...reward, season: seasonOf(day), note: { day, score } }]);
       }
     }
     const [answer] = await answersFor(tx, day, [mine]);
-    return { answer: answer!, paid };
+    return { answer: answer!, finished };
   });
 }
 

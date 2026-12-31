@@ -169,9 +169,10 @@ async function revoke(tx: Tx, recordIds: number[]): Promise<number[]> {
         isNull(rewards.revokedAt),
         or(
           inArray(rewards.recordId, recordIds),
-          // A finished pack, or a step of First Steps, was paid for all of its clears.
+          // A finished pack, a step of First Steps, a bingo line or a hit on Bowser was paid for all of its
+          // clears. The last two are paid again (monthly.ts) if they still hold without this one.
           and(
-            inArray(rewards.kind, ["pack", "author", "steps"]),
+            inArray(rewards.kind, ["pack", "author", "steps", "boss", "bingo"]),
             sql`exists (select 1 from json_each(${rewards.note}, '$.records') e where e.value in (${sql.join(recordIds.map((id) => sql`${id}`), sql`, `)}))`,
           ),
         ),

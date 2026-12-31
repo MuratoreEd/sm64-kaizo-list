@@ -2,6 +2,7 @@ import { GAMES, type Bounty, type BountyBoard, type StarSummary } from "@kaizo/s
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { PlayerLink } from "../../games/PlayerLink";
 import { api } from "../../api";
 import { rememberReturnPath, useAuth } from "../../auth";
 import { QueryView } from "../../components";
@@ -87,7 +88,7 @@ function From({ bounty: b }: { bounty: Bounty }) {
       {b.stakes.map((s, i) => (
         <span key={i}>
           {(i > 0 || b.sitePot > 0) && ", "}
-          {s.player.slug ? <Link to={`/players/${s.player.slug}`}>{s.player.displayName}</Link> : s.player.displayName} ({s.coins})
+          <PlayerLink player={s.player} /> ({s.coins})
         </span>
       ))}
     </>
@@ -190,7 +191,7 @@ function Claims({ claims }: { claims: BountyBoard["claims"] }) {
             <span className="star-line-name">
               <Link to={`/stars/${x.star.slug}`}>{starTitle(x.star)}</Link>{" "}
               <span className="muted">
-                <Link to={`/players/${x.player.slug}`}>{x.player.displayName}</Link>, {formatDay(x.claimedAt)}
+                <PlayerLink player={x.player} />, {formatDay(x.claimedAt)}
               </span>
             </span>
             <span className="star-line-facts">{plural(x.pot, "coin")}</span>

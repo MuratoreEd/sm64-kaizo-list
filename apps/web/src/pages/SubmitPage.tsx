@@ -2,6 +2,7 @@ import { HACK_LINK_TIER, inEvent, utcDay, type HackClearPlan, type TierVoteInput
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router";
+import { PlayerLink } from "../games/PlayerLink";
 import { api } from "../api";
 import { RequireRole, useAuth } from "../auth";
 import { QueryView } from "../components";
@@ -88,7 +89,7 @@ function Submit() {
       <p className="muted">
         Submitting as{" "}
         {me!.player ? (
-          <Link to={`/players/${me!.player.slug}`}>{me!.player.displayName}</Link>
+          <PlayerLink player={me!.player} />
         ) : (
           <>a new player (see below)</>
         )}

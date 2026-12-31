@@ -2,6 +2,7 @@ import { GAMES, type PackAction, type PackDetail, type StarSummary } from "@kaiz
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
+import { PlayerLink } from "../../games/PlayerLink";
 import { api } from "../../api";
 import { useAuth, useIsMod } from "../../auth";
 import { QueryView } from "../../components";
@@ -36,7 +37,7 @@ function Pack({ pack }: { pack: PackDetail }) {
       <header className={picture ? "hero hero-star" : "star-head"} style={heroStyle(picture)}>
         <h1>{pack.title}</h1>
         <p>
-          by {pack.author.slug ? <Link to={`/players/${pack.author.slug}`}>{pack.author.displayName}</Link> : pack.author.displayName}
+          by <PlayerLink player={pack.author} />
           {pack.featured && <span className="muted"> · featured</span>}
         </p>
       </header>
@@ -76,7 +77,7 @@ function Pack({ pack }: { pack: PackDetail }) {
               {pack.finishers.map((p, i) => (
                 <span key={p.slug}>
                   {i > 0 && ", "}
-                  <Link to={`/players/${p.slug}`}>{p.displayName}</Link>
+                  <PlayerLink player={p} />
                 </span>
               ))}
             </p>

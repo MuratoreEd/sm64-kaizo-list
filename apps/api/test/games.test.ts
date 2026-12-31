@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, beforeEach, test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { addDays, FEATURES, seasonOf, utcDay, type AlphabetEntry, type Bounty, type BountyBoard, type GuessAnswer, type GuessDay, type GuessPick, type ActivityItem, type Badge, type MyFirstSteps, type MyGames, type PackDetail, type PackForReview, type PackSummary, type PlayerDetail, type RewardEntry, type SeasonBoard, type StairsEntry, type StarDetail, type StarEvents, type StarterStar, type SubmissionForReview } from "@kaizo/shared";
+import { addDays, addMonths, FEATURES, GAMES, monthOf, seasonOf, utcDay, type AlphabetEntry, type BingoCardForReview, type BingoMonth, type BingoSquare, type BossBoard, type DuelDetail, type DuelList, type Looks, type MyBingo, type MyShop, type TitleForReview, type Bounty, type BountyBoard, type GuessAnswer, type GuessDay, type GuessPick, type ActivityItem, type Badge, type MyFirstSteps, type MyGames, type PackDetail, type PackForReview, type PackSummary, type PlayerDetail, type RewardEntry, type SeasonBoard, type StairsEntry, type StarDetail, type StarEvents, type StarterStar, type SubmissionForReview } from "@kaizo/shared";
 import { createClient, type Client } from "@libsql/client";
 import { drizzle } from "drizzle-orm/libsql";
 import { migrate } from "drizzle-orm/libsql/migrator";
@@ -16,7 +16,7 @@ import * as schema from "../src/db/schema";
 import type { Env } from "../src/env";
 import { ensureEvents } from "../src/games/events";
 import { closeDueBounties, topUpBounties } from "../src/games/bounties";
-import { nightly } from "../src/games/nightly";
+import { nightly, nightlyLater } from "../src/games/nightly";
 import { closeSeason } from "../src/games/seasons";
 import { balance, spend } from "../src/games/wallet";
 import { missingStore } from "../src/images/store";
@@ -60,6 +60,7 @@ let tokens: Record<number, string>;
 beforeEach(async () => {
   const clears = Array.from({ length: 100 }, (_, i) => `(${i + 1}, 3, 'https://youtu.be/a${i}', 1, 'approved'), (${i + 1}, 4, 'https://youtu.be/b${i}', 2, 'approved')`);
   await client.executeMultiple(`
+    delete from user_looks; delete from boss_fights; delete from bingo_cards; delete from duels;
     delete from bounties; delete from star_packs; delete from guess_rounds; delete from guesses; delete from guess_totals; delete from pack_reports; delete from star_pack_stars;
     delete from badges; delete from rewards; delete from submissions; delete from star_events; delete from audit_log; delete from tier_votes; delete from records;
     delete from star_hacks; delete from stars; delete from hacks; delete from users; delete from players; delete from computed_cache;
@@ -293,7 +294,7 @@ test("a first clear of the daily star counts for it", async () => {
   await approve(id);
   assert.equal(await coins(), 30);
   const me = await games();
-  assert.deepEqual(me.season, { id: seasonOf(today), points: 1, rank: 1 });
+  assert.deepEqual(me.season, { id: seasonOf(today), points: 1 + GAMES.rewards.boss.hit.points, rank: 1 });
   const events = (await call<StarEvents>(PLAYER, "GET", "/games/events")).body;
   assert.deepEqual(events.current.find((e) => e.kind === "daily")!.entries.map((e) => e.player.slug), ["ann"]);
 });
@@ -317,7 +318,7 @@ test("beating the weekly star again pays once and adds no clear", async () => {
   assert.equal(await approve(id), null);
   assert.equal(await epoch(), listEpoch, "the stored list was kept");
   assert.equal(await coins(), 50);
-  assert.equal((await games()).season.points, 10);
+  assert.equal((await games()).season.points, 10 + GAMES.rewards.boss.hit.points);
   assert.deepEqual((await client.execute("select * from records where player_id = 1")).rows.map((r) => Object.values(r)), before);
   assert.equal((await submit(2)).status, 409);
 });
@@ -693,6 +694,9 @@ test("the nightly jobs and the slowest board load stay under 50 statements", asy
   globalThis.fetch = ask;
   assert.ok(statements + lookups < 50, `${statements} statements, ${lookups} lookups`);
   assert.equal((await client.execute("select count(distinct day) as n from guess_rounds")).rows[0]!.n, 3);
+  statements = 0;
+  await nightlyLater(db);
+  assert.ok(statements < 50, `${statements} statements`);
 
   await give(3, 100);
   for (const s of [30, 31, 32]) await stake(3, s, 10);
@@ -813,4 +817,316 @@ test("first steps pays nothing for undated clears, or for the list to someone wh
   await approve((await submit(92)).id);
   await approve((await submit(1)).id);
   assert.deepEqual(await stepsPaid(), ["one"]);
+});
+
+// ---------- the coin shop ----------
+
+const shop = async (as = PLAYER) => (await call<MyShop>(as, "GET", "/games/shop/me")).body;
+const buy = (item: string, as = PLAYER) => call<{ error?: string }>(as, "POST", "/games/shop/buy", { item });
+const wear = (look: Record<string, unknown>, as = PLAYER) => call<{ error?: string }>(as, "PUT", "/games/shop/look", look);
+const looksNow = async () => (await call<Looks>(3, "GET", "/games/looks")).body;
+
+test("a cap is bought once, worn, and seen by others", async () => {
+  await give(PLAYER, 500);
+  assert.equal((await wear({ cap: "wing" })).status, 403);
+  assert.equal((await buy("cap-metal")).status, 409); // too dear
+  assert.equal((await buy("cap-wing")).status, 201);
+  assert.equal((await buy("cap-wing")).status, 409);
+  assert.equal(await coins(), 200);
+  assert.deepEqual(await looksNow(), {});
+  assert.equal((await wear({ cap: "wing" })).status, 200);
+  assert.equal((await looksNow()).ann!.cap, "wing");
+  assert.equal((await wear({ cap: "crown" })).status, 403);
+  assert.equal((await wear({ cap: "nope" })).status, 400);
+  await client.execute("update players set banned_at = '2027-01-01' where id = 1");
+  await client.execute("delete from computed_cache");
+  assert.deepEqual(await looksNow(), {});
+  assert.equal((await buy("title")).status, 403);
+});
+
+test("earned caps can be worn without buying them", async () => {
+  await client.execute("insert into badges (user_id, key, season) values (2, 'season-1', '2027-Q1')");
+  assert.deepEqual((await shop()).earned, ["crown"]);
+  assert.equal((await wear({ cap: "crown" })).status, 200);
+  assert.equal((await looksNow()).ann!.cap, "crown");
+});
+
+test("titles: bought, filtered, and removed or blocked by a mod", async () => {
+  await give(PLAYER, 500);
+  assert.equal((await wear({ title: "Hello" })).status, 403);
+  await buy("title");
+  assert.match((await wear({ title: "sieg heil" })).body.error!, /isn't allowed/);
+  assert.equal((await wear({ title: "x".repeat(41) })).status, 400);
+  assert.equal((await wear({ title: " Fucking\nlava enjoyer " })).status, 200);
+  assert.equal((await looksNow()).ann!.title, "Fucking lava enjoyer");
+  assert.equal((await call(PLAYER, "GET", "/mod/games/titles")).status, 403);
+  assert.equal((await call<TitleForReview[]>(MOD, "GET", "/mod/games/titles")).body[0]!.title, "Fucking lava enjoyer");
+  assert.equal((await call(MOD, "POST", `/mod/games/titles/${PLAYER}`, { action: "remove" })).status, 200);
+  assert.deepEqual(await looksNow(), {});
+  assert.equal((await wear({ title: "Back" })).status, 200);
+  await call(MOD, "POST", `/mod/games/titles/${PLAYER}`, { action: "block" });
+  assert.equal((await wear({ title: "Again" })).status, 403);
+  assert.equal((await shop()).titleBlocked, true);
+  await call(MOD, "POST", `/mod/games/titles/${PLAYER}`, { action: "unblock" });
+  assert.equal((await wear({ title: "Again" })).status, 200);
+  assert.equal((await client.execute("select count(*) as n from audit_log where action like 'title.%'")).rows[0]!.n, 3);
+});
+
+test("a backdrop has to be a level picture", async () => {
+  await give(PLAYER, 500);
+  await buy("backdrop");
+  await client.executeMultiple(`
+    insert or replace into images (id, key, content_type, bytes) values (1, 'a.webp', 'image/webp', 1), (2, 'b.webp', 'image/webp', 1);
+    insert or replace into level_headers (level, image_id, focus_x, focus_y) values ('x', 1, 20, 30);
+  `);
+  assert.equal((await wear({ backdropImageId: 2 })).status, 404);
+  assert.equal((await wear({ backdropImageId: 1 })).status, 200);
+  assert.deepEqual([(await looksNow()).ann!.backdrop!.imageId, (await looksNow()).ann!.backdrop!.focusX], [1, 20]);
+  assert.equal((await wear({ backdropImageId: null })).status, 200);
+  assert.deepEqual(await looksNow(), {});
+});
+
+// ---------- Bowser ----------
+
+const month = monthOf(today);
+const boss = async () => (await call<BossBoard>(null, "GET", "/games/boss").then(async (r) => (r.status === 200 ? r : call<BossBoard>(3, "GET", "/games/boss")))).body;
+const bossPay = async () => (await client.execute("select user_id, key, coins, points from rewards where kind = 'boss' and revoked_at is null order by key, user_id")).rows.map((r) => `${r.user_id} ${String(r.key).split(":")[2]} ${r.coins}/${r.points}`);
+
+test("fresh clears hit Bowser, old ones don't, and removing one takes its points back", async () => {
+  assert.deepEqual([(await boss()).hp, (await boss()).damage], [2000, 0]);
+  await approve((await submit(1, { achievedAt: null })).id);
+  assert.equal((await boss()).damage, 0);
+  const record = await approve((await submit(12)).id); // tier 12, at a level of about 19
+  const one = await boss();
+  assert.deepEqual([one.players, one.hits.length, one.hits[0]!.star.id], [1, 1, 12]);
+  assert.ok(one.damage > 25 && one.damage < 100, String(one.damage));
+  assert.deepEqual(await bossPay(), ["2 hit 0/10"]);
+  assert.equal((await games()).season.points, 10);
+  const second = await approve((await submit(13)).id);
+  assert.equal((await call(MOD, "DELETE", `/mod/records/${record}`)).status, 204);
+  await boss();
+  assert.deepEqual(await bossPay(), ["2 hit 0/10"]); // the other clear still hits
+  await call(MOD, "DELETE", `/mod/records/${second}`);
+  await boss();
+  assert.deepEqual(await bossPay(), []);
+});
+
+test("beating the weekly star again hits for half, and a first clear for 100", async () => {
+  await fixEvents();
+  await client.execute("insert into records (star_id, player_id, status, created_at) values (2, 1, 'approved', '2020-01-01')");
+  await client.execute("update records set created_at = '2020-01-01'");
+  await approve((await submit(2)).id);
+  const hit = (await boss()).hits[0]!;
+  assert.ok(hit.repeat);
+  assert.equal(hit.damage, 13); // half of the least a hit can do
+  await noOldClears();
+  await client.execute("delete from records where player_id = 1");
+  await approve((await submit(21)).id);
+  assert.equal((await boss()).hits.find((h) => h.star.id === 21)!.damage, 100);
+});
+
+test("Bowser falls once, and pays only those who hit him before that", async () => {
+  await approve((await submit(12)).id);
+  await boss();
+  assert.equal((await call(PLAYER, "PUT", "/mod/games/boss", { hp: 100 })).status, 403);
+  // One player can do at most a quarter, so it takes four.
+  await client.executeMultiple(`
+    insert into users (id, display_name, role, player_id) values (4, 'Old', 'beta', 3), (5, 'Older', 'beta', 4);
+    delete from records where player_id in (3, 4);
+    insert into records (star_id, player_id, achieved_at, status) values (20, 2, '${today}', 'approved'), (20, 3, '${today}', 'approved'), (20, 4, '${today}', 'approved');
+  `);
+  assert.equal((await call(MOD, "PUT", "/mod/games/boss", { hp: 100 })).status, 200);
+  const beaten = await boss();
+  assert.ok(beaten.defeatedAt);
+  assert.equal(beaten.damage, 100);
+  assert.deepEqual((await bossPay()).filter((r) => r.includes("win")), ["2 win 50/10", "3 win 50/10", "4 win 50/10", "5 win 50/10"]);
+  assert.deepEqual((await call<Badge[]>(PLAYER, "GET", "/games/players/1/badges")).body, [{ key: "bowser", season: month }]);
+  assert.deepEqual((await shop()).earned, ["key"]);
+  // Someone who turns up afterwards gets the points for playing, not the prize.
+  await client.execute("delete from rewards where user_id = 2 and kind = 'boss'");
+  await client.execute(`update boss_fights set defeated_at = '2026-12-01T00:00:00.000Z'`);
+  await client.execute("delete from computed_cache");
+  await boss();
+  assert.deepEqual((await bossPay()).filter((r) => r.startsWith("2 ")), ["2 hit 0/10"]);
+});
+
+// ---------- bingo ----------
+
+const card = async (squares: BingoSquare[]) => {
+  await client.execute("delete from bingo_cards");
+  await client.execute({ sql: "insert into bingo_cards (month, level, squares) values (?, 'easy', ?)", args: [month, JSON.stringify(squares)] });
+  await client.execute("delete from computed_cache");
+};
+const bingoPay = async () => (await client.execute("select key, coins, points from rewards where kind = 'bingo' and user_id = 2 and revoked_at is null order by key")).rows.map((r) => `${String(r.key).split(":").slice(2).join(":")} ${r.coins}/${r.points}`);
+const filled = (first: BingoSquare[]): BingoSquare[] => Array.from({ length: 25 }, (_, i) => first[i] ?? (i === 12 ? { type: "free" } : { type: "guessDays", n: 99 }));
+
+test("cards appear by themselves and tick from clears, votes and coins", async () => {
+  const fresh = (await call<BingoMonth>(3, "GET", "/games/bingo")).body;
+  assert.deepEqual(fresh.cards.map((x) => [x.level, x.squares.length]), [["easy", 25], ["medium", 25], ["hard", 25]]);
+  assert.deepEqual((await call<BingoMonth>(3, "GET", "/games/bingo")).body, fresh);
+
+  await card(filled([{ type: "tier", n: 3 }, { type: "clears", n: 2 }, { type: "stake" }, { type: "votes", n: 1 }, { type: "boss" }]));
+  await give(PLAYER, 50);
+  await stake(PLAYER, 60, 10);
+  const record = await approve((await submit(3)).id);
+  assert.equal((await call(PLAYER, "PUT", "/stars/3/my-vote", { pickedTier: 3, lowerStarId: null, upperStarId: null })).status, 200);
+  const mine = (await call<MyBingo>(PLAYER, "GET", "/games/bingo/me")).body;
+  assert.deepEqual(Object.keys(mine.easy), ["0", "2", "3", "4", "12"]);
+  assert.deepEqual([mine.easy[0]![0]!.id, mine.easy[2]], [3, []]);
+  assert.deepEqual(await bingoPay(), []);
+  await approve((await submit(24)).id); // tier 3 too
+  assert.equal((await call<BingoMonth>(3, "GET", "/games/bingo")).body.cards[0]!.players[0]!.lines, 1);
+  assert.deepEqual(await bingoPay(), ["easy:row1 10/5"]);
+  // Without the first clear there are too few for the second square.
+  await call(MOD, "DELETE", `/mod/records/${record}`);
+  await games();
+  assert.deepEqual(await bingoPay(), []);
+});
+
+test("a full card pays once, with its lines, and gives a badge", async () => {
+  await card(Array.from({ length: 25 }, (_, i) => (i === 12 ? { type: "free" as const } : { type: "boss" as const })));
+  await approve((await submit(2)).id);
+  await games();
+  await client.execute("delete from computed_cache");
+  await games();
+  const pay = await bingoPay();
+  assert.equal(pay.length, 13);
+  assert.ok(pay.includes("easy:full 100/50"));
+  assert.ok((await call<Badge[]>(PLAYER, "GET", "/games/players/1/badges")).body.some((b) => b.key === "bingo" && b.season === month));
+});
+
+test("mods can swap squares before a month starts, not after", async () => {
+  await client.execute("delete from bingo_cards");
+  const next = addMonths(month, 1);
+  const { ensureCards } = await import("../src/games/monthly");
+  await ensureCards(db, addDays(`${next}-01`, -3));
+  const before = (await call<BingoCardForReview[]>(MOD, "GET", "/mod/games/bingo")).body;
+  assert.equal(before.length, 3);
+  assert.equal((await call(MOD, "POST", `/mod/games/bingo/${next}/easy/0`)).status, 200);
+  const after = (await call<BingoCardForReview[]>(MOD, "GET", "/mod/games/bingo")).body;
+  assert.notDeepEqual(after.find((x) => x.level === "easy")!.squares[0], before.find((x) => x.level === "easy")!.squares[0]);
+  assert.equal((await call(MOD, "POST", `/mod/games/bingo/${next}/easy/12`)).status, 404);
+  assert.equal((await call(MOD, "POST", `/mod/games/bingo/${month}/easy/0`)).status, 409);
+});
+
+// ---------- duels ----------
+
+/** Ann has cleared 1–10 and Bob 11–20, so each has ten stars to set the other. */
+async function duelists() {
+  await noOldClears();
+  await client.executeMultiple(`
+    delete from duels;
+    insert into records (star_id, player_id, status, created_at) select id, 1, 'approved', '2020-01-01' from stars where id <= 10;
+    insert into records (star_id, player_id, status, created_at) select id, 2, 'approved', '2020-01-01' from stars where id between 11 and 20;
+  `);
+}
+const BOB = 3;
+const challenge = (extra: Record<string, unknown> = {}) => call<{ id: number; error?: string }>(PLAYER, "POST", "/games/duels", { opponent: "bob", tierMin: 1, tierMax: 21, letters: 3, roundDays: 3, ...extra });
+const duel = async (id: number, as: number | null = PLAYER) => (await call<DuelDetail>(as, "GET", `/games/duels/${id}`)).body;
+const act = (as: number, id: number, action: string, body: unknown = {}) => call<{ error?: string }>(as, "POST", `/games/duels/${id}/${action}`, body);
+const pastDeadline = (id: number) => client.execute(`update duels set play_by = case when play_by is null then null else '2026-12-01T00:00:00.000Z' end, pick_by = '2026-12-01T00:00:00.000Z' where id = ${id}`);
+async function submitAs(as: number, starId: number) {
+  const r = await call<{ id: number }>(as, "POST", "/submissions", { starId, videoUrl: `https://youtu.be/d${video++}`, achievedAt: today });
+  assert.equal(r.status, 201, JSON.stringify(r.body));
+  return r.body.id;
+}
+
+test("a challenge needs enough stars, room and a different player, and can be declined", async () => {
+  await duelists();
+  assert.equal((await challenge({ opponent: "ann" })).status, 400);
+  assert.equal((await challenge({ opponent: "older" })).status, 404); // no account
+  assert.match((await challenge({ tierMax: 10 })).body.error!, /at least 3 stars/);
+  const { id } = (await challenge()).body;
+  assert.equal((await challenge()).status, 409);
+  assert.equal((await act(PLAYER, id, "accept")).status, 403);
+  assert.equal((await call<{ count: number }>(BOB, "GET", "/games/duels/turns")).body.count, 1);
+  assert.equal((await call<{ count: number }>(PLAYER, "GET", "/games/duels/turns")).body.count, 0);
+  assert.equal((await act(BOB, id, "decline")).status, 200);
+  const next = (await challenge()).body.id;
+  await client.execute(`update duels set created_at = '2026-12-01T00:00:00.000Z' where id = ${next}`);
+  assert.equal((await duel(next)).status, "expired");
+});
+
+test("a whole duel: secret picks, a hit, a rejection, a time-out and a win", async () => {
+  await duelists();
+  const { id } = (await challenge()).body;
+  await act(BOB, id, "accept");
+  assert.equal((await act(PLAYER, id, "pick", { starId: 11 })).status, 400); // Bob's own
+  assert.equal((await act(PLAYER, id, "pick", { starId: 1 })).status, 200);
+  assert.equal((await act(PLAYER, id, "pick", { starId: 2 })).status, 409);
+  assert.deepEqual((await duel(id, BOB)).rounds, []); // Bob can't see it yet
+  assert.equal((await duel(id, BOB)).turn, "pick");
+  assert.equal((await duel(id, BOB)).options.length, 10);
+  await act(BOB, id, "pick", { starId: 11 });
+  let now = await duel(id);
+  assert.deepEqual([now.rounds[0]!.challenger!.star!.id, now.rounds[0]!.opponent!.star!.id, now.turn], [11, 1, "play"]);
+
+  // Ann clears hers. Bob's is still waiting at the deadline, then rejected: a letter.
+  await approve(await submitAs(PLAYER, 11));
+  const bobs = await submitAs(BOB, 1);
+  assert.equal((await duel(id)).rounds[0]!.challenger!.result, "hit");
+  await client.execute(`update duel_picks set created_at = '2026-12-01T00:00:00.000Z'`);
+  await client.execute(`update submissions set created_at = '2026-12-30 00:00:00' where id = ${bobs}`);
+  await client.execute(`update duels set play_by = '2026-12-30T12:00:00.000Z' where id = ${id}`);
+  now = await duel(id);
+  assert.deepEqual([now.round, now.rounds[0]!.opponent!.result, now.rounds[0]!.opponent!.waiting], [1, null, true]);
+  await call(MOD, "POST", `/submissions/${bobs}/reject`, { reason: "no" });
+  now = await duel(id);
+  assert.deepEqual([now.round, now.opponent.misses, now.turn], [2, 1, "pick"]);
+
+  // Nobody picks: the site does. Then nobody clears anything but Ann.
+  await pastDeadline(id);
+  now = await duel(id);
+  assert.ok(now.rounds[0]!.challenger!.pickedBySite && now.rounds[0]!.challenger!.star!.id > 11);
+  await approve(await submitAs(PLAYER, now.rounds[0]!.challenger!.star!.id));
+  await pastDeadline(id);
+  assert.equal((await duel(id)).opponent.misses, 2);
+  await pastDeadline(id);
+  now = await duel(id);
+  await approve(await submitAs(PLAYER, now.rounds[0]!.challenger!.star!.id));
+  await pastDeadline(id);
+  now = await duel(id);
+  assert.deepEqual([now.status, now.winner, now.opponent.misses, now.turn], ["done", "challenger", 3, null]);
+  const paid = (await client.execute("select user_id, coins, points from rewards where kind = 'duel' order by user_id")).rows.map((r) => [r.user_id, r.coins, r.points]);
+  assert.deepEqual(paid, [[2, 30, 10], [3, 10, 0]]);
+  assert.equal((await duel(id, null)).status ?? "hidden", FEATURES.games === "everyone" ? "done" : "hidden");
+});
+
+test("giving up before a round is played pays nobody, and level players go on", async () => {
+  await duelists();
+  const { id } = (await challenge()).body;
+  await act(BOB, id, "accept");
+  assert.equal((await act(BOB, id, "give-up")).status, 200);
+  assert.deepEqual([(await duel(id)).winner, (await client.execute("select count(*) as n from rewards where kind = 'duel'")).rows[0]!.n], ["challenger", 0]);
+  const again = (await challenge()).body.id;
+  await act(BOB, again, "accept");
+  for (let i = 0; i < 6; i++) {
+    await pastDeadline(again);
+    await duel(again);
+  }
+  const level = await duel(again);
+  assert.deepEqual([level.status, level.challenger.misses, level.opponent.misses], ["active", 3, 3]);
+});
+
+test("the monthly games and duels stay under 50 statements a request", async () => {
+  await duelists();
+  await client.execute("delete from computed_cache");
+  for (const path of ["/games/me", "/games/boss", "/games/shop/me", "/games/season"]) {
+    await client.execute("delete from computed_cache");
+    await client.execute("delete from bingo_cards");
+    await client.execute("delete from boss_fights");
+    statements = 0;
+    assert.equal((await call(PLAYER, "GET", path)).status, 200);
+    assert.ok(statements < 50, `${path}: ${statements} statements`);
+  }
+  for (const [slug, player, user] of [["c1", 11, 11], ["c2", 12, 12], ["c3", 13, 13]] as const)
+    await client.executeMultiple(`
+      insert into players (id, slug, display_name) values (${player}, '${slug}', '${slug}');
+      insert into users (id, display_name, role, player_id) values (${user}, '${slug}', 'beta', ${player});
+      insert into records (star_id, player_id, status) select id, ${player}, 'approved' from stars where id between 21 and 40;
+      insert into duels (challenger_id, opponent_id, status, tier_min, tier_max, letters, round_days, round, pick_by, created_at)
+        values (2, ${user}, 'active', 1, 21, 3, 3, 1, '2026-12-01T00:00:00.000Z', '2026-12-01T00:00:00.000Z');`);
+  statements = 0;
+  assert.equal((await call<DuelList>(PLAYER, "GET", "/games/duels")).body.mine.length, 3);
+  assert.ok(statements < 50, `duels: ${statements} statements`);
 });

@@ -7,6 +7,7 @@ import { Avatar } from "./components";
 import { Backdrop } from "./Backdrop";
 import { ClaimPrompt } from "./ClaimPrompt";
 import { useFeature } from "./features";
+import { useDuelTurns } from "./games/duels";
 import { RAIL_QUERY, RailSlot, RecentActivity, useMediaQuery } from "./rail";
 import { useCallback, useEffect, useState } from "react";
 
@@ -22,6 +23,7 @@ export function Layout() {
     enabled: isMod,
     refetchInterval: 5 * 60_000,
   });
+  const turns = useDuelTurns();
   const wide = useMediaQuery(RAIL_QUERY);
   const [railSlot, setRailSlot] = useState<HTMLElement | null>(null);
   const [backdrop, setBackdrop] = useState<BackgroundSlide | null>(null);
@@ -50,7 +52,17 @@ export function Layout() {
             List
           </NavLink>
           <NavLink to="/leaderboards">Leaderboards</NavLink>
-          {games && <NavLink to="/games">Games</NavLink>}
+          {games && (
+            <NavLink to="/games">
+              Games
+              {turns > 0 && (
+                <span className="count" title={`${turns} ${turns === 1 ? "duel is" : "duels are"} waiting for you`}>
+                  {turns}
+                  <span className="visually-hidden"> {turns === 1 ? "duel is" : "duels are"} waiting for you</span>
+                </span>
+              )}
+            </NavLink>
+          )}
           <NavLink to="/resources">Resources</NavLink>
           {me && <NavLink to="/submit">Submit</NavLink>}
           {isMod && (

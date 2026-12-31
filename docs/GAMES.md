@@ -1,6 +1,6 @@
 # Games
 
-A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1 to 8 and 10 are built.
+A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Everything except item 14 (Discord) is built.
 
 ## How to use this document
 
@@ -24,11 +24,11 @@ Suggested order. Items 1–3 need no database changes, so the tab can go live ea
 | [x] | 6 | Community star packs | everyone | 4 | L |
 | [x] | 7 | First Steps | new players | 4 | M |
 | [x] | 8 | Guess the Tier | everyone, no emulator | 4 | M |
-| [ ] | 9 | Coin shop (cosmetics) | everyone | 4 | M |
+| [x] | 9 | Coin shop (cosmetics) | everyone | 4 | M |
 | [x] | 10 | Bounty board | mid and top players | 4 | M |
-| [ ] | 11 | Bowser fight | everyone together | 4 | M |
-| [ ] | 12 | Monthly bingo | everyone | 4 | M |
-| [ ] | 13 | Duels | pairs of players | 4 | L |
+| [x] | 11 | Bowser fight | everyone together | 4 | M |
+| [x] | 12 | Monthly bingo | everyone | 4 | M |
+| [x] | 13 | Duels | pairs of players | 4 | L |
 | [ ] | 14 | Discord announcements (optional) | growth | 5 | S |
 
 ## Decisions already made
@@ -292,7 +292,7 @@ Give `cached()` an optional `"games"` scope with its own counter row (`__epoch:g
 - The daily limits for clears go by the day of the submission, not the day a mod approved it.
 - `rewards.record_id` has no foreign key on purpose: a removed clear can come back with the same id, and its reward comes back with it.
 - A vote's coins are tied to the clear, so they are taken back and restored with it.
-- `spend()` was first used by the bounty board (item 10). When the coin shop is built, add it to the text at the top of the Coins tab (`CoinHistory.tsx`).
+- `spend()` was first used by the bounty board (item 10), then the coin shop (item 9).
 
 ## 5. Daily and weekly star
 
@@ -486,6 +486,12 @@ Some looks are earned instead of bought: a season winner's cap, a Bowser key, th
 
 **Done when** you can buy a cap, wear it, and others see it on the leaderboard and star pages; and you can write a title, a slur is refused, and a mod can remove one.
 
+**Built 2026-12-31.** Different from the plan:
+- `GET /games/looks` is keyed by player slug instead of id, since that's what every player link has.
+- Backdrops come from the same pictures as the background slideshow.
+- You can buy things before your account is linked to a player; others see them once it is.
+- Player names in the mod tools stay plain, without caps.
+
 ## 10. Bounty board
 
 **What it is.** Rewards on particular stars. The site puts them on neglected stars, and players can add their own coins to any star.
@@ -532,6 +538,13 @@ Some looks are earned instead of bought: a season winner's cap, a Bowser key, th
 
 **Done when** a month can be started, fought, won or lost, and paid out without a mod doing anything.
 
+**Built 2026-12-31.** Different from the plan:
+- `boss_fights` has no name: it's always Bowser. January 2027 also counts the days since launch (27 December).
+- The fight and bingo are worked out together (`games/monthly.ts`), when someone opens a page that shows coins, points or badges and once a night. The result is cached with the other games.
+- A clear counts for the month it was made in if it's submitted by the 3rd of the next one, as for bingo.
+- Hits after he falls still give the points for taking part, but not the prize.
+- This and the duels run from a second nightly job at 00:12 (`LATER_CRON`), because the first is close to the 50 requests a Worker may make.
+
 ## 12. Monthly bingo
 
 **What it is.** A 5×5 card everyone shares, new on the 1st of each month.
@@ -555,6 +568,12 @@ Some looks are earned instead of bought: a season winner's cap, a Bowser key, th
 **Watch out.** A clear counts if submitted by the 3rd of the next month, so late approvals don't cost anyone a line. Red coins and the like are found by name, so test those against the real list (about 300 names contain "red").
 
 **Done when** a card appears each month and ticks itself.
+
+**Built 2026-12-31.** Different from the plan:
+- Every star that ticks a square has to be in the card's tiers. A square is left out when fewer than 10 stars fit, so the hard card never asks for secrets.
+- "100 coins" fits any star that asks for 100 to 199 coins.
+- Your own packs don't count for "finish a pack". Other squares without a clear: guess on a number of days, a perfect guess, add to a bounty, publish a pack.
+- Next month's cards are made a week ahead. Mods can swap a square for another random one until the month starts, but can't choose which.
 
 ## 13. Duels
 
@@ -583,6 +602,14 @@ Because the star is always new to the person playing it, every hit is a normal c
 **Watch out.** The site has no notifications, so a "your turn" marker matters here more than anywhere. Someone with 471 clears can choose from far more stars than someone with 8, so suggest a range around the lower-level player.
 
 **Done when** two test accounts can play a whole duel, including a timeout and a rejected clear.
+
+**Built 2026-12-31.** Different from the plan:
+- You can only challenge players with an account. Both need at least as many stars to pick from as the word has letters.
+- The suggested range is a tier either side of the lower-level player, and wider when one of you has too little to pick from.
+- If neither player has a star left to give, the duel ends there: fewer letters wins, and the same number is a draw.
+- Giving up pays only the winner, and only once a round has been played.
+- The clear needs its date to count, as everywhere.
+- The number on the Games tab counts challenges to answer and stars to pick, not stars you still have to clear.
 
 ## 14. Discord announcements (optional)
 

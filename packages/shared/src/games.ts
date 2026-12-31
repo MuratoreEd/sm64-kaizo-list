@@ -1,5 +1,7 @@
 // Rules for the Games tab (docs/GAMES.md): every tunable number, and the pure functions built on them.
 import { skillLevel, starValue, tierCenter, TIER_STEPS, wholeTier, type HeaderImage, type PlayerSummary, type StarSummary } from "./index";
+import type { BingoLevel } from "./bingo";
+import type { ShopItem } from "./shop";
 
 export const GAMES = {
   /** Clears from before this day pay nothing. */
@@ -32,6 +34,15 @@ export const GAMES = {
     bounty: { pointsPerRating: 10 },
     /** Each step of First Steps that needs a clear or a vote, and finishing them all. */
     steps: { step: 20, finish: 100 },
+    /** Landing a hit on Bowser, and having landed one before he falls. */
+    boss: { hit: { points: 10 }, win: { coins: 50, points: 10 } },
+    /** Each finished line of a bingo card, and the whole card. */
+    bingo: {
+      line: { easy: { coins: 10, points: 5 }, medium: { coins: 20, points: 10 }, hard: { coins: 40, points: 20 } },
+      full: { coins: 100, points: 50 },
+    },
+    /** Winning a duel, and playing one to its end. */
+    duel: { win: { coins: 30, points: 10 }, finish: { coins: 10, points: 0 } },
   },
   events: {
     /** Whole tiers each kind of star is picked from. */
@@ -96,6 +107,55 @@ export const GAMES = {
     /** Listed stars suggested in step 6: the most cleared ones of tier 1. */
     suggestions: 6,
   },
+  months: {
+    /** The first month of Bowser and bingo. The launch days before it count towards it, as with the first season. */
+    first: "2027-01",
+    /** A month's clears can be submitted on this many days of the next one. */
+    submitDays: 3,
+  },
+  boss: {
+    firstHp: 2000,
+    minHp: 1000,
+    /** Health is this much times the average damage of the last few months. */
+    growth: 1.1,
+    averageMonths: 3,
+    /** A star at your level. Doubles every two whole tiers above it, halves every two below. */
+    damage: 100,
+    minDamage: 25,
+    maxDamage: 300,
+    /** For beating the daily or weekly star again. */
+    repeatFactor: 0.5,
+    /** The most of his health one player can take, and the most hits one submission lands. */
+    playerShare: 0.25,
+    hitsPerSubmission: 5,
+    /** Past fights shown. */
+    past: 6,
+  },
+  bingo: {
+    /** Whole tiers of each card. */
+    levels: { easy: [1, 2], medium: [2, 5], hard: [5, 33] },
+    /** A square about a kind of star needs this many of them in the card's tiers. */
+    minStars: 10,
+    /** Squares on each card that need no clear. */
+    noClear: 5,
+    /** Next month's cards are made this many days before it starts, so mods can swap squares. */
+    aheadDays: 7,
+  },
+  duels: {
+    word: "KAIZO",
+    /** Letters in a short and a full game. */
+    letters: [3, 5],
+    roundDays: [3, 7, 14],
+    /** The site picks for someone who hasn't by then. */
+    pickHours: 48,
+    /** An unanswered challenge ends after this. */
+    expireDays: 7,
+    maxActive: 3,
+  },
+  shop: {
+    titleLength: 40,
+    items: { "cap-wing": 300, "cap-metal": 800, "cap-vanish": 1500, title: 150, backdrop: 500 },
+  },
 } as const;
 
 // ---------- dates, all UTC ----------
@@ -141,6 +201,19 @@ export function seasonsUpTo(season: string): string[] {
   for (let s: string | null = season; s; s = previousSeason(s)) out.push(s);
   return out;
 }
+
+/** The month a day belongs to in Bowser and bingo, e.g. "2027-02". */
+export const monthOf = (day: string) => (day.slice(0, 7) < GAMES.months.first ? GAMES.months.first : day.slice(0, 7));
+/** The month `n` months after (or before) another. */
+export function addMonths(month: string, n: number): string {
+  const at = Number(month.slice(0, 4)) * 12 + Number(month.slice(5, 7)) - 1 + n;
+  return `${Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, "0")}`;
+}
+/** First day of a month, and the first day after it. */
+export const monthDays = (month: string) => ({ from: month === GAMES.months.first ? GAMES.launch : `${month}-01`, until: `${addMonths(month, 1)}-01` });
+/** Whether a fresh clear counts in a month: dated in it, and submitted in it or in the first days after. */
+export const inMonth = (month: string, achievedAt: string | null, submittedAt: string, today: string): boolean =>
+  isFresh(achievedAt, today) && monthOf(achievedAt!) === month && utcDay(parseUtc(submittedAt)) < addDays(monthDays(month).until, GAMES.months.submitDays);
 
 /**
  * Whether a clear is fresh: dated, on or after launch (and `from`, for an event), and not in the
@@ -522,7 +595,7 @@ export interface StairsEntry {
   run: number;
 }
 
-export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "letter" | "stairs" | "pack" | "author" | "guess" | "stake" | "refund" | "bounty" | "steps" | "mod";
+export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "letter" | "stairs" | "pack" | "author" | "guess" | "stake" | "refund" | "bounty" | "steps" | "boss" | "bingo" | "duel" | "shop" | "mod";
 
 /** GET /games/events. A pick that hasn't started is never in it. */
 export interface StarEvent extends EventTimes {
@@ -555,7 +628,7 @@ export interface RewardEntry {
   coins: number;
   points: number;
   /** The star it was for (and the letter it filled or the tier step it lit), or a mod's reason. */
-  note: { star?: string; slug?: string; letter?: string; step?: number; pack?: string; packSlug?: string; day?: string; score?: number; firstStep?: FirstStep | "finish"; reason?: string } | null;
+  note: { star?: string; slug?: string; letter?: string; step?: number; pack?: string; packSlug?: string; day?: string; score?: number; firstStep?: FirstStep | "finish"; month?: string; level?: BingoLevel; duel?: number; opponent?: string; item?: ShopItem; reason?: string } | null;
   createdAt: string;
   /** The clear was removed, so it no longer counts. */
   revoked: boolean;
@@ -578,9 +651,10 @@ export interface SeasonBoard {
   entries: SeasonEntry[];
 }
 
-export type BadgeKey = "season-1" | "season-2" | "season-3" | "season-100" | "first-steps";
+export type BadgeKey = "season-1" | "season-2" | "season-3" | "season-100" | "first-steps" | "bowser" | "bingo";
 export interface Badge {
   key: BadgeKey;
+  /** The season it's from; the month for Bowser and bingo. */
   season: string;
 }
 

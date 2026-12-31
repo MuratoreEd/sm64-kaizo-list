@@ -2,6 +2,7 @@ import { formatPoints, type StarDetail, type TierVoteInput } from "@kaizo/shared
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
+import { PlayerLink } from "../games/PlayerLink";
 import { api } from "../api";
 import { rememberReturnPath, useAuth, useIsMod } from "../auth";
 import { QueryView } from "../components";
@@ -202,7 +203,7 @@ function Star({ star }: { star: StarDetail }) {
         <ol className="records">
           {star.records.map((r) => (
             <li key={r.id}>
-              <Link to={`/players/${r.player.slug}`}>{r.player.displayName}</Link>
+              <PlayerLink player={r.player} />
               {r.videoUrl && (
                 <>
                   {" "}

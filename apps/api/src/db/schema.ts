@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { ROLES, type BadgeKey, type EventKind, type EventSlot, type HackClearData, type NewStarProposal, type PackStatus, type RewardEntry, type RewardKind, type TierVoteInput } from "@kaizo/shared";
+import { ROLES, type BadgeKey, type BingoLevel, type BingoSquare, type CapKey, type DuelStatus, type PickResult, type EventKind, type EventSlot, type HackClearData, type NewStarProposal, type PackStatus, type RewardEntry, type RewardKind, type TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -531,4 +531,76 @@ export const bounties = sqliteTable(
     closedAt: text("closed_at"),
   },
   (t) => [uniqueIndex("bounties_open_uq").on(t.starId).where(sql`closed_at is null`), index("bounties_closed_idx").on(t.closedAt)],
+);
+
+/** What an account wears, bought in the coin shop or earned (src/games/looks.ts). What it owns is in `rewards`. */
+export const userLooks = sqliteTable("user_looks", {
+  userId: integer("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  cap: text("cap").$type<CapKey>(),
+  title: text("title"),
+  titleSetAt: text("title_set_at"),
+  /** A mod stopped them from setting titles. */
+  titleBlocked: integer("title_blocked", { mode: "boolean" }).notNull().default(false),
+  backdropImageId: integer("backdrop_image_id").references(() => images.id, { onDelete: "set null" }),
+});
+
+/** The monthly Bowser fight. Damage is worked out from clears (src/games/monthly.ts), not stored. */
+export const bossFights = sqliteTable("boss_fights", {
+  month: text("month").primaryKey(),
+  hp: integer("hp").notNull(),
+  defeatedAt: text("defeated_at"),
+});
+
+/** The three bingo cards of a month: 25 squares, row by row. Ticks are worked out, not stored. */
+export const bingoCards = sqliteTable(
+  "bingo_cards",
+  {
+    month: text("month").notNull(),
+    level: text("level").notNull().$type<BingoLevel>(),
+    squares: text("squares", { mode: "json" }).notNull().$type<BingoSquare[]>(),
+  },
+  (t) => [primaryKey({ columns: [t.month, t.level] })],
+);
+
+/** Two players setting each other stars (src/games/duels.ts). */
+export const duels = sqliteTable(
+  "duels",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    challengerId: integer("challenger_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    opponentId: integer("opponent_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("challenged").$type<DuelStatus>(),
+    tierMin: integer("tier_min").notNull(),
+    tierMax: integer("tier_max").notNull(),
+    letters: integer("letters").notNull(),
+    roundDays: integer("round_days").notNull(),
+    round: integer("round").notNull().default(0),
+    /** When this round's picks are due. */
+    pickBy: text("pick_by"),
+    /** When this round's stars have to be cleared by; null until both are picked. */
+    playBy: text("play_by"),
+    /** Null for a draw. */
+    winnerId: integer("winner_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: text("created_at").notNull(),
+    endedAt: text("ended_at"),
+  },
+  (t) => [index("duels_challenger_idx").on(t.challengerId), index("duels_opponent_idx").on(t.opponentId), index("duels_status_idx").on(t.status)],
+);
+
+/** The star each player has to clear in a round. */
+export const duelPicks = sqliteTable(
+  "duel_picks",
+  {
+    duelId: integer("duel_id").notNull().references(() => duels.id, { onDelete: "cascade" }),
+    round: integer("round").notNull(),
+    /** Who has to clear it. */
+    forUserId: integer("for_user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    /** Null when there was none to pick. */
+    starId: integer("star_id").references(() => stars.id, { onDelete: "set null" }),
+    pickedBySite: integer("picked_by_site", { mode: "boolean" }).notNull().default(false),
+    result: text("result").$type<PickResult>(),
+    submissionId: integer("submission_id").references(() => submissions.id, { onDelete: "set null" }),
+    createdAt: text("created_at").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.duelId, t.round, t.forUserId] })],
 );

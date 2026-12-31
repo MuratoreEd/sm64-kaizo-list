@@ -1,13 +1,14 @@
 import { addDays, GAMES, type RewardKind, type SeasonEntry } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router";
+import { PlayerLink } from "../../games/PlayerLink";
 import { api } from "../../api";
 import { useAuth } from "../../auth";
 import { QueryView } from "../../components";
 import { formatDay } from "../../games/events";
 import { shareStyle } from "../../tiers";
 
-const SOURCE: Partial<Record<RewardKind, string>> = { daily: "daily stars", weekly: "weekly stars", guess: "Guess the Tier", bounty: "bounties" };
+const SOURCE: Partial<Record<RewardKind, string>> = { daily: "daily stars", weekly: "weekly stars", guess: "Guess the Tier", bounty: "bounties", boss: "Bowser", bingo: "bingo", duel: "duels" };
 const sources = (e: SeasonEntry) =>
   Object.entries(e.sources)
     .sort((a, b) => b[1] - a[1])
@@ -48,7 +49,8 @@ export function SeasonPage() {
               </span>
             </p>
             <p>
-              Points come from the <Link to="/games/star">daily and weekly stars</Link>, and everyone starts again at zero each season. The top 3 and
+              Points come from the <Link to="/games/star">daily and weekly stars</Link>, <Link to="/games/bowser">Bowser</Link>,{" "}
+              <Link to="/games/bingo">bingo</Link> and most other games, and everyone starts again at zero each season. The top 3 and
               everyone with {GAMES.seasonBadgePoints} points get a badge.
             </p>
             {board.entries.length === 0 ? (
@@ -68,7 +70,7 @@ export function SeasonPage() {
                     <tr key={e.player.id} className={e.player.id === me?.player?.id ? "me" : undefined} style={shareStyle(e.points, board.entries[0]!.points)}>
                       <td className="num rank">{e.rank}</td>
                       <td>
-                        <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
+                        <PlayerLink player={e.player} />
                       </td>
                       <td className="num pts">{e.points}</td>
                       <td className="hide-narrow muted">{sources(e)}</td>

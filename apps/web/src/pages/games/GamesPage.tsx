@@ -1,4 +1,4 @@
-import { alphabetBoard, ALPHABET, stairs, type StarEvent } from "@kaizo/shared";
+import { alphabetBoard, ALPHABET, BINGO_LEVELS, bingoLines, stairs, type StarEvent } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -8,7 +8,9 @@ import { formatTier, ordinal, plural, starTitle, tierName } from "../../format";
 import { FirstStepsHint, useFirstSteps } from "../../games/firstSteps";
 import { useBounties } from "../../games/bounties";
 import { clearedBy, Countdown, EventAction, slotName, useEvents, useMyGames } from "../../games/events";
+import { useDuels } from "../../games/duels";
 import { useGuessDay } from "../../games/guess";
+import { formatCount, healthLeft, monthName, useBingo, useBoss } from "../../games/monthly";
 import { usePacks } from "../../games/packs";
 import { tierStyle } from "../../tiers";
 import { useMyPlayer } from "../../useMyClears";
@@ -47,7 +49,10 @@ export function GamesPage() {
               {weekly.map((e) => (
                 <EventRow key={e.id} event={e} label={`This week, ${slotName[e.slot].toLowerCase()}`} />
               ))}
+              <BossRow />
+              <DuelsRow />
               <GuessRow />
+              <BingoRow />
               <BountyRow />
             </ul>
             {(daily.length > 0 || weekly.length > 0) && (
@@ -71,13 +76,16 @@ export function GamesPage() {
               Who has the most season points this quarter.
             </GameRow>
           )}
+          <GameRow to="/games/shop" name="Coin shop">
+            Caps, a title and a backdrop for your player page.
+          </GameRow>
         </ul>
       </section>
     </>
   );
 }
 
-// These three hide when they can't load, like the stars above.
+// These hide when they can't load, like the stars above.
 
 function GuessRow() {
   const { day, answers } = useGuessDay();
@@ -87,6 +95,48 @@ function GuessRow() {
   return (
     <GameRow to="/games/guess" name="Guess the Tier">
       Today’s {day.rounds.length} clips · {left === 0 ? `you scored ${score}` : answers.length === 0 ? "not played" : `${left} to go`}
+    </GameRow>
+  );
+}
+
+function BossRow() {
+  const { data } = useBoss();
+  if (!data) return null;
+  return (
+    <GameRow to="/games/bowser" name="Bowser">
+      {data.defeatedAt
+        ? `Beaten this month by ${plural(data.players, "player")}`
+        : `${formatCount(healthLeft(data))} of ${formatCount(data.hp)} health left · ${data.players ? `${plural(data.players, "player")} in` : "nobody has hit him yet"}`}
+    </GameRow>
+  );
+}
+
+function BingoRow() {
+  const { month, mine } = useBingo();
+  if (!month.data) return null;
+  const lines = mine.data ? BINGO_LEVELS.reduce((sum, l) => sum + bingoLines(new Set(Object.keys(mine.data[l]).map(Number))).length, 0) : 0;
+  return (
+    <GameRow to="/games/bingo" name="Bingo">
+      {monthName(month.data.month)}’s three cards{lines > 0 ? ` · you have ${plural(lines, "line")}` : ""}
+    </GameRow>
+  );
+}
+
+/** Your turn first: the site has no other way to tell you. */
+function DuelsRow() {
+  const { data } = useDuels();
+  const { me } = useAuth();
+  if (!data) return null;
+  const todo = data.mine.filter((d) => d.turn);
+  const next = todo.find((d) => d.turn !== "play") ?? todo[0];
+  const other = next && (next.challenger.slug === me?.player?.slug ? next.opponent : next.challenger).displayName;
+  return (
+    <GameRow to={next ? `/games/duels/${next.id}` : "/games/duels"} name="Duels">
+      {next
+        ? `${next.turn === "answer" ? `${other} has challenged you` : next.turn === "pick" ? `Your turn to pick against ${other}` : `You have a star to clear against ${other}`}${todo.length > 1 ? `, and ${todo.length - 1} more` : ""}`
+        : data.mine.length
+          ? `${data.mine.length} running`
+          : "Set another player a star, and clear the one they set you."}
     </GameRow>
   );
 }

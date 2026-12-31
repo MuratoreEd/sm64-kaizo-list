@@ -1,10 +1,11 @@
-import { tierLabel, type FirstStep, type RewardEntry, type RewardKind } from "@kaizo/shared";
+import { tierLabel, type FirstStep, type RewardEntry, type RewardKind, type ShopItem } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api } from "../api";
 import { QueryView } from "../components";
 import { plural } from "../format";
 import { formatDay, useMyGames } from "./events";
+import { monthName } from "./monthly";
 
 const WHAT: Record<RewardKind, string> = {
   clear: "Clear",
@@ -20,8 +21,13 @@ const WHAT: Record<RewardKind, string> = {
   refund: "Bounty refunded",
   bounty: "Bounty won",
   steps: "First Steps",
+  boss: "Bowser",
+  bingo: "Bingo",
+  duel: "Duel",
+  shop: "Bought",
   mod: "From the mods",
 };
+const ITEM: Record<ShopItem, string> = { "cap-wing": "Wing cap", "cap-metal": "Metal cap", "cap-vanish": "Vanish cap", title: "a title", backdrop: "a backdrop" };
 const STEP: Record<FirstStep | "finish", string> = {
   setup: "set up",
   watch: "watched a clear",
@@ -45,7 +51,8 @@ export function CoinHistory() {
         You get coins for dated clears, for your first tier vote on a star, for the <Link to="/games/star">daily and weekly stars</Link>, and for new
         letters in the <Link to="/games/alphabet">alphabet</Link> and new steps on the <Link to="/games/stairs">stairs</Link>. Featured{" "}
         <Link to="/games/packs">star packs</Link> and <Link to="/games/guess">Guess the Tier</Link> pay too, and so does{" "}
-        <Link to="/games/first-steps">First Steps</Link> if you’re new. You can put your coins on a star as a{" "}
+        <Link to="/games/first-steps">First Steps</Link> if you’re new. <Link to="/games/bowser">Bowser</Link>, <Link to="/games/bingo">bingo</Link> and{" "}
+        <Link to="/games/duels">duels</Link> pay as well. Spend them in the <Link to="/games/shop">coin shop</Link>, or put them on a star as a{" "}
         <Link to="/games/bounties">bounty</Link>.
       </p>
       <QueryView query={query}>
@@ -85,6 +92,14 @@ function Reward({ reward: r }: { reward: RewardEntry }) {
           )}
           {r.note?.day && `, ${formatDay(r.note.day)}: ${r.note.score} points`}
           {r.note?.firstStep && `: ${STEP[r.note.firstStep] ?? r.note.firstStep}`}
+          {r.note?.month && `, ${monthName(r.note.month)}${r.note.level ? `, ${r.note.level} card` : ""}`}
+          {r.note?.duel && (
+            <>
+              {" "}
+              with <Link to={`/games/duels/${r.note.duel}`}>{r.note.opponent}</Link>
+            </>
+          )}
+          {r.note?.item && `: ${ITEM[r.note.item] ?? r.note.item}`}
           {r.note?.reason && `: ${r.note.reason}`}
         </span>
         <strong className="reward-coins">{signed(r.coins)}</strong>

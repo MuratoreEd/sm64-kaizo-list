@@ -2,6 +2,7 @@ import { formatPoints, POINTS, starValue, TIER_STEPS, tierFromRating } from "@ka
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
+import { PlayerLink } from "../games/PlayerLink";
 import { api } from "../api";
 import { useAuth } from "../auth";
 import { QueryView } from "../components";
@@ -44,7 +45,7 @@ export function LeaderboardsPage() {
                   <tr key={e.player.id} className={e.player.id === me?.player?.id ? "me" : undefined} style={shareStyle(e.points, entries[0]?.points)}>
                     <td className="num rank">{e.rank}</td>
                     <td>
-                      <Link to={`/players/${e.player.slug}`}>{e.player.displayName}</Link>
+                      <PlayerLink player={e.player} />
                       {e.player.country && <span className="muted"> ({e.player.country})</span>}
                     </td>
                     <td className="num pts">{formatPoints(e.points)}</td>

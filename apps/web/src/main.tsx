@@ -19,7 +19,11 @@ import { ModGamesPage } from "./pages/mod/ModGamesPage";
 import { ModHomePage } from "./pages/mod/ModHomePage";
 import { UsersPage } from "./pages/mod/UsersPage";
 import { AlphabetPage } from "./pages/games/AlphabetPage";
+import { BingoPage } from "./pages/games/BingoPage";
+import { BossPage } from "./pages/games/BossPage";
 import { BountiesPage } from "./pages/games/BountiesPage";
+import { DuelPage } from "./pages/games/DuelPage";
+import { DuelsPage } from "./pages/games/DuelsPage";
 import { EventStarPage } from "./pages/games/EventStarPage";
 import { FirstStepsPage } from "./pages/games/FirstStepsPage";
 import { GamesPage } from "./pages/games/GamesPage";
@@ -28,6 +32,7 @@ import { EditPackPage, NewPackPage } from "./pages/games/PackEditPage";
 import { PackPage } from "./pages/games/PackPage";
 import { PacksPage } from "./pages/games/PacksPage";
 import { RoulettePage } from "./pages/games/RoulettePage";
+import { ShopPage } from "./pages/games/ShopPage";
 import { StairsPage } from "./pages/games/StairsPage";
 import { SeasonPage } from "./pages/games/SeasonPage";
 import { LeaderboardsPage } from "./pages/LeaderboardsPage";
@@ -80,6 +85,11 @@ createRoot(document.getElementById("root")!).render(
               <Route path="bounties" element={<BountiesPage />} />
               <Route path="first-steps" element={<FirstStepsPage />} />
               <Route path="season" element={<SeasonPage />} />
+              <Route path="bowser" element={<BossPage />} />
+              <Route path="bingo" element={<BingoPage />} />
+              <Route path="duels" element={<DuelsPage />} />
+              <Route path="duels/:id" element={<DuelPage />} />
+              <Route path="shop" element={<ShopPage />} />
             </Route>
             <Route path="resources" element={<ResourcesPage />} />
             <Route path="login" element={<LoginPage />} />

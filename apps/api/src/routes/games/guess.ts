@@ -13,7 +13,7 @@ export const guessRoute = new Hono<AppEnv>()
     listUnchanged(c); // by far the most common write on the site
     const { guess } = await jsonBody(c);
     if (typeof guess !== "number" || !Number.isInteger(guess) || guess < 1 || guess > 99) fail(400, "Guess a tier");
-    const { answer, paid } = await takeGuess(c.var.db, c.var.user?.id ?? null, c.req.param("day"), intParam(c, "round"), guess);
-    if (paid) gamesChanged(c); // the season board
+    const { answer, finished } = await takeGuess(c.var.db, c.var.user?.id ?? null, c.req.param("day"), intParam(c, "round"), guess);
+    if (finished) gamesChanged(c); // the season board, and bingo
     return c.json(answer);
   });

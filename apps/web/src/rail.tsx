@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
+import { PlayerLink } from "./games/PlayerLink";
 import { api } from "./api";
 import { formatHacks, formatTier, tierName } from "./format";
 import { heroStyle } from "./headers";
@@ -77,7 +78,7 @@ export function StarPreview({ star }: { star: StarSummary }) {
               {star.clearCount === 1 ? "1 clear" : `${star.clearCount} clears`}
               {firstClear && (
                 <>
-                  , first by <Link to={`/players/${firstClear.player.slug}`}>{firstClear.player.displayName}</Link>
+                  , first by <PlayerLink player={firstClear.player} />
                 </>
               )}
             </>
@@ -124,9 +125,7 @@ function ActivityLine({ item }: { item: ActivityItem }) {
     case "clear":
       return (
         <>
-          <Link to={`/players/${item.player.slug}`} className="activity-player">
-            {item.player.displayName}
-          </Link>{" "}
+          <PlayerLink player={item.player} className="activity-player" />{" "}
           {item.debut ? "made it onto the list with" : "cleared"} <StarRef star={item.star} />
           {item.first && <span className="first-clear">First clear</span>}
         </>

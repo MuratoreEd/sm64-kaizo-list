@@ -4,7 +4,7 @@ import { Hono, type Context } from "hono";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { requireUser } from "../../auth/session";
-import { listUnchanged } from "../../cache";
+import { gamesChanged, listUnchanged } from "../../cache";
 import { packReports, players, records, starPacks, starPackStars, stars } from "../../db/schema";
 import { loadPacks, parsePack, publishedPacks, savePackStars, type LoadedPack } from "../../games/packs";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
@@ -124,7 +124,7 @@ export const packsRoute = new Hono<AppEnv>()
   })
 
   .post("/:id{[0-9]+}/publish", async (c) => {
-    listUnchanged(c);
+    gamesChanged(c); // a bingo square
     const { user, pack } = await editable(c);
     if (pack.userId !== user.id) fail(403, "Only its author can publish a pack");
     if (pack.status !== "draft") fail(409, "This pack isn't a draft");

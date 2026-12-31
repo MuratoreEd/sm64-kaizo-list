@@ -1,4 +1,4 @@
-import { siteHeaderLabel, tierLabel, type AuditEntry } from "@kaizo/shared";
+import { siteHeaderLabel, squareLabel, tierLabel, type BingoSquare, type AuditEntry } from "@kaizo/shared";
 
 const FIELD: Record<string, string> = {
   stage: "stage",
@@ -72,6 +72,9 @@ const SIMPLE: Record<string, string> = {
   "user.unlink_player": "Unlinked account from player",
   "image.upload": "Uploaded an image",
   "pack.dismiss": "Dismissed reports about a star pack",
+  "title.remove": "Removed their title",
+  "title.block": "Stopped them from setting a title",
+  "title.unblock": "Let them set a title again",
   "background.create": "Added a background picture",
   "background.delete": "Removed a background picture",
 };
@@ -106,6 +109,10 @@ export function describe(e: AuditEntry): string {
       return `Hid the star pack “${show(e.after?.title)}”`;
     case "pack.unhide":
       return `Put the star pack “${show(e.after?.title)}” back`;
+    case "boss.set":
+      return `Set Bowser’s health for ${show(e.after?.month)} from ${show(e.before?.hp)} to ${show(e.after?.hp)}`;
+    case "bingo.swap":
+      return `Swapped “${squareLabel(e.before?.square as BingoSquare)}” for “${squareLabel(e.after?.square as BingoSquare)}” on the ${show(e.after?.level)} bingo card of ${show(e.after?.month)}`;
     case "coins.adjust": {
       const coins = Number(e.after?.coins);
       return `${coins < 0 ? "Took" : "Gave"} ${Math.abs(coins)} coins: “${show(e.after?.reason)}”`;
