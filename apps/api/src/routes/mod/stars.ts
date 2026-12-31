@@ -5,6 +5,7 @@ import { listUnchanged } from "../../cache";
 import type { AppEnv } from "../../app";
 import { logAction } from "../../audit";
 import { hacks, starHacks, stars } from "../../db/schema";
+import { closeStarBounty } from "../../games/bounties";
 import { fail, intParam, jsonBody, nowIso } from "../../http";
 import { parsePlacement } from "../../images/headers";
 import { applyLevelHeader, loadLevelHeader, starLevel } from "../../levels";
@@ -23,6 +24,9 @@ export type StarFields = {
   /** Votes don't move a locked tier. */
   tierLocked?: boolean;
   isAnchor?: boolean;
+  /** First Steps (set through PUT /mod/games/first-steps). */
+  starterOrder?: number | null;
+  howTo?: string | null;
   /** Header background (set through PUT /mod/stars/:id/header, not the main star form). */
   headerImageId?: number | null;
   headerFocusX?: number;
@@ -67,6 +71,8 @@ export async function loadStarFields(tx: Tx, starId: number): Promise<StarFields
     hacks: await starHackAbbrs(tx, starId),
     tierLocked: s.tierLocked,
     isAnchor: s.isAnchor,
+    starterOrder: s.starterOrder,
+    howTo: s.howTo,
     headerImageId: s.headerImageId,
     headerFocusX: s.headerFocusX,
     headerFocusY: s.headerFocusY,
@@ -221,4 +227,5 @@ export const modStarsRoute = new Hono<AppEnv>()
 /** Archives or restores a star. */
 export async function setArchived(tx: Tx, starId: number, archived: boolean) {
   await tx.update(stars).set({ archivedAt: archived ? nowIso() : null }).where(eq(stars.id, starId));
+  if (archived) await closeStarBounty(tx, starId);
 }

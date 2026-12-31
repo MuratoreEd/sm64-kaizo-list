@@ -1,6 +1,6 @@
 import { sql } from "drizzle-orm";
 import { type AnySQLiteColumn, index, integer, primaryKey, real, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { ROLES, type BadgeKey, type EventKind, type EventSlot, type HackClearData, type NewStarProposal, type RewardEntry, type RewardKind, type TierVoteInput } from "@kaizo/shared";
+import { ROLES, type BadgeKey, type EventKind, type EventSlot, type HackClearData, type NewStarProposal, type PackStatus, type RewardEntry, type RewardKind, type TierVoteInput } from "@kaizo/shared";
 
 const createdAt = () =>
   text("created_at").notNull().default(sql`(CURRENT_TIMESTAMP)`);
@@ -40,6 +40,10 @@ export const stars = sqliteTable(
     sourceUrl: text("source_url"),
     /** Set when removed from the list; archived stars keep their clears and can be restored. */
     archivedAt: text("archived_at"),
+    /** Its place among the First Steps stars; null when it isn't one. Most of them are archived. */
+    starterOrder: integer("starter_order"),
+    /** How to reach it, for First Steps: which course, or a save file. */
+    howTo: text("how_to"),
     /** Header background for the star's page, and the point (0–100 %) kept in view when it's cropped. */
     /** No longer used: headers belong to the level (level_headers). Kept so old history still reads. */
     headerImageId: integer("header_image_id").references((): AnySQLiteColumn => images.id, { onDelete: "set null" }),
@@ -398,7 +402,10 @@ export const rewards = sqliteTable(
     /** The clear it was paid for. No foreign key: a removed clear can come back with the same id, and its rewards with it. */
     recordId: integer("record_id"),
     submissionId: integer("submission_id").references(() => submissions.id, { onDelete: "set null" }),
-    note: text("note", { mode: "json" }).$type<NonNullable<RewardEntry["note"]>>(),
+    /** For the coin history. A finished pack also lists the clears it was paid for. */
+    note: text("note", { mode: "json" }).$type<NonNullable<RewardEntry["note"]> & { records?: number[] }>(),
+    /** Coins put on a bounty, given back from one, or won with it. No foreign key, like recordId. */
+    bountyId: integer("bounty_id"),
     createdAt: createdAt(),
     /** Set when the clear it was paid for is removed. */
     revokedAt: text("revoked_at"),
@@ -408,6 +415,7 @@ export const rewards = sqliteTable(
     index("rewards_season_idx").on(t.season),
     index("rewards_record_idx").on(t.recordId),
     index("rewards_submission_idx").on(t.submissionId),
+    index("rewards_bounty_idx").on(t.bountyId),
   ],
 );
 
@@ -421,4 +429,106 @@ export const badges = sqliteTable(
     createdAt: createdAt(),
   },
   (t) => [primaryKey({ columns: [t.userId, t.key, t.season] }), index("badges_season_idx").on(t.season)],
+);
+
+/** Themed sets of stars that players make. `updated_at` changes with every edit, featuring and hiding (src/games/packs.ts). */
+export const starPacks = sqliteTable(
+  "star_packs",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    slug: text("slug").notNull().unique(),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    description: text("description"),
+    status: text("status").notNull().default("draft").$type<PackStatus>(),
+    /** Set while it's featured: only then it pays coins, and only for stars cleared since. */
+    featuredAt: text("featured_at"),
+    createdAt: createdAt(),
+    updatedAt: text("updated_at").notNull(),
+  },
+  (t) => [index("star_packs_user_idx").on(t.userId)],
+);
+
+export const starPackStars = sqliteTable(
+  "star_pack_stars",
+  {
+    packId: integer("pack_id").notNull().references(() => starPacks.id, { onDelete: "cascade" }),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    position: integer("position").notNull(),
+    note: text("note"),
+  },
+  (t) => [primaryKey({ columns: [t.packId, t.starId] }), index("star_pack_stars_star_idx").on(t.starId)],
+);
+
+/** A player telling the mods about a pack. Deleted once a mod has dealt with it. */
+export const packReports = sqliteTable(
+  "pack_reports",
+  {
+    packId: integer("pack_id").notNull().references(() => starPacks.id, { onDelete: "cascade" }),
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    reason: text("reason").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.packId, t.userId] })],
+);
+
+/** Guess the Tier's five clips a day. `tier` is the star's tier when it was picked, so votes don't change scores. */
+export const guessRounds = sqliteTable(
+  "guess_rounds",
+  {
+    day: text("day").notNull(),
+    round: integer("round").notNull(),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    tier: integer("tier").notNull(),
+    videoUrl: text("video_url").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.round] })],
+);
+
+/** Guesses by logged-in players: the first one for each clip. */
+export const guesses = sqliteTable(
+  "guesses",
+  {
+    userId: integer("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    day: text("day").notNull(),
+    round: integer("round").notNull(),
+    guess: integer("guess").notNull(),
+    score: integer("score").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day, t.round] })],
+);
+
+/** How often each tier was guessed for a clip, by everyone, for the average. */
+export const guessTotals = sqliteTable(
+  "guess_totals",
+  {
+    day: text("day").notNull(),
+    round: integer("round").notNull(),
+    guess: integer("guess").notNull(),
+    count: integer("count").notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.round, t.guess] })],
+);
+
+/**
+ * Coins waiting for whoever clears a star first. `pot` is the site's part plus what players added
+ * (rewards rows of kind "stake"). Open until `closed_at`: claimed when `claimed_by` is set, refunded otherwise.
+ */
+export const bounties = sqliteTable(
+  "bounties",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    starId: integer("star_id").notNull().references(() => stars.id, { onDelete: "cascade" }),
+    /** Who started it. Players can add to the site's ones. */
+    source: text("source").notNull().$type<"site" | "player">(),
+    pot: integer("pot").notNull(),
+    /** The star's tier when it started, which decides the season points. */
+    tier: integer("tier").notNull(),
+    startsAt: text("starts_at").notNull(),
+    endsAt: text("ends_at").notNull(),
+    claimedBy: integer("claimed_by").references(() => users.id, { onDelete: "set null" }),
+    submissionId: integer("submission_id").references(() => submissions.id, { onDelete: "set null" }),
+    closedAt: text("closed_at"),
+  },
+  (t) => [uniqueIndex("bounties_open_uq").on(t.starId).where(sql`closed_at is null`), index("bounties_closed_idx").on(t.closedAt)],
 );

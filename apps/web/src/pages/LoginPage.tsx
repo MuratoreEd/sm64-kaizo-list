@@ -5,6 +5,7 @@ import { Navigate, useNavigate } from "react-router";
 import { api, authUrls, setToken } from "../api";
 import { takeReturnPath, useAuth } from "../auth";
 import { PROVIDER_LABEL, QueryView } from "../components";
+import { FirstStepsHint } from "../games/firstSteps";
 
 type Mode = "login" | "signup" | "forgot";
 
@@ -57,6 +58,7 @@ export function LoginPage() {
           </>
         )}
       </QueryView>
+      <FirstStepsHint />
     </div>
   );
 }

@@ -10,6 +10,7 @@ import type { Db } from "../db/client";
 import { claimRequests, hacks, playerAliases, players, records, starEvents, stars, submissions, userIdentities, users } from "../db/schema";
 import { addHackClears, forgetSpotChecks, hackPlan, parseHackClear } from "../hackClear";
 import { openEvents } from "../games/events";
+import { settleBounties } from "../games/bounties";
 import { settleClears, settleVote } from "../games/settle";
 import { fail, intParam, jsonBody, nowIso } from "../http";
 import { date, text, tier, url, type Tx } from "./mod/common";
@@ -34,6 +35,10 @@ const sameStar = (a: { stage: string; name: string }, b: { stage: string; name: 
 
 /** Keeps one account from flooding the queue. */
 const MAX_PENDING = 25;
+
+/** The stars a submission is a clear of. */
+const starsOf = (sub: Pick<typeof submissions.$inferSelect, "starId" | "hackClear">) =>
+  sub.hackClear ? sub.hackClear.stars.map((s) => s.starId) : sub.starId === null ? [] : [sub.starId];
 
 const decider = alias(users, "decider");
 
@@ -212,6 +217,7 @@ export const submissionsRoute = new Hono<AppEnv>()
     const playerId = await submitterPlayer(db, user.id);
 
     let starId: number | null = null;
+    let listed = true; // false for a First Steps star that isn't on the list
     let newStar: NewStarProposal | null = null;
     if (body.newStar) {
       const ownClear = (body.newStar as Record<string, unknown>).ownClear !== false;
@@ -219,16 +225,17 @@ export const submissionsRoute = new Hono<AppEnv>()
       if (!body.vote) fail(400, "Place the new star: compare it with your clears and pick a tier");
       const parsed = parseStar({ ...(body.newStar as object), tier: (body.vote as Record<string, unknown>).pickedTier });
       newStar = { ...parsed, ownClear };
-      const listed = await db
+      const sameName = await db
         .select({ stage: stars.stage, name: stars.name })
         .from(stars)
         .where(and(isNull(stars.archivedAt), sql`lower(${stars.name}) = ${newStar.name.toLowerCase()}`));
-      if (listed.some((s) => sameStar(s, newStar!))) fail(409, "That star is already on the list. Submit a clear of it instead.");
+      if (sameName.some((s) => sameStar(s, newStar!))) fail(409, "That star is already on the list. Submit a clear of it instead.");
     } else {
       starId = Number(body.starId);
       if (!Number.isInteger(starId)) fail(400, "Pick a star");
-      const [star] = await db.select({ id: stars.id, archivedAt: stars.archivedAt }).from(stars).where(eq(stars.id, starId));
-      if (!star || star.archivedAt) fail(404, "Star not found");
+      const [star] = await db.select({ id: stars.id, archivedAt: stars.archivedAt, starterOrder: stars.starterOrder }).from(stars).where(eq(stars.id, starId));
+      listed = !star?.archivedAt;
+      if (!star || (!listed && (star.starterOrder === null || !canUse(user.role, "games")))) fail(404, "Star not found");
     }
     // A new star whose video isn't the submitter's own clear adds no clear, so it needs no player.
     const addsClear = !newStar || newStar.ownClear;
@@ -260,8 +267,8 @@ export const submissionsRoute = new Hono<AppEnv>()
       newPlayer = await newPlayerName(db, user.id, body, addsClear);
     }
 
-    // The tier vote: null is "no opinion" (not allowed for a new star, checked above).
-    const vote: TierVoteInput | null = body.vote && !repeat ? await parseVote(db, body.vote, { starId, playerId }) : null;
+    // The tier vote: null is "no opinion" (not allowed for a new star, checked above). A star that isn't on the list has no tier to vote on.
+    const vote: TierVoteInput | null = body.vote && !repeat && listed ? await parseVote(db, body.vote, { starId, playerId }) : null;
 
     await checkPendingLimit(db, user.id);
     if (starId !== null) {
@@ -358,11 +365,15 @@ export const submissionsRoute = new Hono<AppEnv>()
     listUnchanged(c); // waits for a mod; nothing on the list changes
     const user = requireUser(c.var.user);
     const id = intParam(c, "id");
-    const deleted = await c.var.db
-      .delete(submissions)
-      .where(and(eq(submissions.id, id), eq(submissions.userId, user.id), eq(submissions.status, "pending")))
-      .returning({ id: submissions.id });
-    if (!deleted.length) fail(404, "No pending submission with that id");
+    await c.var.db.transaction(async (tx) => {
+      const [gone] = await tx
+        .delete(submissions)
+        .where(and(eq(submissions.id, id), eq(submissions.userId, user.id), eq(submissions.status, "pending")))
+        .returning();
+      if (!gone) fail(404, "No pending submission with that id");
+      // A bounty may have been waiting for it.
+      if (await settleBounties(tx, starsOf(gone))) gamesChanged(c);
+    });
     return c.body(null, 204);
   })
 
@@ -516,12 +527,16 @@ export const submissionsRoute = new Hono<AppEnv>()
     const body = await c.req.json().catch(() => ({}));
     const reason = typeof body?.reason === "string" ? body.reason.trim().slice(0, 500) || null : null;
     const db = c.var.db;
-    const updated = await db
-      .update(submissions)
-      .set({ status: "rejected", reason, decidedBy: mod.id, decidedAt: nowIso() })
-      .where(and(eq(submissions.id, id), eq(submissions.status, "pending")))
-      .returning({ starId: submissions.starId });
-    if (!updated.length) fail(404, "No pending submission with that id");
-    await logAction(db, mod.id, "submission.reject", { type: "submission", id }, undefined, { starId: updated[0]!.starId, reason });
+    await db.transaction(async (tx) => {
+      const [sub] = await tx
+        .update(submissions)
+        .set({ status: "rejected", reason, decidedBy: mod.id, decidedAt: nowIso() })
+        .where(and(eq(submissions.id, id), eq(submissions.status, "pending")))
+        .returning();
+      if (!sub) fail(404, "No pending submission with that id");
+      await logAction(tx, mod.id, "submission.reject", { type: "submission", id }, undefined, { starId: sub.starId, reason });
+      // A bounty may have been waiting for it.
+      if (await settleBounties(tx, starsOf(sub))) gamesChanged(c);
+    });
     return c.json({ ok: true });
   });

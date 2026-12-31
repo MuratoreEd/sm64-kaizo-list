@@ -10,6 +10,13 @@ import {
   eventTiers,
   inEvent,
   firstLetter,
+  firstStepsDone,
+  guessReward,
+  guessScore,
+  guessShareText,
+  packReward,
+  sitePot,
+  youtubeId,
   isFresh,
   mondayOf,
   previousSeason,
@@ -22,9 +29,26 @@ import {
   starLetters,
   starValue,
   stepSuggestions,
+  videoStart,
 } from "../src/index";
 
 const daily = { kind: "daily" as const, startsAt: "2027-01-05T00:00:00.000Z", endsAt: "2027-01-06T00:00:00.000Z" };
+
+describe("first steps", () => {
+  it("counts starter stars, and ticks only the first two steps by hand", () => {
+    assert.deepEqual([...firstStepsDone({ ticked: ["setup", "six"], starters: 3, listed: false, voted: false })], ["setup", "one", "three"]);
+    assert.equal(firstStepsDone({ ticked: ["setup", "watch"], starters: 6, listed: true, voted: true }).size, 7);
+    assert.equal(firstStepsDone({ starters: 0, listed: false, voted: false }).size, 0);
+  });
+  it("reads where a video link starts", () => {
+    assert.equal(videoStart("https://youtu.be/a?t=1207s"), 1207);
+    assert.equal(videoStart("https://youtu.be/a?si=x&t=1h2m3s"), 3723);
+    assert.equal(videoStart("https://www.youtube.com/watch?v=a&start=95"), 95);
+    assert.equal(videoStart("https://youtu.be/a"), 0);
+    assert.equal(videoStart("https://youtu.be/a?t=soon"), 0);
+    assert.equal(videoStart("nonsense"), 0);
+  });
+});
 
 describe("seasons", () => {
   it("are calendar quarters, and the launch days join the first one", () => {
@@ -146,5 +170,26 @@ describe("stairs", () => {
     const clears = (n: number) => Array.from({ length: n }, (_, i) => ({ stage: "A", name: "B", tier: i + 1 }));
     assert.deepEqual(collectionBadges(clears(9)), { alphabet: false, stairs: null });
     assert.equal(collectionBadges(clears(29)).stairs, 20);
+  });
+});
+
+describe("guess the tier", () => {
+  it("takes 10 points for each third you're off", () => {
+    assert.deepEqual([guessScore(8, 8), guessScore(7, 8), guessScore(11, 8), guessScore(30, 8)], [100, 90, 70, 0]);
+    assert.deepEqual([guessReward(500), guessReward(430), guessReward(40)], [{ coins: 10, points: 5 }, { coins: 8, points: 4 }, { coins: 0, points: 0 }]);
+  });
+  it("shares a result without the answers", () => {
+    assert.equal(guessShareText("2027-01-05", [100, 90, 80, 100, 50]), "Kaizo64 Guess the Tier · Jan 5 · 420/500\n🟩🟩🟨🟩🟥  kaizo64.org/games/guess");
+  });
+  it("reads video ids from the usual links", () => {
+    for (const link of ["https://youtu.be/abc?t=3", "https://www.youtube.com/watch?t=1&v=abc", "https://m.youtube.com/shorts/abc", "https://www.youtube.com/live/abc?si=x"]) assert.equal(youtubeId(link), "abc");
+    assert.equal(youtubeId("https://www.twitch.tv/videos/1"), null);
+  });
+});
+
+describe("packs and bounties", () => {
+  it("pay up to their limits", () => {
+    assert.deepEqual([packReward(0), packReward(4), packReward(30)], [0, 40, 100]);
+    assert.deepEqual([sitePot(1), sitePot(7), sitePot(16)], [40, 80, 140]);
   });
 });

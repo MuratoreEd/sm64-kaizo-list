@@ -1,5 +1,5 @@
 // Rules for the Games tab (docs/GAMES.md): every tunable number, and the pure functions built on them.
-import { skillLevel, starValue, tierCenter, TIER_STEPS, wholeTier, type PlayerSummary, type StarSummary } from "./index";
+import { skillLevel, starValue, tierCenter, TIER_STEPS, wholeTier, type HeaderImage, type PlayerSummary, type StarSummary } from "./index";
 
 export const GAMES = {
   /** Clears from before this day pay nothing. */
@@ -22,6 +22,16 @@ export const GAMES = {
     /** A fresh clear that fills an empty letter of the alphabet, or lights a dark step of the stairs. */
     letter: { coins: 5 },
     stairs: { coins: 10 },
+    /** Finishing a featured pack: this much for each of its stars cleared fresh since it was featured. */
+    pack: { perStar: 10, max: 100 },
+    /** For a featured pack's author, each time someone is paid for finishing it. */
+    author: { coins: 10, perPack: 100 },
+    /** A finished day of Guess the Tier: the day's score divided by these, rounded down. */
+    guess: { scorePerCoin: 50, scorePerPoint: 100 },
+    /** On top of the pot. */
+    bounty: { pointsPerRating: 10 },
+    /** Each step of First Steps that needs a clear or a vote, and finishing them all. */
+    steps: { step: 20, finish: 100 },
   },
   events: {
     /** Whole tiers each kind of star is picked from. */
@@ -42,6 +52,49 @@ export const GAMES = {
     badges: [10, 20, 30],
     /** Stars suggested for your next step. */
     suggestions: 3,
+  },
+  packs: {
+    minStars: 3,
+    maxStars: 30,
+    perAccount: 10,
+    titleLength: 60,
+    descriptionLength: 300,
+    noteLength: 100,
+    /** A pack with nothing above this whole tier is good for newer players. */
+    newcomerTier: 2,
+  },
+  guess: {
+    /** Whole tiers of the day's five clips, one from each, shown in random order. */
+    tiers: [[1, 1], [2, 3], [4, 5], [6, 7], [8, 33]],
+    perfect: 100,
+    /** Points lost for each third of a tier you're off. */
+    perStep: 10,
+    /** A star isn't used again for this long; tier 8 and up has few clips, so those rest less. */
+    repeatDays: 180,
+    hardTier: 8,
+    hardRepeatDays: 30,
+    /** Picked this far ahead, so mods can swap one. */
+    aheadDays: 2,
+  },
+  bounties: {
+    /** Fewest coins a player can add to a pot. */
+    minStake: 10,
+    days: 60,
+    /** The site keeps one bounty open in each of these ranges of whole tiers, topped up on Mondays. */
+    siteTiers: [[1, 1], [2, 2], [3, 3], [4, 5], [6, 33]],
+    /** The site's pot: base + perTier for each whole tier. */
+    base: 20,
+    perTier: 20,
+  },
+  firstSteps: {
+    /** Starter stars cleared for steps 3, 4 and 5. */
+    starters: { one: 1, three: 3, six: 6 },
+    maxStarters: 20,
+    howToLength: 300,
+    /** Clears to watch in step 2. */
+    videos: 3,
+    /** Listed stars suggested in step 6: the most cleared ones of tier 1. */
+    suggestions: 6,
   },
 } as const;
 
@@ -259,7 +312,200 @@ export function collectionBadges(clears: Pick<StarSummary, "stage" | "name" | "t
   return { alphabet: alphabetBoard(clears).missing.length === 0, stairs: GAMES.stairs.badges.filter((n) => lit >= n).at(-1) ?? null };
 }
 
+// ---------- star packs ----------
+
+export type PackStatus = "draft" | "published" | "hidden";
+
+/** What finishing a featured pack pays, from how many of its stars were cleared fresh for it. */
+export const packReward = (freshStars: number) => Math.min(GAMES.rewards.pack.max, freshStars * GAMES.rewards.pack.perStar);
+
+// ---------- guess the tier ----------
+
+/** Points for a guess: full marks for the exact third, less for each third off. */
+export const guessScore = (guess: number, tier: number) => Math.max(0, GAMES.guess.perfect - GAMES.guess.perStep * Math.abs(guess - tier));
+
+/** What a finished day pays. */
+export const guessReward = (total: number) => ({
+  coins: Math.floor(total / GAMES.rewards.guess.scorePerCoin),
+  points: Math.floor(total / GAMES.rewards.guess.scorePerPoint),
+});
+
+/** A day's result to paste somewhere, without giving the answers away. */
+export function guessShareText(day: string, scores: number[]): string {
+  const total = scores.reduce((sum, s) => sum + s, 0);
+  const date = new Date(day).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const squares = scores.map((s) => (s >= 90 ? "🟩" : s >= 60 ? "🟨" : "🟥")).join("");
+  return `Kaizo64 Guess the Tier · ${date} · ${total}/${scores.length * GAMES.guess.perfect}\n${squares}  kaizo64.org/games/guess`;
+}
+
+/** YouTube video id from the usual link shapes, or null. */
+export function youtubeId(link: string): string | null {
+  try {
+    const u = new URL(link);
+    const host = u.hostname.replace(/^www\.|^m\./, "");
+    if (host === "youtu.be") return u.pathname.slice(1) || null;
+    if (host === "youtube.com") {
+      if (u.pathname === "/watch") return u.searchParams.get("v");
+      const m = u.pathname.match(/^\/(?:live|shorts|embed)\/([\w-]+)/);
+      return m?.[1] ?? null;
+    }
+  } catch {
+    // not a URL
+  }
+  return null;
+}
+
+// ---------- bounties ----------
+
+/** What the site puts on a star. */
+export const sitePot = (tier: number) => GAMES.bounties.base + GAMES.bounties.perTier * wholeTier(tier);
+
+/** Whether a tier step is in a range of whole tiers. */
+export const inWholeTiers = (tier: number, [lo, hi]: readonly [number, number]) => wholeTier(tier) >= lo && wholeTier(tier) <= hi;
+
+// ---------- first steps ----------
+
+/** The path, in order. The first two are ticked by hand and stay in the browser. */
+export const FIRST_STEPS = ["setup", "watch", "one", "three", "six", "listed", "voted"] as const;
+export type FirstStep = (typeof FIRST_STEPS)[number];
+
+/** The steps someone has done, from how many starter stars they've cleared and the rest. */
+export function firstStepsDone(p: { ticked?: readonly string[]; starters: number; listed: boolean; voted: boolean }): Set<FirstStep> {
+  const need = GAMES.firstSteps.starters;
+  return new Set(
+    FIRST_STEPS.filter((s) => (s === "listed" || s === "voted" ? p[s] : s === "setup" || s === "watch" ? !!p.ticked?.includes(s) : p.starters >= need[s])),
+  );
+}
+
+/** Seconds into a video its link starts at: ?t=95, ?t=1m35s or ?start=95. */
+export function videoStart(link: string): number {
+  try {
+    const u = new URL(link);
+    const t = u.searchParams.get("t") ?? u.searchParams.get("start") ?? "";
+    const m = t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/);
+    return m ? Number(m[1] ?? 0) * 3600 + Number(m[2] ?? 0) * 60 + Number(m[3] ?? 0) : 0;
+  } catch {
+    return 0;
+  }
+}
+
 // ---------- API shapes ----------
+
+/** A star of First Steps. Most aren't on the list: they're too easy for it. */
+export interface StarterStar extends StarSummary {
+  archived: boolean;
+  /** How to reach it: which course, or a save file. */
+  howTo: string | null;
+  downloads: { name: string; url: string }[];
+  /** A clear to watch. */
+  videoUrl: string | null;
+}
+/** GET /games/first-steps/me */
+export interface MyFirstSteps {
+  /** Starter stars you've cleared, by id. */
+  starters: number[];
+  /** Stars you've submitted that wait for a mod, by id. */
+  pending: number[];
+  /** You have a clear on the list. */
+  listed: boolean;
+  /** You've voted on a tier. */
+  voted: boolean;
+}
+/** PUT /mod/games/first-steps: every starter star, in order. */
+export type StartersInput = { starId: number; howTo: string | null }[];
+
+type StarRef = Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier">;
+type PlayerRef = Pick<PlayerSummary, "slug" | "displayName">;
+
+/** GET /games/packs: the published ones. Archived stars are left out. */
+export interface PackSummary {
+  id: number;
+  slug: string;
+  title: string;
+  description: string | null;
+  status: PackStatus;
+  featured: boolean;
+  /** Who made it; no slug for an account without a player. */
+  author: { slug: string | null; displayName: string };
+  /** Star ids, in the author's order. */
+  stars: number[];
+  /** How many players have cleared them all. */
+  finished: number;
+  /** The level picture of its hardest star that has one. */
+  picture: HeaderImage | null;
+}
+/** GET /games/packs/:slug */
+export interface PackDetail extends PackSummary {
+  /** The author's notes, by star id. */
+  notes: Record<number, string>;
+  finishers: PlayerRef[];
+  /** You made it. */
+  mine: boolean;
+}
+export interface PackInput {
+  title: string;
+  description: string | null;
+  stars: { starId: number; note: string | null }[];
+}
+/** GET /mod/games/packs: packs with reports, and hidden ones. */
+export interface PackForReview {
+  id: number;
+  slug: string;
+  title: string;
+  status: PackStatus;
+  author: string;
+  reports: { by: string; reason: string; createdAt: string }[];
+}
+export type PackAction = "feature" | "unfeature" | "hide" | "unhide" | "dismiss";
+
+/** What a guess turned out to be. */
+export interface GuessAnswer {
+  round: number;
+  guess: number;
+  score: number;
+  tier: number;
+  star: StarRef;
+  /** The average guess so far, as a tier step, and how many there are. */
+  average: number;
+  guesses: number;
+}
+/** GET /games/guess/today: the clips, without what they are. */
+export interface GuessDay {
+  day: string;
+  rounds: { round: number; videoId: string }[];
+  /** The hardest tier on the list, where the slider ends. */
+  topTier: number;
+  /** Your answers so far, when you're logged in. */
+  answers: GuessAnswer[];
+}
+/** GET /mod/games/guess: clips from today on. */
+export interface GuessPick {
+  day: string;
+  round: number;
+  star: StarRef;
+  videoUrl: string;
+  /** Someone has guessed, so it can't be swapped. */
+  taken: boolean;
+}
+
+export interface Bounty {
+  id: number;
+  star: StarRef;
+  pot: number;
+  /** The site's part of the pot; 0 when only players put it up. */
+  sitePot: number;
+  /** Who added coins, most first. */
+  stakes: { player: { slug: string | null; displayName: string }; coins: number }[];
+  startsAt: string;
+  endsAt: string;
+}
+/** GET /games/bounties */
+export interface BountyBoard {
+  /** Biggest pot first. */
+  open: Bounty[];
+  /** Newest first. */
+  claims: { id: number; star: StarRef; pot: number; player: PlayerRef; claimedAt: string }[];
+}
 
 /** GET /games/alphabet, best first. */
 export interface AlphabetEntry {
@@ -276,7 +522,7 @@ export interface StairsEntry {
   run: number;
 }
 
-export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "letter" | "stairs" | "mod";
+export type RewardKind = "clear" | "vote" | "daily" | "weekly" | "letter" | "stairs" | "pack" | "author" | "guess" | "stake" | "refund" | "bounty" | "steps" | "mod";
 
 /** GET /games/events. A pick that hasn't started is never in it. */
 export interface StarEvent extends EventTimes {
@@ -309,7 +555,7 @@ export interface RewardEntry {
   coins: number;
   points: number;
   /** The star it was for (and the letter it filled or the tier step it lit), or a mod's reason. */
-  note: { star?: string; slug?: string; letter?: string; step?: number; reason?: string } | null;
+  note: { star?: string; slug?: string; letter?: string; step?: number; pack?: string; packSlug?: string; day?: string; score?: number; firstStep?: FirstStep | "finish"; reason?: string } | null;
   createdAt: string;
   /** The clear was removed, so it no longer counts. */
   revoked: boolean;
@@ -332,7 +578,7 @@ export interface SeasonBoard {
   entries: SeasonEntry[];
 }
 
-export type BadgeKey = "season-1" | "season-2" | "season-3" | "season-100";
+export type BadgeKey = "season-1" | "season-2" | "season-3" | "season-100" | "first-steps";
 export interface Badge {
   key: BadgeKey;
   season: string;

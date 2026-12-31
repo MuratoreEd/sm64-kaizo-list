@@ -1,5 +1,5 @@
 import type { ActivityItem } from "@kaizo/shared";
-import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, min } from "drizzle-orm";
 import { Hono } from "hono";
 import type { AppEnv } from "../app";
 import { cached } from "../cache";
@@ -40,7 +40,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
   const [clearRows, starRows] = await Promise.all([
     recordIds.length
       ? db
-          .select({ id: records.id, order: records.completionOrder, star: stars, player: { slug: players.slug, displayName: players.displayName } })
+          .select({ id: records.id, order: records.completionOrder, star: stars, player: { id: players.id, slug: players.slug, displayName: players.displayName } })
           .from(records)
           .innerJoin(stars, eq(records.starId, stars.id))
           .innerJoin(players, eq(records.playerId, players.id))
@@ -48,6 +48,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
       : [],
     starIds.length ? db.select().from(stars).where(and(inArray(stars.id, starIds), isNull(stars.archivedAt))) : [],
   ]);
+  const debuts = await loadDebuts(db, clearRows.map((r) => r.player.id));
   const short = (s: typeof stars.$inferSelect) => ({ slug: s.slug, stage: s.stage, name: s.name, tier: s.tier });
   const clears = new Map(clearRows.map((r) => [r.id, r]));
   const starsById = new Map(starRows.map((s) => [s.id, s]));
@@ -58,7 +59,7 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
     if (items.length >= SHOWN) break;
     if (e.action === "record.create") {
       const r = clears.get(e.entityId!);
-      if (r) items.push({ kind: "clear", at: at(e.at), star: short(r.star), player: r.player, first: r.order === 1 });
+      if (r) items.push({ kind: "clear", at: at(e.at), star: short(r.star), player: { slug: r.player.slug, displayName: r.player.displayName }, first: r.order === 1, debut: debuts.has(r.id) });
     } else if (e.action === "star.create") {
       const s = starsById.get(e.entityId!);
       if (s) items.push({ kind: "star", at: at(e.at), star: short(s) });
@@ -69,4 +70,24 @@ async function loadActivity(db: Db): Promise<ActivityItem[]> {
     }
   }
   return items;
+}
+
+/** Clears that put a player on the list for the first time, for players who began with a First Steps star. */
+async function loadDebuts(db: Db, playerIds: number[]): Promise<Set<number>> {
+  const starters = await db.select({ id: stars.id }).from(stars).where(isNotNull(stars.starterOrder));
+  if (!starters.length || !playerIds.length) return new Set();
+  const began = await db
+    .select({ playerId: records.playerId, first: min(records.id) })
+    .from(records)
+    .where(and(inArray(records.starId, starters.map((s) => s.id)), inArray(records.playerId, playerIds), eq(records.status, "approved")))
+    .groupBy(records.playerId);
+  if (!began.length) return new Set();
+  const listed = await db
+    .select({ playerId: records.playerId, first: min(records.id) })
+    .from(records)
+    .innerJoin(stars, eq(records.starId, stars.id))
+    .where(and(inArray(records.playerId, began.map((b) => b.playerId)), eq(records.status, "approved"), isNull(stars.archivedAt)))
+    .groupBy(records.playerId);
+  const start = new Map(began.map((b) => [b.playerId, b.first!]));
+  return new Set(listed.filter((l) => start.get(l.playerId)! < l.first!).map((l) => l.first!));
 }

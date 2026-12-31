@@ -8,6 +8,7 @@ import { QueryView } from "../components";
 import { formatTier, starTitle } from "../format";
 import { AlphabetStrip } from "../games/AlphabetStrip";
 import { Badges } from "../games/Badges";
+import { StarterProgress } from "../games/firstSteps";
 import { HistoryList } from "../mod/HistoryList";
 import { PlayerEditPanel } from "../mod/PlayerEditPanel";
 import { tierStyle } from "../tiers";
@@ -41,6 +42,7 @@ function Player({ player }: { player: PlayerDetail }) {
         </p>
       )}
       <Badges playerId={player.id} clears={player.records.map((r) => r.star)} />
+      {player.rank === null && <StarterProgress starters={player.starters ?? []} />}
       <AlphabetStrip clears={player.records.map((r) => r.star)} />
       {player.aliases.length > 0 && <p className="muted">Also known as {player.aliases.join(", ")}</p>}
 

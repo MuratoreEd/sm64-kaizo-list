@@ -5,7 +5,11 @@ import { Link } from "react-router";
 import { api } from "../../api";
 import { useAuth } from "../../auth";
 import { formatTier, ordinal, plural, starTitle, tierName } from "../../format";
+import { FirstStepsHint, useFirstSteps } from "../../games/firstSteps";
+import { useBounties } from "../../games/bounties";
 import { clearedBy, Countdown, EventAction, slotName, useEvents, useMyGames } from "../../games/events";
+import { useGuessDay } from "../../games/guess";
+import { usePacks } from "../../games/packs";
 import { tierStyle } from "../../tiers";
 import { useMyPlayer } from "../../useMyClears";
 
@@ -29,12 +33,12 @@ export function GamesPage() {
           </p>
         )}
       </div>
+      <Newcomer />
       {/* Hidden when it can't load: the rest of the page still works. */}
       {events.isPending ? (
         <p className="muted">Loading…</p>
       ) : (
-        (daily.length > 0 || weekly.length > 0) && (
-          <section>
+        <section>
             <h2>On now</h2>
             <ul className="plain games-list">
               {daily.map((e) => (
@@ -43,12 +47,15 @@ export function GamesPage() {
               {weekly.map((e) => (
                 <EventRow key={e.id} event={e} label={`This week, ${slotName[e.slot].toLowerCase()}`} />
               ))}
+              <GuessRow />
+              <BountyRow />
             </ul>
-            <p>
-              <Link to="/games/star">How the daily and weekly stars work, and past ones</Link>
-            </p>
+            {(daily.length > 0 || weekly.length > 0) && (
+              <p>
+                <Link to="/games/star">How the daily and weekly stars work, and past ones</Link>
+              </p>
+            )}
           </section>
-        )
       )}
       <section>
         <h2>Any time</h2>
@@ -57,14 +64,73 @@ export function GamesPage() {
             Can’t decide what to play? Spin for a random star.
           </GameRow>
           <CollectionRows />
+          <PacksRow />
+          <FirstStepsRow />
           {events.isSuccess && (
             <GameRow to="/games/season" name="Season board">
-              Who has the most points from the daily and weekly stars.
+              Who has the most season points this quarter.
             </GameRow>
           )}
         </ul>
       </section>
     </>
+  );
+}
+
+// These three hide when they can't load, like the stars above.
+
+function GuessRow() {
+  const { day, answers } = useGuessDay();
+  if (!day?.rounds.length) return null;
+  const left = day.rounds.length - answers.length;
+  const score = answers.reduce((sum, a) => sum + a.score, 0);
+  return (
+    <GameRow to="/games/guess" name="Guess the Tier">
+      Today’s {day.rounds.length} clips · {left === 0 ? `you scored ${score}` : answers.length === 0 ? "not played" : `${left} to go`}
+    </GameRow>
+  );
+}
+
+function BountyRow() {
+  const { data } = useBounties();
+  if (!data) return null;
+  return (
+    <GameRow to="/games/bounties" name="Bounties">
+      {data.open.length ? `${data.open.length} open · best pot ${data.open[0]!.pot} coins` : "Put coins on a star you want to see cleared."}
+    </GameRow>
+  );
+}
+
+/** The way in for someone with nothing on the list yet. */
+function Newcomer() {
+  const { me, loading } = useAuth();
+  const player = useMyPlayer();
+  if (loading || (me?.player && player.data?.records.length !== 0)) return null;
+  return <FirstStepsHint />;
+}
+
+function FirstStepsRow() {
+  const { starters, done, steps } = useFirstSteps();
+  if (!starters.data?.length) return null;
+  return (
+    <GameRow to="/games/first-steps" name="First Steps">
+      {done.size === steps.length ? "You’ve done every step." : done.size > 0 ? `${done.size} of ${steps.length} steps` : "Never beaten a kaizo star? Seven steps to your first one on the list."}
+    </GameRow>
+  );
+}
+
+function PacksRow() {
+  const packs = usePacks();
+  const player = useMyPlayer();
+  if (!packs.data) return null;
+  const cleared = new Set(player.data?.records.map((r) => r.star.id));
+  const finished = packs.data.filter((p) => p.stars.length > 0 && p.stars.every((id) => cleared.has(id))).length;
+  return (
+    <GameRow to="/games/packs" name="Star packs">
+      {packs.data.length === 0
+        ? "Themed sets of stars, put together by players."
+        : `${plural(packs.data.length, "pack")} made by players${finished ? ` · you’ve finished ${finished}` : ""}`}
+    </GameRow>
   );
 }
 

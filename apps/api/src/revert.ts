@@ -57,7 +57,7 @@ async function undo(tx: Tx, e: Entry, before: Json, after: Json, actorId: number
     case "star.update": {
       const current = await loadStarFields(tx, id);
       if (!current) fail(409, "That star no longer exists");
-      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks", "tierLocked", "isAnchor", "headerImageId", "headerFocusX", "headerFocusY"]);
+      const restore = checkFields(current as unknown as Json, before, after, ["stage", "name", "tier", "description", "videoUrl", "hacks", "tierLocked", "isAnchor", "starterOrder", "howTo", "headerImageId", "headerFocusX", "headerFocusY"]);
       await applyStarFields(tx, id, restore, actorId);
       return;
     }

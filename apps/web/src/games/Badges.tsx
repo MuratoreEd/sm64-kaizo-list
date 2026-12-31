@@ -3,8 +3,8 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "../api";
 import { useFeature } from "../features";
 
-const NAME: Record<BadgeKey, string> = { "season-1": "1st place", "season-2": "2nd place", "season-3": "3rd place", "season-100": "100 points" };
-const label = (b: Badge) => `${NAME[b.key] ?? b.key}, ${b.season} season`;
+const NAME: Record<BadgeKey, string> = { "season-1": "1st place", "season-2": "2nd place", "season-3": "3rd place", "season-100": "100 points", "first-steps": "First Steps" };
+const label = (b: Badge) => b.key === "first-steps" ? NAME[b.key] : `${NAME[b.key] ?? b.key}, ${b.season} season`;
 
 /** A player's badges, or nothing without any. The ones for the alphabet and the stairs come from their clears. */
 export function Badges({ playerId, clears }: { playerId: number; clears: Pick<StarSummary, "stage" | "name" | "tier">[] }) {

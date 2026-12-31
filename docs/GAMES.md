@@ -1,6 +1,6 @@
 # Games
 
-A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1 to 5 are built.
+A **Games** tab for Kaizo64: ways to play the list beyond climbing it. Planned 2026-12-27. Items 1 to 8 and 10 are built.
 
 ## How to use this document
 
@@ -21,11 +21,11 @@ Suggested order. Items 1–3 need no database changes, so the tab can go live ea
 | [x] | 3 | Endless Stairs | new and mid players | 1 | S |
 | [x] | 4 | Coins, season points and badges | (foundation) | 1 | L |
 | [x] | 5 | Daily and weekly star | everyone | 4 | L |
-| [ ] | 6 | Community star packs | everyone | 4 | L |
-| [ ] | 7 | First Steps | new players | 4 | M |
-| [ ] | 8 | Guess the Tier | everyone, no emulator | 4 | M |
+| [x] | 6 | Community star packs | everyone | 4 | L |
+| [x] | 7 | First Steps | new players | 4 | M |
+| [x] | 8 | Guess the Tier | everyone, no emulator | 4 | M |
 | [ ] | 9 | Coin shop (cosmetics) | everyone | 4 | M |
-| [ ] | 10 | Bounty board | mid and top players | 4 | M |
+| [x] | 10 | Bounty board | mid and top players | 4 | M |
 | [ ] | 11 | Bowser fight | everyone together | 4 | M |
 | [ ] | 12 | Monthly bingo | everyone | 4 | M |
 | [ ] | 13 | Duels | pairs of players | 4 | L |
@@ -292,7 +292,7 @@ Give `cached()` an optional `"games"` scope with its own counter row (`__epoch:g
 - The daily limits for clears go by the day of the submission, not the day a mod approved it.
 - `rewards.record_id` has no foreign key on purpose: a removed clear can come back with the same id, and its reward comes back with it.
 - A vote's coins are tied to the clear, so they are taken back and restored with it.
-- `spend()` exists and is tested, but nothing uses it until the coin shop. The Coins tab says there's nothing to spend them on yet: change that line in `CoinHistory.tsx` in item 9 or 10, whichever comes first.
+- `spend()` was first used by the bounty board (item 10). When the coin shop is built, add it to the text at the top of the Coins tab (`CoinHistory.tsx`).
 
 ## 5. Daily and weekly star
 
@@ -352,6 +352,16 @@ Give `cached()` an optional `"games"` scope with its own counter row (`__epoch:g
 
 **Done when** a regular player can make, publish and edit a pack, and another can finish it.
 
+**Built 2026-12-27.** Different from the plan:
+- **No starter packs yet.** Someone who knows the stars should make the first 5 or so on the site.
+- "Nearly done" means at least half cleared and not finished.
+- Reports are in a `pack_reports` table, one per player and pack. Mods see them on the Games page of the mod tools, with the hidden packs.
+- A featured pack can't be deleted by its author. Hiding one also stops featuring it.
+- Removing any clear a finished pack was paid for takes back those coins, and the author's. Making your own pack pays you for finishing it (once a mod has featured it), but not the author's part.
+- The picture is of the hardest star whose level has one. A pack without any shows its top tier.
+- The word filter is `apps/api/src/wordFilter.ts`: `wordsAllowed()`. Item 9 should use `publicText()` in `games/packs.ts`, which also cleans the text.
+- Writing rewards moved to `games/wallet.ts` (`pay`, `spend`, `balance`).
+
 ## 7. First Steps
 
 **What it is.** A short path for someone who has never beaten a kaizo star, ending with their first star on the list. This is the main thing aimed at growing the scene.
@@ -403,6 +413,14 @@ The easiest of these sits just under tier 1. If newcomers bounce off, add easier
 
 **Done when** a brand-new account can go from step 1 to 7 without asking anyone for help.
 
+**Built 2026-12-31.** Different from the plan:
+- **No starter stars are set yet, so the page and its links stay empty.** A mod adds them on the Games page of the mod tools, with "How to get there" for each. That page marks stars without a download link: on 2026-12-31 only 5 of the 12 suggested ones had one (Ceful Desolation, Below Zero, Canyon Memories, Crimson Hell Cliffs, Legendary Utopia).
+- Steps 1 and 2 pay nothing, since they're only ticked in the browser. Steps 3 to 7 pay 20 each, and finishing pays 100.
+- Progress counts every clear, but coins and the badge need fresh ones. The page and the submit form say to add the date.
+- "On the list" and "Have your say" only pay players who have cleared a starter star and had nothing on the list before launch.
+- The badge is the reward for finishing (`steps:finish`), not a row in `badges`. Removing a clear a step was paid for takes back that step, and the badge.
+- While games are in beta, starter stars can only be submitted by those who can see the Games tab.
+
 ## 8. Guess the Tier
 
 **What it is.** A daily puzzle. Watch five clears, guess each star's tier. Works without an emulator or an account, so it's the easiest thing to share outside the community.
@@ -431,6 +449,14 @@ Kaizo64 Guess the Tier · Jan 5 · 430/500
 **Watch out.** This will get far more writes than anything else on the site, so it must not touch the list cache. YouTube embeds use `youtube-nocookie.com`, as `VideoEmbed` does now.
 
 **Done when** a logged-out visitor on a phone can play and share in a few minutes.
+
+**Built 2026-12-27.** Different from the plan:
+- **Logged-out play works but is closed while games are in beta**, since the whole tab needs a tester account. It was tried by opening the gate locally. It opens by itself when `FEATURES.games` becomes "everyone".
+- Videos that clears of several stars link to aren't used either, since those are long runs.
+- Clips are picked two days ahead and the tier is stored with them, so a vote during the day doesn't change anyone's score. Yesterday's clips still take guesses, for people playing at midnight.
+- At most 15 videos are looked up per run, because a Worker may only make 50 requests. If YouTube doesn't answer, the clip is used anyway.
+- Squares: green from 90 points, yellow from 60, red below.
+- Mods can swap a clip until someone has guessed it.
 
 ## 9. Coin shop (cosmetics)
 
@@ -477,6 +503,13 @@ Some looks are earned instead of bought: a season winner's cap, a Bowser key, th
 **Watch out.** Using a second account to move coins gains nothing, because coins only buy looks. Refunds must run once, even if the job runs twice. An archived star closes its bounty and refunds it.
 
 **Done when** a pot can be added to, claimed and refunded, and the coins always add up.
+
+**Built 2026-12-27.** Different from the plan:
+- `bounties` also keeps the star's tier from when it started, which decides the season points.
+- The site prefers stars whose hack has a download link and that haven't been a site bounty before. The first five go up as soon as it's released, not on the next Monday.
+- A bounty that's won during the week leaves its place empty until Monday. One that would run out waits if a submission for it is still with the mods.
+- If a mod removes the winning clear, the bounty opens again. If the star has a newer bounty by then, the players get their coins back instead.
+- A clear a mod adds by hand doesn't win a bounty: it has to be submitted.
 
 ## 11. Bowser fight
 

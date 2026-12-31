@@ -7,7 +7,7 @@ import { QueryView } from "../../components";
 import { formatDay } from "../../games/events";
 import { shareStyle } from "../../tiers";
 
-const SOURCE: Partial<Record<RewardKind, string>> = { daily: "daily stars", weekly: "weekly stars" };
+const SOURCE: Partial<Record<RewardKind, string>> = { daily: "daily stars", weekly: "weekly stars", guess: "Guess the Tier", bounty: "bounties" };
 const sources = (e: SeasonEntry) =>
   Object.entries(e.sources)
     .sort((a, b) => b[1] - a[1])

@@ -101,7 +101,7 @@ export async function forgetSpotChecks(db: Db, userId: number, hackId: number) {
 const TIME_PARAMS = ["t", "start", "time_continue"];
 
 /** Whether a link starts partway into the video (?t=, &start=, #t=…). */
-function hasTime(link: string) {
+export function hasTime(link: string) {
   const u = new URL(link);
   return TIME_PARAMS.some((p) => u.searchParams.has(p)) || /(^#|&)t=./.test(u.hash);
 }

@@ -7,6 +7,7 @@ import { RequireRole, useAuth } from "../auth";
 import { QueryView } from "../components";
 import { DateField } from "../DateField";
 import { formatTier, plural, tierName } from "../format";
+import { useStarters } from "../games/firstSteps";
 import { eventName, rewardText, useMyGames, useOpenEvent } from "../games/events";
 import { HackFilter } from "../HackFilter";
 import { HackPicker } from "../mod/HackPicker";
@@ -122,7 +123,8 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   const { me } = useAuth();
   const [params] = useSearchParams();
   const stars = useQuery({ queryKey: ["stars"], queryFn: api.stars });
-  const [starId, setStarId] = useState<number | null>(null);
+  // Undefined until you pick or clear the star: then it's the one in the address.
+  const [starId, setStarId] = useState<number | null | undefined>(undefined);
   const [videoUrl, setVideoUrl] = useState("");
   const [noVideo, setNoVideo] = useState(false);
   const [noVideoReason, setNoVideoReason] = useState("");
@@ -133,9 +135,13 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
   const clears = useMyClears();
   const myGames = useMyGames();
 
-  const preselected = stars.data?.find((s) => s.slug === params.get("star"))?.id ?? null;
-  const chosen = starId ?? preselected;
-  const chosenStar = stars.data?.find((s) => s.id === chosen);
+  // A First Steps star isn't on the list, so it can only be chosen by coming from its page.
+  const starters = useStarters();
+  const starter = starters.data?.find((s) => s.archived && s.slug === params.get("star"));
+  const preselected = starter?.id ?? stars.data?.find((s) => s.slug === params.get("star"))?.id ?? null;
+  const chosen = starId === undefined ? preselected : starId;
+  const isStarter = !!starter && chosen === starter.id;
+  const chosenStar = isStarter ? starter : stars.data?.find((s) => s.id === chosen);
   // The daily or a weekly star can be submitted again by someone who has already cleared it.
   const event = useOpenEvent(chosen);
   const entered = !!event && !!myGames.data?.events[event.id];
@@ -175,13 +181,18 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
           }}
         >
           <StarChooser
-            list={list}
+            list={isStarter ? [starter, ...list] : list}
             chosen={chosen}
             onChoose={(id) => {
               setStarId(id);
               setVote(null);
             }}
           />
+          {isStarter && (
+            <p className="flash">
+              This is a <Link to="/games/first-steps">First Steps</Link> star. It counts there, not on the list. Add the date to get coins for it.
+            </p>
+          )}
           {event && (
             <p className="flash">
               This is {event.kind === "daily" ? "the" : "a"} <Link to="/games/star">{eventName(event)}</Link>.{" "}
@@ -230,7 +241,7 @@ function ClearForm({ onSent }: { onSent: (title: string) => void }) {
             }
           />
           {!me!.player && <NewPlayerName value={newPlayerName} onChange={setNewPlayerName} />}
-          {chosenStar && clears && !repeat && (
+          {chosenStar && clears && !repeat && !isStarter && (
             <TierVoteForm
               key={chosenStar.id}
               clears={clears}

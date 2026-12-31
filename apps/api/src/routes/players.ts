@@ -1,5 +1,5 @@
 import { compareStars, decayedValues, hasRole, type PlayerDetail, type PlayerSummary } from "@kaizo/shared";
-import { and, asc, eq, isNotNull, isNull } from "drizzle-orm";
+import { and, asc, eq, isNotNull, isNull, or } from "drizzle-orm";
 import { Hono, type Context } from "hono";
 import type { AppEnv } from "../app";
 import { playerAliases, players, records, stars, users } from "../db/schema";
@@ -58,10 +58,10 @@ export const playersRoute = new Hono<AppEnv>()
 
   const [recs, aliases, list, board] = await Promise.all([
     db
-      .select({ record: records, starId: stars.id })
+      .select({ record: records, starId: stars.id, starter: { id: stars.id, slug: stars.slug, stage: stars.stage, name: stars.name, order: stars.starterOrder } })
       .from(records)
       .innerJoin(stars, eq(records.starId, stars.id))
-      .where(and(eq(records.playerId, player.id), eq(records.status, "approved"), isNull(stars.archivedAt))),
+      .where(and(eq(records.playerId, player.id), eq(records.status, "approved"), or(isNull(stars.archivedAt), isNotNull(stars.starterOrder)))),
     db.select({ alias: playerAliases.alias }).from(playerAliases).where(eq(playerAliases.playerId, player.id)),
     activeStars(c).then((l) => new Map(l.map((s) => [s.id, s]))),
     leaderboard(c),
@@ -99,6 +99,10 @@ export const playersRoute = new Hono<AppEnv>()
       },
       counted: Math.round(counted[i]!),
     })),
+    starters: recs
+      .filter((r) => r.starter.order !== null)
+      .sort((a, b) => a.starter.order! - b.starter.order!)
+      .map(({ starter: { order: _, ...star } }) => star),
   };
   return c.json(body);
 });

@@ -30,8 +30,8 @@ function ModHome() {
           <p className="muted">Every star with votes, weighed against today’s tiers. Flagged stars (strong votes that disagree) come first; lock or anchor them from the star page.</p>
         </li>
         <li className="card">
-          <Link to="/mod/games">Daily and weekly stars</Link>
-          <p className="muted">See which stars are coming up, and swap one that doesn’t work.</p>
+          <Link to="/mod/games">Games</Link>
+          <p className="muted">The coming daily and weekly stars and Guess the Tier clips, which you can swap, and reported star packs.</p>
         </li>
         <li className="card">
           <Link to="/mod/claims">Player claims</Link>

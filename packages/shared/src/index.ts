@@ -50,6 +50,9 @@ export interface RecordEntry {
 
 export interface StarDetail extends StarSummary {
   archived: boolean;
+  /** One of the First Steps stars, with how to reach it. */
+  starter: boolean;
+  howTo: string | null;
   description: string | null;
   videoUrl: string | null;
   sourceUrl: string | null;
@@ -98,6 +101,8 @@ export interface PlayerDetail extends PlayerSummary {
   ban: PlayerBan | null;
   /** Hardest first. `counted` is what the clear adds to the score after the decay. */
   records: (RecordEntry & { star: Pick<StarSummary, "id" | "slug" | "stage" | "name" | "tier" | "points" | "clearCount" | "anchor">; counted: number })[];
+  /** First Steps stars they've cleared, easiest first. Most aren't on the list, so they aren't in `records`. */
+  starters: Pick<StarSummary, "id" | "slug" | "stage" | "name">[];
 }
 
 export interface ApiError {
@@ -740,7 +745,7 @@ type ActivityStar = Pick<StarSummary, "slug" | "stage" | "name" | "tier">;
 
 /** Something that happened on the list, newest first: a clear, a new star, or a star changing tier. */
 export type ActivityItem =
-  | { kind: "clear"; at: string; star: ActivityStar; player: Pick<PlayerSummary, "slug" | "displayName">; first: boolean }
+  | { kind: "clear"; at: string; star: ActivityStar; player: Pick<PlayerSummary, "slug" | "displayName">; first: boolean; /** Their first listed clear, after starting with First Steps. */ debut: boolean }
   | { kind: "star"; at: string; star: ActivityStar }
   | { kind: "tier"; at: string; star: ActivityStar; from: number; to: number; byVotes: boolean };
 

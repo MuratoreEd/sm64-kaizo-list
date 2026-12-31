@@ -7,6 +7,7 @@ import { requireUser } from "../auth/session";
 import { cached } from "../cache";
 import type { Db } from "../db/client";
 import { hacks, images, levelHeaders, players, records, starHacks, stars, tierVotes, users } from "../db/schema";
+import { settleFirstSteps } from "../games/firstSteps";
 import { settleVote } from "../games/settle";
 import { fail, intParam, jsonBody } from "../http";
 import { headerImage } from "../images/headers";
@@ -16,7 +17,7 @@ import { applyConsensus, describeVote, parseVote, saveVote, voteSummaries } from
 type StarRow = typeof stars.$inferSelect;
 
 /** Adds hacks, approved clear counts and points to a few star rows (see summarizeAll for the whole list). */
-async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
+export async function summarize(db: Db, rows: StarRow[]): Promise<StarSummary[]> {
   if (rows.length === 0) return [];
   const ids = rows.map((r) => r.id);
 
@@ -143,7 +144,10 @@ export const starsRoute = new Hono<AppEnv>()
         .from(tierVotes)
         .where(and(eq(tierVotes.userId, user.id), eq(tierVotes.starId, starId)));
       await saveVote(tx, user.id, starId, vote);
-      if (!before) await settleVote(tx, user.id, starId, clear.id);
+      if (!before) {
+        await settleVote(tx, user.id, starId, clear.id);
+        await settleFirstSteps(tx, user, playerId!);
+      }
       await logAction(tx, user.id, "vote.set", { type: "star", id: starId }, undefined, vote);
       await applyConsensus(tx, [starId], user.id);
     });
@@ -207,6 +211,8 @@ export const starsRoute = new Hono<AppEnv>()
     const body: StarDetail = {
       ...summary,
       archived: star.archivedAt !== null,
+      starter: star.starterOrder !== null,
+      howTo: star.howTo,
       description: star.description,
       videoUrl: star.videoUrl,
       sourceUrl: star.sourceUrl,

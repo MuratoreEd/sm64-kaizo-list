@@ -10,6 +10,8 @@ import { CompletionsEditor } from "../mod/CompletionsEditor";
 import { HistoryList } from "../mod/HistoryList";
 import { StarEditForm } from "../mod/StarEditForm";
 import { useEdit } from "../mod/useEdit";
+import { useFeature } from "../features";
+import { useBounty } from "../games/bounties";
 import { heroStyle } from "../headers";
 import { StarVotes } from "./mod/VotesPage";
 import { TierVoteForm } from "../TierVote";
@@ -27,6 +29,9 @@ function Star({ star }: { star: StarDetail }) {
   const downloads = star.downloads ?? [];
   const isMod = useIsMod();
   const { me } = useAuth();
+  const bounty = useBounty(star.id);
+  // A First Steps star that isn't on the list: it has no tier, points or votes, but takes clears.
+  const starter = useFeature("games") && star.archived && star.starter;
   const myClear = me?.player && star.records.some((r) => r.player.id === me.player!.id);
   const [editing, setEditing] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -39,9 +44,13 @@ function Star({ star }: { star: StarDetail }) {
   return (
     <>
       <p className="muted">
-        <Link to={star.archived ? "/" : `/?tier=${star.tier}`}>← {star.archived ? "The list" : tierName(star.tier)}</Link>
+        {starter ? (
+          <Link to="/games/first-steps">← First Steps</Link>
+        ) : (
+          <Link to={star.archived ? "/" : `/?tier=${star.tier}`}>← {star.archived ? "The list" : tierName(star.tier)}</Link>
+        )}
       </p>
-      {star.archived && <p className="banner">This star has been removed from the list.</p>}
+      {star.archived && !starter && <p className="banner">This star has been removed from the list.</p>}
 
       {editing ? (
         <StarEditForm
@@ -65,20 +74,29 @@ function Star({ star }: { star: StarDetail }) {
             <h1>{starTitle(star)}</h1>
             <p className="star-facts" style={tierStyle(star.tier)}>
               {star.hacks.map((h) => h.name ?? h.abbreviation).join(" / ")}{" "}
-              <span className="tier-chip">{tierName(star.tier)}</span>
+              {starter ? <span className="starter-tag">First Steps star</span> : <span className="tier-chip">{tierName(star.tier)}</span>}
               {star.anchor && (
                 <span className="anchor-badge" title="A well-known star that shows what this tier feels like">
                   anchor
                 </span>
               )}
+              {bounty && (
+                <Link className="bounty-tag" to="/games/bounties" title="The first player to clear this star now gets the coins">
+                  {bounty.pot}-coin bounty
+                </Link>
+              )}
               {star.points !== null && <span className="muted"> · {formatPoints(star.points)} points</span>}
               {legacyColumn && star.legacyTier !== null && <span className="muted"> · legacy rating {formatRating(star.legacyTier)}</span>}
             </p>
             <p className="muted small-inline">
-              {star.votes.count === 0
+              {starter
+                ? "A good star to start kaizo with. It’s too easy for the list, so it gives no points."
+                : star.votes.count === 0
                 ? "No tier votes yet."
                 : `${star.votes.count} tier vote${star.votes.count === 1 ? "" : "s"} · consensus ${tierName(star.votes.consensus)}`}
-              {star.tierLocked
+              {starter
+                ? ""
+                : star.tierLocked
                 ? " · tier locked by the mods"
                 : star.votes.count > 0 && star.votes.weight < star.votes.needed
                   ? ` · votes weigh ${star.votes.weight.toFixed(2)} of the ${star.votes.needed.toFixed(1)} needed to move it`
@@ -93,6 +111,11 @@ function Star({ star }: { star: StarDetail }) {
                   Download {d.name}
                 </a>
               ))}
+            </p>
+          )}
+          {starter && star.howTo && (
+            <p className="description">
+              <strong>How to get there:</strong> {star.howTo}
             </p>
           )}
           {star.description && <p className="description">{star.description}</p>}
@@ -158,7 +181,7 @@ function Star({ star }: { star: StarDetail }) {
 
       <div className="row spread">
         <h2>Completions ({star.records.length})</h2>
-        {!star.archived &&
+        {(!star.archived || starter) &&
           (me ? (
             !myClear && (
               <Link className="button" to={`/submit?star=${star.slug}`}>

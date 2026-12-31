@@ -17,6 +17,8 @@ const FIELD: Record<string, string> = {
   role: "role",
   tierLocked: "tier lock",
   isAnchor: "anchor",
+  starterOrder: "place in First Steps",
+  howTo: "how to get there",
   headerImageId: "header image",
   headerFocusX: "header focal point",
   headerFocusY: "header focal point",
@@ -69,6 +71,7 @@ const SIMPLE: Record<string, string> = {
   "user.link_player": "Linked account to player",
   "user.unlink_player": "Unlinked account from player",
   "image.upload": "Uploaded an image",
+  "pack.dismiss": "Dismissed reports about a star pack",
   "background.create": "Added a background picture",
   "background.delete": "Removed a background picture",
 };
@@ -91,6 +94,18 @@ export function describe(e: AuditEntry): string {
       return `Voted tier ${show(e.after?.pickedTier)}`;
     case "event.set":
       return `Made it the ${show(e.after?.kind)} star for ${String(e.after?.startsAt ?? "").slice(0, 10)}`;
+    case "guess.set":
+      return `Made it a Guess the Tier clip for ${show(e.after?.day)}`;
+    case "pack.update":
+      return `Edited the star pack “${show(e.after?.title)}”`;
+    case "pack.feature":
+      return `Featured the star pack “${show(e.after?.title)}”`;
+    case "pack.unfeature":
+      return `Stopped featuring the star pack “${show(e.after?.title)}”`;
+    case "pack.hide":
+      return `Hid the star pack “${show(e.after?.title)}”`;
+    case "pack.unhide":
+      return `Put the star pack “${show(e.after?.title)}” back`;
     case "coins.adjust": {
       const coins = Number(e.after?.coins);
       return `${coins < 0 ? "Took" : "Gave"} ${Math.abs(coins)} coins: “${show(e.after?.reason)}”`;

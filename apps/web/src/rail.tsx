@@ -127,7 +127,7 @@ function ActivityLine({ item }: { item: ActivityItem }) {
           <Link to={`/players/${item.player.slug}`} className="activity-player">
             {item.player.displayName}
           </Link>{" "}
-          cleared <StarRef star={item.star} />
+          {item.debut ? "made it onto the list with" : "cleared"} <StarRef star={item.star} />
           {item.first && <span className="first-clear">First clear</span>}
         </>
       );

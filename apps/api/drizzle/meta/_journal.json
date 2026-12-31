@@ -127,6 +127,20 @@
       "when": 1798364758670,
       "tag": "0017_games",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1798393930138,
+      "tag": "0018_games_packs_guess_bounties",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1798745231698,
+      "tag": "0019_games_first_steps",
+      "breakpoints": true
     }
   ]
 }

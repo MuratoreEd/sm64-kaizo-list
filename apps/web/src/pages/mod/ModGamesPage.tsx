@@ -1,4 +1,4 @@
-import type { EventPick } from "@kaizo/shared";
+import type { EventPick, GuessPick, PackAction, PackForReview } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -7,6 +7,7 @@ import { RequireRole } from "../../auth";
 import { QueryView } from "../../components";
 import { formatTier, starTitle } from "../../format";
 import { formatDay, slotName } from "../../games/events";
+import { StartersEditor } from "../../mod/StartersEditor";
 import { useEdit } from "../../mod/useEdit";
 import { StarChooser } from "../../StarChooser";
 import { tierStyle } from "../../tiers";
@@ -14,7 +15,11 @@ import { tierStyle } from "../../tiers";
 export function ModGamesPage() {
   return (
     <RequireRole role="mod">
+      <h1>Games</h1>
       <EventPicks />
+      <GuessClips />
+      <Packs />
+      <Starters />
     </RequireRole>
   );
 }
@@ -22,8 +27,8 @@ export function ModGamesPage() {
 function EventPicks() {
   const query = useQuery({ queryKey: ["mod", "events"], queryFn: api.mod.events });
   return (
-    <>
-      <h1>Daily and weekly stars</h1>
+    <section>
+      <h2>Daily and weekly stars</h2>
       <p className="muted">
         The site picks these at random about a week ahead. Only mods can see the ones that haven’t started, so keep them to yourself. You can swap one
         until someone submits a clear for it.
@@ -37,7 +42,7 @@ function EventPicks() {
           </ul>
         )}
       </QueryView>
-    </>
+    </section>
   );
 }
 
@@ -73,6 +78,128 @@ function Pick({ event }: { event: EventPick }) {
       </div>
       {choosing && list.data && <StarChooser list={list.data} chosen={null} onChoose={(id) => id !== null && swap.mutate(id)} />}
       {swap.isError && <p className="error">{swap.error.message}</p>}
+    </li>
+  );
+}
+
+function GuessClips() {
+  const query = useQuery({ queryKey: ["mod", "guess"], queryFn: api.mod.guessClips, retry: false });
+  return (
+    <section>
+      <h2>Guess the Tier clips</h2>
+      <p className="muted">Picked two days ahead. Swap one whose video doesn’t work or shows more than the star, until someone has guessed it.</p>
+      <QueryView query={query}>
+        {(clips) => (
+          <ul className="plain history">
+            {clips.map((clip) => (
+              <Clip key={`${clip.day} ${clip.round}`} clip={clip} />
+            ))}
+          </ul>
+        )}
+      </QueryView>
+    </section>
+  );
+}
+
+function Clip({ clip }: { clip: GuessPick }) {
+  const [choosing, setChoosing] = useState(false);
+  const list = useQuery({ queryKey: ["stars"], queryFn: api.stars, enabled: choosing });
+  const swap = useEdit((starId: number | null) => api.mod.setGuessClip(clip.day, clip.round, starId), () => setChoosing(false));
+  return (
+    <li>
+      <div className="row spread">
+        <span style={tierStyle(clip.star.tier)}>
+          <strong>
+            {formatDay(clip.day)}, clip {clip.round}
+          </strong>{" "}
+          <span className="tier-num">{formatTier(clip.star.tier)}</span> <Link to={`/stars/${clip.star.slug}`}>{starTitle(clip.star)}</Link> ·{" "}
+          <a href={clip.videoUrl} target="_blank" rel="noreferrer">
+            video
+          </a>
+        </span>
+        {clip.taken ? (
+          <span className="muted small-inline">has guesses</span>
+        ) : (
+          <span className="row">
+            <button className="secondary small" disabled={swap.isPending} onClick={() => swap.mutate(null)}>
+              Another random one
+            </button>
+            <button className="secondary small" aria-expanded={choosing} onClick={() => setChoosing((v) => !v)}>
+              {choosing ? "Cancel" : "Choose…"}
+            </button>
+          </span>
+        )}
+      </div>
+      {choosing && list.data && <StarChooser list={list.data} chosen={null} onChoose={(id) => id !== null && swap.mutate(id)} />}
+      {swap.isError && <p className="error">{swap.error.message}</p>}
+    </li>
+  );
+}
+
+function Packs() {
+  const query = useQuery({ queryKey: ["mod", "packs"], queryFn: api.mod.packs, retry: false });
+  return (
+    <section>
+      <h2>Reported and hidden packs</h2>
+      <p className="muted">
+        You can feature, hide or edit any pack from its own page. <Link to="/games/packs">All packs</Link>
+      </p>
+      <QueryView query={query}>
+        {(packs) =>
+          packs.length === 0 ? (
+            <p className="muted">Nothing here.</p>
+          ) : (
+            <ul className="plain history">
+              {packs.map((p) => (
+                <ReportedPack key={p.id} pack={p} />
+              ))}
+            </ul>
+          )
+        }
+      </QueryView>
+    </section>
+  );
+}
+
+function Starters() {
+  const query = useQuery({ queryKey: ["games", "first-steps"], queryFn: api.games.firstSteps, retry: false });
+  return (
+    <section>
+      <h2>First Steps stars</h2>
+      <p className="muted">
+        The stars newcomers choose from on <Link to="/games/first-steps">First Steps</Link>, easiest first. About 12 is good. Check that each one’s hack has
+        a working download, and say how to reach the star: which course it’s in, or where to get a save file.
+      </p>
+      <QueryView query={query}>{(stars) => <StartersEditor key={JSON.stringify(stars.map((s) => [s.id, s.howTo]))} stars={stars} />}</QueryView>
+    </section>
+  );
+}
+
+function ReportedPack({ pack }: { pack: PackForReview }) {
+  const act = useEdit((action: PackAction) => api.mod.packAction(pack.id, action));
+  const button = (action: PackAction, label: string) => (
+    <button className="secondary small" disabled={act.isPending} onClick={() => act.mutate(action)}>
+      {label}
+    </button>
+  );
+  return (
+    <li>
+      <div className="row spread">
+        <span>
+          <Link to={`/games/packs/${pack.slug}`}>{pack.title}</Link> <span className="muted">by {pack.author}</span>
+          {pack.status === "hidden" && <span className="badge">hidden</span>}
+        </span>
+        <span className="row">
+          {pack.reports.length > 0 && button("dismiss", "Dismiss reports")}
+          {pack.status === "hidden" ? button("unhide", "Unhide") : button("hide", "Hide")}
+        </span>
+      </div>
+      {pack.reports.map((r) => (
+        <p key={r.by + r.createdAt} className="muted small-inline">
+          {r.by}, {r.createdAt.slice(0, 10)}: “{r.reason}”
+        </p>
+      ))}
+      {act.isError && <p className="error">{act.error.message}</p>}
     </li>
   );
 }

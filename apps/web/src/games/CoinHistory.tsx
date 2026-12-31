@@ -1,12 +1,37 @@
-import { tierLabel, type RewardEntry, type RewardKind } from "@kaizo/shared";
+import { tierLabel, type FirstStep, type RewardEntry, type RewardKind } from "@kaizo/shared";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router";
 import { api } from "../api";
 import { QueryView } from "../components";
 import { plural } from "../format";
-import { useMyGames } from "./events";
+import { formatDay, useMyGames } from "./events";
 
-const WHAT: Record<RewardKind, string> = { clear: "Clear", vote: "Tier vote", daily: "Daily star", weekly: "Weekly star", letter: "New letter", stairs: "New step", mod: "From the mods" };
+const WHAT: Record<RewardKind, string> = {
+  clear: "Clear",
+  vote: "Tier vote",
+  daily: "Daily star",
+  weekly: "Weekly star",
+  letter: "New letter",
+  stairs: "New step",
+  pack: "Finished a pack",
+  author: "Someone finished your pack",
+  guess: "Guess the Tier",
+  stake: "Put on a bounty",
+  refund: "Bounty refunded",
+  bounty: "Bounty won",
+  steps: "First Steps",
+  mod: "From the mods",
+};
+const STEP: Record<FirstStep | "finish", string> = {
+  setup: "set up",
+  watch: "watched a clear",
+  one: "first starter star",
+  three: "three starter stars",
+  six: "six starter stars",
+  listed: "on the list",
+  voted: "first tier vote",
+  finish: "finished",
+};
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
 
 /** The account page's Coins tab: your balance and every reward in plain words. */
@@ -18,8 +43,10 @@ export function CoinHistory() {
       <h2>{mine.data ? plural(mine.data.coins, "coin") : "Coins"}</h2>
       <p className="muted">
         You get coins for dated clears, for your first tier vote on a star, for the <Link to="/games/star">daily and weekly stars</Link>, and for new
-        letters in the <Link to="/games/alphabet">alphabet</Link> and new steps on the <Link to="/games/stairs">stairs</Link>. There’s nothing to spend them on
-        yet.
+        letters in the <Link to="/games/alphabet">alphabet</Link> and new steps on the <Link to="/games/stairs">stairs</Link>. Featured{" "}
+        <Link to="/games/packs">star packs</Link> and <Link to="/games/guess">Guess the Tier</Link> pay too, and so does{" "}
+        <Link to="/games/first-steps">First Steps</Link> if you’re new. You can put your coins on a star as a{" "}
+        <Link to="/games/bounties">bounty</Link>.
       </p>
       <QueryView query={query}>
         {(rows) =>
@@ -51,6 +78,13 @@ function Reward({ reward: r }: { reward: RewardEntry }) {
               : <Link to={`/stars/${r.note.slug}`}>{r.note.star}</Link>
             </>
           )}
+          {r.note?.pack && (
+            <>
+              : <Link to={`/games/packs/${r.note.packSlug}`}>{r.note.pack}</Link>
+            </>
+          )}
+          {r.note?.day && `, ${formatDay(r.note.day)}: ${r.note.score} points`}
+          {r.note?.firstStep && `: ${STEP[r.note.firstStep] ?? r.note.firstStep}`}
           {r.note?.reason && `: ${r.note.reason}`}
         </span>
         <strong className="reward-coins">{signed(r.coins)}</strong>

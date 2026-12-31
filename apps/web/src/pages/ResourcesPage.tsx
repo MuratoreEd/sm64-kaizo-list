@@ -2,6 +2,7 @@ import { formatPoints, HACK_LINK_TIER, POINTS, starValue, TIER_STEPS, tierFromRa
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { formatTier, tierName } from "../format";
+import { FirstStepsHint } from "../games/firstSteps";
 import { tierStyle } from "../tiers";
 
 /** An outside link with a line on what it's for. */
@@ -159,6 +160,7 @@ export function ResourcesPage() {
       <section className="resources-section" aria-labelledby="getting-started">
         <h2 id="getting-started">Getting set up</h2>
         <p>You need an emulator, a vanilla SM64 ROM of your own, a hack's patch file and something to apply it with.</p>
+        <FirstStepsHint />
         <h3>Emulators</h3>
         <ResList items={EMULATORS} />
         <p className="res-warning">
